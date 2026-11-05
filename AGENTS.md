@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- The Zikelato journey is a client-side state machine (`src/lib/store.tsx`) persisted to localStorage; prepared responses live in `src/lib/zikelato.ts` — keeps the prototype honest (no live AI) and state survives going back.
+- Photos are object URLs held in memory only and stripped before persisting — never store raw images/audio.
