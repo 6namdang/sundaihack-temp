@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Pause, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
-import { uid, useStore, type Recap } from "@/lib/store";
+import { uid, useStore, type Recap, type Session } from "@/lib/store";
 import { FLAVORS, activityExample, activityKind, activityOffline, activityText, maxFlavors, planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
@@ -55,7 +55,7 @@ export function Create() {
   const cur = session.plan[session.pos];
   const roundLen = session.plan.length - session.roundStart;
   const remaining = (session.plan.length - session.pos) / roundLen;
-  const upd = (fn: (s: typeof session) => typeof session) => set((st) => (st.session ? { ...st, session: fn(st.session) } : st));
+  const upd = (fn: (s: Session) => Session) => set((st) => (st.session ? { ...st, session: fn(st.session) } : st));
 
   const send = () => {
     if (!cur || (!text.trim() && !photos.length)) return;
@@ -69,7 +69,7 @@ export function Create() {
     upd((s) => {
       const pos = s.pos + 1;
       const done = pos >= s.plan.length;
-      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[s.plan[s.pos].flavor].label}` : `Skipped · ${activityText(s.plan[s.pos], order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos].flavor, note: completed ? "done" : "skipped" };
+      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[s.plan[s.pos]!.flavor].label}` : `Skipped · ${activityText(s.plan[s.pos]!, order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos]!.flavor, note: completed ? "done" : "skipped" };
       return { ...s, pos, completed: s.completed + (completed ? 1 : 0), awaitingNext: false, status: done ? "roundEnd" : "active", messages: [...s.messages, prompt] };
     });
   const keep = (t: string) => t.trim() && upd((s) => (s.discoveries.includes(t.trim()) ? s : { ...s, discoveries: [...s.discoveries, t.trim()] }));

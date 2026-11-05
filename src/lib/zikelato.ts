@@ -86,7 +86,7 @@ export function planRound(flavors: FlavorId[], cup: CupSize, round: number): Pla
   const total = CUPS[cup].activities;
   const out: PlannedActivity[] = [];
   for (let i = 0; i < total; i++) {
-    const flavor = flavors[i % flavors.length];
+    const flavor = flavors[i % flavors.length]!;
     const n = Math.floor(i / flavors.length) + round;
     out.push({ flavor, index: n % A[flavor].length });
   }
@@ -96,16 +96,16 @@ export function planRound(flavors: FlavorId[], cup: CupSize, round: number): Pla
 const fill = (s: string, idea: string) => s.replaceAll("{idea}", idea.trim() ? `“${idea.trim()}”` : "your idea");
 
 export function activityText(p: PlannedActivity, idea: string, mode: AiMode) {
-  const a = A[p.flavor][p.index];
+  const a = A[p.flavor][p.index]!;
   const base = fill(a.text, idea);
   return mode === "first" ? `${a.starter}\n\n${base}` : base;
 }
-export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index].example;
-export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index].offline;
-export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index].kind;
+export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index]!.example;
+export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index]!.offline;
+export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index]!.kind;
 
 export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolean, mode: AiMode) {
-  const r = REPLIES[p.flavor][p.index % 3];
+  const r = REPLIES[p.flavor][p.index % 3]!;
   const snippet = said.trim().split(/\s+/).slice(0, 8).join(" ");
   const echo = snippet ? ` You said “${snippet}${said.trim().split(/\s+/).length > 8 ? "…" : ""}”.` : "";
   const photo = hasPhoto ? " (Your photo is attached to your notes — this prototype can’t look at images yet.)" : "";
@@ -114,7 +114,7 @@ export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolea
 }
 
 export function tastePreview(f: FlavorId, idea: string) {
-  return fill(A[f][0].text, idea);
+  return fill(A[f][0]!.text, idea);
 }
 
 export const HELP_QUESTIONS = [
@@ -125,7 +125,7 @@ export const HELP_QUESTIONS = [
 export function recommend(answers: FlavorId[]): FlavorId {
   const count: Partial<Record<FlavorId, number>> = {};
   answers.forEach((f) => (count[f] = (count[f] ?? 0) + 1));
-  return answers.reduce((best, f) => ((count[f] ?? 0) > (count[best] ?? 0) ? f : best), answers[answers.length - 1]);
+  return answers.reduce((best, f) => ((count[f] ?? 0) > (count[best] ?? 0) ? f : best), answers[answers.length - 1]!);
 }
 
 export const WHY: Record<FlavorId, string> = {
