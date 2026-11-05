@@ -61,15 +61,16 @@ export function Create() {
     if (!cur || (!text.trim() && !photos.length)) return;
     const me = { id: uid(), role: "me" as const, text: text.trim(), photos: photos.map((p) => p.url), flavor: cur.flavor };
     const reply = { id: uid(), role: "ai" as const, text: preparedReply(cur, text, photos.length > 0, ai), flavor: cur.flavor };
-    upd((s) => ({ ...s, messages: [...s.messages, me, reply], awaitingNext: true }));
+    const q = { id: uid(), role: "ai" as const, text: activityText(cur, order.idea, ai), flavor: cur.flavor, note: `q${session.pos}` };
+    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me, reply], awaitingNext: true }));
     setText(""); setPhotos([]); speech.stop();
   };
   const advance = (completed: boolean) =>
     upd((s) => {
       const pos = s.pos + 1;
       const done = pos >= s.plan.length;
-      const prompt = { id: uid(), role: "ai" as const, text: `${completed ? "Spoonful taken" : "Skipped"} · ${activityText(s.plan[s.pos], order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos].flavor, note: completed ? "done" : "skipped" };
-      return { ...s, pos, completed: s.completed + (completed ? 1 : 0), awaitingNext: false, status: done ? "roundEnd" : "active", messages: [...s.messages.filter((m) => m.note !== "prompt"), prompt] };
+      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[s.plan[s.pos].flavor].label}` : `Skipped · ${activityText(s.plan[s.pos], order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos].flavor, note: completed ? "done" : "skipped" };
+      return { ...s, pos, completed: s.completed + (completed ? 1 : 0), awaitingNext: false, status: done ? "roundEnd" : "active", messages: [...s.messages, prompt] };
     });
   const keep = (t: string) => t.trim() && upd((s) => (s.discoveries.includes(t.trim()) ? s : { ...s, discoveries: [...s.discoveries, t.trim()] }));
   const addPhotos = (files: FileList | null) => {
@@ -154,6 +155,7 @@ export function Create() {
                     {m.photos && m.photos.length > 0 && (
                       <div className="mb-2 flex flex-wrap gap-2">{m.photos.map((u) => <img key={u} src={u} alt="Your attached photo" className="h-20 w-20 rounded-lg object-cover" />)}</div>
                     )}
+                    {m.note && m.note.startsWith("q") && <p className="eyebrow mb-1">{m.flavor ? FLAVORS[m.flavor].label : ""}</p>}
                     {m.note && m.role === "me" && <p className="text-xs text-muted-foreground">({m.note})</p>}
                     {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
                   </div>
