@@ -1,0 +1,254 @@
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Pause, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
+import { uid, useStore, type Recap, type Session } from "@/lib/store";
+import { FLAVORS, activityExample, activityKind, activityOffline, activityText, maxFlavors, planRound, preparedReply } from "@/lib/zikelato";
+import { GelatoCup } from "./GelatoCup";
+import { StepTrail } from "./Header";
+
+type SpeechRec = { start: () => void; stop: () => void; continuous: boolean; interimResults: boolean; lang: string; onresult: (e: any) => void; onend: () => void; onerror: (e: any) => void };
+
+function useSpeech(onText: (t: string) => void) {
+  const [listening, setListening] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const rec = useRef<SpeechRec | null>(null);
+  const supported = typeof window !== "undefined" && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+  const start = () => {
+    const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!Ctor) return setError("Voice transcription isn’t available in this browser. Try Chrome or Edge, or type instead.");
+    const r: SpeechRec = new Ctor();
+    r.continuous = true; r.interimResults = false; r.lang = navigator.language || "en-US";
+    r.onresult = (e: any) => {
+      let t = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
+      if (t) onText(t.trim());
+    };
+    r.onerror = (e: any) => setError(e.error === "not-allowed" ? "Microphone access was declined. You can type instead." : "Voice transcription stopped. You can try again or type.");
+    r.onend = () => setListening(false);
+    rec.current = r; setError(null); r.start(); setListening(true);
+  };
+  const stop = () => { rec.current?.stop(); setListening(false); };
+  return { supported, listening, error, start, stop };
+}
+
+export function Create() {
+  const { order, session, set, go, freeze } = useStore();
+  const [text, setText] = useState("");
+  const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
+  const [showExample, setShowExample] = useState(false);
+  const [voiceConsent, setVoiceConsent] = useState(false);
+  const [askVoice, setAskVoice] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [tray, setTray] = useState(false);
+  const [newDisc, setNewDisc] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const speech = useSpeech((t) => setText((p) => (p ? p + " " : "") + t));
+
+  useEffect(() => { setShowExample(false); }, [session?.pos]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [session?.messages.length]);
+
+  if (!session || !order.cup || !order.ai) {
+    return <div className="py-20 text-center"><p>No session yet.</p><button className="btn-primary mt-4" onClick={() => go("arrive")}>Start an order</button></div>;
+  }
+  const ai = order.ai;
+  const cup = order.cup;
+  const cur = session.plan[session.pos];
+  const roundLen = session.plan.length - session.roundStart;
+  const remaining = (session.plan.length - session.pos) / roundLen;
+  const upd = (fn: (s: Session) => Session) => set((st) => (st.session ? { ...st, session: fn(st.session) } : st));
+
+  const send = () => {
+    if (!cur || (!text.trim() && !photos.length)) return;
+    const me = { id: uid(), role: "me" as const, text: text.trim(), photos: photos.map((p) => p.url), flavor: cur.flavor };
+    const reply = { id: uid(), role: "ai" as const, text: preparedReply(cur, text, photos.length > 0, ai), flavor: cur.flavor };
+    const q = { id: uid(), role: "ai" as const, text: activityText(cur, order.idea, ai), flavor: cur.flavor, note: `q${session.pos}` };
+    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me, reply], awaitingNext: true }));
+    setText(""); setPhotos([]); speech.stop();
+  };
+  const advance = (completed: boolean) =>
+    upd((s) => {
+      const pos = s.pos + 1;
+      const done = pos >= s.plan.length;
+      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[s.plan[s.pos]!.flavor].label}` : `Skipped · ${activityText(s.plan[s.pos]!, order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos]!.flavor, note: completed ? "done" : "skipped" };
+      return { ...s, pos, completed: s.completed + (completed ? 1 : 0), awaitingNext: false, status: done ? "roundEnd" : "active", messages: [...s.messages, prompt] };
+    });
+  const keep = (t: string) => t.trim() && upd((s) => (s.discoveries.includes(t.trim()) ? s : { ...s, discoveries: [...s.discoveries, t.trim()] }));
+  const addPhotos = (files: FileList | null) => {
+    if (!files) return;
+    const next = Array.from(files).filter((f) => f.type.startsWith("image/")).slice(0, 4 - photos.length).map((f) => ({ url: URL.createObjectURL(f), name: f.name }));
+    setPhotos((p) => [...p, ...next]);
+  };
+  const finish = () => {
+    const firstMine = session.messages.find((m) => m.role === "me")?.text ?? "";
+    const recap: Recap = session.recap ?? {
+      started: order.idea.trim() || "An open curiosity.",
+      explored: Array.from(new Set(session.usedFlavors)).map((f) => FLAVORS[f].label).join(", ") + ` — ${session.completed} spoonful${session.completed === 1 ? "" : "s"}.`,
+      keep: session.discoveries.join("\n") || firstMine,
+      surprised: "",
+      next: "",
+    };
+    set((st) => ({ ...st, step: "recap", session: st.session && { ...st.session, status: "done", recap } }));
+    window.scrollTo({ top: 0 });
+  };
+
+  const side = (
+    <div className="space-y-6">
+      <div className="text-center">
+        <div className="flex justify-center"><GelatoCup flavors={order.flavors} capacity={maxFlavors(cup)} remaining={session.status === "roundEnd" ? 0.12 : remaining} size={140} /></div>
+        <p className="mt-2 text-sm text-muted-foreground">{session.completed} spoonful{session.completed === 1 ? "" : "s"} taken · round {session.round + 1}</p>
+        <p className="mt-1 text-xs text-muted-foreground">Take your time — nothing melts away.</p>
+      </div>
+      {cur && session.status === "active" && (
+        <div className={`${FLAVORS[cur.flavor].bg} rounded-2xl p-4`}>
+          <p className="eyebrow">Current flavor</p>
+          <p className="font-display text-xl">{FLAVORS[cur.flavor].label}</p>
+          <p className="text-sm text-muted-foreground">{FLAVORS[cur.flavor].tagline}</p>
+        </div>
+      )}
+      <div>
+        <h3 className="flex items-center gap-2 text-lg"><Star className="size-4 text-primary" /> Discoveries</h3>
+        <ul className="mt-2 space-y-2">
+          {session.discoveries.map((d, i) => (
+            <li key={i} className="flex items-start justify-between gap-2 rounded-xl border bg-card px-3 py-2 text-sm">
+              <span className="whitespace-pre-wrap">{d}</span>
+              <button aria-label="Remove discovery" className="rounded-full p-0.5 hover:bg-secondary" onClick={() => upd((s) => ({ ...s, discoveries: s.discoveries.filter((_, j) => j !== i) }))}><X className="size-3.5" /></button>
+            </li>
+          ))}
+          {!session.discoveries.length && <li className="text-sm text-muted-foreground">Star anything you want to keep.</li>}
+        </ul>
+        <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); keep(newDisc); setNewDisc(""); }}>
+          <label htmlFor="disc" className="sr-only">Add a discovery</label>
+          <input id="disc" className="field py-2 text-sm" placeholder="Add a note…" value={newDisc} onChange={(e) => setNewDisc(e.target.value)} />
+          <button className="btn-ghost px-3" aria-label="Add discovery"><Plus className="size-4" /></button>
+        </form>
+      </div>
+      <div className="flex flex-col gap-2">
+        <button className="btn-ghost" onClick={() => { freeze(); setSaved(true); }}><Snowflake className="size-4" /> {saved ? "Saved to the freezer" : "Save for later"}</button>
+        <button className="btn-ghost" onClick={() => { setText(""); go("flavors"); set((s) => ({ ...s, returnToCreate: true })); }}>Change flavors</button>
+        <button className="text-sm text-muted-foreground underline underline-offset-4" onClick={finish}>Finish this round</button>
+      </div>
+    </div>
+  );
+
+  return (
+    <section>
+      <StepTrail current={4} />
+      <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
+        <div className="min-w-0">
+          {/* Mobile order tray */}
+          <div className="card-soft mb-6 lg:hidden">
+            <button className="flex w-full items-center justify-between p-4" aria-expanded={tray} onClick={() => setTray(!tray)}>
+              <span className="flex items-center gap-3"><GelatoCup flavors={order.flavors} capacity={maxFlavors(cup)} remaining={remaining} size={34} /> Your order</span>
+              <ChevronDown className={`size-4 transition ${tray ? "rotate-180" : ""}`} />
+            </button>
+            {tray && <div className="border-t p-4">{side}</div>}
+          </div>
+
+          <ol className="space-y-4" aria-label="Conversation">
+            {session.messages.map((m) => (
+              m.note === "done" || m.note === "skipped" ? (
+                <li key={m.id} className="text-xs text-muted-foreground"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${m.flavor ? FLAVORS[m.flavor].dot : ""}`} />{m.text}</li>
+              ) : (
+                <li key={m.id} className={m.role === "me" ? "ml-auto max-w-[85%]" : "max-w-[85%]"}>
+                  <div className={`rounded-2xl px-4 py-3 ${m.role === "me" ? "bg-secondary" : "border bg-card"}`}>
+                    <p className="sr-only">{m.role === "me" ? "You" : "Zikelato"}:</p>
+                    {m.photos && m.photos.length > 0 && (
+                      <div className="mb-2 flex flex-wrap gap-2">{m.photos.map((u) => <img key={u} src={u} alt="Your attached photo" className="h-20 w-20 rounded-lg object-cover" />)}</div>
+                    )}
+                    {m.note && m.note.startsWith("q") && <p className="eyebrow mb-1">{m.flavor ? FLAVORS[m.flavor].label : ""}</p>}
+                    {m.note && m.role === "me" && <p className="text-xs text-muted-foreground">({m.note})</p>}
+                    {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
+                  </div>
+                  {m.role === "me" && m.text && (
+                    <button className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" />Keep as discovery</button>
+                  )}
+                </li>
+              )
+            ))}
+          </ol>
+          <div ref={endRef} />
+
+          {session.status === "roundEnd" && (
+            <div className="card-soft mt-8 p-6 text-center sm:p-10">
+              <h2 className="text-3xl md:text-4xl">Another scoop, or ready to <em className="text-primary">try something?</em></h2>
+              <div className="mt-6 flex flex-wrap justify-center gap-2">
+                <button className="btn-primary" onClick={() => upd((s) => ({ ...s, plan: [...s.plan, ...planRound(order.flavors, cup, s.round + 1)], round: s.round + 1, roundStart: s.pos, status: "active" }))}>Continue this mix</button>
+                <button className="btn-ghost" onClick={() => { set((s) => ({ ...s, returnToCreate: true })); go("flavors"); }}>Try another flavor</button>
+                <button className="btn-ghost" onClick={finish}>Finish this round</button>
+              </div>
+            </div>
+          )}
+
+          {session.status === "paused" && cur && (
+            <div className="card-soft mt-8 p-6 sm:p-8">
+              <p className="eyebrow">Paused · try it offline</p>
+              <p className="mt-3 text-xl">{activityOffline(cur)}</p>
+              <p className="mt-2 text-sm text-muted-foreground">Your session waits right here. Come back whenever.</p>
+              <button className="btn-primary mt-5" onClick={() => upd((s) => ({ ...s, status: "active" }))}>I’m back</button>
+            </div>
+          )}
+
+          {session.status === "active" && cur && (
+            <div className="mt-8">
+              <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
+                <p className="eyebrow">{FLAVORS[cur.flavor].label} · {activityKind(cur)} · spoonful {session.pos - session.roundStart + 1} of {roundLen}</p>
+                <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
+                {showExample && <p className="mt-4 rounded-2xl bg-card p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}</p>}
+              </div>
+
+              {session.awaitingNext ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button className="btn-primary" onClick={() => advance(true)}>Next spoonful</button>
+                  <button className="btn-ghost" onClick={() => upd((s) => ({ ...s, awaitingNext: false }))}>Add more first</button>
+                </div>
+              ) : (
+                <div className="card-soft mt-4 p-4">
+                  <label htmlFor="reply" className="sr-only">Your response</label>
+                  <textarea id="reply" rows={3} className="w-full resize-none bg-transparent outline-none" placeholder={speech.listening ? "Listening… your words will appear here to edit." : "Share what you thought, made, or noticed…"}
+                    value={text} onChange={(e) => setText(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); }} />
+                  {photos.length > 0 && (
+                    <ul className="mb-3 flex flex-wrap gap-2" aria-label="Attached photos">
+                      {photos.map((p, i) => (
+                        <li key={p.url} className="relative">
+                          <img src={p.url} alt={p.name} className="h-16 w-16 rounded-lg object-cover" />
+                          <button aria-label={`Remove ${p.name}`} className="absolute -right-2 -top-2 rounded-full border bg-card p-0.5" onClick={() => setPhotos(photos.filter((_, j) => j !== i))}><X className="size-3" /></button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {askVoice && !voiceConsent && (
+                    <div className="mb-3 rounded-xl bg-secondary p-3 text-sm">
+                      Speak uses your browser’s built-in speech recognition. Depending on your browser, audio may be sent to its provider (for example Google in Chrome) to transcribe. Zikelato never stores audio — you’ll get editable text before sending.
+                      <div className="mt-2 flex gap-2">
+                        <button className="btn-primary px-3 py-1.5 text-sm" onClick={() => { setVoiceConsent(true); setAskVoice(false); speech.start(); }}>Allow microphone</button>
+                        <button className="btn-ghost px-3 py-1.5" onClick={() => setAskVoice(false)}>Not now</button>
+                      </div>
+                    </div>
+                  )}
+                  {speech.error && <p className="mb-2 text-sm text-destructive" role="alert">{speech.error}</p>}
+                  {photos.length > 0 && <p className="mb-2 text-xs text-muted-foreground">Photos stay in this browser tab only. The prototype can’t interpret images yet.</p>}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1.5">
+                      <button className="chip" aria-pressed={speech.listening} onClick={() => (speech.listening ? speech.stop() : voiceConsent ? speech.start() : setAskVoice(true))}>
+                        {speech.listening ? <><MicOff className="size-3.5" /> Stop</> : <><Mic className="size-3.5" /> Speak</>}
+                      </button>
+                      <button className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</button>
+                      <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
+                      <button className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</button>
+                      <button className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</button>
+                      <button className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Pause className="size-3.5" /> Try it offline</button>
+                    </div>
+                    <button className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+          <p className="mt-6 text-xs text-muted-foreground">Prototype: replies are prepared in advance, not generated by live AI. Video and documents come later.</p>
+        </div>
+        <aside className="hidden lg:block" aria-label="Your order"><div className="card-soft sticky top-6 p-5">{side}</div></aside>
+      </div>
+    </section>
+  );
+}

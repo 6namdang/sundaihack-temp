@@ -1,23 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useStore } from "@/lib/store";
+import { Header } from "@/components/zk/Header";
+import { Arrive, ChooseCup, ChooseFlavors, Review } from "@/components/zk/OrderSteps";
+import { Create } from "@/components/zk/Create";
+import { RecapView } from "@/components/zk/RecapView";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Zikelato — A creative makerspace, served like gelato" },
+      { name: "description", content: "Bring an idea, choose a cup and flavors, and develop it one spoonful at a time with questions and small making activities." },
+      { property: "og:title", content: "Zikelato — A creative makerspace, served like gelato" },
+      { property: "og:description", content: "Develop ideas through making, unexpected discoveries, and reflection." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { step } = useStore();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <Header />
+      <main className="mx-auto max-w-6xl px-5 pb-24 pt-6">
+        {step === "arrive" && <Arrive />}
+        {step === "cup" && <ChooseCup />}
+        {step === "flavors" && <ChooseFlavors />}
+        {step === "review" && <Review />}
+        {step === "create" && <Create />}
+        {step === "recap" && <RecapView />}
+      </main>
     </div>
   );
 }
