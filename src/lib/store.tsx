@@ -1,3 +1,4 @@
+import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { planRound, type AiMode, type CupSize, type FlavorId, type Intent, type PlannedActivity } from "./zikelato";
 
@@ -52,7 +53,9 @@ type Ctx = State & {
   clearAll: () => void;
   newOrder: () => void;
 };
-const C = createContext<Ctx | null>(null);
+// Keep one context instance across hot reloads so provider and consumers always match.
+const g = globalThis as unknown as { __zkStoreCtx?: React.Context<Ctx | null> };
+const C = (g.__zkStoreCtx ??= createContext<Ctx | null>(null));
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<State>(empty);
