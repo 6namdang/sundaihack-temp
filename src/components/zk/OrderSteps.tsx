@@ -108,9 +108,9 @@ function HelpMeChoose({ onPick, onClose }: { onPick: (f: FlavorId) => void; onCl
       </div>
       {!done ? (
         <>
-          <h3 className="mt-3 text-xl">{HELP_QUESTIONS[answers.length].q}</h3>
+          <h3 className="mt-3 text-xl">{HELP_QUESTIONS[answers.length]!.q}</h3>
           <div className="mt-4 flex flex-wrap gap-2">
-            {HELP_QUESTIONS[answers.length].options.map((o) => (
+            {HELP_QUESTIONS[answers.length]!.options.map((o) => (
               <button key={o.label} className="chip px-4 py-2 text-sm" onClick={() => setAnswers([...answers, o.f])}>{o.label}</button>
             ))}
           </div>
@@ -178,7 +178,7 @@ export function ChooseFlavors() {
           {!help ? (
             <button className="mt-6 text-sm text-primary underline underline-offset-4" onClick={() => setHelp(true)}>Not sure? Help me choose</button>
           ) : (
-            <HelpMeChoose onClose={() => setHelp(false)} onPick={(f) => { if (!order.flavors.includes(f) && full) remove(order.flavors[order.flavors.length - 1]); add(f); setHelp(false); }} />
+            <HelpMeChoose onClose={() => setHelp(false)} onPick={(f) => { if (!order.flavors.includes(f) && full) remove(order.flavors[order.flavors.length - 1]!); add(f); setHelp(false); }} />
           )}
         </div>
 
