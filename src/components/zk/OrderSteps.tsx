@@ -69,7 +69,7 @@ export function ChooseCup() {
           const col = AI_MODES[CUP_AI[c]];
           return (
             <button key={c} role="radio" aria-checked={on} onClick={() => pickCup(c)}
-              className={`card-soft flex flex-col items-center p-6 text-center transition ${col.bg} ${col.border} ${on ? `ring-2 ${col.ring} shadow-soft` : ""}`}>
+              className={`card-soft flex flex-col items-center p-6 text-center transition ${col.bg} ${col.border} ${on ? `outline-2 outline-offset-2 ${col.outline} shadow-soft` : ""}`}>
               <div className="flex h-44 items-end"><GelatoCup flavors={[]} capacity={CUPS[c].flavors} size={90 + i * 35} label={`${CUPS[c].label} cup`} tint={col.fill} /></div>
               <h3 className="mt-4 text-2xl">{CUPS[c].label}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{CUPS[c].blurb}</p>
@@ -89,7 +89,7 @@ export function ChooseCup() {
           const col = AI_MODES[m];
           return (
             <button key={m} role="radio" aria-checked={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, ai: m } }))}
-              className={`card-soft p-5 text-left transition ${col.bg} ${col.border} ${on ? `ring-2 ${col.ring} shadow-soft` : ""}`}>
+              className={`card-soft p-5 text-left transition ${col.bg} ${col.border} ${on ? `outline-2 outline-offset-2 ${col.outline} shadow-soft` : ""}`}>
               <span className="flex items-center justify-between gap-2 font-medium">
                 <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${col.dot}`} />{AI_MODES[m].label}</span>
                 {on && <Check className="size-4 shrink-0 text-primary" />}
