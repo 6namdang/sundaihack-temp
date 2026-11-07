@@ -41,6 +41,12 @@
   --color-spark-soft: var(--spark-soft);
   --color-express-soft: var(--express-soft);
   --color-cup: var(--cup);
+  --color-lead: var(--lead);
+  --color-lead-soft: var(--lead-soft);
+  --color-together: var(--together);
+  --color-together-soft: var(--together-soft);
+  --color-first: var(--first);
+  --color-first-soft: var(--first-soft);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -87,6 +93,13 @@
   --spark-soft: oklch(0.96 0.03 55);
   --express-soft: oklch(0.95 0.03 350);
   --cup: oklch(0.97 0.008 310);
+
+  --lead: oklch(0.62 0.13 300);
+  --lead-soft: oklch(0.955 0.028 300);
+  --together: oklch(0.65 0.1 225);
+  --together-soft: oklch(0.96 0.025 225);
+  --first: oklch(0.65 0.14 55);
+  --first-soft: oklch(0.96 0.032 55);
 
   --gradient-brand: linear-gradient(100deg, oklch(0.6 0.12 300), oklch(0.72 0.12 350), oklch(0.75 0.1 220));
   --shadow-soft: 0 12px 40px -18px color-mix(in oklab, var(--primary) 35%, transparent);

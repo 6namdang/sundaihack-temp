@@ -11,11 +11,18 @@ export const CUPS: Record<CupSize, { label: string; flavors: number; activities:
   large: { label: "Large", flavors: 3, activities: 6, blurb: "Up to three flavors, a longer exploration." },
 };
 
-export const AI_MODES: Record<AiMode, { label: string; blurb: string }> = {
-  lead: { label: "You lead", blurb: "AI asks; you develop the possibilities." },
-  together: { label: "Explore together", blurb: "AI asks and offers possibilities when useful." },
-  first: { label: "AI first", blurb: "AI provides a starting point for you to question and reshape." },
+export type ModeColor = { label: string; blurb: string; fill: string; soft: string; bg: string; dot: string; border: string; outline: string };
+
+export const AI_MODES: Record<AiMode, ModeColor> = {
+  lead: { label: "You lead", blurb: "AI asks; you develop the possibilities.", fill: "var(--lead)", soft: "var(--lead-soft)", bg: "bg-lead-soft", dot: "bg-lead", border: "border-lead/55", outline: "outline-lead" },
+  together: { label: "Explore together", blurb: "AI asks and offers possibilities when useful.", fill: "var(--together)", soft: "var(--together-soft)", bg: "bg-together-soft", dot: "bg-together", border: "border-together/55", outline: "outline-together" },
+  first: { label: "AI first", blurb: "AI provides a starting point for you to question and reshape.", fill: "var(--first)", soft: "var(--first-soft)", bg: "bg-first-soft", dot: "bg-first", border: "border-first/55", outline: "outline-first" },
 };
+
+/** Colour-coded pairing shown on the cup step: small = You lead, medium = Explore together, large = AI first. */
+export const CUP_AI: Record<CupSize, AiMode> = { small: "lead", medium: "together", large: "first" };
+/** The same pairing read from the AI side. */
+export const AI_CUP: Record<AiMode, CupSize> = { lead: "small", together: "medium", first: "large" };
 
 export const INTENTS: { id: Exclude<Intent, null>; label: string }[] = [
   { id: "idea", label: "I have an idea." },

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Pencil, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import {
-  AI_MODES, CUPS, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, fitFlavors, maxFlavors, recommend, tastePreview,
+  AI_CUP, AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, fitFlavors, maxFlavors, recommend, tastePreview,
   type AiMode, type CupSize, type FlavorId,
 } from "@/lib/zikelato";
 import { GelatoCup, Tub } from "./GelatoCup";
@@ -62,17 +62,21 @@ export function ChooseCup() {
       <StepTrail current={1} />
       <p className="eyebrow">Choose your cup</p>
       <h2 className="mt-3 text-4xl md:text-5xl">How much would you like to <em className="text-primary">explore?</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">More flavors mean more activities and more time. Cup size never changes how much the AI takes over.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">More flavors mean more activities and more time. Cup size never changes how much the AI takes over — the colours only hint at a usual pairing, and you can mix any cup with any AI mode.</p>
       <div role="radiogroup" aria-label="Cup size" className="mt-10 grid gap-4 sm:grid-cols-3">
         {(Object.keys(CUPS) as CupSize[]).map((c, i) => {
           const on = order.cup === c;
+          const col = AI_MODES[CUP_AI[c]];
           return (
             <button key={c} role="radio" aria-checked={on} onClick={() => pickCup(c)}
-              className={`card-soft flex flex-col items-center p-6 text-center transition ${on ? "border-primary shadow-soft" : "hover:bg-secondary/50"}`}>
-              <div className="flex h-44 items-end"><GelatoCup flavors={[]} capacity={CUPS[c].flavors} size={90 + i * 35} label={`${CUPS[c].label} cup`} /></div>
+              className={`card-soft flex flex-col items-center p-6 text-center transition ${col.bg} ${col.border} ${on ? `outline-2 outline-offset-2 ${col.outline} shadow-soft` : ""}`}>
+              <div className="flex h-44 items-end"><GelatoCup flavors={[]} capacity={CUPS[c].flavors} size={90 + i * 35} label={`${CUPS[c].label} cup`} tint={col.fill} /></div>
               <h3 className="mt-4 text-2xl">{CUPS[c].label}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{CUPS[c].blurb}</p>
               <p className="mt-3 text-xs text-muted-foreground">Up to {CUPS[c].flavors} flavor{CUPS[c].flavors > 1 ? "s" : ""} · {CUPS[c].activities} spoonfuls</p>
+              <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs ${col.border}`}>
+                <span className={`h-2 w-2 rounded-full ${col.dot}`} />{col.label}
+              </span>
             </button>
           );
         })}
@@ -82,11 +86,16 @@ export function ChooseCup() {
       <div role="radiogroup" aria-label="AI contribution" className="mt-5 grid gap-3 sm:grid-cols-3">
         {(Object.keys(AI_MODES) as AiMode[]).map((m) => {
           const on = order.ai === m;
+          const col = AI_MODES[m];
           return (
             <button key={m} role="radio" aria-checked={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, ai: m } }))}
-              className={`card-soft p-5 text-left transition ${on ? "border-primary bg-secondary" : "hover:bg-secondary/50"}`}>
-              <span className="flex items-center justify-between font-medium">{AI_MODES[m].label}{on && <Check className="size-4 text-primary" />}</span>
+              className={`card-soft p-5 text-left transition ${col.bg} ${col.border} ${on ? `outline-2 outline-offset-2 ${col.outline} shadow-soft` : ""}`}>
+              <span className="flex items-center justify-between gap-2 font-medium">
+                <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 shrink-0 rounded-full ${col.dot}`} />{AI_MODES[m].label}</span>
+                {on && <Check className="size-4 shrink-0 text-primary" />}
+              </span>
               <span className="mt-1 block text-sm text-muted-foreground">{AI_MODES[m].blurb}</span>
+              <span className="mt-3 block text-xs text-muted-foreground">Goes with the {CUPS[AI_CUP[m]].label.toLowerCase()} cup</span>
             </button>
           );
         })}
