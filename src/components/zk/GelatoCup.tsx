@@ -1,9 +1,9 @@
 import { FLAVORS, type FlavorId } from "@/lib/zikelato";
 
-type Props = { flavors: FlavorId[]; capacity?: number; remaining?: number; size?: number; label?: string };
+type Props = { flavors: FlavorId[]; capacity?: number; remaining?: number; size?: number; label?: string; tint?: string };
 
-/** Sculptural gelato cup. `remaining` (0–1) gently lowers the scoops as spoonfuls are taken. */
-export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining = 1, size = 160, label }: Props) {
+/** Sculptural gelato cup. `remaining` (0–1) gently lowers the scoops as spoonfuls are taken. `tint` colours the empty cup. */
+export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining = 1, size = 160, label, tint }: Props) {
   const slots = Math.max(capacity, 1);
   const r = Math.max(0.12, Math.min(1, remaining));
   const w = 120;
@@ -20,7 +20,8 @@ export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining =
             <path
               d={`M ${cx - scoopW / 2} ${cy} a ${scoopW / 2} ${scoopW / 2.2} 0 0 1 ${scoopW} 0 z`}
               fill={f ? FLAVORS[f].fill : "transparent"}
-              stroke={f ? "none" : "var(--border)"}
+              stroke={f ? "none" : tint ?? "var(--border)"}
+              strokeOpacity={f || !tint ? 1 : 0.55}
               strokeDasharray={f ? undefined : "3 3"}
               strokeWidth="1.2"
             />
@@ -28,7 +29,7 @@ export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining =
           </g>
         );
       })}
-      <path d="M 8 60 L 112 60 L 98 124 Q 97 128 92 128 L 28 128 Q 23 128 22 124 Z" fill="var(--cup)" stroke="var(--border)" strokeWidth="1.2" />
+      <path d="M 8 60 L 112 60 L 98 124 Q 97 128 92 128 L 28 128 Q 23 128 22 124 Z" fill="var(--cup)" stroke={tint ?? "var(--border)"} strokeOpacity={tint ? 0.45 : 1} strokeWidth="1.2" />
       <path d="M 8 60 L 112 60" stroke="var(--ring)" strokeWidth="1.2" opacity="0.5" />
     </svg>
   );
