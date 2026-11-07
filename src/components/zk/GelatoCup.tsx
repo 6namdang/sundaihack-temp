@@ -21,7 +21,7 @@ export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining =
               d={`M ${cx - scoopW / 2} ${cy} a ${scoopW / 2} ${scoopW / 2.2} 0 0 1 ${scoopW} 0 z`}
               fill={f ? FLAVORS[f].fill : "transparent"}
               stroke={f ? "none" : tint ?? "var(--border)"}
-              strokeOpacity={f || !tint ? 1 : 0.55}
+              strokeOpacity={f || !tint ? 1 : 0.8}
               strokeDasharray={f ? undefined : "3 3"}
               strokeWidth="1.2"
             />
@@ -29,7 +29,7 @@ export function GelatoCup({ flavors, capacity = flavors.length || 1, remaining =
           </g>
         );
       })}
-      <path d="M 8 60 L 112 60 L 98 124 Q 97 128 92 128 L 28 128 Q 23 128 22 124 Z" fill="var(--cup)" stroke={tint ?? "var(--border)"} strokeOpacity={tint ? 0.45 : 1} strokeWidth="1.2" />
+      <path d="M 8 60 L 112 60 L 98 124 Q 97 128 92 128 L 28 128 Q 23 128 22 124 Z" fill={tint ? "var(--card)" : "var(--cup)"} stroke={tint ?? "var(--border)"} strokeOpacity={tint ? 0.55 : 1} strokeWidth="1.2" />
       <path d="M 8 60 L 112 60" stroke="var(--ring)" strokeWidth="1.2" opacity="0.5" />
     </svg>
   );
