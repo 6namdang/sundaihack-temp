@@ -83,7 +83,7 @@ export function ChooseCup() {
           );
         })}
       </div>
-      <Nav back={() => go("arrive")} next={() => go("flavors")} nextLabel="Taste flavors" disabled={!order.cup || !order.ai} />
+      <Nav back={() => go("arrive")} next={() => go("flavors")} nextLabel="Try flavors" disabled={!order.cup || !order.ai} />
     </section>
   );
 }
@@ -134,9 +134,9 @@ export function ChooseFlavors() {
   return (
     <section>
       <StepTrail current={2} />
-      <p className="eyebrow">Taste and choose</p>
+      <p className="eyebrow">Try and decide</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Pick your <em className="text-primary">flavors.</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Taste as many as you like — tasting doesn’t add anything. Your {order.cup ? CUPS[order.cup].label.toLowerCase() : ""} cup holds up to {max}.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Try as many as you like, then decide your flavors. Your {order.cup ? CUPS[order.cup].label.toLowerCase() : ""} cup holds up to {max}.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_260px]">
         <div>
@@ -151,11 +151,11 @@ export function ChooseFlavors() {
                     <p className="mt-1 text-sm text-muted-foreground">{FLAVORS[f].tagline}</p>
                     {tasting === f && (
                       <p className="mt-4 rounded-2xl bg-secondary p-4 text-sm" aria-live="polite">
-                        <span className="eyebrow block">A taste</span>{tastePreview(f, order.idea)}
+                        <span className="eyebrow block">A try</span>{tastePreview(f, order.idea)}
                       </p>
                     )}
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <button className="btn-ghost" aria-expanded={tasting === f} onClick={() => setTasting(tasting === f ? null : f)}>{tasting === f ? "Hide taste" : "Taste it"}</button>
+                      <button className="btn-ghost" aria-expanded={tasting === f} onClick={() => setTasting(tasting === f ? null : f)}>{tasting === f ? "Hide it" : "Try it"}</button>
                       {inCup ? (
                         <button className="btn-ghost" onClick={() => remove(f)}><X className="size-3.5" /> Remove</button>
                       ) : (
