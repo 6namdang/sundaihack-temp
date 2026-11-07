@@ -24,7 +24,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto max-w-6xl px-5 pb-24 pt-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-24 pt-6">
         {step === "arrive" && <Arrive />}
         {step === "cup" && <ChooseCup />}
         {step === "flavors" && <ChooseFlavors />}

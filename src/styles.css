@@ -75,7 +75,7 @@
   --secondary: oklch(0.96 0.014 310);
   --secondary-foreground: oklch(0.32 0.05 300);
   --muted: oklch(0.955 0.01 310);
-  --muted-foreground: oklch(0.52 0.03 300);
+  --muted-foreground: oklch(0.45 0.03 300);
   --accent: oklch(0.94 0.03 320);
   --accent-foreground: oklch(0.32 0.05 300);
   --destructive: oklch(0.58 0.2 25);
@@ -185,7 +185,27 @@
 }
 
 @layer base {
-  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { line-height: 1.6; }
+  /* Universal design: comfortable tap targets for every control */
+  button, a[href], [role="radio"], summary, input[type="checkbox"] { min-height: 44px; min-width: 44px; }
+  /* Small print never drops below ~13px */
+  .text-xs { font-size: 0.8125rem; line-height: 1.5; }
+  ::placeholder { color: var(--color-muted-foreground); opacity: 1; }
+  button:disabled { opacity: .55 !important; }
+}
+@utility skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50; border-radius: 9999px;
+  background: var(--color-primary); color: var(--color-primary-foreground); padding: 0.75rem 1.25rem;
+  &:focus { top: 1rem; }
+}
+.focus-within-ring:focus-within { outline: 3px solid var(--color-ring); outline-offset: 3px; }
+@media (prefers-contrast: more) {
+  :root { --muted-foreground: oklch(0.3 0.03 300); --border: oklch(0.55 0.03 300); }
+}
+@media (forced-colors: active) {
+  button, .card-soft, .chip { border: 1px solid CanvasText; }
 }
 
 .scoop { transition: transform 900ms cubic-bezier(.2,.7,.2,1), opacity 900ms; transform-box: fill-box; transform-origin: 50% 100%; }

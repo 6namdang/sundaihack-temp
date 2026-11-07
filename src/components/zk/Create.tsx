@@ -160,7 +160,7 @@ export function Create() {
                     {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
                   </div>
                   {m.role === "me" && m.text && (
-                    <button className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" />Keep as discovery</button>
+                    <button className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" aria-hidden />Keep as discovery</button>
                   )}
                 </li>
               )
@@ -202,7 +202,7 @@ export function Create() {
                   <button className="btn-ghost" onClick={() => upd((s) => ({ ...s, awaitingNext: false }))}>Add more first</button>
                 </div>
               ) : (
-                <div className="card-soft mt-4 p-4">
+                <div className="card-soft focus-within-ring mt-4 p-4">
                   <label htmlFor="reply" className="sr-only">Your response</label>
                   <textarea id="reply" rows={3} className="w-full resize-none bg-transparent outline-none" placeholder={speech.listening ? "Listening… your words will appear here to edit." : "Share what you thought, made, or noticed…"}
                     value={text} onChange={(e) => setText(e.target.value)}

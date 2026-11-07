@@ -34,7 +34,7 @@ function Orders() {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="mx-auto max-w-4xl px-5 pb-24 pt-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 pb-24 pt-6">
         <p className="eyebrow">Past orders</p>
         <h1 className="mt-3 text-4xl md:text-5xl">From the <em className="text-primary">freezer.</em></h1>
         <p className="mt-3 text-muted-foreground">Saved in this browser only.</p>
