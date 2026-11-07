@@ -136,7 +136,7 @@ export function ChooseFlavors() {
       <StepTrail current={2} />
       <p className="eyebrow">Try and decide</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Pick your <em className="text-primary">flavors.</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Try as many as you like, then decide your flavors. Your {order.cup ? CUPS[order.cup].label.toLowerCase() : ""} cup holds up to {max}.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Try as many as you like, then decide your flavors. Your {order.cup ? CUPS[order.cup].label.toLowerCase() : ""} cup holds up to&nbsp;{max}.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_260px]">
         <div>
