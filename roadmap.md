@@ -30,3 +30,4 @@
 - [x] Idea pages: mood board, sketch page, to-do list per session
 - [ ] Verify real Google sign-in so saved photos persist after reload
 - [x] Colour-code screenshot screen for readability
+- [ ] Reorder screenshot feature into friendlier flow
