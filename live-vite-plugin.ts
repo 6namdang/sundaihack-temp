@@ -139,7 +139,8 @@ export function liveVoiceDev(): Plugin {
                 connectGateway,
               );
             });
-          } catch {
+          } catch (error) {
+            console.error("Live voice preview could not start:", error instanceof Error ? error.message : error);
             rejectUpgrade(socket, 503);
           } finally {
             clearTimeout(timer);
