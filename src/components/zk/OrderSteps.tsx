@@ -64,8 +64,8 @@ export function ChooseCup() {
     <section>
       <StepTrail current={2} />
       <p className="eyebrow">Choose your cup</p>
-      <h2 className="mt-3 text-4xl md:text-5xl">How much would you like to <em className="text-primary">explore?</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Choose how long to explore and how much help you want. Your flavor mix stays the same in every cup.</p>
+      <h2 className="mt-3 text-4xl md:text-5xl">How much AI do you want <em className="text-primary">with you?</em></h2>
+      <p className="mt-4 max-w-xl text-muted-foreground">Your cup is the amount of AI in the conversation — and how long you stay. Your flavor mix stays the same in every cup.</p>
       <div role="radiogroup" aria-label="Cup and AI mode" className="mt-10 grid gap-4 sm:grid-cols-3">
         {(Object.keys(CUPS) as CupSize[]).map((c, i) => {
           const m = CUP_AI[c];
@@ -77,6 +77,15 @@ export function ChooseCup() {
               <div className="flex h-44 items-end"><GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={90 + i * 35} label={`${CUPS[c].label} cup`} tint={col.fill} /></div>
               <h3 className="mt-4 text-2xl">{CUPS[c].label}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{CUPS[c].blurb}</p>
+              <div className="mt-4 w-full">
+                <p className="text-xs font-medium">AI in this conversation</p>
+                <div className="mt-1.5 flex gap-1" aria-hidden="true">
+                  {[1, 2, 3].map((n) => (
+                    <span key={n} className={`h-2 flex-1 rounded-full ${n <= col.level ? col.dot : "bg-muted-foreground/20"}`} />
+                  ))}
+                </div>
+                <p className="mt-1 text-xs font-medium">{col.amount}</p>
+              </div>
               <p className="mt-3 text-xs text-muted-foreground">{CUPS[c].activities} short activities</p>
               <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium ${col.border}`}>
                 <span className={`h-2 w-2 rounded-full ${col.dot}`} />{col.label}
