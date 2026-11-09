@@ -11,7 +11,7 @@
 
 - The Zikelato journey remains a browser-local state machine with prepared typed responses; live AI runs only on explicit user actions (reflection search, idea-photo description, voice-only mode), and voice transcripts are appended to the local session as text.
 - Voice-only mode uses the Live relay (src/lib/live-relay.server.ts, /api/live via src/server.ts and the Vite plugin); session instructions are built server-side from sanitized mix context sent in app.start.
-- Idea photos/videos are in-memory order fields stripped before persisting; only a downscaled photo is sent on explicit consent for description.
+- Idea photos/videos are in-memory for signed-out users; signed-in users also upload them to the private idea-media bucket (folder = user id) with an idea_media row, read back via signed URLs. AI description still sends only a downscaled copy on explicit consent.
 - Photos are object URLs held in memory only and stripped before persisting — never store raw images/audio.
 - Flavor selection is independent of cup capacity; derive percentages from the selected flavors and preserve the mix when changing cups — cup choice controls session length and paired help mode.
 - Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
