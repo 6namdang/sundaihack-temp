@@ -1,0 +1,33 @@
+/** Browser-local idea pages: mood board notes/colours, vector sketch strokes, to-dos. No raw images stored. */
+export type MoodItem = { id: string; kind: "note" | "colour"; text: string };
+export type Stroke = { color: string; points: [number, number][] };
+export type Todo = { id: string; text: string; done: boolean };
+export type IdeaPages = { mood: MoodItem[]; strokes: Stroke[]; todos: Todo[] };
+
+const KEY = "zikelato-idea-pages-v1";
+export const emptyPages = (): IdeaPages => ({ mood: [], strokes: [], todos: [] });
+
+export function starterTodos(idea: string): Todo[] {
+  const what = idea.trim() || "your idea";
+  return [
+    `Write one sentence about ${what}`,
+    "Make a rough first version in 15 minutes",
+    "Show it to one person and note their reaction",
+  ].map((text, i) => ({ id: `s${i}`, text, done: false }));
+}
+
+export function loadPages(idea: string): IdeaPages {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...emptyPages(), ...JSON.parse(raw) };
+  } catch { /* ignore */ }
+  return { ...emptyPages(), todos: starterTodos(idea) };
+}
+
+export function savePages(p: IdeaPages) {
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* full */ }
+}
+
+export function progress(todos: Todo[]) {
+  return todos.length ? Math.round((todos.filter((t) => t.done).length / todos.length) * 100) : 0;
+}
