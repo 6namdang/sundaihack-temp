@@ -254,7 +254,7 @@ export function Create() {
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed pt-4">
-                    <span className="eyebrow mr-1 self-center">Not now?</span>
+                    <span className="eyebrow mr-1 self-center">Need a break?</span>
                     <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Snowflake className="size-3.5" /> Freeze your gelato</Button>
                   </div>
                 </>
