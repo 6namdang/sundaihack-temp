@@ -21,4 +21,4 @@
 - [x] Voice-only mix conversation: spoken guidance, pause button, live transcript
 - [x] Starting-idea page: add photo/video and voice input alongside typing
 - [x] Save uploaded idea photos/videos to a signed-in account
-- [ ] Example panel: show real-life visual examples instead of text
+- [x] Example panel: show real-life visual examples instead of text
