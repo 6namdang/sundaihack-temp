@@ -15,3 +15,4 @@
 - Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
 - Final reflection is stored separately from recap on the existing local session; sharing permission records intent only until a transmission integration exists — preserve takeaway and export independently.
 - Reflection scale meanings are centralized and reused by native-radio star controls; questionnaire versions separate changed scale semantics from legacy saved answers.
+- Completed reflections are saved with photo-stripped past sessions in the existing browser-local store; the history reads these records without duplicating answers or changing future session behavior.

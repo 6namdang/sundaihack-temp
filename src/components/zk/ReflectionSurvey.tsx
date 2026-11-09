@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useStore } from "@/lib/store";
+import { useStore, stripPhotos } from "@/lib/store";
 import { emptyReflection, encounteredMethods, toggleChoice, INVOLVEMENT_MEANINGS, CONNECTION_MEANINGS } from "@/lib/reflection";
 import { StepTrail } from "./Header";
 import { ReflectionScale } from "./ReflectionScale";
@@ -24,9 +25,15 @@ export function ReflectionSurvey({ onView }: { onView: () => void }) {
   const finish = (skip: boolean) => {
     const result = skip ? { ...emptyReflection(), completed: true, skipped: true } : { ...answers, completed: true, skipped: false };
     setAnswers(result);
-    set((s) => s.session ? { ...s, session: { ...s.session, reflection: result } } : s);
+    set((s) => {
+      if (!s.session) return s;
+      const session = { ...s.session, reflection: result };
+      const savedSession = stripPhotos(session);
+      if (!savedSession) return s;
+      return { ...s, session, past: [{ order: s.order, session: savedSession, savedAt: Date.now(), finished: session.status === "done" }, ...s.past.filter((entry) => entry.session.id !== session.id)] };
+    });
   };
-  if (answers.completed) return <section><StepTrail current={5} /><h2 className="text-4xl">Thanks for stopping to notice.</h2><div className="mt-8 flex flex-wrap gap-3"><Button variant="plain" className="btn-primary" onClick={onView}>View my session</Button><Button variant="plain" className="btn-ghost" onClick={onView}>My takeaway</Button></div></section>;
+  if (answers.completed) return <section><StepTrail current={5} /><h2 className="text-4xl">Thanks for stopping to notice.</h2><p className="mt-4 text-muted-foreground">{answers.skipped ? "Reflection skipped. Your session and takeaway are still available." : "Your reflection is saved in this browser. You can revisit it in Reflection history."}</p><div className="mt-8 flex flex-wrap gap-3"><Button variant="plain" className="btn-primary" onClick={onView}>View my session</Button><Button variant="plain" className="btn-ghost" onClick={onView}>My takeaway</Button><Button asChild variant="plain" className="btn-ghost"><Link to="/reflections">Reflection history</Link></Button></div></section>;
   return <section className="max-w-3xl"><StepTrail current={5} />
     <h2 className="text-4xl md:text-5xl">One last scoop.</h2><p className="mt-3 text-lg">Answer what you like. Leave anything blank.</p>
     <div className="mt-8 space-y-8">

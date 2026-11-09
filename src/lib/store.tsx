@@ -43,7 +43,7 @@ const empty: State = {
 const uid = () => Math.random().toString(36).slice(2, 10);
 
 // Never persist raw images (object URLs are session-only anyway).
-const stripPhotos = (s: Session | null): Session | null =>
+export const stripPhotos = (s: Session | null): Session | null =>
   s && { ...s, messages: s.messages.map(({ photos, ...m }) => (photos?.length ? { ...m, note: `${photos.length} photo(s) not stored` } : m)) };
 
 type Ctx = State & {
