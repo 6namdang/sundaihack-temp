@@ -13,6 +13,8 @@ export function ReflectionSearch({ records, selected, onResults }: { records: Pa
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
   const scoped = selected.length ? records.filter((entry) => selected.includes(entry.session.id)) : records;
+  const scopeKey = scoped.map((entry) => entry.session.id).join(",");
+  useEffect(() => { setConsent(false); }, [scopeKey]);
   const search = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!consent || !query.trim() || busy) return;
