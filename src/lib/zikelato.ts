@@ -31,16 +31,16 @@ export const INTENTS: { id: Exclude<Intent, null>; label: string }[] = [
 ];
 
 export const FLAVORS: Record<FlavorId, { label: string; tagline: string; fill: string; soft: string; bg: string; dot: string }> = {
-  tinker: { label: "Tinker", tagline: "Build, test, and keep trying.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
-  reflect: { label: "Reflect", tagline: "Explore what matters to you.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
-  spark: { label: "Spark", tagline: "Discover an unexpected connection.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
-  express: { label: "Express", tagline: "Turn a feeling into something you make.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
+  tinker: { label: "Tinker", tagline: "Challenge — try a small change.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
+  reflect: { label: "Reflect", tagline: "Support — think about what matters.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
+  spark: { label: "Spark", tagline: "Surprise — find a new connection.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
+  express: { label: "Express", tagline: "Connect — share a feeling through making.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
 };
 export const FLAVOR_IDS = Object.keys(FLAVORS) as FlavorId[];
 
 /** Maximum distinct flavors a cup can hold. */
 export function maxFlavors(cup: CupSize | null): number {
-  return cup ? CUPS[cup].flavors : 1;
+  return cup ? CUPS[cup].flavors : 4;
 }
 
 /** Add a flavor if there is room; ignores duplicates. */
@@ -100,16 +100,29 @@ export function planRound(flavors: FlavorId[], cup: CupSize, round: number): Pla
   return out;
 }
 
-const fill = (s: string, idea: string) => s.replaceAll("{idea}", idea.trim() ? `“${idea.trim()}”` : "your idea");
-
-export function activityText(p: PlannedActivity, idea: string, mode: AiMode) {
-  const a = A[p.flavor][p.index]!;
-  const base = fill(a.text, idea);
-  return mode === "first" ? `${a.starter}\n\n${base}` : base;
+export function flavorPercentages(flavors: FlavorId[]): { flavor: FlavorId; percent: number }[] {
+  return flavors.map((flavor, i) => ({ flavor, percent: Math.floor(100 / flavors.length) + (i < 100 % flavors.length ? 1 : 0) }));
 }
-export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index]!.example;
-export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index]!.offline;
-export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index]!.kind;
+
+const QUESTIONS: Record<FlavorId, string[]> = {
+  tinker: ["What small version could you make?", "What one thing could you change?", "Where might someone get stuck?"],
+  reflect: ["What matters most to you?", "Who could this help?", "What keeps coming up?"],
+  spark: ["What could you borrow from a nearby object?", "What place does your idea remind you of?", "What other idea could you combine it with?"],
+  express: ["What feeling would you like to share?", "What color fits that feeling?", "What do you notice in what you made?"],
+};
+const STARTERS: Record<FlavorId, string[]> = {
+  tinker: ["Start with a simple sketch.", "Try removing one part.", "Think about the first step."],
+  reflect: ["A starting thought: helping someone feel understood.", "Think of someone you know.", "Look for a repeated word in your notes."],
+  spark: ["Look at an object within reach.", "Think of a familiar place.", "Try a connection with music or cooking."],
+  express: ["Start with a feeling such as calm or curiosity.", "Think of a color you like.", "Take a moment to look at your work."],
+};
+export function activityText(p: PlannedActivity, _idea: string, _mode: AiMode) {
+  return QUESTIONS[p.flavor][p.index] ?? QUESTIONS[p.flavor][0] ?? "What do you notice?";
+}
+export const activityStarter = (p: PlannedActivity) => STARTERS[p.flavor][p.index] ?? "Take your time.";
+export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index]?.example ?? "";
+export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index]?.offline ?? "Take a moment to think.";
+export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index]?.kind ?? "question";
 
 export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolean, mode: AiMode) {
   const r = REPLIES[p.flavor][p.index % 3]!;
@@ -121,7 +134,7 @@ export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolea
 }
 
 export function tastePreview(f: FlavorId, idea: string) {
-  return fill(A[f][0]!.text, idea);
+  return activityText({ flavor: f, index: 0 }, idea, "lead");
 }
 
 export const HELP_QUESTIONS = [

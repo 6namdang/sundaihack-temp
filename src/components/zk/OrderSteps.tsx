@@ -2,17 +2,18 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Pencil, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import {
-  AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, fitFlavors, maxFlavors, recommend, tastePreview,
+  AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, flavorPercentages, maxFlavors, recommend, tastePreview,
   type CupSize, type FlavorId,
 } from "@/lib/zikelato";
 import { GelatoCup, Tub } from "./GelatoCup";
 import { StepTrail } from "./Header";
+import { Button } from "@/components/ui/button";
 
 function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => void; next: () => void; nextLabel?: string; disabled?: boolean }) {
   return (
     <div className="mt-12 flex items-center justify-between gap-3">
-      {back ? <button className="btn-ghost" onClick={back}><ArrowLeft /> Back</button> : <span />}
-      <button className="btn-primary" onClick={next} disabled={disabled}>{nextLabel} <ArrowRight className="size-4" /></button>
+      {back ? <Button variant="plain" className="btn-ghost" onClick={back}><ArrowLeft /> Back</Button> : <span />}
+      <Button variant="plain" className="btn-primary" onClick={next} disabled={disabled}>{nextLabel} <ArrowRight className="size-4" /></Button>
     </div>
   );
 }
@@ -35,10 +36,10 @@ export function Arrive() {
             {INTENTS.map((i) => {
               const on = order.intent === i.id;
               return (
-                <button key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
+                <Button variant="plain" key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
                   className={`chip px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
                   {on && <Check className="size-3.5" />}{i.label}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -46,44 +47,44 @@ export function Arrive() {
       </div>
       {session && session.status !== "done" && (
         <p className="mt-8 text-sm text-muted-foreground">
-          You have a session in progress. <button className="underline underline-offset-4" onClick={() => go("create")}>Return to it</button>
+          You have a session in progress. <Button variant="plain" className="underline underline-offset-4" onClick={() => go("create")}>Return to it</Button>
         </p>
       )}
-      <Nav next={() => go("cup")} nextLabel="Choose your cup" />
+      <Nav next={() => go("flavors")} nextLabel="Choose your flavors" />
     </section>
   );
 }
 
 export function ChooseCup() {
   const { order, set, go } = useStore();
-  const pick = (c: CupSize) => set((s) => ({ ...s, order: { ...s.order, cup: c, ai: CUP_AI[c], flavors: fitFlavors(s.order.flavors, c) } }));
+  const pick = (c: CupSize) => set((s) => ({ ...s, order: { ...s.order, cup: c, ai: CUP_AI[c], flavors: s.order.flavors } }));
   return (
     <section>
-      <StepTrail current={1} />
+      <StepTrail current={2} />
       <p className="eyebrow">Choose your cup</p>
       <h2 className="mt-3 text-4xl md:text-5xl">How much would you like to <em className="text-primary">explore?</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">More flavors mean more activities and more time. Each cup comes with the way of working that suits it — one colour, one button, both choices at once.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Choose how long to explore and how much help you want. Your flavor mix stays the same in every cup.</p>
       <div role="radiogroup" aria-label="Cup and AI mode" className="mt-10 grid gap-4 sm:grid-cols-3">
         {(Object.keys(CUPS) as CupSize[]).map((c, i) => {
           const m = CUP_AI[c];
           const col = AI_MODES[m];
           const on = order.cup === c && order.ai === m;
           return (
-            <button key={c} role="radio" aria-checked={on} onClick={() => pick(c)}
+            <Button variant="plain" key={c} role="radio" aria-checked={on} onClick={() => pick(c)}
               className={`card-soft flex flex-col items-center p-6 text-center transition ${col.bg} ${col.border} ${on ? `outline-2 outline-offset-2 ${col.outline} shadow-soft` : ""}`}>
-              <div className="flex h-44 items-end"><GelatoCup flavors={[]} capacity={CUPS[c].flavors} size={90 + i * 35} label={`${CUPS[c].label} cup`} tint={col.fill} /></div>
+              <div className="flex h-44 items-end"><GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={90 + i * 35} label={`${CUPS[c].label} cup`} tint={col.fill} /></div>
               <h3 className="mt-4 text-2xl">{CUPS[c].label}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{CUPS[c].blurb}</p>
-              <p className="mt-3 text-xs text-muted-foreground">Up to {CUPS[c].flavors} flavor{CUPS[c].flavors > 1 ? "s" : ""} · {CUPS[c].activities} spoonfuls</p>
+              <p className="mt-3 text-xs text-muted-foreground">{CUPS[c].activities} short activities</p>
               <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium ${col.border}`}>
                 <span className={`h-2 w-2 rounded-full ${col.dot}`} />{col.label}
               </span>
               <p className="mt-2 text-xs text-muted-foreground">{col.blurb}</p>
-            </button>
+            </Button>
           );
         })}
       </div>
-      <Nav back={() => go("arrive")} next={() => go("flavors")} nextLabel="Try flavors" disabled={!order.cup || !order.ai} />
+      <Nav back={() => go("flavors")} next={() => go("review")} nextLabel="Review order" disabled={!order.cup || !order.ai} />
     </section>
   );
 }
@@ -96,14 +97,14 @@ function HelpMeChoose({ onPick, onClose }: { onPick: (f: FlavorId) => void; onCl
     <div className="card-soft mt-6 p-6" role="region" aria-label="Help me choose">
       <div className="flex items-start justify-between">
         <p className="eyebrow">Help me choose</p>
-        <button onClick={onClose} aria-label="Close helper" className="rounded-full p-1 hover:bg-secondary"><X className="size-4" /></button>
+        <Button variant="plain" onClick={onClose} aria-label="Close helper" className="rounded-full p-1 hover:bg-secondary"><X className="size-4" /></Button>
       </div>
       {!done ? (
         <>
-          <h3 className="mt-3 text-xl">{HELP_QUESTIONS[answers.length]!.q}</h3>
+          <h3 className="mt-3 text-xl">{HELP_QUESTIONS[answers.length]?.q}</h3>
           <div className="mt-4 flex flex-wrap gap-2">
-            {HELP_QUESTIONS[answers.length]!.options.map((o) => (
-              <button key={o.label} className="chip px-4 py-2 text-sm" onClick={() => setAnswers([...answers, o.f])}>{o.label}</button>
+            {HELP_QUESTIONS[answers.length]?.options.map((o) => (
+              <Button variant="plain" key={o.label} className="chip px-4 py-2 text-sm" onClick={() => setAnswers([...answers, o.f])}>{o.label}</Button>
             ))}
           </div>
         </>
@@ -112,9 +113,9 @@ function HelpMeChoose({ onPick, onClose }: { onPick: (f: FlavorId) => void; onCl
           <h3 className="mt-3 text-xl">Maybe try <span className="text-primary">{FLAVORS[rec].label}</span> today.</h3>
           <p className="mt-2 text-muted-foreground">{WHY[rec]} It’s only a suggestion — pick whatever you like.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button className="btn-primary" onClick={() => onPick(rec)}>Add {FLAVORS[rec].label}</button>
-            <button className="btn-ghost" onClick={() => setAnswers([])}>Start over</button>
-            <button className="btn-ghost" onClick={onClose}>I’ll choose myself</button>
+            <Button variant="plain" className="btn-primary" onClick={() => onPick(rec)}>Add {FLAVORS[rec].label}</Button>
+            <Button variant="plain" className="btn-ghost" onClick={() => setAnswers([])}>Start over</Button>
+            <Button variant="plain" className="btn-ghost" onClick={onClose}>I’ll choose myself</Button>
           </div>
         </>
       )}
@@ -126,17 +127,18 @@ export function ChooseFlavors() {
   const { order, set, go, returnToCreate, startSession } = useStore();
   const [tasting, setTasting] = useState<FlavorId | null>(null);
   const [help, setHelp] = useState(false);
-  const max = maxFlavors(order.cup);
+  const max = 4;
+  const mix = flavorPercentages(order.flavors.length ? order.flavors : FLAVOR_IDS);
   const full = order.flavors.length >= max;
-  const add = (f: FlavorId) => set((s) => ({ ...s, order: { ...s.order, flavors: addFlavor(s.order.flavors, f, s.order.cup) } }));
+  const add = (f: FlavorId) => set((s) => ({ ...s, order: { ...s.order, flavors: addFlavor(s.order.flavors, f, null) } }));
   const remove = (f: FlavorId) => set((s) => ({ ...s, order: { ...s.order, flavors: s.order.flavors.filter((x) => x !== f) } }));
 
   return (
     <section>
-      <StepTrail current={2} />
+      <StepTrail current={1} />
       <p className="eyebrow">Try and decide</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Pick your <em className="text-primary">flavors.</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Try as many as you like, then decide your flavors. Your {order.cup ? CUPS[order.cup].label.toLowerCase() : ""} cup holds up to&nbsp;{max}.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Start with four equal flavors: 25% each. Choose the ones you want; your selected mix shares 100% equally.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_260px]">
         <div>
@@ -148,18 +150,19 @@ export function ChooseFlavors() {
                   <div className={`${FLAVORS[f].bg} flex justify-center pt-6`}><Tub flavor={f} /></div>
                   <div className="p-5">
                     <h3 className="text-2xl">{FLAVORS[f].label}</h3>
+                    <p className="mt-1 text-sm font-medium">{mix.find((part) => part.flavor === f)?.percent ?? 0}% of your mix</p>
                     <p className="mt-1 text-sm text-muted-foreground">{FLAVORS[f].tagline}</p>
                     {tasting === f && (
                       <p className="mt-4 rounded-2xl bg-secondary p-4 text-sm" aria-live="polite">
-                        <span className="eyebrow block">A try</span>{tastePreview(f, order.idea)}
+                        <span className="eyebrow block">Example</span>{tastePreview(f, order.idea)}
                       </p>
                     )}
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <button className="btn-ghost" aria-expanded={tasting === f} onClick={() => setTasting(tasting === f ? null : f)}>{tasting === f ? "Hide it" : "Try it"}</button>
+                      <Button variant="plain" className="btn-ghost" aria-expanded={tasting === f} onClick={() => setTasting(tasting === f ? null : f)}>{tasting === f ? "Hide example" : "Example"}</Button>
                       {inCup ? (
-                        <button className="btn-ghost" onClick={() => remove(f)}><X className="size-3.5" /> Remove</button>
+                        <Button variant="plain" className="btn-ghost" onClick={() => remove(f)}><X className="size-3.5" /> Remove</Button>
                       ) : (
-                        <button className="btn-primary px-4 py-2 text-sm" disabled={full} onClick={() => add(f)} title={full ? "Your cup is full — remove a flavor to swap" : undefined}>Add to cup</button>
+                        <Button variant="plain" className="btn-primary px-4 py-2 text-sm" disabled={full} onClick={() => add(f)} title={full ? "Your cup is full — remove a flavor to swap" : undefined}>Choose flavor</Button>
                       )}
                     </div>
                   </div>
@@ -168,29 +171,29 @@ export function ChooseFlavors() {
             })}
           </div>
           {!help ? (
-            <button className="mt-6 text-sm text-primary underline underline-offset-4" onClick={() => setHelp(true)}>Not sure? Help me choose</button>
+            <Button variant="plain" className="mt-6 text-sm text-primary underline underline-offset-4" onClick={() => setHelp(true)}>Not sure? Help me choose</Button>
           ) : (
-            <HelpMeChoose onClose={() => setHelp(false)} onPick={(f) => { if (!order.flavors.includes(f) && full) remove(order.flavors[order.flavors.length - 1]!); add(f); setHelp(false); }} />
+            <HelpMeChoose onClose={() => setHelp(false)} onPick={(f) => { if (!order.flavors.includes(f) && full) order.flavors.at(-1) && remove(order.flavors.at(-1) as FlavorId); add(f); setHelp(false); }} />
           )}
         </div>
 
-        <aside className="card-soft h-fit p-6 text-center lg:sticky lg:top-6" aria-label="Your cup">
-          <p className="eyebrow">Your cup</p>
-          <div className="mt-3 flex justify-center"><GelatoCup flavors={order.flavors} capacity={max} size={150} /></div>
+        <aside className="card-soft h-fit p-6 text-center lg:sticky lg:top-6" aria-label="Your flavor mix">
+          <p className="eyebrow">Your flavor mix</p>
+          <div className="mt-3 flex justify-center"><GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={150} /></div>
           <ul className="mt-4 space-y-2 text-left">
             {order.flavors.map((f) => (
               <li key={f} className="flex items-center justify-between rounded-full border px-3 py-1.5 text-sm">
-                <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${FLAVORS[f].dot}`} />{FLAVORS[f].label}</span>
-                <button onClick={() => remove(f)} aria-label={`Remove ${FLAVORS[f].label}`} className="rounded-full p-1 hover:bg-secondary"><X className="size-3.5" /></button>
+                <span className="flex items-center gap-2"><span className={`h-2.5 w-2.5 rounded-full ${FLAVORS[f].dot}`} />{FLAVORS[f].label} · {mix.find((part) => part.flavor === f)?.percent}%</span>
+                <Button variant="plain" onClick={() => remove(f)} aria-label={`Remove ${FLAVORS[f].label}`} className="rounded-full p-1 hover:bg-secondary"><X className="size-3.5" /></Button>
               </li>
             ))}
-            {order.flavors.length === 0 && <li className="text-center text-sm text-muted-foreground">Empty for now.</li>}
+            {order.flavors.length === 0 && <li className="text-center text-sm text-muted-foreground">Choose at least one flavor.</li>}
           </ul>
-          <p className="mt-3 text-xs text-muted-foreground">{order.flavors.length} of {max}{full ? " · remove one to swap" : ""}</p>
+          <p className="mt-3 text-xs text-muted-foreground">{order.flavors.length ? "100% total" : "Four flavors · 25% each to start"}</p>
         </aside>
       </div>
-      <Nav back={() => go(returnToCreate ? "create" : "cup")} next={() => (returnToCreate ? startSession() : go("review"))}
-        nextLabel={returnToCreate ? "Back to creating" : "Review order"} disabled={!order.flavors.length} />
+      <Nav back={() => go(returnToCreate ? "create" : "arrive")} next={() => (returnToCreate ? startSession() : go("cup"))}
+        nextLabel={returnToCreate ? "Back to creating" : "Choose your cup"} disabled={!order.flavors.length} />
     </section>
   );
 }
@@ -200,8 +203,8 @@ export function Review() {
   const rows: { label: string; value: string; edit: () => void }[] = [
     { label: "Starting idea", value: order.idea.trim() || (order.intent ? INTENTS.find((i) => i.id === order.intent)!.label : "Just exploring"), edit: () => go("arrive") },
     { label: "Cup size", value: order.cup ? `${CUPS[order.cup].label} — ${CUPS[order.cup].blurb}` : "—", edit: () => go("cup") },
-    { label: "Flavors", value: order.flavors.map((f) => FLAVORS[f].label).join(", ") || "—", edit: () => go("flavors") },
-    { label: "AI contribution", value: order.ai ? `${AI_MODES[order.ai].label} — ${AI_MODES[order.ai].blurb}` : "—", edit: () => go("cup") },
+    { label: "Flavors", value: flavorPercentages(order.flavors).map(({ flavor, percent }) => `${FLAVORS[flavor].label} ${percent}%`).join(", ") || "—", edit: () => go("flavors") },
+    { label: "Help with your idea", value: order.ai ? `${AI_MODES[order.ai].label} — ${AI_MODES[order.ai].blurb}` : "—", edit: () => go("cup") },
   ];
   return (
     <section>
@@ -217,12 +220,13 @@ export function Review() {
           {rows.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-4 py-4">
               <div><dt className="eyebrow">{r.label}</dt><dd className="mt-1">{r.value}</dd></div>
-              <button onClick={r.edit} className="rounded-full p-2 hover:bg-secondary" aria-label={`Edit ${r.label}`}><Pencil className="size-4" /></button>
+              <Button variant="plain" onClick={r.edit} className="rounded-full p-2 hover:bg-secondary" aria-label={`Edit ${r.label}`}><Pencil className="size-4" /></Button>
             </div>
           ))}
         </dl>
       </div>
-      <Nav back={() => go("flavors")} next={startSession} nextLabel="Let’s begin" disabled={!order.cup || !order.ai || !order.flavors.length} />
+      <p className="mt-6 max-w-xl text-muted-foreground">Your mix totals 100%. The percentages show how your chosen flavors share the mix, not a score. Your cup sets the number of activities: {order.cup ? CUPS[order.cup].activities : 0}. Replies are prepared examples, not live AI.</p>
+      <Nav back={() => go("cup")} next={startSession} nextLabel="Let’s begin" disabled={!order.cup || !order.ai || !order.flavors.length} />
     </section>
   );
 }

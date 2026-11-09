@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useStore } from "@/lib/store";
 import { Header } from "@/components/zk/Header";
@@ -21,6 +22,14 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { step } = useStore();
+  const previousStep = useRef(step);
+  useEffect(() => {
+    if (previousStep.current !== step) {
+      document.getElementById("main")?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+      previousStep.current = step;
+    }
+  }, [step]);
   return (
     <div className="min-h-screen">
       <Header />
