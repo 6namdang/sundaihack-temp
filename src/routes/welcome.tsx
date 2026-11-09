@@ -52,7 +52,7 @@ function Welcome() {
         </p>
 
         <section aria-label="Sign in" className="card-soft mt-8 p-6">
-          <p className="text-sm font-medium">Choose how to sign in</p>
+          <p className="text-sm font-medium">Sign in with your Google account</p>
           <SignInButtons onDone={done} />
           <p className="mt-4 text-xs text-muted-foreground">
             You can sign out again at any time, and delete anything you saved.
