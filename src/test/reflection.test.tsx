@@ -8,7 +8,7 @@ function Setup() {
   if (!session) return <button onClick={() => set((s) => ({ ...s, session: { id: "test", createdAt: 1, plan: [], pos: 0, completed: 0, round: 0, roundStart: 0, awaitingNext: false, messages: [], discoveries: [], status: "done", usedFlavors: [] } }))}>Set session</button>;
   return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output></>;
 }
-function setup() { render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
+function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
 describe("optional reflection", () => {
   it("starts with no answers and unchecked sharing permission", () => {
     const a = emptyReflection();
@@ -16,7 +16,7 @@ describe("optional reflection", () => {
     expect(a.helped).toBeNull(); expect(a.barriers).toBeNull(); expect(a.comment).toBeNull(); expect(a.sharePermission).toBe(false);
   });
   it("finishes with zero answers without validation or loss of session access", () => {
-    setup(); fireEvent.click(screen.getByRole("button", { name: "Finish", exact: true }));
+    setup(); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true });
     expect(screen.getByRole("button", { name: "View my session" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
