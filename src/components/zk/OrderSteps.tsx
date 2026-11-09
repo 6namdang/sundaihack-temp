@@ -8,6 +8,7 @@ import {
 import { GelatoCup, Tub } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
+import { IdeaMediaInput } from "./IdeaMediaInput";
 
 function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => void; next: () => void; nextLabel?: string; disabled?: boolean }) {
   return (
@@ -30,6 +31,7 @@ export function Arrive() {
         <label htmlFor="idea" className="text-sm text-muted-foreground">Your idea (optional)</label>
         <textarea id="idea" rows={3} className="field mt-2 resize-none" placeholder="e.g. a neighbourhood tool library, a zine about my grandmother’s recipes…"
           value={order.idea} onChange={(e) => set((s) => ({ ...s, order: { ...s.order, idea: e.target.value } }))} />
+        <IdeaMediaInput />
         <fieldset className="mt-5">
           <legend className="sr-only">Or choose one</legend>
           <div className="flex flex-wrap gap-2">
