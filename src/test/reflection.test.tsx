@@ -3,10 +3,11 @@ import { describe, expect, it, vi } from "vitest";
 import { emptyReflection, toggleChoice, encounteredMethods } from "@/lib/reflection";
 import { ReflectionSurvey } from "@/components/zk/ReflectionSurvey";
 import { StoreProvider, useStore } from "@/lib/store";
+vi.mock("@tanstack/react-router", () => ({ Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a> }));
 function Setup() {
-  const { set, session } = useStore();
+  const { set, session, past, newOrder } = useStore();
   if (!session) return <button onClick={() => set((s) => ({ ...s, session: { id: "test", createdAt: 1, plan: [], pos: 0, completed: 0, round: 0, roundStart: 0, awaitingNext: false, messages: [], discoveries: [], status: "done", usedFlavors: [] } }))}>Set session</button>;
-  return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output></>;
+  return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output><output data-testid="past">{JSON.stringify(past)}</output><button onClick={newOrder}>Next session</button></>;
 }
 function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
 describe("optional reflection", () => {
@@ -41,5 +42,19 @@ describe("optional reflection", () => {
   });
   it("does not show selected but unused methods as encountered", () => {
     expect(encounteredMethods({ messages: [], usedFlavors: ["tinker"] } as unknown as Parameters<typeof encounteredMethods>[0])).toEqual([]);
+  });
+  it("saves answers in past sessions with unanswered items null", () => {
+    setup(); const rating = screen.getAllByRole("radio", { name: "3 of 5, Somewhat" })[0];
+    if (!rating) throw new Error("Missing rating control");
+    fireEvent.click(rating); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    const saved = JSON.parse(screen.getByTestId("past").textContent ?? "[]");
+    expect(saved[0].session.reflection.presence).toBe(3);
+    expect(saved[0].session.reflection.meaning).toBeNull();
+    expect(saved[0].session.reflection.connection.myself).toBeNull();
+    expect(saved[0].session.reflection.sharePermission).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Next session" }));
+    const persisted = JSON.parse(localStorage.getItem("zikelato-prototype-v1") ?? "{}");
+    expect(persisted.past).toHaveLength(1);
+    expect(persisted.past[0].session.reflection.presence).toBe(3);
   });
 });

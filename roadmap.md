@@ -11,3 +11,5 @@
 - [x] Remove activity instructions from the frozen screen; freezing is simply a break.
 - [x] Update optional reflection scales with accessible stars, full answer meanings, and separate alternatives; verify keyboard and mobile behavior.
 - [x] Label the current prompt “Guide Question 1, 2, 3…” instead of the longer flavor/question/spoonful heading.
+- [x] Save completed reflections with their sessions and add private, readable reflection history with separate deletion.
+- [x] Verify reflection history survives a new session and page reload without changing unanswered values.

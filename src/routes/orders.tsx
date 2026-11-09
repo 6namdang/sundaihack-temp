@@ -1,9 +1,10 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useStore } from "@/lib/store";
 import { Header } from "@/components/zk/Header";
 import { GelatoCup } from "@/components/zk/GelatoCup";
 import { CUPS, FLAVORS, maxFlavors, type FlavorId } from "@/lib/zikelato";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/orders")({
   head: () => ({
@@ -38,6 +39,7 @@ function Orders() {
         <p className="eyebrow">Past orders</p>
         <h1 className="mt-3 text-4xl md:text-5xl">From the <em className="text-primary">freezer.</em></h1>
         <p className="mt-3 text-muted-foreground">Saved in this browser only.</p>
+        <Button asChild variant="plain" className="btn-ghost mt-4"><Link to="/reflections">Reflection history</Link></Button>
 
         {pattern && (
           <div className="card-soft mt-8 p-6">
