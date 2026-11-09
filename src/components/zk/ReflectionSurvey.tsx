@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { emptyReflection, encounteredMethods, toggleChoice, type Rating } from "@/lib/reflection";
@@ -8,15 +8,15 @@ import { StepTrail } from "./Header";
 function Scale({ label, value, onChange, low, high, alternative }: { label: string; value: Rating | null; onChange: (v: Rating | null) => void; low: string; high: string; alternative: "not-sure" | "not-part" }) {
   return <fieldset className="min-w-0">
     <legend className="font-medium">{label}</legend>
-    <div className="mt-3 flex flex-wrap gap-2">
-      {([1, 2, 3, 4, 5, alternative] as const).map((v) => <label key={v} className={`relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-md border px-3 py-2 text-sm ${value === v ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground"}`}>
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      {([1, 2, 3, 4, 5, alternative] as const).map((v) => <label key={v} className={`relative flex min-h-12 cursor-pointer items-center justify-center gap-1 rounded-md text-sm ${typeof v === "number" ? "h-12 w-12 shrink-0 text-primary" : `border px-3 py-2 ${value === v ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground"}`}`}>
         <input type="radio" className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" name={label} checked={value === v} aria-label={typeof v === "number" ? `${v}${v === 1 ? ` — ${low}` : v === 5 ? ` — ${high}` : ""}` : v === "not-sure" ? "Not sure" : "Not part of this session"}
           onClick={() => { if (value === v) onChange(null); }} onChange={() => { if (value !== v) onChange(v); }} onKeyDown={(e) => { if (e.key === " " && value === v) { e.preventDefault(); onChange(null); } }} />
         <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-3 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-3" />
-        {value === v && <Check className="size-3" aria-hidden="true" />}{typeof v === "number" ? v : v === "not-sure" ? "Not sure" : "Not part of this session"}
+        {typeof v === "number" ? <Star className={`size-10 ${typeof value === "number" && v <= value ? "fill-primary" : "fill-transparent"}`} strokeWidth={value === v ? 2.5 : 1.5} aria-hidden="true" /> : <>{value === v && <Check className="size-3" aria-hidden="true" />}{v === "not-sure" ? "Not sure" : "Not part of this session"}</>}
       </label>)}
     </div>
-    <p className="mt-2 text-sm text-muted-foreground">1: {low} · 5: {high}</p>
+    <p className="mt-2 text-sm text-muted-foreground">1 star: {low} · 5 stars: {high}</p>
   </fieldset>;
 }
 
@@ -44,8 +44,8 @@ export function ReflectionSurvey({ onView }: { onView: () => void }) {
   return <section className="max-w-3xl"><StepTrail current={5} />
     <h2 className="text-4xl md:text-5xl">One last scoop.</h2><p className="mt-3 text-lg">Answer what you like. Leave anything blank.</p>
     <div className="mt-8 space-y-8">
-      <Scale label="How much did this feel like your own creative process?" value={answers.agency} low="AI steered it" high="I shaped it" alternative="not-sure" onChange={(agency) => setAnswers((a) => ({ ...a, agency }))} />
-      <fieldset><legend className="text-xl font-display">During this session, how connected did you feel to…</legend><div className="mt-4 space-y-6">{([['myself', 'Myself and what matters to me'], ['people', 'Other people or a community'], ['world', 'The world around me, including places, nature, or materials']] as const).map(([key, label]) => <Scale key={key} label={label} value={answers.connection[key]} low="Not at all" high="Very connected" alternative="not-part" onChange={(v) => setAnswers((a) => ({ ...a, connection: { ...a.connection, [key]: v } }))} />)}</div></fieldset>
+      <Scale label="Did this feel like your own process?" value={answers.agency} low="AI steered it" high="I shaped it" alternative="not-sure" onChange={(agency) => setAnswers((a) => ({ ...a, agency }))} />
+      <fieldset><legend className="text-xl font-display">How connected did you feel?</legend><div className="mt-4 space-y-6">{([['myself', 'To myself'], ['people', 'To other people'], ['world', 'To the world around me']] as const).map(([key, label]) => <Scale key={key} label={label} value={answers.connection[key]} low="Not at all" high="Very connected" alternative="not-part" onChange={(v) => setAnswers((a) => ({ ...a, connection: { ...a.connection, [key]: v } }))} />)}</div></fieldset>
       <Choices legend="What helped your process?" options={[...encounteredMethods(session), "Something else", "Nothing stood out", "Not sure"]} values={answers.helped} other={answers.helpedOther} onOther={(helpedOther) => setAnswers((a) => ({ ...a, helpedOther }))} onChange={(v) => setAnswers((a) => { const helped = toggleChoice(a.helped, v, ["Nothing stood out", "Not sure"]); return { ...a, helped, helpedOther: helped?.includes("Something else") ? a.helpedOther : null }; })} />
       <Choices legend="What got in the way?" options={["Questions felt too abstract", "Too many questions", "AI took over", "Suggestions did not fit", "The next step was unclear", "Technical problems", "Nothing got in the way", "Something else"]} values={answers.barriers} other={answers.barriersOther} onOther={(barriersOther) => setAnswers((a) => ({ ...a, barriersOther }))} onChange={(v) => setAnswers((a) => { const barriers = toggleChoice(a.barriers, v, ["Nothing got in the way"]); return { ...a, barriers, barriersOther: barriers?.includes("Something else") ? a.barriersOther : null }; })} />
       <details><summary className="cursor-pointer font-medium">Anything else?</summary><label className="mt-3 block text-sm">Optional comment<textarea className="field mt-2" rows={2} maxLength={500} placeholder="Something to keep, change, or try next time…" value={answers.comment ?? ""} onChange={(e) => setAnswers((a) => ({ ...a, comment: e.target.value || null }))} /></label></details>
