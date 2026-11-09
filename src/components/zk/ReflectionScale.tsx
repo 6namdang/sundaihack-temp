@@ -2,6 +2,8 @@ import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import type { Rating } from "@/lib/reflection";
 
+const STOP_COLORS = ["var(--color-reflect)", "var(--color-tinker)", "var(--color-primary)", "var(--color-spark)", "var(--color-express)"] as const;
+
 export function ReflectionScale({ label, value, onChange, meanings, connection = false }: {
   label: string;
   value: Rating | null;
