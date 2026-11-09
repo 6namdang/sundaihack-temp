@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { emptyReflection, toggleChoice, encounteredMethods } from "@/lib/reflection";
 import { ReflectionSurvey } from "@/components/zk/ReflectionSurvey";
 import { StoreProvider, useStore } from "@/lib/store";
+vi.mock("@tanstack/react-router", () => ({ Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a> }));
 function Setup() {
   const { set, session, past, newOrder } = useStore();
   if (!session) return <button onClick={() => set((s) => ({ ...s, session: { id: "test", createdAt: 1, plan: [], pos: 0, completed: 0, round: 0, roundStart: 0, awaitingNext: false, messages: [], discoveries: [], status: "done", usedFlavors: [] } }))}>Set session</button>;
