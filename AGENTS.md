@@ -16,3 +16,4 @@
 - Final reflection is stored separately from recap on the existing local session; sharing permission records intent only until a transmission integration exists — preserve takeaway and export independently.
 - Reflection scale meanings are centralized and reused by native-radio star controls; questionnaire versions separate changed scale semantics from legacy saved answers.
 - Completed reflections are saved with photo-stripped past sessions in the existing browser-local store; the history reads these records without duplicating answers or changing future session behavior.
+- Reflection PDF exports are generated locally from selected records using shared answer formatting and an embedded Unicode font; preparation is separate from download to preserve mobile user activation.
