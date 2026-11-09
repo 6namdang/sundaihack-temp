@@ -27,25 +27,25 @@ export function Arrive() {
       <p className="eyebrow">Welcome in</p>
       <h1 className="mt-3 text-5xl leading-[1.05] md:text-7xl">What brings <span className="text-primary">you in?</span></h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">A makerspace that feels like a gelato shop. Bring an idea, a question, or nothing at all — no account needed.</p>
-      <div className="mt-10 max-w-2xl">
+      <fieldset className="mt-8">
+        <legend className="sr-only">Choose one</legend>
+        <div className="flex flex-wrap gap-2">
+          {INTENTS.map((i) => {
+            const on = order.intent === i.id;
+            return (
+              <Button variant="plain" key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
+                className={`chip px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
+                {on && <Check className="size-3.5" />}{i.label}
+              </Button>
+            );
+          })}
+        </div>
+      </fieldset>
+      <div className="mt-8 max-w-2xl">
         <label htmlFor="idea" className="text-sm text-muted-foreground">Your idea (optional)</label>
         <textarea id="idea" rows={3} className="field mt-2 resize-none" placeholder="e.g. a neighbourhood tool library, a zine about my grandmother’s recipes…"
           value={order.idea} onChange={(e) => set((s) => ({ ...s, order: { ...s.order, idea: e.target.value } }))} />
         <IdeaMediaInput />
-        <fieldset className="mt-5">
-          <legend className="sr-only">Or choose one</legend>
-          <div className="flex flex-wrap gap-2">
-            {INTENTS.map((i) => {
-              const on = order.intent === i.id;
-              return (
-                <Button variant="plain" key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
-                  className={`chip px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
-                  {on && <Check className="size-3.5" />}{i.label}
-                </Button>
-              );
-            })}
-          </div>
-        </fieldset>
       </div>
       {session && session.status !== "done" && (
         <p className="mt-8 text-sm text-muted-foreground">
