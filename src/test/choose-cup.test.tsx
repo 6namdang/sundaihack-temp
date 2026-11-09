@@ -5,8 +5,8 @@ import { ChooseCup } from "@/components/zk/OrderSteps";
 import { StoreProvider, useStore } from "@/lib/store";
 
 function Probe() {
-  const { order } = useStore();
-  return <p data-testid="probe">{`${order.cup ?? "-"}:${order.ai ?? "-"}`}</p>;
+  const { order, set } = useStore();
+  return <><p data-testid="probe">{`${order.cup ?? "-"}:${order.ai ?? "-"}:${order.flavors.join(",")}`}</p><button onClick={() => set((s) => ({ ...s, order: { ...s.order, flavors: ["tinker", "reflect", "spark", "express"] } }))}>Set mix</button></>;
 }
 
 function renderStep() {
@@ -19,6 +19,12 @@ function renderStep() {
 }
 
 describe("one button per colour", () => {
+  it("keeps the chosen flavor mix when picking a small cup", () => {
+    renderStep();
+    fireEvent.click(screen.getByRole("button", { name: "Set mix" }));
+    fireEvent.click(screen.getByRole("radio", { name: /Small/ }));
+    expect(screen.getByTestId("probe")).toHaveTextContent("small:lead:tinker,reflect,spark,express");
+  });
   it("picking the medium cup also picks Explore together", () => {
     renderStep();
     fireEvent.click(screen.getByRole("radio", { name: /Medium/ }));

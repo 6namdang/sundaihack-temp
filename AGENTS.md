@@ -11,3 +11,5 @@
 
 - The Zikelato journey is a client-side state machine (`src/lib/store.tsx`) persisted to localStorage; prepared responses live in `src/lib/zikelato.ts` — keeps the prototype honest (no live AI) and state survives going back.
 - Photos are object URLs held in memory only and stripped before persisting — never store raw images/audio.
+- Flavor selection is independent of cup capacity; derive percentages from the selected flavors and preserve the mix when changing cups — cup choice controls session length and paired help mode.
+- Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
