@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Pause, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
-import { FLAVORS, activityExample, activityKind, activityOffline, activityText, maxFlavors, planRound, preparedReply } from "@/lib/zikelato";
+import { FLAVORS, activityExample, activityOffline, activityStarter, activityText, maxFlavors, planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
+import { Button } from "@/components/ui/button";
 
 type SpeechRec = { start: () => void; stop: () => void; continuous: boolean; interimResults: boolean; lang: string; onresult: (e: any) => void; onend: () => void; onerror: (e: any) => void };
 
@@ -48,7 +49,7 @@ export function Create() {
   useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [session?.messages.length]);
 
   if (!session || !order.cup || !order.ai) {
-    return <div className="py-20 text-center"><p>No session yet.</p><button className="btn-primary mt-4" onClick={() => go("arrive")}>Start an order</button></div>;
+    return <div className="py-20 text-center"><p>No session yet.</p><Button variant="plain" className="btn-primary mt-4" onClick={() => go("arrive")}>Start an order</Button></div>;
   }
   const ai = order.ai;
   const cup = order.cup;
@@ -67,9 +68,11 @@ export function Create() {
   };
   const advance = (completed: boolean) =>
     upd((s) => {
+      const current = s.plan[s.pos];
+      if (!current) return s;
       const pos = s.pos + 1;
       const done = pos >= s.plan.length;
-      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[s.plan[s.pos]!.flavor].label}` : `Skipped · ${activityText(s.plan[s.pos]!, order.idea, ai).split("\n").pop()}`, flavor: s.plan[s.pos]!.flavor, note: completed ? "done" : "skipped" };
+      const prompt = { id: uid(), role: "ai" as const, text: completed ? `Spoonful taken · ${FLAVORS[current.flavor].label}` : `Skipped · ${activityText(current, order.idea, ai).split("\n").pop()}`, flavor: current.flavor, note: completed ? "done" : "skipped" };
       return { ...s, pos, completed: s.completed + (completed ? 1 : 0), awaitingNext: false, status: done ? "roundEnd" : "active", messages: [...s.messages, prompt] };
     });
   const keep = (t: string) => t.trim() && upd((s) => (s.discoveries.includes(t.trim()) ? s : { ...s, discoveries: [...s.discoveries, t.trim()] }));
@@ -111,7 +114,7 @@ export function Create() {
           {session.discoveries.map((d, i) => (
             <li key={i} className="flex items-start justify-between gap-2 rounded-xl border bg-card px-3 py-2 text-sm">
               <span className="whitespace-pre-wrap">{d}</span>
-              <button aria-label="Remove discovery" className="rounded-full p-0.5 hover:bg-secondary" onClick={() => upd((s) => ({ ...s, discoveries: s.discoveries.filter((_, j) => j !== i) }))}><X className="size-3.5" /></button>
+              <Button variant="plain" aria-label="Remove discovery" className="rounded-full p-0.5 hover:bg-secondary" onClick={() => upd((s) => ({ ...s, discoveries: s.discoveries.filter((_, j) => j !== i) }))}><X className="size-3.5" /></Button>
             </li>
           ))}
           {!session.discoveries.length && <li className="text-sm text-muted-foreground">Star anything you want to keep.</li>}
@@ -119,13 +122,13 @@ export function Create() {
         <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); keep(newDisc); setNewDisc(""); }}>
           <label htmlFor="disc" className="sr-only">Add a discovery</label>
           <input id="disc" className="field py-2 text-sm" placeholder="Add a note…" value={newDisc} onChange={(e) => setNewDisc(e.target.value)} />
-          <button className="btn-ghost px-3" aria-label="Add discovery"><Plus className="size-4" /></button>
+          <Button variant="plain" className="btn-ghost px-3" aria-label="Add discovery"><Plus className="size-4" /></Button>
         </form>
       </div>
       <div className="flex flex-col gap-2">
-        <button className="btn-ghost" onClick={() => { freeze(); setSaved(true); }}><Snowflake className="size-4" /> {saved ? "Saved to the freezer" : "Save for later"}</button>
-        <button className="btn-ghost" onClick={() => { setText(""); go("flavors"); set((s) => ({ ...s, returnToCreate: true })); }}>Change flavors</button>
-        <button className="text-sm text-muted-foreground underline underline-offset-4" onClick={finish}>Finish this round</button>
+        <Button variant="plain" className="btn-ghost" onClick={() => { freeze(); setSaved(true); }}><Snowflake className="size-4" /> {saved ? "Saved to the freezer" : "Save for later"}</Button>
+        <Button variant="plain" className="btn-ghost" onClick={() => { setText(""); go("flavors"); set((s) => ({ ...s, returnToCreate: true })); }}>Change flavors</Button>
+        <Button variant="plain" className="text-sm text-muted-foreground underline underline-offset-4" onClick={finish}>Finish this round</Button>
       </div>
     </div>
   );
@@ -137,10 +140,10 @@ export function Create() {
         <div className="min-w-0">
           {/* Mobile order tray */}
           <div className="card-soft mb-6 lg:hidden">
-            <button className="flex w-full items-center justify-between p-4" aria-expanded={tray} onClick={() => setTray(!tray)}>
+            <Button variant="plain" className="flex w-full items-center justify-between p-4" aria-expanded={tray} onClick={() => setTray(!tray)}>
               <span className="flex items-center gap-3"><GelatoCup flavors={order.flavors} capacity={maxFlavors(cup)} remaining={remaining} size={34} /> Your order</span>
               <ChevronDown className={`size-4 transition ${tray ? "rotate-180" : ""}`} />
-            </button>
+            </Button>
             {tray && <div className="border-t p-4">{side}</div>}
           </div>
 
@@ -160,7 +163,7 @@ export function Create() {
                     {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
                   </div>
                   {m.role === "me" && m.text && (
-                    <button className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" aria-hidden />Keep as discovery</button>
+                    <Button variant="plain" className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" aria-hidden />Keep as discovery</Button>
                   )}
                 </li>
               )
@@ -172,9 +175,9 @@ export function Create() {
             <div className="card-soft mt-8 p-6 text-center sm:p-10">
               <h2 className="text-3xl md:text-4xl">Another scoop, or ready to <em className="text-primary">try something?</em></h2>
               <div className="mt-6 flex flex-wrap justify-center gap-2">
-                <button className="btn-primary" onClick={() => upd((s) => ({ ...s, plan: [...s.plan, ...planRound(order.flavors, cup, s.round + 1)], round: s.round + 1, roundStart: s.pos, status: "active" }))}>Continue this mix</button>
-                <button className="btn-ghost" onClick={() => { set((s) => ({ ...s, returnToCreate: true })); go("flavors"); }}>Try another flavor</button>
-                <button className="btn-ghost" onClick={finish}>Finish this round</button>
+                <Button variant="plain" className="btn-primary" onClick={() => upd((s) => ({ ...s, plan: [...s.plan, ...planRound(order.flavors, cup, s.round + 1)], round: s.round + 1, roundStart: s.pos, status: "active" }))}>Continue this mix</Button>
+                <Button variant="plain" className="btn-ghost" onClick={() => { set((s) => ({ ...s, returnToCreate: true })); go("flavors"); }}>Try another flavor</Button>
+                <Button variant="plain" className="btn-ghost" onClick={finish}>Finish this round</Button>
               </div>
             </div>
           )}
@@ -184,22 +187,22 @@ export function Create() {
               <p className="eyebrow">Paused · try it offline</p>
               <p className="mt-3 text-xl">{activityOffline(cur)}</p>
               <p className="mt-2 text-sm text-muted-foreground">Your session waits right here. Come back whenever.</p>
-              <button className="btn-primary mt-5" onClick={() => upd((s) => ({ ...s, status: "active" }))}>I’m back</button>
+              <Button variant="plain" className="btn-primary mt-5" onClick={() => upd((s) => ({ ...s, status: "active" }))}>I’m back</Button>
             </div>
           )}
 
           {session.status === "active" && cur && (
             <div className="mt-8">
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
-                <p className="eyebrow">{FLAVORS[cur.flavor].label} · {activityKind(cur)} · spoonful {session.pos - session.roundStart + 1} of {roundLen}</p>
+                <p className="eyebrow">{FLAVORS[cur.flavor].label} · Guidance question {session.pos - session.roundStart + 1} of {roundLen}</p>
                 <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
                 {showExample && <p className="mt-4 rounded-2xl bg-card p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}</p>}
               </div>
 
               {session.awaitingNext ? (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button className="btn-primary" onClick={() => advance(true)}>Next spoonful</button>
-                  <button className="btn-ghost" onClick={() => upd((s) => ({ ...s, awaitingNext: false }))}>Add more first</button>
+                  <Button variant="plain" className="btn-primary" onClick={() => advance(true)}>Next spoonful</Button>
+                  <Button variant="plain" className="btn-ghost" onClick={() => upd((s) => ({ ...s, awaitingNext: false }))}>Add more first</Button>
                 </div>
               ) : (
                 <div className="card-soft focus-within-ring mt-4 p-4">
@@ -212,7 +215,7 @@ export function Create() {
                       {photos.map((p, i) => (
                         <li key={p.url} className="relative">
                           <img src={p.url} alt={p.name} className="h-16 w-16 rounded-lg object-cover" />
-                          <button aria-label={`Remove ${p.name}`} className="absolute -right-2 -top-2 rounded-full border bg-card p-0.5" onClick={() => setPhotos(photos.filter((_, j) => j !== i))}><X className="size-3" /></button>
+                          <Button variant="plain" aria-label={`Remove ${p.name}`} className="absolute -right-2 -top-2 rounded-full border bg-card p-0.5" onClick={() => setPhotos(photos.filter((_, j) => j !== i))}><X className="size-3" /></Button>
                         </li>
                       ))}
                     </ul>
@@ -221,8 +224,8 @@ export function Create() {
                     <div className="mb-3 rounded-xl bg-secondary p-3 text-sm">
                       Speak uses your browser’s built-in speech recognition. Depending on your browser, audio may be sent to its provider (for example Google in Chrome) to transcribe. Zikelato never stores audio — you’ll get editable text before sending.
                       <div className="mt-2 flex gap-2">
-                        <button className="btn-primary px-3 py-1.5 text-sm" onClick={() => { setVoiceConsent(true); setAskVoice(false); speech.start(); }}>Allow microphone</button>
-                        <button className="btn-ghost px-3 py-1.5" onClick={() => setAskVoice(false)}>Not now</button>
+                        <Button variant="plain" className="btn-primary px-3 py-1.5 text-sm" onClick={() => { setVoiceConsent(true); setAskVoice(false); speech.start(); }}>Allow microphone</Button>
+                        <Button variant="plain" className="btn-ghost px-3 py-1.5" onClick={() => setAskVoice(false)}>Not now</Button>
                       </div>
                     </div>
                   )}
@@ -230,16 +233,16 @@ export function Create() {
                   {photos.length > 0 && <p className="mb-2 text-xs text-muted-foreground">Photos stay in this browser tab only. The prototype can’t interpret images yet.</p>}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
-                      <button className="chip" aria-pressed={speech.listening} onClick={() => (speech.listening ? speech.stop() : voiceConsent ? speech.start() : setAskVoice(true))}>
+                      <Button variant="plain" className="chip" aria-pressed={speech.listening} onClick={() => (speech.listening ? speech.stop() : voiceConsent ? speech.start() : setAskVoice(true))}>
                         {speech.listening ? <><MicOff className="size-3.5" /> Stop</> : <><Mic className="size-3.5" /> Speak</>}
-                      </button>
-                      <button className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</button>
+                      </Button>
+                      <Button variant="plain" className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</Button>
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
-                      <button className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</button>
-                      <button className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</button>
-                      <button className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Pause className="size-3.5" /> Try it offline</button>
+                      <Button variant="plain" className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</Button>
+                      <Button variant="plain" className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
+                      <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Pause className="size-3.5" /> Try it offline</Button>
                     </div>
-                    <button className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</button>
+                    <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</Button>
                   </div>
                 </div>
               )}

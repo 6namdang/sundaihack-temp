@@ -4,19 +4,20 @@ import { useStore, type Recap } from "@/lib/store";
 import { maxFlavors } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
+import { Button } from "@/components/ui/button";
 
-const FIELDS: { key: keyof Recap; label: string }[] = [
-  { key: "started", label: "What I started with" },
-  { key: "explored", label: "What I explored" },
-  { key: "keep", label: "What I want to keep" },
-  { key: "surprised", label: "What surprised me" },
-  { key: "next", label: "One small next action" },
+const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
+  { key: "started", label: "My starting idea", hint: "The idea or question you brought." },
+  { key: "explored", label: "What I explored in this session", hint: "The activities and flavors you explored." },
+  { key: "keep", label: "What I want to remember", hint: "A thought or discovery worth keeping." },
+  { key: "surprised", label: "What surprised me", hint: "Something you did not expect. You can leave this blank." },
+  { key: "next", label: "My next small step", hint: "One thing you would like to try. You can leave this blank." },
 ];
 
 export function RecapView() {
   const { session, order, set, freeze, newOrder, go } = useStore();
   const [saved, setSaved] = useState(false);
-  if (!session?.recap) return <div className="py-20 text-center"><button className="btn-primary" onClick={() => go("arrive")}>Start an order</button></div>;
+  if (!session?.recap) return <div className="py-20 text-center"><Button variant="plain" className="btn-primary" onClick={() => go("arrive")}>Start an order</Button></div>;
   const recap = session.recap;
   const edit = (k: keyof Recap, v: string) => {
     setSaved(false);
@@ -28,6 +29,7 @@ export function RecapView() {
     a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
     a.download = `zikelato-session-${session.id}.md`;
     a.click();
+    URL.revokeObjectURL(a.href);
   };
   return (
     <section>
@@ -43,17 +45,19 @@ export function RecapView() {
       <div className="mt-10 grid max-w-3xl gap-5">
         {FIELDS.map((f) => (
           <div key={f.key}>
-            <label htmlFor={`r-${f.key}`} className="eyebrow">{f.label}</label>
-            <textarea id={`r-${f.key}`} rows={f.key === "keep" ? 4 : 2} className="field mt-2" value={recap[f.key]} onChange={(e) => edit(f.key, e.target.value)}
+            <label htmlFor={`r-${f.key}`} className="text-lg font-medium">{f.label}</label>
+            <p id={`hint-${f.key}`} className="mt-1 text-sm text-muted-foreground">{f.hint}</p>
+            <textarea aria-describedby={`hint-${f.key}`} id={`r-${f.key}`} rows={f.key === "keep" ? 5 : 3} className="field mt-2 resize-y" value={recap[f.key]} onChange={(e) => edit(f.key, e.target.value)}
               placeholder={f.key === "next" ? "Something you could do in the next day or two…" : ""} />
           </div>
         ))}
       </div>
-      <div className="mt-10 flex flex-wrap gap-2">
-        <button className="btn-primary" onClick={() => { freeze(); setSaved(true); }}>{saved ? <><Check className="size-4" /> Saved to past orders</> : "Save recap"}</button>
-        <button className="btn-ghost" onClick={download}><Download className="size-4" /> Download</button>
-        <button className="btn-ghost" onClick={() => set((s) => (s.session ? { ...s, step: "create", session: { ...s.session, status: "roundEnd" } } : s))}>Back to session</button>
-        <button className="btn-ghost" onClick={newOrder}>New order</button>
+      <p role="status" className="mt-6 min-h-6 text-sm text-muted-foreground">{saved ? "Your recap is saved in Past orders in this browser." : ""}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button variant="plain" className="btn-primary" onClick={() => { freeze(); setSaved(true); }}><Check className="size-4" /> Save recap</Button>
+        <Button variant="plain" className="btn-ghost" onClick={download}><Download className="size-4" /> Download</Button>
+        <Button variant="plain" className="btn-ghost" onClick={() => set((s) => (s.session ? { ...s, step: "create", session: { ...s.session, status: "roundEnd" } } : s))}>Back to session</Button>
+        <Button variant="plain" className="btn-ghost" onClick={newOrder}>New order</Button>
       </div>
     </section>
   );
