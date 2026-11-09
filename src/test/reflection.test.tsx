@@ -19,8 +19,8 @@ describe("optional reflection", () => {
   it("finishes with zero answers without validation or loss of session access", () => {
     setup(); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true });
-    expect(screen.getByRole("button", { name: "View my session" })).toBeEnabled();
-    expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "Reflection history" })).toHaveAttribute("href", "/reflections");
+    expect(JSON.parse(screen.getByTestId("past").textContent ?? "[]")[0].session.id).toBe("test");
     expect(screen.queryByRole("alert")).toBeNull();
   });
   it("allows deselecting a rating", () => {
@@ -34,7 +34,8 @@ describe("optional reflection", () => {
     fireEvent.click(rating);
     fireEvent.click(screen.getByRole("button", { name: "Skip reflection" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true, skipped: true });
-    expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
+    expect(screen.getByRole("link", { name: "Reflection history" })).toHaveAttribute("href", "/reflections");
+    expect(JSON.parse(screen.getByTestId("past").textContent ?? "[]")[0].session.id).toBe("test");
   });
   it("deselects chips to null and keeps exclusive choices exclusive", () => {
     expect(toggleChoice(["Not sure"], "Not sure", ["Not sure"])).toBeNull();
