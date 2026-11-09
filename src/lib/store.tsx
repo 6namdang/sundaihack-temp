@@ -26,7 +26,10 @@ export type Session = {
   usedFlavors: FlavorId[];
 };
 
-export type Order = { intent: Intent; idea: string; cup: CupSize | null; ai: AiMode | null; flavors: FlavorId[] };
+export type IdeaMedia = { url: string; name: string; kind: "image" | "video" };
+// ideaMedia holds in-memory object URLs only; it is stripped before anything is saved.
+export type Order = { intent: Intent; idea: string; cup: CupSize | null; ai: AiMode | null; flavors: FlavorId[]; ideaMedia?: IdeaMedia[] };
+export const stripOrder = ({ ideaMedia, ...o }: Order): Order => o;
 export type PastOrder = { order: Order; session: Session; savedAt: number; finished: boolean };
 
 type State = { step: Step; order: Order; session: Session | null; past: PastOrder[]; returnToCreate: boolean };
@@ -73,7 +76,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!loaded) return;
-    const toSave = { ...state, session: stripPhotos(state.session) };
+    const toSave = { ...state, order: stripOrder(state.order), session: stripPhotos(state.session) };
     localStorage.setItem(KEY, JSON.stringify(toSave));
   }, [state, loaded]);
 
@@ -105,7 +108,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const upsertPast = (s: State, finished: boolean): PastOrder[] => {
     if (!s.session) return s.past;
-    const entry: PastOrder = { order: s.order, session: stripPhotos(s.session)!, savedAt: Date.now(), finished };
+    const entry: PastOrder = { order: stripOrder(s.order), session: stripPhotos(s.session)!, savedAt: Date.now(), finished };
     return [entry, ...s.past.filter((p) => p.session.id !== s.session!.id)];
   };
 
