@@ -14,3 +14,4 @@
 - [x] Save completed reflections with their sessions and add private, readable reflection history with separate deletion.
 - [x] Verify reflection history survives a new session and page reload without changing unanswered values.
 - [ ] Add selected-reflection private PDF download and verify its contents and page layout.
+- [ ] Replace the three completion buttons with one “Reflection history” button, retaining session/takeaway access from history.
