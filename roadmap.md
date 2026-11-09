@@ -20,3 +20,5 @@
 - [x] Rename the flavors to Challenge, Support, Surprise and Connect with one plain instruction each.
 - [x] Voice-only mix conversation: spoken guidance, pause button, live transcript
 - [x] Starting-idea page: add photo/video and voice input alongside typing
+- [x] Save uploaded idea photos/videos to a signed-in account
+- [x] Example panel: show real-life visual examples instead of text

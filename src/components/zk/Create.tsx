@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
+import exChallenge from "@/assets/example-challenge.jpg";
+import exSupport from "@/assets/example-support.jpg";
+import exSurprise from "@/assets/example-surprise.jpg";
+import exConnect from "@/assets/example-connect.jpg";
+const EXAMPLE_PHOTOS = { tinker: exChallenge, reflect: exSupport, spark: exSurprise, express: exConnect } as const;
 import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
@@ -181,7 +186,7 @@ export function Create() {
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
                 <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
                 <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
-                {showExample && <p className="mt-4 rounded-2xl bg-card p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}</p>}
+                {showExample && <figure className="mt-4 overflow-hidden rounded-2xl bg-card"><img src={EXAMPLE_PHOTOS[cur.flavor]} alt="A real-life example of this kind of activity" width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover" /><figcaption className="p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}</figcaption></figure>}
               </div>
 
               {session.awaitingNext ? (
