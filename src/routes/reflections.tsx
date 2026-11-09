@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useStore } from "@/lib/store";
+import { useStore, type Session } from "@/lib/store";
 import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
 import { ReflectionRecord } from "@/components/zk/ReflectionRecord";
@@ -22,10 +22,11 @@ function ReflectionHistory() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const records = past.filter((entry) => entry.session.reflection?.completed && !entry.session.reflection.skipped);
+  const withoutReflection = ({ reflection: _reflection, ...session }: Session): Session => session;
   const remove = (id: string) => {
     set((state) => ({ ...state,
-      past: state.past.map((entry) => entry.session.id === id ? { ...entry, session: { ...entry.session, reflection: undefined } } : entry),
-      session: state.session?.id === id ? { ...state.session, reflection: undefined } : state.session,
+      past: state.past.map((entry) => entry.session.id === id ? { ...entry, session: withoutReflection(entry.session) } : entry),
+      session: state.session?.id === id ? withoutReflection(state.session) : state.session,
     }));
     setDeleting(null); setNotice("Reflection deleted. Your session and takeaway are still saved.");
   };
