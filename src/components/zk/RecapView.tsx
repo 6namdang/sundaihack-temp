@@ -15,7 +15,8 @@ const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
 ];
 
 export function RecapView() {
-  const [viewSession, setViewSession] = useState(false);
+  const { session } = useStore();
+  const [viewSession, setViewSession] = useState(Boolean(session?.reflection?.completed));
   return viewSession ? <SessionTakeaway /> : <ReflectionSurvey onView={() => setViewSession(true)} />;
 }
 
