@@ -29,3 +29,4 @@
 
 - [ ] Idea pages: mood board, sketch page, to-do list per session
 - [ ] Verify real Google sign-in so saved photos persist after reload
+- [ ] Colour-code screenshot screen for readability
