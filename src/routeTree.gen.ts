@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
+import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
 import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
 
 const IndexRoute = IndexRouteImport.update({
@@ -29,6 +30,11 @@ const ReflectionsRoute = ReflectionsRouteImport.update({
   path: '/reflections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiIdeaPhotoRoute = ApiIdeaPhotoRouteImport.update({
+  id: '/api/idea-photo',
+  path: '/api/idea-photo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReflectionSearchRoute = ApiReflectionSearchRouteImport.update({
   id: '/api/reflection-search',
   path: '/api/reflection-search',
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,38 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/orders' | '/reflections' | '/api/reflection-search'
+  fullPaths:
+    | '/'
+    | '/orders'
+    | '/reflections'
+    | '/api/idea-photo'
+    | '/api/reflection-search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/orders' | '/reflections' | '/api/reflection-search'
-  id: '__root__' | '/' | '/orders' | '/reflections' | '/api/reflection-search'
+  to:
+    | '/'
+    | '/orders'
+    | '/reflections'
+    | '/api/idea-photo'
+    | '/api/reflection-search'
+  id:
+    | '__root__'
+    | '/'
+    | '/orders'
+    | '/reflections'
+    | '/api/idea-photo'
+    | '/api/reflection-search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
+  ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
   ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
 }
 
@@ -92,6 +118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReflectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/idea-photo': {
+      id: '/api/idea-photo'
+      path: '/api/idea-photo'
+      fullPath: '/api/idea-photo'
+      preLoaderRoute: typeof ApiIdeaPhotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/reflection-search': {
       id: '/api/reflection-search'
       path: '/api/reflection-search'
@@ -106,6 +139,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
+  ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,
   ApiReflectionSearchRoute: ApiReflectionSearchRoute,
 }
 export const routeTree = rootRouteImport
