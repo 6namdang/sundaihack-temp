@@ -8,3 +8,4 @@
 - [ ] Show related tutorials, projects, papers, and visual references from Example buttons — awaiting search connection or an approved alternative.
 - [ ] Verify real search results and accessible example controls — awaiting search connection or an approved alternative.
 - [x] Rename the offline pause option to “Freeze your gelato” with “so your idea won’t melt” reassurance.
+- [x] Remove activity instructions from the frozen screen; freezing is simply a break.
