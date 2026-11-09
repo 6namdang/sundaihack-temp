@@ -10,7 +10,7 @@ function Scale({ label, value, onChange, low, high, alternative }: { label: stri
     <legend className="font-medium">{label}</legend>
     <div className="mt-3 flex flex-wrap gap-2">
       {([1, 2, 3, 4, 5, alternative] as const).map((v) => <label key={v} className={`relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-md border px-3 py-2 text-sm ${value === v ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground"}`}>
-        <input type="radio" className="peer sr-only" name={label} checked={value === v} aria-label={typeof v === "number" ? `${v}${v === 1 ? ` — ${low}` : v === 5 ? ` — ${high}` : ""}` : v === "not-sure" ? "Not sure" : "Not part of this session"}
+        <input type="radio" className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" name={label} checked={value === v} aria-label={typeof v === "number" ? `${v}${v === 1 ? ` — ${low}` : v === 5 ? ` — ${high}` : ""}` : v === "not-sure" ? "Not sure" : "Not part of this session"}
           onClick={() => { if (value === v) onChange(null); }} onChange={() => { if (value !== v) onChange(v); }} onKeyDown={(e) => { if (e.key === " " && value === v) { e.preventDefault(); onChange(null); } }} />
         <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-3 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-3" />
         {value === v && <Check className="size-3" aria-hidden="true" />}{typeof v === "number" ? v : v === "not-sure" ? "Not sure" : "Not part of this session"}
@@ -23,7 +23,7 @@ function Scale({ label, value, onChange, low, high, alternative }: { label: stri
 function Choices({ legend, options, values, onChange, other, onOther }: { legend: string; options: string[]; values: string[] | null; onChange: (v: string) => void; other: string | null; onOther: (v: string | null) => void }) {
   return <fieldset><legend className="text-xl font-display">{legend}</legend>
     <div className="mt-3 flex flex-wrap gap-2">{options.map((v) => <label key={v} className={`relative flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${values?.includes(v) ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground"}`}>
-      <input type="checkbox" className="peer sr-only" checked={values?.includes(v) ?? false} onChange={() => onChange(v)} />
+      <input type="checkbox" className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" checked={values?.includes(v) ?? false} onChange={() => onChange(v)} />
       <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-3 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-3" />
       {values?.includes(v) && <Check className="size-4" aria-hidden="true" />}{v}
     </label>)}</div>
