@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AI_CUP, CUP_AI, addFlavor, fitFlavors, maxFlavors, planRound } from "@/lib/zikelato";
+import { AI_CUP, CUP_AI, FLAVOR_IDS, activityText, flavorPercentages, addFlavor, fitFlavors, maxFlavors, planRound } from "@/lib/zikelato";
 
 describe("cup / AI colour pairing", () => {
   it("small pairs with You lead, medium with Explore together, large with AI first", () => {
@@ -11,6 +11,22 @@ describe("cup / AI colour pairing", () => {
 });
 
 describe("cup capacity", () => {
+  it("allows all four flavors before choosing a cup", () => {
+    expect(addFlavor(["tinker", "reflect", "spark"], "express", null)).toEqual(FLAVOR_IDS);
+  });
+  it("starts four flavors at 25 percent each", () => {
+    expect(flavorPercentages(FLAVOR_IDS).map((part) => part.percent)).toEqual([25, 25, 25, 25]);
+  });
+  it("selected mixes always total 100 percent", () => {
+    expect(flavorPercentages(["tinker", "reflect", "spark"]).map((part) => part.percent)).toEqual([34, 33, 33]);
+  });
+  it("offers only one short question for every flavor and mode", () => {
+    for (const flavor of FLAVOR_IDS) for (const mode of ["lead", "together", "first"] as const) for (const index of [0, 1, 2]) {
+      const question = activityText({ flavor, index }, "A long idea", mode);
+      expect(question.split("?")).toHaveLength(2);
+      expect(question.split(/\s+/).length).toBeLessThanOrEqual(12);
+    }
+  });
   it("small/medium/large hold 1/2/3 flavors", () => {
     expect([maxFlavors("small"), maxFlavors("medium"), maxFlavors("large")]).toEqual([1, 2, 3]);
   });

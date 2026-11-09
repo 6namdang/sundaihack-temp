@@ -20,7 +20,7 @@ export function Header() {
 }
 
 export function StepTrail({ current }: { current: number }) {
-  const labels = ["Arrive", "Cup", "Flavors", "Review", "Create", "Take away"];
+  const labels = ["Start", "Flavors", "Cup", "Review", "Create", "Recap"];
   return (
     <ol className="mb-10 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Progress">
       {labels.map((l, i) => (
