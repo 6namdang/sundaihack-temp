@@ -4,6 +4,7 @@ import { useStore, type Recap } from "@/lib/store";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
+import { ReflectionSurvey } from "./ReflectionSurvey";
 
 const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
   { key: "started", label: "My starting idea", hint: "The idea or question you brought." },
@@ -14,6 +15,11 @@ const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
 ];
 
 export function RecapView() {
+  const [viewSession, setViewSession] = useState(false);
+  return viewSession ? <SessionTakeaway /> : <ReflectionSurvey onView={() => setViewSession(true)} />;
+}
+
+function SessionTakeaway() {
   const { session, order, set, freeze, newOrder, go } = useStore();
   const [saved, setSaved] = useState(false);
   if (!session?.recap) return <div className="py-20 text-center"><Button variant="plain" className="btn-primary" onClick={() => go("arrive")}>Start an order</Button></div>;
