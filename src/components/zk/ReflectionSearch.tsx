@@ -34,7 +34,7 @@ export function ReflectionSearch({ records, selected, onResults }: { records: Pa
           const item = JSON.parse(line);
           if (item.type === "error") throw new Error(item.message);
           if (item.type === "result") {
-            const matches = validMatches(matchSchema.parse(item).matches, entries);
+            const matches = validMatches(matchSchema.parse({ matches: item.matches }).matches, entries);
             onResults(matches); setStatus(matches.length ? `${matches.length} relevant reflection${matches.length === 1 ? "" : "s"} found.` : "No relevant answers found. All your reflections are still saved."); received = true;
           }
         }
@@ -42,7 +42,7 @@ export function ReflectionSearch({ records, selected, onResults }: { records: Pa
       }
       if (!received) throw new Error("AI search ended without a result.");
     } catch (error) { setStatus(controller.signal.aborted ? "Search stopped. Your answers are unchanged." : error instanceof Error ? error.message : "Search could not finish."); }
-    finally { setBusy(false); abort.current = null; }
+    finally { setBusy(false); setConsent(false); abort.current = null; }
   };
   return <section className="mt-6 border-y py-5" aria-labelledby="search-reflections-heading">
     <h2 id="search-reflections-heading" className="text-xl">Find a past reflection</h2>
