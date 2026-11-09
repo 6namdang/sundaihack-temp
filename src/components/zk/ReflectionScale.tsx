@@ -10,22 +10,35 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
   connection?: boolean;
 }) {
   const id = useId();
-  const selectedMeaning = typeof value === "number" ? `${value} of 5 · ${meanings[value - 1]}` : value === "not-sure" ? "Not sure" : value === "not-part" ? "Not part of this session" : "No answer selected";
+  const numeric = typeof value === "number" ? value : null;
+  const shown = numeric ?? 3;
+  const fillPercent = numeric === null ? 0 : ((numeric - 1) / 4) * 100;
+  const selectedMeaning = numeric !== null ? `${numeric} of 5 · ${meanings[numeric - 1]}` : value === "not-sure" ? "Not sure" : value === "not-part" ? "Not part of this session" : "No answer selected";
   return <fieldset className="min-w-0">
     <legend id={`${id}-label`} className="font-medium">{label}</legend>
-    <div role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-endpoints ${id}-value`}>
-      <div className="mt-3 grid grid-cols-5 overflow-hidden rounded-full border bg-card">
-        {([1, 2, 3, 4, 5] as const).map((rating) => <label key={rating} className={`relative flex min-h-12 cursor-pointer items-center justify-center border-l px-1 text-center text-xs leading-tight first:border-l-0 sm:text-sm ${typeof value === "number" && rating <= value ? "bg-primary text-primary-foreground" : ""}`}>
-          <input type="radio" name={id} checked={value === rating} aria-label={`${rating} of 5, ${meanings[rating - 1]}`} className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0"
-            onChange={() => onChange(rating)}
-            onClick={() => { if (value === rating) onChange(null); }}
-            onKeyDown={(event) => { if (event.key === " " && value === rating) { event.preventDefault(); onChange(null); } }} />
-          <span className="pointer-events-none absolute inset-0 peer-focus-visible:outline-3 peer-focus-visible:outline-ring peer-focus-visible:-outline-offset-3" />
-          <span aria-hidden="true">{meanings[rating - 1]}</span>
-        </label>)}
+    <div className="mt-3">
+      <p aria-live="polite" className={`min-h-6 text-sm font-medium ${numeric !== null ? "text-foreground" : "text-muted-foreground"}`}>
+        {numeric !== null ? `${meanings[numeric - 1]}` : "Slide to answer"}
+      </p>
+      <input
+        type="range"
+        min={1}
+        max={5}
+        step={1}
+        value={shown}
+        aria-labelledby={`${id}-label`}
+        aria-valuetext={numeric !== null ? `${numeric} of 5, ${meanings[numeric - 1]}` : "No answer selected"}
+        aria-describedby={`${id}-endpoints`}
+        onChange={(event) => onChange(Number(event.target.value) as 1 | 2 | 3 | 4 | 5)}
+        className="reflection-slider mt-2 w-full"
+        style={{ "--fill": `${fillPercent}%` } as React.CSSProperties}
+      />
+      <div aria-hidden="true" className="mt-1 flex justify-between text-xs text-muted-foreground">
+        <span>{meanings[0]}</span>
+        <span>{meanings[4]}</span>
       </div>
-      <p id={`${id}-endpoints`} className="sr-only">From {meanings[0]} to {meanings[4]}</p>
-      <p id={`${id}-value`} role="status" className="sr-only">{selectedMeaning}</p>
+      <p id={`${id}-endpoints`} className="sr-only">Slider from 1, {meanings[0]}, to 5, {meanings[4]}</p>
+      <p role="status" className="sr-only">{selectedMeaning}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {(["not-sure", ...(connection ? ["not-part" as const] : [])] as const).map((alternative) => <label key={alternative} className={`relative flex min-h-11 cursor-pointer items-center rounded-full border px-3 py-2 text-sm ${value === alternative ? "border-primary bg-secondary" : "bg-card"}`}>
           <input type="radio" name={id} checked={value === alternative} aria-label={alternative === "not-sure" ? "Not sure" : "Not part of this session"} className="peer absolute inset-0 z-10 m-0 h-full min-h-11 w-full min-w-11 cursor-pointer opacity-0" onChange={() => onChange(alternative)} onClick={() => { if (value === alternative) onChange(null); }} />
