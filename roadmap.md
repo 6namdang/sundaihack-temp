@@ -18,5 +18,5 @@
 - [x] Add selected-reflection private PDF download and verify its contents and page layout.
 - [x] Replace the three completion buttons with one “Reflection history” button, retaining session/takeaway access from history.
 - [x] Rename the flavors to Challenge, Support, Surprise and Connect with one plain instruction each.
-- [ ] Voice-only mix conversation: spoken guidance, pause button, live transcript (awaiting user choices)
-- [ ] Starting-idea page: add photo/video and voice input alongside typing (awaiting user choices)
+- [x] Voice-only mix conversation: spoken guidance, pause button, live transcript
+- [x] Starting-idea page: add photo/video and voice input alongside typing

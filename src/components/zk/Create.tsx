@@ -1,35 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
-import { FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
+import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
-
-type SpeechRec = { start: () => void; stop: () => void; continuous: boolean; interimResults: boolean; lang: string; onresult: (e: any) => void; onend: () => void; onerror: (e: any) => void };
-
-function useSpeech(onText: (t: string) => void) {
-  const [listening, setListening] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const rec = useRef<SpeechRec | null>(null);
-  const supported = typeof window !== "undefined" && !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
-  const start = () => {
-    const Ctor = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!Ctor) return setError("Voice transcription isn’t available in this browser. Try Chrome or Edge, or type instead.");
-    const r: SpeechRec = new Ctor();
-    r.continuous = true; r.interimResults = false; r.lang = navigator.language || "en-US";
-    r.onresult = (e: any) => {
-      let t = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript;
-      if (t) onText(t.trim());
-    };
-    r.onerror = (e: any) => setError(e.error === "not-allowed" ? "Microphone access was declined. You can type instead." : "Voice transcription stopped. You can try again or type.");
-    r.onend = () => setListening(false);
-    rec.current = r; setError(null); r.start(); setListening(true);
-  };
-  const stop = () => { rec.current?.stop(); setListening(false); };
-  return { supported, listening, error, start, stop };
-}
+import { useSpeech } from "@/hooks/use-speech";
+import { VoiceMix } from "./VoiceMix";
 
 export function Create() {
   const { order, session, set, go, freeze } = useStore();
@@ -41,6 +18,7 @@ export function Create() {
   const [saved, setSaved] = useState(false);
   const [tray, setTray] = useState(false);
   const [newDisc, setNewDisc] = useState("");
+  const [voiceMode, setVoiceMode] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const speech = useSpeech((t) => setText((p) => (p ? p + " " : "") + t));
@@ -190,7 +168,15 @@ export function Create() {
             </div>
           )}
 
-          {session.status === "active" && cur && (
+          {voiceMode && session.status !== "done" && (
+            <VoiceMix
+              context={{ idea: order.idea, help: AI_MODES[ai].label, flavors: order.flavors.map((f) => FLAVORS[f].label), questions: session.plan.slice(session.pos).map((p) => activityText(p, order.idea, ai)) }}
+              onSave={(lines) => upd((s) => ({ ...s, messages: [...s.messages, { id: uid(), role: "ai" as const, text: "Voice conversation transcript", note: "done" }, ...lines.map((l) => ({ id: uid(), role: l.role, text: l.text }))] }))}
+              onExit={() => setVoiceMode(false)}
+            />
+          )}
+
+          {!voiceMode && session.status === "active" && cur && (
             <div className="mt-8">
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
                 <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
@@ -235,6 +221,7 @@ export function Create() {
                       <Button variant="plain" className="chip" aria-pressed={speech.listening} onClick={() => (speech.listening ? speech.stop() : voiceConsent ? speech.start() : setAskVoice(true))}>
                         {speech.listening ? <><MicOff className="size-3.5" /> Stop</> : <><Mic className="size-3.5" /> Speak</>}
                       </Button>
+                      <Button variant="plain" className="chip" onClick={() => { speech.stop(); setVoiceMode(true); }}><Mic className="size-3.5" /> Voice-only mode</Button>
                       <Button variant="plain" className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</Button>
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
                       <Button variant="plain" className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</Button>
@@ -247,7 +234,7 @@ export function Create() {
               )}
             </div>
           )}
-          <p className="mt-6 text-xs text-muted-foreground">Prototype: replies are prepared in advance, not generated by live AI. Video and documents come later.</p>
+          <p className="mt-6 text-xs text-muted-foreground">Typed replies are prepared in advance, not generated by live AI. Voice-only mode uses a live AI voice guide.</p>
         </div>
         <aside className="hidden lg:block" aria-label="Your order"><div className="card-soft sticky top-6 p-5">{side}</div></aside>
       </div>
