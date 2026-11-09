@@ -193,7 +193,7 @@ export function Create() {
           {session.status === "active" && cur && (
             <div className="mt-8">
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
-                <p className="eyebrow">{FLAVORS[cur.flavor].label} · Guidance question {session.pos - session.roundStart + 1} of {roundLen}</p>
+                <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
                 <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
                 {showExample && <p className="mt-4 rounded-2xl bg-card p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}</p>}
               </div>

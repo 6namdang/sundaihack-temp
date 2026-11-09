@@ -14,3 +14,4 @@
 - Flavor selection is independent of cup capacity; derive percentages from the selected flavors and preserve the mix when changing cups — cup choice controls session length and paired help mode.
 - Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
 - Final reflection is stored separately from recap on the existing local session; sharing permission records intent only until a transmission integration exists — preserve takeaway and export independently.
+- Reflection scale meanings are centralized and reused by native-radio star controls; questionnaire versions separate changed scale semantics from legacy saved answers.

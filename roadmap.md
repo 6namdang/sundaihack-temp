@@ -9,3 +9,5 @@
 - [ ] Verify real search results and accessible example controls — awaiting search connection or an approved alternative.
 - [x] Rename the offline pause option to “Freeze your gelato” with “so your idea won’t melt” reassurance.
 - [x] Remove activity instructions from the frozen screen; freezing is simply a break.
+- [x] Update optional reflection scales with accessible stars, full answer meanings, and separate alternatives; verify keyboard and mobile behavior.
+- [x] Label the current prompt “Guide Question 1, 2, 3…” instead of the longer flavor/question/spoonful heading.

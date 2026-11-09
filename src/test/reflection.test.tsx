@@ -23,11 +23,14 @@ describe("optional reflection", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
   it("allows deselecting a rating", () => {
-    setup(); const rating = screen.getByRole("radio", { name: "1 — AI steered it" });
+    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
+    if (!rating) throw new Error("Missing rating control");
     fireEvent.click(rating); expect(rating).toBeChecked(); fireEvent.click(rating); expect(rating).not.toBeChecked();
   });
   it("skipping discards answers as null and preserves access", () => {
-    setup(); fireEvent.click(screen.getByRole("radio", { name: "1 — AI steered it" }));
+    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
+    if (!rating) throw new Error("Missing rating control");
+    fireEvent.click(rating);
     fireEvent.click(screen.getByRole("button", { name: "Skip reflection" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true, skipped: true });
     expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
