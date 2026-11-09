@@ -5,7 +5,7 @@ import { useStore, type Session } from "@/lib/store";
 import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
 import { ReflectionRecord } from "@/components/zk/ReflectionRecord";
-import { selectedReflections } from "@/lib/reflection-pdf";
+import { selectedReflections, deliverReflectionPdf } from "@/lib/reflection-pdf";
 
 export const Route = createFileRoute("/reflections")({
   head: () => ({ meta: [
@@ -59,7 +59,7 @@ function ReflectionHistory() {
       <span className="text-sm">{selected.length} selected</span>
       <Button variant="plain" className="btn-ghost" disabled={preparing} onClick={() => { setSelected(records.map((entry) => entry.session.id)); setPdf(null); }}>Select all</Button>
       <Button variant="plain" className="text-sm underline underline-offset-4" disabled={preparing || !selected.length} onClick={() => { setSelected([]); setPdf(null); }}>Clear selection</Button>
-      {pdf ? <Button variant="plain" className="btn-primary" onClick={async () => { const { deliverReflectionPdf } = await import("@/lib/reflection-pdf"); await deliverReflectionPdf(pdf); }}><Download /> Download private PDF</Button> : <Button variant="plain" className="btn-primary" disabled={preparing || !selected.length} onClick={prepare}><Download />{preparing ? "Preparing PDF…" : "Export selected as PDF"}</Button>}
+      {pdf ? <Button variant="plain" className="btn-primary" onClick={() => deliverReflectionPdf(pdf)}><Download /> Download private PDF</Button> : <Button variant="plain" className="btn-primary" disabled={preparing || !selected.length} onClick={prepare}><Download />{preparing ? "Preparing PDF…" : "Export selected as PDF"}</Button>}
     </div>}
     <ul className="mt-6 space-y-5">{records.map((entry) => {
       const reflection = entry.session.reflection;
