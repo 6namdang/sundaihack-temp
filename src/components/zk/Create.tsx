@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Pause, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
+import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
 import { FLAVORS, activityExample, activityOffline, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
@@ -184,9 +184,9 @@ export function Create() {
 
           {session.status === "paused" && cur && (
             <div className="card-soft mt-8 p-6 sm:p-8">
-              <p className="eyebrow">Paused · try it offline</p>
+              <p className="eyebrow">Your gelato is frozen</p>
               <p className="mt-3 text-xl">{activityOffline(cur)}</p>
-              <p className="mt-2 text-sm text-muted-foreground">Your session waits right here. Come back whenever.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Your idea won’t melt. Your session waits right here — come back whenever.</p>
               <Button variant="plain" className="btn-primary mt-5" onClick={() => upd((s) => ({ ...s, status: "active" }))}>I’m back</Button>
             </div>
           )}
@@ -240,7 +240,7 @@ export function Create() {
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
                       <Button variant="plain" className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</Button>
                       <Button variant="plain" className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
-                      <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Pause className="size-3.5" /> Try it offline</Button>
+                      <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Snowflake className="size-3.5" /> Freeze your gelato</Button>
                     </div>
                     <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</Button>
                   </div>

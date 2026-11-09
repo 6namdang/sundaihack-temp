@@ -7,3 +7,4 @@
 - [ ] Connect idea-based search for examples.
 - [ ] Show related tutorials, projects, papers, and visual references from Example buttons.
 - [ ] Verify real search results and accessible example controls.
+- [x] Rename the offline pause option to “Freeze your gelato” with “so your idea won’t melt” reassurance.
