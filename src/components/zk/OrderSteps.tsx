@@ -200,33 +200,39 @@ export function ChooseFlavors() {
 
 export function Review() {
   const { order, go, startSession } = useStore();
-  const rows: { label: string; value: string; edit: () => void }[] = [
-    { label: "Starting idea", value: order.idea.trim() || (order.intent ? INTENTS.find((i) => i.id === order.intent)!.label : "Just exploring"), edit: () => go("arrive") },
-    { label: "Cup size", value: order.cup ? `${CUPS[order.cup].label} — ${CUPS[order.cup].blurb}` : "—", edit: () => go("cup") },
-    { label: "Flavors", value: flavorPercentages(order.flavors).map(({ flavor, percent }) => `${FLAVORS[flavor].label} ${percent}%`).join(", ") || "—", edit: () => go("flavors") },
-    { label: "Help with your idea", value: order.ai ? `${AI_MODES[order.ai].label} — ${AI_MODES[order.ai].blurb}` : "—", edit: () => go("cup") },
+  const helpDescription = order.ai === "lead"
+    ? "You start with your own ideas. Zikelato gives you a question to think about."
+    : order.ai === "together"
+      ? "You share your ideas. Zikelato gives you questions and suggestions to explore."
+      : "Zikelato offers a starting suggestion. You decide what to keep, change, or ignore.";
+  const rows: { label: string; value: string; hint: string; edit: () => void }[] = [
+    { label: "Your starting point", value: order.idea.trim() || (order.intent ? INTENTS.find((i) => i.id === order.intent)?.label : null) || "Just exploring", hint: "This is what you’ll explore. You don’t need a finished idea.", edit: () => go("arrive") },
+    { label: "Your session length", value: order.cup ? `${CUPS[order.cup].label} cup · ${CUPS[order.cup].activities} short activities` : "—", hint: "The cup stands for how many activities you’ll try, not how many flavors you can choose.", edit: () => go("cup") },
+    { label: "Your ways to explore", value: flavorPercentages(order.flavors).map(({ flavor, percent }) => `${FLAVORS[flavor].label} ${percent}%`).join(", ") || "—", hint: "Flavors are different ways to work on your idea. Each chosen flavor gets an equal share of your mix. These percentages are not scores.", edit: () => go("flavors") },
+    { label: "How you’ll get help", value: order.ai ? AI_MODES[order.ai].label : "—", hint: helpDescription, edit: () => go("cup") },
   ];
   return (
     <section>
       <StepTrail current={3} />
-      <p className="eyebrow">Review your order</p>
-      <h2 className="mt-3 text-4xl md:text-5xl">Here’s your <em className="text-primary">order slip.</em></h2>
+      <p className="eyebrow">Review your session</p>
+      <h2 className="mt-3 text-4xl md:text-5xl">Your <em className="text-primary">session plan.</em></h2>
+      <p className="mt-4 max-w-xl text-muted-foreground">Here’s what you’ve chosen for your creative session. There’s no ice cream to buy — cups and flavors represent your activities.</p>
       <div className="card-soft mt-10 max-w-xl border-dashed p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-dashed pb-5">
           <GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={70} />
-          <div><p className="eyebrow">Zikelato · order</p><p className="font-display text-2xl">{order.flavors.length} flavor{order.flavors.length === 1 ? "" : "s"}</p></div>
+          <div><p className="eyebrow">Zikelato · your session</p><p className="font-display text-2xl">{order.flavors.length} way{order.flavors.length === 1 ? "" : "s"} to explore</p></div>
         </div>
         <dl className="divide-y divide-dashed">
           {rows.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-4 py-4">
-              <div><dt className="eyebrow">{r.label}</dt><dd className="mt-1">{r.value}</dd></div>
+              <div className="min-w-0"><dt className="eyebrow">{r.label}</dt><dd className="mt-1">{r.value}<p className="mt-2 text-sm text-muted-foreground">{r.hint}</p>{r.label === "Your ways to explore" && <ul className="mt-3 space-y-2 text-sm">{order.flavors.map((flavor) => <li key={flavor}><span className="font-medium">{FLAVORS[flavor].label}:</span> {FLAVORS[flavor].tagline}</li>)}</ul>}</dd></div>
               <Button variant="plain" onClick={r.edit} className="rounded-full p-2 hover:bg-secondary" aria-label={`Edit ${r.label}`}><Pencil className="size-4" /></Button>
             </div>
           ))}
         </dl>
       </div>
-      <p className="mt-6 max-w-xl text-muted-foreground">Your mix totals 100%. The percentages show how your chosen flavors share the mix, not a score. Your cup sets the number of activities: {order.cup ? CUPS[order.cup].activities : 0}. Replies are prepared examples, not live AI.</p>
-      <Nav back={() => go("cup")} next={startSession} nextLabel="Let’s begin" disabled={!order.cup || !order.ai || !order.flavors.length} />
+      <p className="mt-6 max-w-xl text-muted-foreground">Next, you’ll explore one short question at a time. The help modes use prepared questions and examples in this prototype, not live AI.</p>
+      <Nav back={() => go("cup")} next={startSession} nextLabel="Start my session" disabled={!order.cup || !order.ai || !order.flavors.length} />
     </section>
   );
 }
