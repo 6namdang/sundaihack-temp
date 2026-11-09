@@ -124,13 +124,28 @@ export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index]?.exa
 export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index]?.offline ?? "Take a moment to think.";
 export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index]?.kind ?? "question";
 
+const FOLLOW_UPS: Record<FlavorId, string> = {
+  tinker: "What is one small thing you could change to test it?",
+  reflect: "Why does that matter to you?",
+  spark: "What else could you pair it with?",
+  express: "What feeling do you want someone else to get from it?",
+};
+
+/** Prepared reply in a clear order: react to the answer, reflect it back, ask one follow-up, then the next step. */
 export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolean, mode: AiMode) {
-  const r = REPLIES[p.flavor][p.index % 3]!;
-  const snippet = said.trim().split(/\s+/).slice(0, 8).join(" ");
-  const echo = snippet ? ` You said “${snippet}${said.trim().split(/\s+/).length > 8 ? "…" : ""}”.` : "";
-  const photo = hasPhoto ? " (Your photo is attached to your notes — this prototype can’t look at images yet.)" : "";
-  const extra = mode === "together" ? " One possibility: try saying it again in half the words." : "";
-  return `${r}${echo}${photo}${extra} Save anything worth keeping, then take the next spoonful when you’re ready.`;
+  const words = said.trim().split(/\s+/).filter(Boolean);
+  const parts: string[] = [];
+  if (!words.length) parts.push(hasPhoto ? "Thanks for the photo — it’s saved with your notes." : "No words needed this time.");
+  else if (words.length < 4) parts.push(`“${words.join(" ")}” is a good start. Can you add a little more detail?`);
+  else {
+    const snippet = words.slice(0, 12).join(" ") + (words.length > 12 ? "…" : "");
+    parts.push(REPLIES[p.flavor][p.index % 3]!, `So for you: “${snippet}”`);
+  }
+  if (hasPhoto && words.length) parts.push("Your photo is saved with your notes.");
+  parts.push(`Next, think about this: ${FOLLOW_UPS[p.flavor]}`);
+  if (mode === "together") parts.push("Tip: try saying it again in half the words.");
+  parts.push("When you’re ready, take the next spoonful.");
+  return parts.join(" ");
 }
 
 export function tastePreview(f: FlavorId, _idea: string) {
