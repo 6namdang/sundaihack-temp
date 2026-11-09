@@ -191,7 +191,10 @@ export function Create() {
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
                 <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
                 <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
-                <Button variant="plain" className="chip mt-4 bg-card" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> {showExample ? "Hide example" : "Need a hint? See an example"}</Button>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Button variant="plain" className="chip bg-card" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> {showExample ? "Hide hint" : "Need a hint?"}</Button>
+                  <Button variant="plain" className="chip bg-card" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
+                </div>
                 {showExample && <figure className="mt-4 overflow-hidden rounded-2xl bg-card"><img src={EXAMPLE_PHOTOS[cur.flavor]} alt="A real-life example of this kind of activity" width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover" /><figcaption className="p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}{(() => { const topic = (order.idea.trim() || activityExample(cur)).split(/\s+/).slice(0, 8).join(" "); const q = encodeURIComponent(topic); return (<span className="mt-3 flex flex-wrap gap-2"><a className="chip px-3 py-1.5 text-xs" href={`https://www.youtube.com/results?search_query=${q}%20tutorial`} target="_blank" rel="noopener noreferrer">YouTube tutorials ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://www.google.com/search?udm=2&q=${q}`} target="_blank" rel="noopener noreferrer">More pictures ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://scholar.google.com/scholar?q=${q}`} target="_blank" rel="noopener noreferrer">Research papers ↗</a></span>); })()}</figcaption></figure>}
               </div>
 
@@ -252,7 +255,6 @@ export function Create() {
                   </div>
                   <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed pt-4">
                     <span className="eyebrow mr-1 self-center">Not now?</span>
-                    <Button variant="plain" className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip this question</Button>
                     <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Snowflake className="size-3.5" /> Freeze your gelato</Button>
                   </div>
                 </>
