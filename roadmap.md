@@ -31,3 +31,4 @@
 - [ ] Verify real Google sign-in so saved photos persist after reload
 - [x] Colour-code screenshot screen for readability
 - [ ] Reorder screenshot feature into friendlier flow
+- [ ] Make YouTube/pictures example links actually work
