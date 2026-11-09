@@ -22,7 +22,7 @@ export const Route = createFileRoute("/idea")({
 const TABS = [["mood", "Mood board"], ["sketch", "Sketch"], ["todo", "To-do list"]] as const;
 type Tab = (typeof TABS)[number][0];
 const uid = () => Math.random().toString(36).slice(2, 9);
-const INKS = ["var(--foreground)", "var(--lavender, #b9a7f0)", "var(--peach, #f7b994)", "var(--rose, #f2a1b3)"];
+const INKS = ["--foreground", "--lead", "--first", "--express"];
 
 function IdeaPagesView() {
   const hydrated = useHydrated();
@@ -90,7 +90,7 @@ function Sketch({ pages, update }: P) {
     g.clearRect(0, 0, c.width, c.height); g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
     const css = getComputedStyle(c);
     for (const s of strokes) {
-      g.strokeStyle = s.color.startsWith("var(") ? css.getPropertyValue(s.color.slice(4, s.color.indexOf(","))).trim() || s.color.split(", ")[1]!.replace(")", "") : s.color;
+      g.strokeStyle = css.getPropertyValue(s.color).trim() || "#333";
       g.beginPath(); s.points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
     }
   };
@@ -99,7 +99,7 @@ function Sketch({ pages, update }: P) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {INKS.map((c, i) => <button key={c} aria-label={`Ink ${i + 1}`} aria-pressed={ink === i} onClick={() => setInk(i)} className={`h-11 w-11 rounded-full border-2 ${ink === i ? "outline-2 outline-offset-2" : ""}`} style={{ background: c }} />)}
+        {INKS.map((c, i) => <button key={c} aria-label={`Ink ${i + 1}`} aria-pressed={ink === i} onClick={() => setInk(i)} className={`h-11 w-11 rounded-full border-2 ${ink === i ? "outline-2 outline-offset-2" : ""}`} style={{ background: `var(${c})` }} />)}
         <Button variant="outline" onClick={() => update((p) => ({ ...p, strokes: p.strokes.slice(0, -1) }))}>Undo</Button>
         <Button variant="outline" onClick={() => update((p) => ({ ...p, strokes: [] }))}><Eraser /> Clear</Button>
       </div>
