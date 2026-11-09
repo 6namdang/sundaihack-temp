@@ -20,3 +20,4 @@
 - Completed reflections are saved with photo-stripped past sessions in the existing browser-local store; the history reads these records without duplicating answers or changing future session behavior.
 - Reflection PDF exports are generated locally from selected records using shared answer formatting and an embedded Unicode font; preparation is separate from download to preserve mobile user activation.
 - Reflection search transmits only consented answer text and opaque entry IDs, streams model matching through a same-origin server route, and validates results against original local records; no cloud reflection copies or embeddings are retained.
+- First-time visitors are routed to /welcome to sign in before the idea page; the greeted flag in src/lib/greeting.ts gates / — always keep the skip path so signing in is never required.
