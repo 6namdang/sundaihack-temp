@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AI_CUP, CUP_AI, FLAVOR_IDS, activityText, flavorPercentages, addFlavor, fitFlavors, maxFlavors, planRound } from "@/lib/zikelato";
+import { AI_CUP, CUP_AI, FLAVORS, FLAVOR_IDS, activityText, flavorPercentages, addFlavor, fitFlavors, maxFlavors, planRound } from "@/lib/zikelato";
 
 describe("cup / AI colour pairing", () => {
   it("small pairs with You lead, medium with Explore together, large with AI first", () => {

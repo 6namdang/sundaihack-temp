@@ -45,7 +45,7 @@ function Orders() {
           <div className="card-soft mt-8 p-6">
             <p className="eyebrow">Something we noticed</p>
             <p className="mt-2">
-              You chose <strong>{FLAVORS[pattern[0]].label}</strong> in {pattern[1].slice(0, 3).map((p) => `“${title(p)}”`).join(" and ")}. Maybe {FLAVORS[pattern[0]].tagline.toLowerCase().replace(/\.$/, "")} is something you return to?
+              You chose <strong>{FLAVORS[pattern[0]].label}</strong> in {pattern[1].slice(0, 3).map((p) => `“${title(p)}”`).join(" and ")}. Maybe “{FLAVORS[pattern[0]].tagline.toLowerCase().replace(/\.$/, "")}” is something you return to?
             </p>
             {feedback ? <p className="mt-3 text-sm text-muted-foreground">{feedback}</p> : (
               <div className="mt-3 flex gap-2">
