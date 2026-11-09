@@ -12,32 +12,35 @@ describe("reflection scale answers", () => {
   it("starts unanswered", () => {
     render(<Scale />);
     expect(screen.getByTestId("answer")).toHaveTextContent("null");
-    expect(screen.getAllByRole("radio").every((input) => !(input as HTMLInputElement).checked)).toBe(true);
+    expect(screen.getByText("Slide to answer")).toBeInTheDocument();
+    expect(screen.getByRole("slider", { name: "Answer" })).toHaveAttribute("aria-valuetext", "No answer selected");
   });
   it("maps all five involvement values to the specified meanings", () => {
     render(<Scale />);
+    const slider = screen.getByRole("slider", { name: "Answer" });
     ["Not at all", "A little", "Somewhat", "Quite a bit", "Very much"].forEach((meaning, index) => {
-      fireEvent.click(screen.getByRole("radio", { name: `${index + 1} of 5, ${meaning}` }));
+      fireEvent.change(slider, { target: { value: String(index + 1) } });
       expect(screen.getByTestId("answer")).toHaveTextContent(String(index + 1));
+      expect(slider).toHaveAttribute("aria-valuetext", `${index + 1} of 5, ${meaning}`);
     });
   });
   it("maps all five connection values to the specified meanings", () => {
     render(<Scale connection />);
+    const slider = screen.getByRole("slider", { name: "Answer" });
     ["Much less", "A little less", "About the same", "A little more", "Much more"].forEach((meaning, index) => {
-      fireEvent.click(screen.getByRole("radio", { name: `${index + 1} of 5, ${meaning}` }));
+      fireEvent.change(slider, { target: { value: String(index + 1) } });
       expect(screen.getByTestId("answer")).toHaveTextContent(String(index + 1));
     });
   });
   it("keeps alternatives distinct from numeric and unanswered values", () => {
     render(<Scale connection />);
-    const group = within(screen.getByRole("radiogroup", { name: "Answer" }));
-    fireEvent.click(group.getByRole("radio", { name: "3 of 5, About the same" }));
-    fireEvent.click(group.getByRole("radio", { name: "Not sure" }));
+    const slider = screen.getByRole("slider", { name: "Answer" });
+    fireEvent.change(slider, { target: { value: "3" } });
+    fireEvent.click(screen.getByRole("radio", { name: "Not sure" }));
     expect(screen.getByTestId("answer")).toHaveTextContent('"not-sure"');
-    expect(group.getByRole("radio", { name: "3 of 5, About the same" })).not.toBeChecked();
-    fireEvent.click(group.getByRole("radio", { name: "Not part of this session" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Not part of this session" }));
     expect(screen.getByTestId("answer")).toHaveTextContent('"not-part"');
-    fireEvent.click(group.getByRole("button", { name: "Clear answer: Answer" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear answer: Answer" }));
     expect(screen.getByTestId("answer")).toHaveTextContent("null");
   });
 });
