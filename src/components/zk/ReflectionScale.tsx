@@ -12,13 +12,15 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
   const id = useId();
   const numeric = typeof value === "number" ? value : null;
   const shown = numeric ?? 3;
-  const fillPercent = numeric === null ? 0 : ((numeric - 1) / 4) * 100;
+  const stopColor = numeric !== null ? STOP_COLORS[numeric - 1] : null;
   const selectedMeaning = numeric !== null ? `${numeric} of 5 · ${meanings[numeric - 1]}` : value === "not-sure" ? "Not sure" : value === "not-part" ? "Not part of this session" : "No answer selected";
   return <fieldset className="min-w-0">
     <legend id={`${id}-label`} className="font-medium">{label}</legend>
     <div className="mt-3">
-      <p aria-live="polite" className={`min-h-6 text-sm font-medium ${numeric !== null ? "text-foreground" : "text-muted-foreground"}`}>
-        {numeric !== null ? `${meanings[numeric - 1]}` : "Slide to answer"}
+      <p aria-live="polite" className="min-h-8">
+        {numeric !== null
+          ? <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold" style={{ backgroundColor: stopColor!, color: numeric === 3 ? "var(--primary-foreground)" : "var(--foreground)" }}>{meanings[numeric - 1]}</span>
+          : <span className="text-sm text-muted-foreground">Slide to answer</span>}
       </p>
       <input
         type="range"
@@ -31,8 +33,12 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
         aria-describedby={`${id}-endpoints`}
         onChange={(event) => onChange(Number(event.target.value) as 1 | 2 | 3 | 4 | 5)}
         className="reflection-slider mt-2 w-full"
-        style={{ "--fill": `${fillPercent}%` } as React.CSSProperties}
+        data-empty={numeric === null || undefined}
+        style={{ "--thumb": stopColor ?? "var(--muted-foreground)" } as React.CSSProperties}
       />
+      <div aria-hidden="true" className="mt-1 flex justify-between px-1">
+        {STOP_COLORS.map((color, index) => <span key={color} className="h-2 w-2 rounded-full transition-transform" style={{ backgroundColor: color, transform: numeric === index + 1 ? "scale(1.6)" : undefined, opacity: numeric === null ? 0.4 : 1 }} />)}
+      </div>
       <div aria-hidden="true" className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>{meanings[0]}</span>
         <span>{meanings[4]}</span>
