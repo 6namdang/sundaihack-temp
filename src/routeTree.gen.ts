@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
+import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const ReflectionsRoute = ReflectionsRouteImport.update({
   path: '/reflections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReflectionSearchRoute = ApiReflectionSearchRouteImport.update({
+  id: '/api/reflection-search',
+  path: '/api/reflection-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/orders' | '/reflections'
+  fullPaths: '/' | '/orders' | '/reflections' | '/api/reflection-search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/orders' | '/reflections'
-  id: '__root__' | '/' | '/orders' | '/reflections'
+  to: '/' | '/orders' | '/reflections' | '/api/reflection-search'
+  id: '__root__' | '/' | '/orders' | '/reflections' | '/api/reflection-search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
+  ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReflectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/reflection-search': {
+      id: '/api/reflection-search'
+      path: '/api/reflection-search'
+      fullPath: '/api/reflection-search'
+      preLoaderRoute: typeof ApiReflectionSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
+  ApiReflectionSearchRoute: ApiReflectionSearchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
