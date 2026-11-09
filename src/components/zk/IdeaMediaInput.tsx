@@ -1,11 +1,10 @@
 import { useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Image as ImageIcon, Mic, MicOff, Sparkles, Video, X } from "lucide-react";
 import { useStore, type IdeaMedia } from "@/lib/store";
 import { useSpeech } from "@/hooks/use-speech";
 import { Button } from "@/components/ui/button";
 import { useAccountMedia } from "@/hooks/use-account-media";
-import { lovable } from "@/integrations/lovable/index";
-import "@lovable.dev/cloud-auth-js/styles.css";
 
 /** Shrinks a photo in the browser so only a small copy is sent for AI help. */
 async function toSmallDataUrl(url: string) {
@@ -34,12 +33,6 @@ export function IdeaMediaInput() {
   const setIdea = (fn: (idea: string) => string) => set((s) => ({ ...s, order: { ...s.order, idea: fn(s.order.idea) } }));
   const setMedia = (next: IdeaMedia[]) => set((s) => ({ ...s, order: { ...s.order, ideaMedia: next } }));
   const account = useAccountMedia();
-  const [signError, setSignError] = useState("");
-  const signIn = async (provider: "google" | "lovable") => {
-    setSignError("");
-    const r = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
-    if (r.error) setSignError("Sign-in didn’t work. Please try again.");
-  };
   const useSaved = (url: string, name: string, kind: IdeaMedia["kind"]) => {
     if (media.length >= 4 || media.some((m) => m.url === url)) return;
     setMedia([...media, { url, name, kind }]);

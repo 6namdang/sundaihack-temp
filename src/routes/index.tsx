@@ -23,6 +23,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { step } = useStore();
+  const hydrated = useHydrated();
+  const navigate = useNavigate();
+  const greeted = hydrated && hasBeenGreeted();
   const previousStep = useRef(step);
   useEffect(() => {
     if (previousStep.current !== step) {
@@ -31,6 +34,20 @@ function Index() {
       previousStep.current = step;
     }
   }, [step]);
+  // First visit goes to the sign-in page before anything else.
+  useEffect(() => {
+    if (hydrated && !greeted) void navigate({ to: "/welcome", replace: true });
+  }, [hydrated, greeted, navigate]);
+
+  if (!greeted) {
+    return (
+      <div className="min-h-screen">
+        <Header />
+        <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-24 pt-6" />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen">
       <Header />
