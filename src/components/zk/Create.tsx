@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
-import { FLAVORS, activityExample, activityOffline, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
+import { FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
@@ -185,7 +185,6 @@ export function Create() {
           {session.status === "paused" && cur && (
             <div className="card-soft mt-8 p-6 sm:p-8">
               <p className="eyebrow">Your gelato is frozen</p>
-              <p className="mt-3 text-xl">{activityOffline(cur)}</p>
               <p className="mt-2 text-sm text-muted-foreground">Your idea won’t melt. Your session waits right here — come back whenever.</p>
               <Button variant="plain" className="btn-primary mt-5" onClick={() => upd((s) => ({ ...s, status: "active" }))}>I’m back</Button>
             </div>
