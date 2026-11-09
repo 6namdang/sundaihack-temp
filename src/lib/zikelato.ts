@@ -31,10 +31,10 @@ export const INTENTS: { id: Exclude<Intent, null>; label: string }[] = [
 ];
 
 export const FLAVORS: Record<FlavorId, { label: string; tagline: string; fill: string; soft: string; bg: string; dot: string }> = {
-  tinker: { label: "Tinker", tagline: "Challenge — try a small change.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
-  reflect: { label: "Reflect", tagline: "Support — think about what matters.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
-  spark: { label: "Spark", tagline: "Surprise — find a new connection.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
-  express: { label: "Express", tagline: "Connect — share a feeling through making.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
+  tinker: { label: "Challenge", tagline: "Try a small change.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
+  reflect: { label: "Support", tagline: "Think about what matters.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
+  spark: { label: "Surprise", tagline: "Find a new connection.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
+  express: { label: "Connect", tagline: "Share a feeling through making.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
 };
 export const FLAVOR_IDS = Object.keys(FLAVORS) as FlavorId[];
 
@@ -149,8 +149,8 @@ export function recommend(answers: FlavorId[]): FlavorId {
 }
 
 export const WHY: Record<FlavorId, string> = {
-  tinker: "You mentioned wanting to make and test — Tinker keeps things hands-on.",
-  reflect: "You mentioned wanting time to think — Reflect gives room for what matters.",
-  spark: "You mentioned wanting something fresh — Spark looks for unexpected connections.",
-  express: "You mentioned feelings and mood — Express helps turn that into something made.",
+  tinker: "You mentioned wanting to make and test — Challenge keeps things hands-on.",
+  reflect: "You mentioned wanting time to think — Support gives room for what matters.",
+  spark: "You mentioned wanting something fresh — Surprise looks for unexpected connections.",
+  express: "You mentioned feelings and mood — Connect helps turn that into something made.",
 };

@@ -17,3 +17,4 @@
 - [x] Verify reflection history survives a new session and page reload without changing unanswered values.
 - [x] Add selected-reflection private PDF download and verify its contents and page layout.
 - [x] Replace the three completion buttons with one “Reflection history” button, retaining session/takeaway access from history.
+- [x] Rename the flavors to Challenge, Support, Surprise and Connect with one plain instruction each.
