@@ -32,3 +32,4 @@
 - [x] Colour-code screenshot screen for readability
 - [ ] Reorder screenshot feature into friendlier flow
 - [ ] Make YouTube/pictures example links actually work
+- [ ] Remove "What helped" and "What got in the way" from reflection
