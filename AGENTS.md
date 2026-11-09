@@ -21,3 +21,4 @@
 - Reflection PDF exports are generated locally from selected records using shared answer formatting and an embedded Unicode font; preparation is separate from download to preserve mobile user activation.
 - Reflection search transmits only consented answer text and opaque entry IDs, streams model matching through a same-origin server route, and validates results against original local records; no cloud reflection copies or embeddings are retained.
 - First-time visitors are routed to /welcome to sign in before the idea page; the greeted flag in src/lib/greeting.ts gates / — always keep the skip path so signing in is never required.
+- Idea pages (/idea) store mood notes/colours, sketch strokes as vectors, and to-dos in browser storage; never raw images.
