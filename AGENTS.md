@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- The Zikelato journey is a client-side state machine (`src/lib/store.tsx`) persisted to localStorage; prepared responses live in `src/lib/zikelato.ts` — keeps the prototype honest (no live AI) and state survives going back.
+- The Zikelato journey remains a browser-local state machine with prepared session responses; only explicit reflection searches use live AI, so search never changes session guidance.
 - Photos are object URLs held in memory only and stripped before persisting — never store raw images/audio.
 - Flavor selection is independent of cup capacity; derive percentages from the selected flavors and preserve the mix when changing cups — cup choice controls session length and paired help mode.
 - Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
@@ -17,3 +17,4 @@
 - Reflection scale meanings are centralized and reused by native-radio star controls; questionnaire versions separate changed scale semantics from legacy saved answers.
 - Completed reflections are saved with photo-stripped past sessions in the existing browser-local store; the history reads these records without duplicating answers or changing future session behavior.
 - Reflection PDF exports are generated locally from selected records using shared answer formatting and an embedded Unicode font; preparation is separate from download to preserve mobile user activation.
+- Reflection search transmits only consented answer text and opaque entry IDs, streams model matching through a same-origin server route, and validates results against original local records; no cloud reflection copies or embeddings are retained.

@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Add consent-based natural-language AI search of browser-local saved reflection answers and verify matching, stop, and privacy.
 - [x] Put flavors before cups and explain percentages.
 - [x] Simplify flavor meanings and replace preview wording with Example.
 - [x] Present one short guidance question at a time.
