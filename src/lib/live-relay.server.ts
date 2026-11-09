@@ -119,7 +119,7 @@ export function parseMixContext(value: unknown): MixContext {
   const raw = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
   const list = (items: unknown, count: number, max: number) =>
     (Array.isArray(items) ? items : []).slice(0, count).map((item) => clean(item, max)).filter(Boolean);
-  return { idea: clean(raw.idea, 600), help: clean(raw.help, 80), flavors: list(raw.flavors, 4, 40), questions: list(raw.questions, 12, 400) };
+  return { idea: clean(raw["idea"], 600), help: clean(raw["help"], 80), flavors: list(raw["flavors"], 4, 40), questions: list(raw["questions"], 12, 400) };
 }
 
 export function mixInstructions(context: MixContext) {

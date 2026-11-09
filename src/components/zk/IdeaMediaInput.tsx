@@ -111,7 +111,7 @@ export function IdeaMediaInput() {
                     {notes[m.url] && (
                       <div className="mt-2 rounded-xl bg-secondary p-3 text-sm" aria-live="polite">
                         <p>{notes[m.url]}</p>
-                        {looking !== m.url && <Button variant="plain" className="mt-2 text-xs underline underline-offset-4" onClick={() => setIdea((p) => (p ? p + "\n" : "") + notes[m.url].trim())}>Add to my idea</Button>}
+                        {looking !== m.url && <Button variant="plain" className="mt-2 text-xs underline underline-offset-4" onClick={() => setIdea((p) => (p ? p + "\n" : "") + (notes[m.url] ?? "").trim())}>Add to my idea</Button>}
                       </div>
                     )}
                     {errors[m.url] && <p className="mt-2 text-xs text-destructive" role="alert">{errors[m.url]}</p>}

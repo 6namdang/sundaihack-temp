@@ -20,7 +20,7 @@ export function VoiceMix({ context, onSave, onExit }: { context: VoiceContext; o
   const linesRef = useRef(lines);
   linesRef.current = lines;
   const onEvent = (e: LiveEvent) => {
-    const delta = typeof e.delta === "string" ? e.delta : "";
+    const delta = typeof e["delta"] === "string" ? e["delta"] : "";
     if (!delta) return;
     if (e.type === "session.input_transcript.delta") setLines((l) => addCaption(l, "me", delta));
     if (e.type === "session.output_transcript.delta") setLines((l) => addCaption(l, "ai", delta));
