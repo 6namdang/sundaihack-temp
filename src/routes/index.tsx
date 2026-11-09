@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useHydrated, useNavigate } from "@tanstack/react-router";
 import { useStore } from "@/lib/store";
+import { hasBeenGreeted } from "@/lib/greeting";
 import { Header } from "@/components/zk/Header";
 import { Arrive, ChooseCup, ChooseFlavors, Review } from "@/components/zk/OrderSteps";
 import { Create } from "@/components/zk/Create";
