@@ -119,9 +119,13 @@ export function liveVoiceDev(): Plugin {
         timer.unref();
         void (async () => {
           try {
-            const relay = (await server.ssrLoadModule(
-              "/src/lib/live-relay.server.ts",
-            )) as typeof import("./src/lib/live-relay.server");
+            // oj's dev host has no ssrLoadModule; fall back to a native import of the same relay.
+            let relay: typeof import("./src/lib/live-relay.server");
+            try {
+              relay = (await server.ssrLoadModule("/src/lib/live-relay.server.ts")) as typeof relay;
+            } catch {
+              relay = await import("./src/lib/live-relay.server");
+            }
             const config = relay.getLiveConfig();
             const rejection = relay.validateLiveUpgrade(upgradeRequest(request), { allowMissingOrigin: true });
             if (rejection) return rejectUpgrade(socket, rejection.status);
