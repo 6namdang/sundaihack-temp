@@ -24,4 +24,5 @@
 - [x] Example panel: show real-life visual examples instead of text
 - [ ] Lead people to the sign-in page first, before they start typing their idea
 - [ ] Make cup sizes show how much AI people want involved during the conversation
+- [ ] Remove the tab the user pointed at on the sign-in page
 - [ ] Keep both voice options (dictate vs talk with the guide) clearly distinguished and verified in the browser
