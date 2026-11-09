@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Pencil, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import {
-  AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, flavorPercentages, maxFlavors, recommend, tastePreview,
+  AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, flavorPercentages,  recommend, tastePreview,
   type CupSize, type FlavorId,
 } from "@/lib/zikelato";
 import { GelatoCup, Tub } from "./GelatoCup";
@@ -213,7 +213,7 @@ export function Review() {
       <h2 className="mt-3 text-4xl md:text-5xl">Here’s your <em className="text-primary">order slip.</em></h2>
       <div className="card-soft mt-10 max-w-xl border-dashed p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-dashed pb-5">
-          <GelatoCup flavors={order.flavors} capacity={maxFlavors(order.cup)} size={70} />
+          <GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={70} />
           <div><p className="eyebrow">Zikelato · order</p><p className="font-display text-2xl">{order.flavors.length} flavor{order.flavors.length === 1 ? "" : "s"}</p></div>
         </div>
         <dl className="divide-y divide-dashed">

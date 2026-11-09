@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Download, Check } from "lucide-react";
 import { useStore, type Recap } from "@/lib/store";
-import { maxFlavors } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
@@ -40,7 +39,7 @@ export function RecapView() {
           <h2 className="mt-3 text-4xl md:text-5xl">Your <em className="text-primary">recap.</em></h2>
           <p className="mt-3 text-muted-foreground">Everything is editable. Make it sound like you.</p>
         </div>
-        <GelatoCup flavors={order.flavors} capacity={maxFlavors(order.cup)} remaining={0.12} size={90} />
+        <GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} remaining={0.12} size={90} />
       </div>
       <div className="mt-10 grid max-w-3xl gap-5">
         {FIELDS.map((f) => (

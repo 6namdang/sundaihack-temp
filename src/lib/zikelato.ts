@@ -6,9 +6,9 @@ export type AiMode = "lead" | "together" | "first";
 export type Intent = "idea" | "stuck" | "exploring" | null;
 
 export const CUPS: Record<CupSize, { label: string; flavors: number; activities: number; blurb: string }> = {
-  small: { label: "Small", flavors: 1, activities: 3, blurb: "One flavor, a short exploration." },
-  medium: { label: "Medium", flavors: 2, activities: 4, blurb: "Up to two flavors, a deeper exploration." },
-  large: { label: "Large", flavors: 3, activities: 6, blurb: "Up to three flavors, a longer exploration." },
+  small: { label: "Small", flavors: 1, activities: 3, blurb: "A short exploration." },
+  medium: { label: "Medium", flavors: 2, activities: 4, blurb: "A deeper exploration." },
+  large: { label: "Large", flavors: 3, activities: 6, blurb: "A longer exploration." },
 };
 
 export type ModeColor = { label: string; blurb: string; fill: string; soft: string; bg: string; dot: string; border: string; outline: string };
@@ -133,8 +133,8 @@ export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolea
   return `${r}${echo}${photo}${extra} Save anything worth keeping, then take the next spoonful when you’re ready.`;
 }
 
-export function tastePreview(f: FlavorId, idea: string) {
-  return activityText({ flavor: f, index: 0 }, idea, "lead");
+export function tastePreview(f: FlavorId, _idea: string) {
+  return A[f][0]?.example ?? "";
 }
 
 export const HELP_QUESTIONS = [

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Pause, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
-import { FLAVORS, activityExample, activityOffline, activityStarter, activityText, maxFlavors, planRound, preparedReply } from "@/lib/zikelato";
+import { FLAVORS, activityExample, activityOffline, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
@@ -97,7 +97,7 @@ export function Create() {
   const side = (
     <div className="space-y-6">
       <div className="text-center">
-        <div className="flex justify-center"><GelatoCup flavors={order.flavors} capacity={maxFlavors(cup)} remaining={session.status === "roundEnd" ? 0.12 : remaining} size={140} /></div>
+        <div className="flex justify-center"><GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} remaining={session.status === "roundEnd" ? 0.12 : remaining} size={140} /></div>
         <p className="mt-2 text-sm text-muted-foreground">{session.completed} spoonful{session.completed === 1 ? "" : "s"} taken · round {session.round + 1}</p>
         <p className="mt-1 text-xs text-muted-foreground">Take your time — nothing melts away.</p>
       </div>
@@ -141,7 +141,7 @@ export function Create() {
           {/* Mobile order tray */}
           <div className="card-soft mb-6 lg:hidden">
             <Button variant="plain" className="flex w-full items-center justify-between p-4" aria-expanded={tray} onClick={() => setTray(!tray)}>
-              <span className="flex items-center gap-3"><GelatoCup flavors={order.flavors} capacity={maxFlavors(cup)} remaining={remaining} size={34} /> Your order</span>
+              <span className="flex items-center gap-3"><GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} remaining={remaining} size={34} /> Your order</span>
               <ChevronDown className={`size-4 transition ${tray ? "rotate-180" : ""}`} />
             </Button>
             {tray && <div className="border-t p-4">{side}</div>}
