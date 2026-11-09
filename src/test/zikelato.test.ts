@@ -40,4 +40,10 @@ describe("cup capacity", () => {
   it("larger cups plan more activities", () => {
     expect(planRound(["tinker"], "small", 0).length).toBeLessThan(planRound(["tinker", "spark"], "medium", 0).length);
   });
+  it("names the flavors Challenge, Support, Surprise and Connect", () => {
+    expect(FLAVOR_IDS.map((f) => FLAVORS[f].label)).toEqual(["Challenge", "Support", "Surprise", "Connect"]);
+  });
+  it("keeps each tagline as one plain instruction", () => {
+    expect(FLAVOR_IDS.map((f) => FLAVORS[f].tagline)).toEqual(["Try a small change.", "Think about what matters.", "Find a new connection.", "Share a feeling through making."]);
+  });
 });
