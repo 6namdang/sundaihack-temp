@@ -25,4 +25,11 @@
 - [x] Lead people to the sign-in page first, before they start typing their idea
 - [x] Make cup sizes show how much AI people want involved during the conversation
 - [x] Remove the tab the user pointed at on the sign-in page
-- [ ] Keep both voice options (dictate vs talk with the guide) clearly distinguished and verified in the browser
+- [x] Keep both voice options (dictate vs talk with the guide) clearly distinguished and verified in the browser
+
+- [x] Idea pages: mood board, sketch page, to-do list per session
+- [ ] Verify real Google sign-in so saved photos persist after reload
+- [x] Colour-code screenshot screen for readability
+- [x] Reorder screenshot feature into friendlier flow
+- [x] Make YouTube/pictures example links actually work
+- [x] Remove "What helped" and "What got in the way" from reflection

@@ -191,7 +191,8 @@ export function Create() {
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
                 <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
                 <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
-                {showExample && <figure className="mt-4 overflow-hidden rounded-2xl bg-card"><img src={EXAMPLE_PHOTOS[cur.flavor]} alt="A real-life example of this kind of activity" width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover" /><figcaption className="p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}{(() => { const q = encodeURIComponent(`${order.idea || FLAVORS[cur.flavor].label} ${activityText(cur, order.idea, ai)}`.slice(0, 160)); return (<span className="mt-3 flex flex-wrap gap-2"><a className="chip px-3 py-1.5 text-xs" href={`https://www.youtube.com/results?search_query=${q}+tutorial`} target="_blank" rel="noopener noreferrer">YouTube tutorials ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://www.google.com/search?tbm=isch&q=${q}`} target="_blank" rel="noopener noreferrer">More pictures ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://scholar.google.com/scholar?q=${q}`} target="_blank" rel="noopener noreferrer">Research papers ↗</a></span>); })()}</figcaption></figure>}
+                <Button variant="plain" className="chip mt-4 bg-card" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> {showExample ? "Hide example" : "Need a hint? See an example"}</Button>
+                {showExample && <figure className="mt-4 overflow-hidden rounded-2xl bg-card"><img src={EXAMPLE_PHOTOS[cur.flavor]} alt="A real-life example of this kind of activity" width={1024} height={640} loading="lazy" className="aspect-[16/10] w-full object-cover" /><figcaption className="p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}{(() => { const topic = (order.idea.trim() || activityExample(cur)).split(/\s+/).slice(0, 8).join(" "); const q = encodeURIComponent(topic); return (<span className="mt-3 flex flex-wrap gap-2"><a className="chip px-3 py-1.5 text-xs" href={`https://www.youtube.com/results?search_query=${q}%20tutorial`} target="_blank" rel="noopener noreferrer">YouTube tutorials ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://www.google.com/search?udm=2&q=${q}`} target="_blank" rel="noopener noreferrer">More pictures ↗</a><a className="chip px-3 py-1.5 text-xs" href={`https://scholar.google.com/scholar?q=${q}`} target="_blank" rel="noopener noreferrer">Research papers ↗</a></span>); })()}</figcaption></figure>}
               </div>
 
               {session.awaitingNext ? (
@@ -226,31 +227,35 @@ export function Create() {
                   )}
                   {speech.error && <p className="mb-2 text-sm text-destructive" role="alert">{speech.error}</p>}
                   {photos.length > 0 && <p className="mb-2 text-xs text-muted-foreground">Photos stay in this browser tab only. The prototype can’t interpret images yet.</p>}
-                  <div className="mb-3 rounded-2xl border border-dashed border-border/70 bg-card/60 p-3">
-                    <p className="eyebrow">Voice — two different things</p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      <Button variant="plain" className="chip" onClick={toggleDictate} aria-pressed={speech.listening}>
-                        {speech.listening ? <MicOff className="size-3.5" /> : <Mic className="size-3.5" />} {speech.listening ? "Stop dictating" : "Dictate your answer"}
-                      </Button>
-                      <Button variant="plain" className="chip" onClick={() => { speech.stop(); setVoiceMode(true); }}><AudioLines className="size-3.5" /> Talk with the guide</Button>
-                    </div>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      {speech.listening
-                        ? "Dictating is on — your words appear in the box above, ready to edit before you send."
-                        : "“Dictate your answer” types into the box so you can edit it. “Talk with the guide” is a spoken conversation with the AI guide, with its own pause button and transcript."}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="eyebrow mt-1">Add to your answer</p>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
+                      <Button variant="plain" className="chip" onClick={toggleDictate} aria-pressed={speech.listening}>
+                        {speech.listening ? <MicOff className="size-3.5" /> : <Mic className="size-3.5" />} {speech.listening ? "Stop dictating" : "Dictate"}
+                      </Button>
                       <Button variant="plain" className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</Button>
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
-                      <Button variant="plain" className="chip" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> Example</Button>
-                      <Button variant="plain" className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
-                      <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Snowflake className="size-3.5" /> Freeze your gelato</Button>
                     </div>
                     <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</Button>
                   </div>
+                  {speech.listening && <p className="mt-2 text-xs text-muted-foreground">Dictating is on — your words appear in the box above, ready to edit before you send.</p>}
                 </div>
+              )}
+              {!session.awaitingNext && (
+                <>
+                  <div className="mt-4 rounded-2xl border border-dashed border-border/70 bg-card/60 p-4">
+                    <p className="eyebrow">Rather talk than type?</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-3">
+                      <Button variant="plain" className="chip" onClick={() => { speech.stop(); setVoiceMode(true); }}><AudioLines className="size-3.5" /> Talk with the guide</Button>
+                      <span className="text-xs text-muted-foreground">A spoken conversation with pause and transcript.</span>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-dashed pt-4">
+                    <span className="eyebrow mr-1 self-center">Not now?</span>
+                    <Button variant="plain" className="chip" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip this question</Button>
+                    <Button variant="plain" className="chip" onClick={() => upd((s) => ({ ...s, status: "paused" }))}><Snowflake className="size-3.5" /> Freeze your gelato</Button>
+                  </div>
+                </>
               )}
             </div>
           )}

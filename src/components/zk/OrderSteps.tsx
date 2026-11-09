@@ -234,7 +234,7 @@ export function Review() {
         <dl className="divide-y divide-dashed">
           {rows.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-4 py-4">
-              <div className="min-w-0"><dt className="eyebrow">{r.label}</dt><dd className="mt-1">{r.value}<p className="mt-2 text-sm text-muted-foreground">{r.hint}</p>{r.label === "Your ways to explore" && <ul className="mt-3 space-y-2 text-sm">{order.flavors.map((flavor) => <li key={flavor}><span className="font-medium">{FLAVORS[flavor].label}:</span> {FLAVORS[flavor].tagline}</li>)}</ul>}</dd></div>
+              <div className="min-w-0 border-l-4 pl-4" style={{ borderColor: r.label === "Your starting point" ? "var(--primary)" : r.label === "Your ways to explore" ? `var(--${order.flavors[0] ?? "tinker"})` : order.ai ? `var(--${order.ai})` : "var(--border)" }}><dt className="eyebrow">{r.label}</dt><dd className="mt-1 font-display text-lg font-semibold">{r.value}<p className="mt-2 font-sans text-sm font-normal text-muted-foreground">{r.hint}</p>{r.label === "Your ways to explore" && <ul className="mt-3 space-y-2 font-sans text-sm font-normal">{order.flavors.map((flavor) => <li key={flavor} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full" style={{ background: `var(--${flavor})` }} /><span className="font-medium">{FLAVORS[flavor].label}:</span> {FLAVORS[flavor].tagline}</li>)}</ul>}</dd></div>
               <Button variant="plain" onClick={r.edit} className="rounded-full p-2 hover:bg-secondary" aria-label={`Edit ${r.label}`}><Pencil className="size-4" /></Button>
             </div>
           ))}

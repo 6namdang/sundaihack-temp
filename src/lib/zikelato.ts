@@ -132,6 +132,13 @@ const FOLLOW_UPS: Record<FlavorId, string> = {
 };
 
 /** Prepared reply in a clear order: react to the answer, reflect it back, ask one follow-up, then the next step. */
+const EXPLORE: Record<FlavorId, string[]> = {
+  tinker: ["Another angle: what is the smallest version you could test in five minutes?", "And what would break first if you pushed it harder?"],
+  reflect: ["Another angle: who else would care about this, and why?", "And what would you lose if the idea disappeared tomorrow?"],
+  spark: ["Another angle: mix it with something from a totally different place — a kitchen, a forest, a game.", "And what if you flipped it — what is the opposite version?"],
+  express: ["Another angle: what colour, sound or texture matches how this idea feels?", "And who would you most want to show it to first?"],
+};
+
 export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolean, mode: AiMode) {
   const words = said.trim().split(/\s+/).filter(Boolean);
   const parts: string[] = [];
@@ -142,8 +149,17 @@ export function preparedReply(p: PlannedActivity, said: string, hasPhoto: boolea
     parts.push(REPLIES[p.flavor][p.index % 3]!, `So for you: “${snippet}”`);
   }
   if (hasPhoto && words.length) parts.push("Your photo is saved with your notes.");
+  if (mode === "lead") {
+    // Small cup: short and direct — one reaction, one question.
+    const first = parts[0]!;
+    return `${first} Next: ${FOLLOW_UPS[p.flavor]}`;
+  }
   parts.push(`Next, think about this: ${FOLLOW_UPS[p.flavor]}`);
   if (mode === "together") parts.push("Tip: try saying it again in half the words.");
+  if (mode === "first") {
+    // Large cup: the guide explores more — extra angles to wander through.
+    parts.push(...EXPLORE[p.flavor]);
+  }
   parts.push("When you’re ready, take the next spoonful.");
   return parts.join(" ");
 }

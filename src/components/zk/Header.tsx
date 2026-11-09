@@ -13,6 +13,7 @@ export function Header() {
       <nav className="flex items-center gap-2 text-sm" aria-label="Main">
         <span className="hidden rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground sm:inline">Prototype · prepared responses</span>
         <Link to="/orders" className="rounded-full px-3 py-2 hover:bg-secondary">Past orders</Link>
+        <Link to="/idea" className="rounded-full px-3 py-2 hover:bg-secondary">Idea pages</Link>
         <Link to="/" onClick={newOrder} className="btn-ghost">New order</Link>
       </nav>
     </header>
