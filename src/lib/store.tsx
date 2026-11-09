@@ -1,4 +1,5 @@
 import type React from "react";
+import type { Reflection } from "./reflection";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { planRound, type AiMode, type CupSize, type FlavorId, type Intent, type PlannedActivity } from "./zikelato";
 
@@ -21,6 +22,7 @@ export type Session = {
   discoveries: string[];
   status: "active" | "paused" | "roundEnd" | "done";
   recap?: Recap;
+  reflection?: Reflection;
   usedFlavors: FlavorId[];
 };
 

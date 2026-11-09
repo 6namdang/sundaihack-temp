@@ -1,0 +1,42 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { emptyReflection, toggleChoice, encounteredMethods } from "@/lib/reflection";
+import { ReflectionSurvey } from "@/components/zk/ReflectionSurvey";
+import { StoreProvider, useStore } from "@/lib/store";
+function Setup() {
+  const { set, session } = useStore();
+  if (!session) return <button onClick={() => set((s) => ({ ...s, session: { id: "test", createdAt: 1, plan: [], pos: 0, completed: 0, round: 0, roundStart: 0, awaitingNext: false, messages: [], discoveries: [], status: "done", usedFlavors: [] } }))}>Set session</button>;
+  return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output></>;
+}
+function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
+describe("optional reflection", () => {
+  it("starts with no answers and unchecked sharing permission", () => {
+    const a = emptyReflection();
+    expect(a.agency).toBeNull(); expect(Object.values(a.connection)).toEqual([null, null, null]);
+    expect(a.helped).toBeNull(); expect(a.barriers).toBeNull(); expect(a.comment).toBeNull(); expect(a.sharePermission).toBe(false);
+  });
+  it("finishes with zero answers without validation or loss of session access", () => {
+    setup(); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true });
+    expect(screen.getByRole("button", { name: "View my session" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+  it("allows deselecting a rating", () => {
+    setup(); const rating = screen.getByRole("radio", { name: "1 — AI steered it" });
+    fireEvent.click(rating); expect(rating).toBeChecked(); fireEvent.click(rating); expect(rating).not.toBeChecked();
+  });
+  it("skipping discards answers as null and preserves access", () => {
+    setup(); fireEvent.click(screen.getByRole("radio", { name: "1 — AI steered it" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip reflection" }));
+    expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true, skipped: true });
+    expect(screen.getByRole("button", { name: "My takeaway" })).toBeEnabled();
+  });
+  it("deselects chips to null and keeps exclusive choices exclusive", () => {
+    expect(toggleChoice(["Not sure"], "Not sure", ["Not sure"])).toBeNull();
+    expect(toggleChoice(["AI questions"], "Nothing stood out", ["Nothing stood out", "Not sure"])).toEqual(["Nothing stood out"]);
+  });
+  it("does not show selected but unused methods as encountered", () => {
+    expect(encounteredMethods({ messages: [], usedFlavors: ["tinker"] } as unknown as Parameters<typeof encounteredMethods>[0])).toEqual([]);
+  });
+});
