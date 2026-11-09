@@ -7,7 +7,7 @@ describe("preparedReply", () => {
     expect(r).not.toContain("unexpected pairing");
   });
   it("orders reaction, reflection, follow-up, next step for full answers", () => {
-    const r = preparedReply({ flavor: "spark", index: 0 }, "pair a gelato cup with a plant pot", false, "lead");
+    const r = preparedReply({ flavor: "spark", index: 0 }, "pair a gelato cup with a plant pot", false, "together");
     expect(r.indexOf("So for you")).toBeLessThan(r.indexOf("Next, think"));
     expect(r.indexOf("Next, think")).toBeLessThan(r.indexOf("next spoonful"));
   });
