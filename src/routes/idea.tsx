@@ -7,6 +7,7 @@ import { useStore } from "@/lib/store";
 import { loadPages, savePages, pinSketch, type IdeaPages, type Stroke } from "@/lib/idea-pages";
 import { SketchDrawing } from "@/components/zk/SketchDrawing";
 import { BRUSHES, SKETCH_INKS, strokeSegments } from "@/lib/sketch-brush";
+import { JournalWriting } from "@/components/zk/JournalWriting";
 import { TodoPlanner } from "@/components/zk/TodoPlanner";
 import { useHydrated } from "@tanstack/react-router";
 
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/idea")({
   component: IdeaPagesView,
 });
 
-const TABS = [["mood", "Mood board"], ["sketch", "Sketch"], ["todo", "To-do list"]] as const;
+const TABS = [["writing", "Journal"], ["mood", "Mood board"], ["sketch", "Sketch"], ["todo", "To-do list"]] as const;
 type Tab = (typeof TABS)[number][0];
 const uid = () => Math.random().toString(36).slice(2, 9);
 type BoardMedia = { id: string; url: string; name: string; kind: "image" | "video" };
@@ -31,7 +32,7 @@ function IdeaPagesView() {
   const hydrated = useHydrated();
   const { order } = useStore();
   const [pages, setPages] = useState<IdeaPages | null>(null);
-  const [tab, setTab] = useState<Tab>("mood");
+  const [tab, setTab] = useState<Tab>("writing");
   const [media, setMedia] = useState<BoardMedia[]>([]);
   const mediaUrls = useRef(new Set<string>());
   useEffect(() => () => { mediaUrls.current.forEach((url) => URL.revokeObjectURL(url)); }, []);
@@ -58,7 +59,7 @@ function IdeaPagesView() {
           ))}
         </div>
         <section role="tabpanel" className="mt-6">
-          {!pages ? null : tab === "mood" ? <Mood pages={pages} update={update} media={media} addMedia={addMedia} removeMedia={(id) => setMedia((items) => items.filter((m) => { if (m.id !== id) return true; URL.revokeObjectURL(m.url); mediaUrls.current.delete(m.url); return false; }))} /> : tab === "sketch" ? <Sketch pages={pages} update={update} onPin={() => { update((p) => pinSketch(p, uid())); setTab("mood"); }} /> : <TodoPlanner pages={pages} update={update} />}
+          {!pages ? null : tab === "writing" ? <JournalWriting pages={pages} update={update} /> : tab === "mood" ? <Mood pages={pages} update={update} media={media} addMedia={addMedia} removeMedia={(id) => setMedia((items) => items.filter((m) => { if (m.id !== id) return true; URL.revokeObjectURL(m.url); mediaUrls.current.delete(m.url); return false; }))} /> : tab === "sketch" ? <Sketch pages={pages} update={update} onPin={() => { update((p) => pinSketch(p, uid())); setTab("mood"); }} /> : <TodoPlanner pages={pages} update={update} />}
         </section>
       </main>
     </div>
