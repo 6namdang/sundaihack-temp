@@ -39,28 +39,37 @@ export type Database = {
         Row: {
           body: string
           created_at: string
+          flavours: string[]
           id: string
           photo_alt: string
           photo_path: string | null
+          tip: string
           title: string
+          topic: string
           user_id: string
         }
         Insert: {
           body: string
           created_at?: string
+          flavours?: string[]
           id?: string
           photo_alt?: string
           photo_path?: string | null
+          tip?: string
           title: string
+          topic?: string
           user_id?: string
         }
         Update: {
           body?: string
           created_at?: string
+          flavours?: string[]
           id?: string
           photo_alt?: string
           photo_path?: string | null
+          tip?: string
           title?: string
+          topic?: string
           user_id?: string
         }
         Relationships: []
