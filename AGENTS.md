@@ -25,3 +25,4 @@
 - To-do schedules keep date-only ranges inclusive and reminders as UTC instants in the browser-local idea store; reminders run only while the to-do planner is mounted, avoiding any claim of closed-app delivery.
 - Sketch brush appearance is derived from vector strokes, pressure, size and opacity with one shared segment renderer for canvas and pinned snapshots, preserving legacy strokes without raw media persistence.
 - Community posts contain only explicitly confirmed story, flavour mix, topic, suggestion and optional photo; private-bucket drafts become publicly readable only through a published post, authenticated RLS scopes writes/deletes to the caller, and past-order drafts never copy private answers automatically.
+- Community example personas stay in a separate browser-safe presentation component and are labelled fictional; never insert them as real account posts or mix them into public member records.

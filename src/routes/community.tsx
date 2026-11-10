@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
 import { Share2, Trash2, RefreshCw, Mic, ImagePlus, X, Square } from "lucide-react";
 import { Header } from "@/components/zk/Header";
+import { CommunityExamples } from "@/components/zk/CommunityExamples";
 import { Button } from "@/components/ui/button";
 import { SignInButtons } from "@/components/zk/SignInButtons";
 import { useAccountMedia } from "@/hooks/use-account-media";
@@ -45,6 +46,7 @@ function Community() {
   const [tip, setTip] = useState("");
   const appliedOrder = useRef("");
   const fileInput = useRef<HTMLInputElement>(null);
+  const composer = useRef<HTMLDetailsElement>(null);
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoUrl, setPhotoUrl] = useState("");
   const [photoAlt, setPhotoAlt] = useState("");
@@ -63,7 +65,7 @@ function Community() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const publish = useServerFn(publishCommunityPost);
   const remove = useServerFn(removeCommunityPost);
-  const share = useMutation({ mutationFn: publish, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); setTitle(""); setBody(""); setConsent(false); setPreview(false); setPhoto(null); setPhotoAlt(""); setFlavours([]); setTip(""); setNotice("Your flavour is shared with the community."); } });
+  const share = useMutation({ mutationFn: publish, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); setTitle(""); setBody(""); setConsent(false); setPreview(false); setPhoto(null); setPhotoAlt(""); setFlavours([]); setTip(""); setNotice("Your flavour is shared with the community."); if (composer.current) composer.current.open = false; document.getElementById("shared-ideas")?.scrollIntoView({ block: "start" }); } });
   const deletion = useMutation({ mutationFn: remove, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); setDeleting(null); setNotice("Your post was removed."); } });
   const ready = title.trim().length > 0 && (body.trim().length > 0 || photo !== null) && consent;
   const publishStory = async () => {
@@ -83,9 +85,9 @@ function Community() {
       setInputError(error instanceof Error ? error.message : "Your post could not be shared.");
     } finally { setUploading(false); }
   };
-  return <div className="min-h-screen"><Header /><main id="main" className="mx-auto max-w-3xl px-5 pb-24 pt-8">
+  return <div className="min-h-screen"><Header /><main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-8">
     <p className="eyebrow">Ideas in good company</p><h1 className="mt-3 text-4xl">Zikelato community</h1>
-    <section className="mt-8 border-y py-6"><h2 className="text-2xl">Post your flavour</h2>
+    <details ref={composer} open={!!search.order} className="mt-8 border-y py-6"><summary className="cursor-pointer text-2xl font-display focus-visible:outline-2 focus-visible:outline-ring">Post your flavour</summary><div className="mt-5 max-w-3xl">
       <p className="mt-2 text-sm text-muted-foreground">Posts are public. Only the words and photo you confirm are shared. Your reflections, conversations, other photos and to-dos stay private.</p>
       <form className="mt-4 space-y-4" onSubmit={(event) => { event.preventDefault(); setPreview(true); }}>
         <div className="flex flex-wrap items-center gap-6"><GelatoCup flavors={flavours} capacity={Math.max(flavours.length, 1)} size={120} label="Your creative flavour mix" /><fieldset className="min-w-0 flex-1"><legend className="text-sm font-medium">Your creative flavour</legend><div className="mt-3 flex flex-wrap gap-2">{FLAVOR_IDS.map((id) => <Button key={id} type="button" variant="outline" aria-pressed={flavours.includes(id)} className={flavours.includes(id) ? FLAVORS[id].bg : ""} onClick={() => { setFlavours((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]); setPreview(false); }}><span className={`size-3 rounded-full ${FLAVORS[id].dot}`} />{FLAVORS[id].label}</Button>)}</div><p className="mt-2 text-sm text-muted-foreground">{flavorPercentages(flavours).map((part) => `${FLAVORS[part.flavor].label} ${part.percent}%`).join(" · ")}</p></fieldset></div>
@@ -103,10 +105,11 @@ function Community() {
         {!preview ? <Button type="submit" disabled={!ready}><Share2 />Preview post</Button> : <div className="border-l-2 border-primary pl-4"><p className="text-sm text-muted-foreground">{topic}</p><GelatoCup flavors={flavours} capacity={Math.max(flavours.length,1)} size={90} /><h3 className="break-words text-xl">{title}</h3>{photoUrl && <img src={photoUrl} alt={photoAlt || title} className="mt-3 max-h-96 w-full rounded-lg bg-muted object-contain" />}<p className="mt-2 whitespace-pre-wrap break-words">{body}</p>{tip && <p className="mt-3 border-l-2 border-primary pl-3">{tip}</p>}<div className="mt-4 flex flex-wrap gap-2"><Button type="button" disabled={!user || uploading || share.isPending} onClick={() => void publishStory()}><Share2 />{uploading || share.isPending ? "Posting…" : "Post your flavour"}</Button><Button type="button" variant="outline" onClick={() => setPreview(false)}>Cancel</Button></div></div>}
         {!user && <div className="border-t pt-4"><p className="text-sm">Sign in with Google to post your flavour.</p><SignInButtons /></div>}
       </form>
-    </section>
+    </div></details>
     <p role="status" className="mt-4 text-sm">{notice}</p>{inputError && <p role="alert" className="text-destructive">{inputError}</p>}{(share.error || deletion.error) && <p role="alert" className="text-destructive">{share.error?.message || deletion.error?.message}</p>}
-    <div className="mt-6 flex items-center justify-between gap-3"><h2 className="text-2xl">Shared ideas</h2><Button variant="outline" size="icon" title="Refresh community" aria-label="Refresh community" onClick={() => void cache.invalidateQueries({ queryKey: ["community-posts"] })}><RefreshCw /></Button></div>
-    {!posts.length && <p className="mt-5 text-muted-foreground">No shared ideas yet.</p>}
+    <div id="shared-ideas" className="mt-6 flex scroll-mt-6 items-center justify-between gap-3"><h2 className="text-2xl">Shared ideas</h2><Button variant="outline" size="icon" title="Refresh community" aria-label="Refresh community" onClick={() => void cache.invalidateQueries({ queryKey: ["community-posts"] })}><RefreshCw /></Button></div>
+    {!posts.length && <p className="mt-5 text-muted-foreground">Be the first to share your flavour. Explore the example stories below.</p>}
     <ul className="mt-4 divide-y">{posts.map((post) => <li key={post.id} className="py-6"><p className="text-xs text-muted-foreground">{user?.id === post.user_id ? "You" : "Community member"} · {post.created_at.slice(0, 10)}</p><div className="mt-3 flex items-center gap-4"><GelatoCup flavors={post.flavours.filter((item): item is FlavorId => FLAVOR_IDS.includes(item as FlavorId))} capacity={Math.max(post.flavours.length,1)} size={80} /><div className="min-w-0"><p className="text-xs text-muted-foreground">{post.topic}</p><h3 className="mt-2 break-words text-2xl">{post.title}</h3><p className="mt-1 text-sm">{post.flavours.map((item) => FLAVORS[item as FlavorId]?.label).filter(Boolean).join(" · ")}</p></div></div>{post.photoUrl && <img src={post.photoUrl} alt={post.photo_alt || post.title} loading="lazy" className="mt-3 max-h-[32rem] w-full rounded-lg bg-muted object-contain" />}<p className="mt-3 whitespace-pre-wrap break-words">{post.body}</p>{post.tip && <blockquote className="mt-4 border-l-2 border-primary pl-4"><p className="text-xs text-muted-foreground">For a creative block</p>{post.tip}</blockquote>}{user?.id === post.user_id && <div className="mt-4">{deleting === post.id ? <div className="flex flex-wrap items-center gap-2"><span className="text-sm">Remove this public post?</span><Button variant="outline" disabled={deletion.isPending} onClick={() => deletion.mutate({ data: { id: post.id } })}>Remove post</Button><Button variant="outline" onClick={() => setDeleting(null)}>Cancel</Button></div> : <Button variant="outline" size="icon" title="Remove my post" aria-label="Remove my post" onClick={() => setDeleting(post.id)}><Trash2 /></Button>}</div>}</li>)}</ul>
+    <CommunityExamples />
   </main></div>;
 }

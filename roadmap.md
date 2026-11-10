@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Add clearly labelled community example personas and visual creative stories, keeping real posts visible after publication; verify desktop and mobile.
 - [x] Verify idea, session plan, mood board, reflection and sharing journey in-browser; calendar persistence covered by scheduling tests and previous browser checks.
 - [x] Verify tasks and dates carry over after reload and a new session in browser storage.
 - [x] Show completed reflection steps in an optional-answer progress tracker.
