@@ -232,6 +232,14 @@
 }
 
 /* Reflection slider: palette gradient track, thumb takes the colour of the chosen stop */
+.reflection-question {
+  --reflection-stop-1: color-mix(in oklab, var(--question-colour) 12%, var(--card));
+  --reflection-stop-2: color-mix(in oklab, var(--question-colour) 35%, var(--card));
+  --reflection-stop-3: color-mix(in oklab, var(--question-colour) 65%, var(--card));
+  --reflection-stop-4: var(--question-colour);
+  --reflection-stop-5: color-mix(in oklab, var(--question-colour) 60%, var(--foreground));
+  --reflection-gradient: linear-gradient(to right in oklab, var(--reflection-stop-1), var(--reflection-stop-2) 25%, var(--reflection-stop-3) 50%, var(--reflection-stop-4) 75%, var(--reflection-stop-5));
+}
 .reflection-slider {
   -webkit-appearance: none; appearance: none;
   height: 44px; border-radius: 9999px; cursor: pointer;
