@@ -73,7 +73,7 @@ function Community() {
   const [deleting, setDeleting] = useState<string | null>(null);
   const publish = useServerFn(publishCommunityPost);
   const remove = useServerFn(removeCommunityPost);
-  const share = useMutation({ mutationFn: publish, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); setTitle(""); setBody(""); setConsent(false); setPreview(false); setPhoto(null); setPhotoAlt(""); setFlavours([]); setTip(""); setAnonymous(null); await cache.invalidateQueries({ queryKey: ["community-my-posts"] }); setNotice("Your flavour is shared with the community."); setTab("feed"); } });
+  const share = useMutation({ mutationFn: publish, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); setTitle(""); setBody(""); setConsent(false); setPreview(false); setPhoto(null); setPhotoAlt(""); setFlavours([]); setTip(""); await cache.invalidateQueries({ queryKey: ["community-my-posts"] }); setNotice("Your flavour is shared with the community."); setTab("feed"); } });
   const deletion = useMutation({ mutationFn: remove, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-posts"] }); await cache.invalidateQueries({ queryKey: ["community-my-posts"] }); setDeleting(null); setNotice("Your post was removed."); } });
   const ready = title.trim().length > 0 && (body.trim().length > 0 || photo !== null) && consent && profileReady;
   const publishStory = async () => {
