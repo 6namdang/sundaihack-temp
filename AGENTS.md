@@ -28,3 +28,4 @@
 - Community example personas stay in a separate browser-safe presentation component and are labelled fictional; never insert them as real account posts or mix them into public member records.
 - Real community identities use public profile fields only; replies persist against real post IDs with authenticated owner-scoped writes, and profile edits update identity displays without copying email or private journal content.
 - Journal writing entries and their user-selected stages extend the existing browser-local idea store additively; journal progress counts completed entries independently of reflection answers and to-do progress.
+- Community post authorship is an explicit per-post choice (profile or anonymous); anonymous posts are stripped of author id/profile server-side, and profiles appear publicly only after the user saves them, so Google account details are never published automatically.
