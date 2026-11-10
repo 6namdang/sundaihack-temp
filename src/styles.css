@@ -225,10 +225,10 @@
   border: 1px solid var(--color-border);
   background: linear-gradient(to right,
     var(--color-reflect) 0%, var(--color-reflect) 8%,
-    var(--color-tinker) 25%, var(--color-tinker) 33%,
-    var(--color-primary) 50%,
-    var(--color-spark) 67%, var(--color-spark) 75%,
-    var(--color-express) 92%, var(--color-express) 100%);
+    var(--color-spark) 25%, var(--color-spark) 33%,
+    var(--color-tinker) 50%,
+    var(--color-express) 67%, var(--color-express) 75%,
+    var(--color-primary) 92%, var(--color-primary) 100%);
   transition: filter 200ms;
 }
 /* Unanswered: the gradient stays on, the handle is an empty ring. */

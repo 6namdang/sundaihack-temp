@@ -2,7 +2,14 @@ import { useId } from "react";
 import { Button } from "@/components/ui/button";
 import type { Rating } from "@/lib/reflection";
 
-const STOP_COLORS = ["var(--color-reflect)", "var(--color-tinker)", "var(--color-primary)", "var(--color-spark)", "var(--color-express)"] as const;
+// Stops run light -> dark: icy blue, peach, lavender, rose, purple.
+const STOP_COLORS = [
+  { color: "var(--color-reflect)", text: "var(--foreground)" },
+  { color: "var(--color-spark)", text: "var(--foreground)" },
+  { color: "var(--color-tinker)", text: "var(--foreground)" },
+  { color: "var(--color-express)", text: "var(--foreground)" },
+  { color: "var(--color-primary)", text: "var(--primary-foreground)" },
+] as const;
 
 export function ReflectionScale({ label, value, onChange, meanings, connection = false }: {
   label: string;
