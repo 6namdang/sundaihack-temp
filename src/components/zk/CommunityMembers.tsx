@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { streamImage } from "@/lib/stream-image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Send, Trash2, Save, UserRound, Shuffle, Sparkles, ImagePlus, X, Wand2, Check } from "lucide-react";
+import { Send, Trash2, Save, UserRound, ImagePlus, X, Wand2, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GelatoCup } from "@/components/zk/GelatoCup";
 import { useStore } from "@/lib/store";
@@ -11,7 +11,7 @@ import { FLAVORS, FLAVOR_IDS, type FlavorId } from "@/lib/zikelato";
 import type { User } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { ANONYMOUS_NAME, gelatoAvatar, parseGelatoAvatar, type CommunityProfile } from "@/lib/community";
+import { ANONYMOUS_NAME, parseGelatoAvatar, type CommunityProfile } from "@/lib/community";
 import { getPublicProfile, getMyCommunityProfile, saveCommunityProfile, publishCommunityReply, removeCommunityReply } from "@/lib/community.functions";
 import { SignInButtons } from "@/components/zk/SignInButtons";
 
@@ -79,7 +79,7 @@ export function CommunityProfileEditor({ user }: { user: User }) {
     try {
       const { data: session } = await supabase.auth.getSession();
       const form = new FormData();
-      form.set("flavours", (pattern.length ? pattern : [...new Set(past.flatMap((entry) => entry.order.flavors))]).join(","));
+      form.set("flavours", myPattern.join(","));
       form.set("note", aiNote);
       if (aiPhoto) form.set("photo", aiPhoto);
       await streamImage("/api/gelato-avatar", form, (url, final) => { setAiImage(url); setAiFinal(final); }, undefined, { Authorization: `Bearer ${session.session?.access_token ?? ""}` });
@@ -93,17 +93,13 @@ export function CommunityProfileEditor({ user }: { user: User }) {
       const path = `${user.id}/avatar-${crypto.randomUUID()}.png`;
       const up = await supabase.storage.from("community-photos").upload(path, blob, { contentType: "image/png" });
       if (up.error) throw new Error("Your avatar could not be saved. Please try again.");
-      setPattern([]); setAvatar(`avatar:${path}`); setStoredPreview(aiImage); setAiImage("");
+      setAvatar(`avatar:${path}`); setStoredPreview(aiImage); setAiImage("");
     } catch (e) { setAiError(e instanceof Error ? e.message : "Your avatar could not be saved."); }
     finally { setAiBusy(false); }
   };
-  const [pattern, setPattern] = useState<FlavorId[]>([]);
-  useEffect(() => { if (data) { setName(data.is_public ? data.display_name : ""); setBio(data.is_public ? data.bio : ""); setAvatar(data.is_public ? data.avatar_url : ""); setStoredPreview(data.avatar_display); setPattern(parseGelatoAvatar(data.avatar_url) ?? []); } }, [data]);
+  useEffect(() => { if (data) { setName(data.is_public ? data.display_name : ""); setBio(data.is_public ? data.bio : ""); setAvatar(data.is_public ? data.avatar_url : ""); setStoredPreview(data.avatar_display); } }, [data]);
   const save = useMutation({ mutationFn: saveProfile, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-profile", user.id] }); await cache.invalidateQueries({ queryKey: ["community-posts"] }); } });
   const myPattern = [...new Set(past.flatMap((entry) => entry.order.flavors))] as FlavorId[];
-  const applyPattern = (next: FlavorId[]) => { setPattern(next); setAvatar(next.length ? gelatoAvatar(next) : ""); };
-  const shuffle = () => { const pool = [...FLAVOR_IDS].sort(() => Math.random() - 0.5); applyPattern(pool.slice(0, 1 + Math.floor(Math.random() * 4))); };
-  const usingPhoto = !!avatar && !parseGelatoAvatar(avatar) && !avatar.startsWith("avatar:");
   const shownAvatar = avatar.startsWith("avatar:") ? storedPreview : avatar;
   return <form className="max-w-xl space-y-5" onSubmit={(event) => { event.preventDefault(); save.mutate({ data: { displayName: name, bio, avatarUrl: avatar } }); }}>
     <p className="text-sm text-muted-foreground">Choose how you appear when you post with your profile. Nothing from your Google account is shared unless you type it here. Your journal, conversations and reflections always stay private.</p>
