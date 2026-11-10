@@ -10,6 +10,16 @@ function Setup() {
   return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output><output data-testid="past">{JSON.stringify(past)}</output><button onClick={newOrder}>Next session</button></>;
 }
 function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
+// The scale is a native range input; sliders are rendered in question order.
+// An unanswered thumb already sits at 3, so step through a different value
+// first — otherwise React sees no change and the answer stays unset.
+function setSlider(index: number, value: number) {
+  const el = screen.getAllByRole("slider")[index];
+  if (!el) throw new Error("Missing slider control");
+  fireEvent.change(el, { target: { value: String(value === 1 ? 2 : 1) } });
+  fireEvent.change(el, { target: { value: String(value) } });
+  return el;
+}
 describe("optional reflection", () => {
   it("starts with no answers and unchecked sharing permission", () => {
     const a = emptyReflection();
@@ -24,14 +34,13 @@ describe("optional reflection", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
   it("allows deselecting a rating", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating); expect(rating).toBeChecked(); fireEvent.click(rating); expect(rating).not.toBeChecked();
+    setup(); const rating = setSlider(0, 1);
+    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Not at all");
+    fireEvent.click(screen.getByRole("button", { name: "Clear answer: I was focused." }));
+    expect(screen.getAllByRole("slider")[0]).toHaveAttribute("aria-valuetext", "No answer selected");
   });
   it("skipping discards answers as null and preserves access", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating);
+    setup(); setSlider(0, 1);
     fireEvent.click(screen.getByRole("button", { name: "Skip reflection" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true, skipped: true });
     expect(screen.getByRole("link", { name: "Reflection history" })).toHaveAttribute("href", "/reflections");
@@ -45,9 +54,8 @@ describe("optional reflection", () => {
     expect(encounteredMethods({ messages: [], usedFlavors: ["tinker"] } as unknown as Parameters<typeof encounteredMethods>[0])).toEqual([]);
   });
   it("saves answers in past sessions with unanswered items null", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "3 of 5, Somewhat" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    setup(); setSlider(0, 3);
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     const saved = JSON.parse(screen.getByTestId("past").textContent ?? "[]");
     expect(saved[0].session.reflection.presence).toBe(3);
     expect(saved[0].session.reflection.meaning).toBeNull();
