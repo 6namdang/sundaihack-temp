@@ -1,8 +1,9 @@
 # Requested changes
-- [ ] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
-- [ ] Add community sharing — awaiting the Zikelato community destination or confirmation to create an in-app community.
-- [ ] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
-- [ ] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
+- [x] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
+- [x] Add an in-app public community with explicit preview/consent and authenticated own-post publication/removal.
+- [ ] Verify community publication and removal with a real signed-in account — blocked: no registered account exists; requires Google sign-in in preview.
+- [x] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
+- [x] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
 - [x] Add to-do dates, calendar view, Gantt chart and page-open time reminders; verify dates persist and reminders work.
 - [x] Put YouTube tutorials second in the example links, after More pictures.
 - [x] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.

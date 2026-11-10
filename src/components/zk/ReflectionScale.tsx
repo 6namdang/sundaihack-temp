@@ -59,7 +59,7 @@ export function ReflectionScale({ label, helper, value, onChange, meanings, conn
       </div>
       <p id={`${id}-endpoints`} className="sr-only">Slider from 1, {meanings[0]}, to 5, {meanings[4]}</p>
       <p role="status" className="sr-only">{selectedMeaning}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2 flex flex-wrap items-start gap-2">
         <details><summary title="Choose without dragging" aria-label={`Choose without dragging: ${label}`} className="grid h-11 w-11 list-none place-items-center rounded-full border bg-card"><ListFilter className="size-4" /></summary><select className="mt-2 min-h-11 max-w-full rounded-md border bg-card px-3 text-sm" aria-label={`Choose answer: ${label}`} value={numeric ?? ""} onChange={(event) => onChange(event.target.value ? Number(event.target.value) as 1 | 2 | 3 | 4 | 5 : null)}>
           <option value="">No answer selected</option>
           {meanings.map((meaning, index) => <option key={meaning} value={index + 1}>{index + 1} · {meaning}</option>)}
