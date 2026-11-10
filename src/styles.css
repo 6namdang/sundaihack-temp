@@ -100,6 +100,13 @@
   --together-soft: oklch(0.96 0.025 225);
   --first: oklch(0.65 0.14 55);
   --first-soft: oklch(0.96 0.032 55);
+  --sketch-red: oklch(0.6 0.21 25);
+  --sketch-yellow: oklch(0.87 0.17 90);
+  --sketch-green: oklch(0.63 0.15 145);
+  --sketch-teal: oklch(0.65 0.12 180);
+  --sketch-blue: oklch(0.48 0.18 260);
+  --sketch-grey: oklch(0.58 0.01 300);
+  --sketch-paper: oklch(1 0 0);
 
   --gradient-brand: linear-gradient(100deg, oklch(0.6 0.12 300), oklch(0.72 0.12 350), oklch(0.75 0.1 220));
   --shadow-soft: 0 12px 40px -18px color-mix(in oklab, var(--primary) 35%, transparent);
