@@ -10,6 +10,13 @@ function Setup() {
   return <><ReflectionSurvey onView={vi.fn()} /><output data-testid="result">{JSON.stringify(session.reflection)}</output><output data-testid="past">{JSON.stringify(past)}</output><button onClick={newOrder}>Next session</button></>;
 }
 function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
+// The scale is a native range input; sliders are rendered in question order.
+function setSlider(index: number, value: number) {
+  const el = screen.getAllByRole("slider")[index];
+  if (!el) throw new Error("Missing slider control");
+  fireEvent.change(el, { target: { value: String(value) } });
+  return el;
+}
 describe("optional reflection", () => {
   it("starts with no answers and unchecked sharing permission", () => {
     const a = emptyReflection();
