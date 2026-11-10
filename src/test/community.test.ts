@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { communityPostSchema, orderStory } from "@/lib/community";
+import { communityPostSchema, orderStory, replySchema, profileSchema } from "@/lib/community";
 import type { PastOrder } from "@/lib/store";
 describe("community publication consent", () => {
+  it("requires public consent and a real post id for replies", () => {
+    const reply = { postId: "12345678-1234-4234-8234-123456789abc", body: "I like your Challenge and Support mix.", consent: true };
+    expect(replySchema.safeParse(reply).success).toBe(true);
+    expect(replySchema.safeParse({ ...reply, consent: false }).success).toBe(false);
+    expect(replySchema.safeParse({ ...reply, postId: "maya" }).success).toBe(false);
+    expect(replySchema.safeParse({ ...reply, body: " " }).success).toBe(false);
+  });
+  it("accepts public profile fields without accepting ownership or roles", () => {
+    const profile = { displayName: "Maya", bio: "Growing ideas", avatarUrl: "" };
+    expect(profileSchema.safeParse(profile).success).toBe(true);
+    expect(profileSchema.safeParse({ ...profile, id: "someone-else", role: "admin" }).success).toBe(false);
+  });
   it("requires explicit public sharing consent", () => {
     expect(communityPostSchema.safeParse({ title: "Idea", body: "Make a garden", consent: false }).success).toBe(false);
     expect(communityPostSchema.safeParse({ title: "Idea", body: "Make a garden", consent: true }).success).toBe(true);

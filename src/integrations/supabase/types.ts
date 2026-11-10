@@ -74,6 +74,38 @@ export type Database = {
         }
         Relationships: []
       }
+      community_replies: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_replies_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "community_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       idea_media: {
         Row: {
           created_at: string
@@ -98,6 +130,27 @@ export type Database = {
           name?: string
           path?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string
+          bio: string
+          display_name: string
+          id: string
+        }
+        Insert: {
+          avatar_url?: string
+          bio?: string
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_url?: string
+          bio?: string
+          display_name?: string
+          id?: string
         }
         Relationships: []
       }
