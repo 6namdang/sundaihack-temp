@@ -1,4 +1,7 @@
 # Requested changes
+- [ ] Verify complete idea, session plan, mood board, reflection, task calendar and sharing journey.
+- [ ] Verify tasks and dates carry over after reload and a new session in browser storage.
+- [ ] Show completed reflection steps in an optional-answer progress tracker.
 - [ ] Let Past orders open a community story draft with its personal flavour mix and optional creative-process story, tip and community topic.
 - [ ] Match each reflection slider to its question icon colour with a light-to-dark gradient.
 - [ ] Add story-style voice, text and photo community posts labelled “Post your flavour”, with explicit public preview/consent.
