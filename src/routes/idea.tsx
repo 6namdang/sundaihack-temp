@@ -4,7 +4,8 @@ import { Trash2, Plus, Eraser, ImagePlus, Pin } from "lucide-react";
 import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
-import { loadPages, savePages, progress, pinSketch, type IdeaPages, type Stroke } from "@/lib/idea-pages";
+import { loadPages, savePages, pinSketch, type IdeaPages, type Stroke } from "@/lib/idea-pages";
+import { TodoPlanner } from "@/components/zk/TodoPlanner";
 import { useHydrated } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/idea")({
@@ -56,7 +57,7 @@ function IdeaPagesView() {
           ))}
         </div>
         <section role="tabpanel" className="mt-6">
-          {!pages ? null : tab === "mood" ? <Mood pages={pages} update={update} media={media} addMedia={addMedia} removeMedia={(id) => setMedia((items) => items.filter((m) => { if (m.id !== id) return true; URL.revokeObjectURL(m.url); mediaUrls.current.delete(m.url); return false; }))} /> : tab === "sketch" ? <Sketch pages={pages} update={update} onPin={() => { update((p) => pinSketch(p, uid())); setTab("mood"); }} /> : <Todos pages={pages} update={update} />}
+          {!pages ? null : tab === "mood" ? <Mood pages={pages} update={update} media={media} addMedia={addMedia} removeMedia={(id) => setMedia((items) => items.filter((m) => { if (m.id !== id) return true; URL.revokeObjectURL(m.url); mediaUrls.current.delete(m.url); return false; }))} /> : tab === "sketch" ? <Sketch pages={pages} update={update} onPin={() => { update((p) => pinSketch(p, uid())); setTab("mood"); }} /> : <TodoPlanner pages={pages} update={update} />}
         </section>
       </main>
     </div>
@@ -129,26 +130,3 @@ function Sketch({ pages, update, onPin }: P & { onPin: () => void }) {
   );
 }
 
-function Todos({ pages, update }: P) {
-  const [text, setText] = useState("");
-  const pct = progress(pages.todos);
-  return (
-    <div>
-      <p className="font-medium">{pct}% done</p>
-      <div className="mt-2 h-3 rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="To-do progress"><div className="h-3 rounded-full bg-primary" style={{ width: `${pct}%` }} /></div>
-      <form className="mt-5 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (!text.trim()) return; update((p) => ({ ...p, todos: [...p.todos, { id: uid(), text: text.trim(), done: false }] })); setText(""); }}>
-        <label className="flex-1"><span className="sr-only">New step</span><input value={text} onChange={(e) => setText(e.target.value)} placeholder="Add a next step" className="min-h-11 w-full rounded-xl border bg-card px-3" /></label>
-        <Button type="submit"><Plus /> Add</Button>
-      </form>
-      <ul className="mt-4 space-y-2">
-        {pages.todos.map((t) => (
-          <li key={t.id} className="flex items-center gap-3 rounded-xl border bg-card px-3 py-2">
-            <input type="checkbox" id={t.id} checked={t.done} onChange={() => update((p) => ({ ...p, todos: p.todos.map((x) => x.id === t.id ? { ...x, done: !x.done } : x) }))} className="h-6 w-6" />
-            <label htmlFor={t.id} className={`flex-1 ${t.done ? "line-through text-muted-foreground" : ""}`}>{t.text}</label>
-            <button aria-label={`Remove ${t.text}`} onClick={() => update((p) => ({ ...p, todos: p.todos.filter((x) => x.id !== t.id) }))} className="grid h-11 w-11 place-items-center"><Trash2 className="h-4 w-4" /></button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

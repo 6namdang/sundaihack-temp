@@ -22,3 +22,4 @@
 - Reflection search transmits only consented answer text and opaque entry IDs, streams model matching through a same-origin server route, and validates results against original local records; no cloud reflection copies or embeddings are retained.
 - First-time visitors are routed to /welcome to sign in before the idea page; the greeted flag in src/lib/greeting.ts gates / — always keep the skip path so signing in is never required.
 - Idea pages store notes, colours, pinned sketch snapshots as vectors, and to-dos in browser storage; mood board uploads use in-memory object URLs revoked on removal/unmount, never persisted, so raw media stays out of local storage.
+- To-do schedules keep date-only ranges inclusive and reminders as UTC instants in the browser-local idea store; reminders run only while the to-do planner is mounted, avoiding any claim of closed-app delivery.

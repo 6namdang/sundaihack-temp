@@ -1,4 +1,5 @@
 # Requested changes
+- [x] Add to-do dates, calendar view, Gantt chart and page-open time reminders; verify dates persist and reminders work.
 - [x] Put YouTube tutorials second in the example links, after More pictures.
 - [x] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.
 - [ ] Open an in-app tutorial page from the YouTube link — blocked: search connection declined.
