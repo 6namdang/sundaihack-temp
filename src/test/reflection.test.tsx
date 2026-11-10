@@ -35,7 +35,7 @@ describe("optional reflection", () => {
   });
   it("allows deselecting a rating", () => {
     setup(); const rating = setSlider(0, 1);
-    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Not at all");
+    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Very little");
     fireEvent.click(screen.getByRole("button", { name: "Clear answer: How much agency did you feel while working with AI?" }));
     expect(screen.getAllByRole("slider")[0]).toHaveAttribute("aria-valuetext", "No answer selected");
   });

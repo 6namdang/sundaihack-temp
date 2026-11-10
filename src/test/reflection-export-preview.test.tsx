@@ -12,7 +12,7 @@ describe("PDF preview and confirmation", () => {
   it("does not prepare or download until the user previews selected answers and confirms", async () => {
     mocks.prepare.mockClear(); mocks.download.mockClear();
     vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) })));
-    const record = (id: string) => ({ order: { idea: id }, session: { id, createdAt: 1, messages: [], reflection: { ...emptyReflection(), completed: true, comment: `${id} saved answer` } } });
+    const record = (id: string) => ({ order: { idea: id }, session: { id, createdAt: 1, messages: [], reflection: { ...emptyReflection(), completed: true, usefulnessComment: `${id} saved answer` } } });
     localStorage.setItem("zikelato-prototype-v1", JSON.stringify({ past: [record("chosen"), record("other")] }));
     const Component = (Route as unknown as { component: React.ComponentType }).component;
     render(<StoreProvider><Component /></StoreProvider>);

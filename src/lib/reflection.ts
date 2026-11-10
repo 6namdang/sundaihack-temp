@@ -49,7 +49,7 @@ export function updateConnection(reflection: Reflection, value: string): Reflect
   return { ...reflection, connectionTargets: targets, connectionOther: targets?.includes("Something else") ? reflection.connectionOther ?? null : null, connectionStrength: hasConnection ? reflection.connectionStrength ?? null : null };
 }
 export function updateUnexpected(reflection: Reflection, value: Reflection["unexpected"]): Reflection {
-  const next = reflection.unexpected === value ? null : value;
+  const next = reflection.unexpected === value ? null : value ?? null;
   return { ...reflection, unexpected: next, unexpectedWhat: next === "Yes" || next === "Maybe" ? reflection.unexpectedWhat ?? null : null, unexpectedEffect: next === "Yes" || next === "Maybe" ? reflection.unexpectedEffect ?? null : null };
 }
 export function toggleChoice(values: string[] | null, value: string, exclusive: string[]): string[] | null {
