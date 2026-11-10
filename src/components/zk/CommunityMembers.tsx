@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { streamImage } from "@/lib/stream-image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Send, Trash2, Save, UserRound, Shuffle, Sparkles } from "lucide-react";
+import { Send, Trash2, Save, UserRound, Shuffle, Sparkles, ImagePlus, X, Wand2, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GelatoCup } from "@/components/zk/GelatoCup";
 import { useStore } from "@/lib/store";
@@ -64,22 +66,64 @@ export function CommunityProfileEditor({ user }: { user: User }) {
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
   const [avatar, setAvatar] = useState("");
+  const [storedPreview, setStoredPreview] = useState("");
+  const [aiNote, setAiNote] = useState("");
+  const [aiPhoto, setAiPhoto] = useState<File | null>(null);
+  const [aiImage, setAiImage] = useState("");
+  const [aiFinal, setAiFinal] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiError, setAiError] = useState("");
+  const aiPhotoInput = useRef<HTMLInputElement>(null);
+  const generate = async () => {
+    setAiBusy(true); setAiError(""); setAiImage(""); setAiFinal(false);
+    try {
+      const { data: session } = await supabase.auth.getSession();
+      const form = new FormData();
+      form.set("flavours", (pattern.length ? pattern : [...new Set(past.flatMap((entry) => entry.order.flavors))]).join(","));
+      form.set("note", aiNote);
+      if (aiPhoto) form.set("photo", aiPhoto);
+      await streamImage("/api/gelato-avatar", form, (url, final) => { setAiImage(url); setAiFinal(final); }, undefined, { Authorization: `Bearer ${session.session?.access_token ?? ""}` });
+    } catch (e) { setAiError(e instanceof Error ? e.message.replace(/^Image generation failed: \d+ ?/, "") || "The avatar could not be made. Please try again." : "The avatar could not be made."); }
+    finally { setAiBusy(false); }
+  };
+  const keepAi = async () => {
+    setAiBusy(true); setAiError("");
+    try {
+      const blob = await (await fetch(aiImage)).blob();
+      const path = `${user.id}/avatar-${crypto.randomUUID()}.png`;
+      const up = await supabase.storage.from("community-photos").upload(path, blob, { contentType: "image/png" });
+      if (up.error) throw new Error("Your avatar could not be saved. Please try again.");
+      setPattern([]); setAvatar(`avatar:${path}`); setStoredPreview(aiImage); setAiImage("");
+    } catch (e) { setAiError(e instanceof Error ? e.message : "Your avatar could not be saved."); }
+    finally { setAiBusy(false); }
+  };
   const [pattern, setPattern] = useState<FlavorId[]>([]);
-  useEffect(() => { if (data) { setName(data.is_public ? data.display_name : ""); setBio(data.is_public ? data.bio : ""); setAvatar(data.is_public ? data.avatar_url : ""); setPattern(parseGelatoAvatar(data.avatar_url) ?? []); } }, [data]);
+  useEffect(() => { if (data) { setName(data.is_public ? data.display_name : ""); setBio(data.is_public ? data.bio : ""); setAvatar(data.is_public ? data.avatar_url : ""); setStoredPreview(data.avatar_display); setPattern(parseGelatoAvatar(data.avatar_url) ?? []); } }, [data]);
   const save = useMutation({ mutationFn: saveProfile, onSuccess: async () => { await cache.invalidateQueries({ queryKey: ["community-profile", user.id] }); await cache.invalidateQueries({ queryKey: ["community-posts"] }); } });
   const myPattern = [...new Set(past.flatMap((entry) => entry.order.flavors))] as FlavorId[];
   const applyPattern = (next: FlavorId[]) => { setPattern(next); setAvatar(next.length ? gelatoAvatar(next) : ""); };
   const shuffle = () => { const pool = [...FLAVOR_IDS].sort(() => Math.random() - 0.5); applyPattern(pool.slice(0, 1 + Math.floor(Math.random() * 4))); };
-  const usingPhoto = !!avatar && !parseGelatoAvatar(avatar);
+  const usingPhoto = !!avatar && !parseGelatoAvatar(avatar) && !avatar.startsWith("avatar:");
+  const shownAvatar = avatar.startsWith("avatar:") ? storedPreview : avatar;
   return <form className="max-w-xl space-y-5" onSubmit={(event) => { event.preventDefault(); save.mutate({ data: { displayName: name, bio, avatarUrl: avatar } }); }}>
     <p className="text-sm text-muted-foreground">Choose how you appear when you post with your profile. Nothing from your Google account is shared unless you type it here. Your journal, conversations and reflections always stay private.</p>
     {data && !data.is_public && <p className="text-sm">Your profile is not public yet. Save it to post with your profile.</p>}
-    <div className="rounded-lg border p-4"><p className="mb-3 text-xs text-muted-foreground">Preview</p><MemberIdentity profile={{ id: user.id, display_name: name || "Your public name", bio, avatar_url: avatar }} yours /></div>
+    <div className="rounded-lg border p-4"><p className="mb-3 text-xs text-muted-foreground">Preview</p><MemberIdentity profile={{ id: user.id, display_name: name || "Your public name", bio, avatar_url: shownAvatar }} yours /></div>
     <label className="block text-sm">Public name<input required maxLength={80} className="field mt-1" value={name} onChange={(event) => setName(event.target.value)} /></label>
     <label className="block text-sm">Bio<textarea maxLength={300} rows={2} className="field mt-1" value={bio} onChange={(event) => setBio(event.target.value)} /></label>
     <fieldset className="space-y-3"><legend className="text-sm font-medium">Gelato avatar from your creative pattern</legend>
       <div className="flex flex-wrap items-center gap-4"><GelatoAvatar flavours={pattern} size={72} /><div className="flex flex-wrap gap-2">{FLAVOR_IDS.map((id) => <Button key={id} type="button" variant="outline" aria-pressed={pattern.includes(id)} className={pattern.includes(id) ? FLAVORS[id].bg : ""} onClick={() => applyPattern(pattern.includes(id) ? pattern.filter((item) => item !== id) : [...pattern, id].slice(0, 4))}><span className={`size-3 rounded-full ${FLAVORS[id].dot}`} />{FLAVORS[id].label}</Button>)}</div></div>
       <div className="flex flex-wrap gap-2">{myPattern.length > 0 && <Button type="button" variant="outline" onClick={() => applyPattern(myPattern.slice(0, 4))}><Sparkles />Match my past orders</Button>}<Button type="button" variant="outline" onClick={shuffle}><Shuffle />Surprise me</Button>{avatar && <Button type="button" variant="plain" onClick={() => applyPattern([])}>Use a generic avatar</Button>}</div>
+    </fieldset>
+    <fieldset className="space-y-3 rounded-lg border p-4"><legend className="px-1 text-sm font-medium">Make an AI gelato avatar</legend>
+      <p className="text-sm text-muted-foreground">AI draws a gelato-style avatar from your flavours and what you like. Add a photo of yourself or an object you love to turn it into gelato. The photo is only sent to make the picture and is not saved.</p>
+      <label className="block text-sm">What you like (optional)<input maxLength={200} className="field mt-1" placeholder="e.g. cats, mint, mountains, bold colours" value={aiNote} onChange={(event) => setAiNote(event.target.value)} /></label>
+      <div className="flex flex-wrap items-center gap-2"><Button type="button" variant="outline" onClick={() => aiPhotoInput.current?.click()}><ImagePlus />{aiPhoto ? "Change photo" : "Add a photo (optional)"}</Button>{aiPhoto && <><span className="max-w-48 truncate text-sm">{aiPhoto.name}</span><Button type="button" variant="plain" size="icon" aria-label="Remove photo" title="Remove photo" onClick={() => setAiPhoto(null)}><X /></Button></>}</div>
+      <input ref={aiPhotoInput} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" aria-label="Avatar photo" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (!file) return; if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) { setAiError("Use a JPG, PNG or WebP photo under 8 MB."); return; } setAiError(""); setAiPhoto(file); }} />
+      <Button type="button" disabled={aiBusy} onClick={() => void generate()}><Wand2 />{aiBusy && !aiImage ? "Making your avatar…" : aiImage ? "Try again" : "Make my avatar"}</Button>
+      {aiImage && <div className="flex flex-wrap items-center gap-4"><img src={aiImage} alt="Your AI gelato avatar" className={`size-32 rounded-full object-cover transition-[filter] ${aiFinal ? "blur-0" : "blur-2xl"}`} />{aiFinal && <Button type="button" disabled={aiBusy} onClick={() => void keepAi()}><Check />Use this avatar</Button>}</div>}
+      {aiError && <p role="alert" className="text-sm text-destructive">{aiError}</p>}
+      {avatar.startsWith("avatar:") && <p className="text-sm">AI avatar chosen. Save your profile to show it.</p>}
     </fieldset>
     <details open={usingPhoto}><summary className="min-h-11 cursor-pointer text-sm">Or use a photo link</summary><label className="block text-sm">Profile photo URL<input type="url" className="field mt-1" value={usingPhoto ? avatar : ""} onChange={(event) => { setPattern([]); setAvatar(event.target.value); }} /></label></details>
     <Button disabled={!name.trim() || save.isPending}><Save />{save.isPending ? "Saving…" : "Save public profile"}</Button>
