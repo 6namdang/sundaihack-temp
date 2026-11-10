@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
 - [x] Add to-do dates, calendar view, Gantt chart and page-open time reminders; verify dates persist and reminders work.
 - [x] Put YouTube tutorials second in the example links, after More pictures.
 - [x] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.
