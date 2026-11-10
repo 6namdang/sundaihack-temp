@@ -1,0 +1,1 @@
+CREATE POLICY "Read public profile avatars" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'community-photos' AND EXISTS (SELECT 1 FROM public.profiles pr WHERE pr.is_public AND pr.avatar_url = 'avatar:' || name));

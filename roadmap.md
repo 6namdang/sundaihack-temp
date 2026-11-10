@@ -56,3 +56,6 @@
 - [x] Reorder screenshot feature into friendlier flow
 - [x] Make YouTube/pictures example links actually work
 - [x] Remove "What helped" and "What got in the way" from reflection
+
+- [x] AI gelato avatar from flavours/preference or uploaded photo
+- [x] Community tabs order: My community profile, Stories, Post my story
