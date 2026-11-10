@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.
 - [ ] Open an in-app tutorial page from the YouTube link — blocked: search connection declined.
 - [x] Ensure the reflection gradient runs clearly from light to dark.
 - [x] Add selected-reflection PDF preview and confirmation with clear file-save explanation.
