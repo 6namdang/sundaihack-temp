@@ -12,9 +12,9 @@ import { useHydrated } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/idea")({
   head: () => ({ meta: [
-    { title: "Your idea pages — Zikelato" },
+    { title: "Your creative journal — Zikelato" },
     { name: "description", content: "A mood board, sketch page and to-do list to take your Zikelato idea further." },
-    { property: "og:title", content: "Your idea pages — Zikelato" },
+    { property: "og:title", content: "Your creative journal — Zikelato" },
     { property: "og:description", content: "Mood board, sketch and to-do list for your idea." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -49,9 +49,9 @@ function IdeaPagesView() {
     <div className="min-h-screen">
       <Header />
       <main id="main" className="mx-auto max-w-4xl px-5 py-10">
-        <h1 className="text-4xl">Your idea pages</h1>
+        <h1 className="text-4xl">Your creative journal</h1>
         <p className="mt-2 text-muted-foreground">{order.idea ? `For “${order.idea}”. ` : ""}Collect the mood, sketch it out, then list the next steps. Saved in this browser.</p>
-        <div role="tablist" aria-label="Idea pages" className="mt-6 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Creative journal" className="mt-6 flex flex-wrap gap-2">
           {TABS.map(([id, label]) => (
             <Button variant="plain" key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
               className={`min-h-11 rounded-full border px-4 font-medium ${tab === id ? "bg-primary text-primary-foreground" : "bg-card"}`}>{label}</Button>
