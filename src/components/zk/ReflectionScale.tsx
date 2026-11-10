@@ -39,7 +39,7 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
         style={{ "--thumb": stopColor ?? "var(--muted-foreground)" } as React.CSSProperties}
       />
       <div aria-hidden="true" className="mt-1 flex justify-between px-1">
-        {STOP_COLORS.map((color, index) => <span key={color} className="h-2 w-2 rounded-full transition-transform" style={{ backgroundColor: color, transform: numeric === index + 1 ? "scale(1.6)" : undefined, opacity: numeric === null ? 0.4 : 1 }} />)}
+        {STOP_COLORS.map((color, index) => <span key={color} className="h-2 w-2 rounded-full transition-transform" style={{ backgroundColor: color, transform: numeric === index + 1 ? "scale(1.6)" : undefined }} />)}
       </div>
       <div aria-hidden="true" className="mt-1 flex justify-between text-xs text-muted-foreground">
         <span>{meanings[0]}</span>
