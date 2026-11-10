@@ -11,9 +11,12 @@ function Setup() {
 }
 function setup() { localStorage.clear(); render(<StoreProvider><Setup /></StoreProvider>); fireEvent.click(screen.getByText("Set session")); }
 // The scale is a native range input; sliders are rendered in question order.
+// An unanswered thumb already sits at 3, so step through a different value
+// first — otherwise React sees no change and the answer stays unset.
 function setSlider(index: number, value: number) {
   const el = screen.getAllByRole("slider")[index];
   if (!el) throw new Error("Missing slider control");
+  fireEvent.change(el, { target: { value: String(value === 1 ? 2 : 1) } });
   fireEvent.change(el, { target: { value: String(value) } });
   return el;
 }
