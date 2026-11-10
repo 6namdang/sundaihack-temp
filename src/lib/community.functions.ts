@@ -26,7 +26,11 @@ async function loadPublicProfiles(client: ReturnType<typeof publicClient>["clien
   if (!ids.length) return [];
   const { data, error } = await client.from("profiles").select("id,display_name,bio,avatar_url").eq("is_public", true).in("id", ids);
   if (error) throw new Error("Community profiles could not be loaded.");
-  return data ?? [];
+  return Promise.all((data ?? []).map(async (profile) => profile.avatar_url.startsWith("avatar:") ? { ...profile, avatar_url: await signAvatar(client, profile.avatar_url) } : profile));
+}
+async function signAvatar(client: ReturnType<typeof publicClient>["client"], value: string) {
+  const signed = await client.storage.from("community-photos").createSignedUrl(value.slice(7), 3600);
+  return signed.data?.signedUrl?.replace(process.env["SUPABASE_URL"] ?? "", import.meta.env["VITE_SUPABASE_URL"]) ?? "";
 }
 async function signPhoto(client: ReturnType<typeof publicClient>["client"], url: string, path: string | null) {
   const signed = path ? await client.storage.from("community-photos").createSignedUrl(path, 3600) : null;
@@ -67,9 +71,16 @@ export const getMyCommunityPostIds = createServerFn({ method: "GET" }).middlewar
 export const getMyCommunityProfile = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data, error } = await context.supabase.from("profiles").select("id,display_name,bio,avatar_url,is_public").eq("id", context.userId).maybeSingle();
   if (error) throw new Error("Your profile could not be loaded.");
-  return data;
+  if (!data) return null;
+  let avatar_display = data.avatar_url;
+  if (data.avatar_url.startsWith("avatar:")) {
+    const signed = await context.supabase.storage.from("community-photos").createSignedUrl(data.avatar_url.slice(7), 3600);
+    avatar_display = signed.data?.signedUrl?.replace(process.env["SUPABASE_URL"] ?? "", import.meta.env["VITE_SUPABASE_URL"]) ?? "";
+  }
+  return { ...data, avatar_display };
 });
 export const saveCommunityProfile = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => profileSchema.parse(input)).handler(async ({ data, context }) => {
+  if (data.avatarUrl.startsWith("avatar:") && !data.avatarUrl.startsWith(`avatar:${context.userId}/`)) throw new Error("Use an avatar you made.");
   const { error } = await context.supabase.from("profiles").upsert({ id: context.userId, display_name: data.displayName, bio: data.bio, avatar_url: data.avatarUrl, is_public: true });
   if (error) throw new Error("Your profile could not be saved.");
   return { ok: true };
