@@ -1,5 +1,5 @@
 /** Browser-local idea pages: mood board notes/colours, vector sketch strokes, to-dos. No raw images stored. */
-export type MoodItem = { id: string; kind: "note" | "colour"; text: string };
+export type MoodItem = { id: string; kind: "note" | "colour"; text: string } | { id: string; kind: "sketch"; text: string; strokes: Stroke[] };
 export type Stroke = { color: string; points: [number, number][] };
 export type Todo = { id: string; text: string; done: boolean };
 export type IdeaPages = { mood: MoodItem[]; strokes: Stroke[]; todos: Todo[] };
@@ -30,4 +30,9 @@ export function savePages(p: IdeaPages) {
 
 export function progress(todos: Todo[]) {
   return todos.length ? Math.round((todos.filter((t) => t.done).length / todos.length) * 100) : 0;
+}
+
+export function pinSketch(pages: IdeaPages, id: string): IdeaPages {
+  if (!pages.strokes.length) return pages;
+  return { ...pages, mood: [...pages.mood, { id, kind: "sketch", text: "My sketch", strokes: pages.strokes.map((s) => ({ ...s, points: s.points.map(([x, y]) => [x, y]) })) }] };
 }
