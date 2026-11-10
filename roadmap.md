@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Add story-style voice, text and photo community posts labelled “Post your flavour”, with explicit public preview/consent.
 - [x] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
 - [x] Add an in-app public community with explicit preview/consent and authenticated own-post publication/removal.
 - [ ] Verify community publication and removal with a real signed-in account — blocked: no registered account exists; requires Google sign-in in preview.
