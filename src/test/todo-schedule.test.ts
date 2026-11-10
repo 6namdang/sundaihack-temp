@@ -24,4 +24,9 @@ describe("to-do scheduling", () => {
     savePages({ ...emptyPages(), todos: [task, { id: "old", text: "Old task", done: false }] });
     expect(loadPages("").todos).toEqual([task, { id: "old", text: "Old task", done: false }]);
   });
+  it("carries saved tasks and calendar dates into a different session idea", () => {
+    savePages({ ...emptyPages(), todos: [task] });
+    expect(loadPages("A different new session").todos).toEqual([task]);
+    expect(taskOnDate(loadPages("A different new session").todos[0] ?? { id: "", text: "", done: false }, "2026-11-12")).toBe(true);
+  });
 });

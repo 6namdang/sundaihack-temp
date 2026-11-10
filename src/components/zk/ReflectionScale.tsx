@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Button } from "@/components/ui/button";
+import { ListFilter, RotateCcw } from "lucide-react";
 import type { Rating } from "@/lib/reflection";
 
 // Stops run light -> dark: icy blue, peach, lavender, rose, purple.
@@ -30,7 +31,7 @@ export function ReflectionScale({ label, helper, value, onChange, meanings, conn
     <div className="mt-3">
       <p aria-live="polite" className="min-h-8">
         {numeric !== null && stop
-          ? <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold" style={{ backgroundColor: stop.color, color: stop.text }}>{meanings[numeric - 1]}</span>
+          ? <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold" style={{ backgroundColor: stop.color, color: stop.text }}>{numeric} · {meanings[numeric - 1]}</span>
           : <span className="text-sm text-muted-foreground">{value === null ? "Slide to answer" : selectedMeaning}</span>}
       </p>
       <input
@@ -58,17 +59,17 @@ export function ReflectionScale({ label, helper, value, onChange, meanings, conn
       </div>
       <p id={`${id}-endpoints`} className="sr-only">Slider from 1, {meanings[0]}, to 5, {meanings[4]}</p>
       <p role="status" className="sr-only">{selectedMeaning}</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        <select className="min-h-11 max-w-full rounded-md border bg-card px-3 text-sm" aria-label={`Choose answer: ${label}`} value={numeric ?? ""} onChange={(event) => onChange(event.target.value ? Number(event.target.value) as 1 | 2 | 3 | 4 | 5 : null)}>
+      <div className="mt-2 flex flex-wrap items-start gap-2">
+        <details><summary title="Choose without dragging" aria-label={`Choose without dragging: ${label}`} className="grid h-11 w-11 list-none place-items-center rounded-full border bg-card"><ListFilter className="size-4" /></summary><select className="mt-2 min-h-11 max-w-full rounded-md border bg-card px-3 text-sm" aria-label={`Choose answer: ${label}`} value={numeric ?? ""} onChange={(event) => onChange(event.target.value ? Number(event.target.value) as 1 | 2 | 3 | 4 | 5 : null)}>
           <option value="">No answer selected</option>
           {meanings.map((meaning, index) => <option key={meaning} value={index + 1}>{index + 1} · {meaning}</option>)}
-        </select>
+        </select></details>
         {(["not-sure", ...(connection ? ["not-part" as const] : [])] as const).map((alternative) => <label key={alternative} className={`relative flex min-h-11 cursor-pointer items-center rounded-full border px-3 py-2 text-sm ${value === alternative ? "border-primary bg-secondary" : "bg-card"}`}>
           <input type="radio" name={id} checked={value === alternative} aria-label={alternative === "not-sure" ? "Not sure" : "Not part of this session"} className="peer absolute inset-0 z-10 m-0 h-full min-h-11 w-full min-w-11 cursor-pointer opacity-0" onChange={() => onChange(alternative)} onClick={() => { if (value === alternative) onChange(null); }} />
           <span className="pointer-events-none absolute inset-0 rounded-md peer-focus-visible:outline-3 peer-focus-visible:outline-ring peer-focus-visible:outline-offset-3" />
           {alternative === "not-sure" ? "Not sure" : "Not part of this session"}
         </label>)}
-        {value !== null && <Button variant="plain" className="min-h-11 px-3 text-sm text-muted-foreground underline underline-offset-4" onClick={() => onChange(null)} aria-label={`Clear answer: ${label}`}>Clear answer</Button>}
+        {value !== null && <Button variant="plain" size="icon" title="Clear answer" className="min-h-11 text-muted-foreground" onClick={() => onChange(null)} aria-label={`Clear answer: ${label}`}><RotateCcw /></Button>}
       </div>
     </div>
   </fieldset>;

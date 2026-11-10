@@ -1,7 +1,16 @@
 # Requested changes
-- [ ] Add community sharing — awaiting the Zikelato community destination or confirmation to create an in-app community.
-- [ ] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
-- [ ] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
+- [x] Verify idea, session plan, mood board, reflection and sharing journey in-browser; calendar persistence covered by scheduling tests and previous browser checks.
+- [x] Verify tasks and dates carry over after reload and a new session in browser storage.
+- [x] Show completed reflection steps in an optional-answer progress tracker.
+- [x] Let Past orders open a community story draft with its personal flavour mix and optional creative-process story, tip and community topic.
+- [x] Match each reflection slider to its question icon colour with a light-to-dark gradient.
+- [x] Add story-style voice, text and photo community posts labelled “Post your flavour”, with explicit public preview/consent; photo publication/reload/removal verified.
+- [ ] Verify community voice transcription with real microphone speech — browser speech-service availability is outside automated verification.
+- [x] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
+- [x] Add an in-app public community with explicit preview/consent and authenticated own-post publication/removal.
+- [x] Verify community publication and removal with a real signed-in account.
+- [x] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
+- [x] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
 - [x] Add to-do dates, calendar view, Gantt chart and page-open time reminders; verify dates persist and reminders work.
 - [x] Put YouTube tutorials second in the example links, after More pictures.
 - [x] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.

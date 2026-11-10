@@ -6,14 +6,15 @@ export const LOGO_URL = "https://zikelato.com/brand/zikelato-transparent.png";
 export function Header() {
   const { newOrder, go } = useStore();
   return (
-    <header className="no-print mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5">
+    <header className="no-print mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5">
       <Link to="/" onClick={() => go("arrive")} className="flex items-center gap-2 rounded-lg" aria-label="Zikelato home">
         <img src={LOGO_URL} alt="Zikelato" className="h-12 w-auto" />
       </Link>
-      <nav className="flex items-center gap-2 text-sm" aria-label="Main">
+      <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label="Main">
         <span className="hidden rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground sm:inline">Prototype · prepared responses</span>
         <Link to="/orders" className="rounded-full px-3 py-2 hover:bg-secondary">Past orders</Link>
         <Link to="/idea" className="rounded-full px-3 py-2 hover:bg-secondary">Idea pages</Link>
+        <Link to="/community" className="rounded-full px-3 py-2 hover:bg-secondary">Community</Link>
         <Link to="/" onClick={newOrder} className="btn-ghost">New order</Link>
       </nav>
     </header>

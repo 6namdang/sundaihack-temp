@@ -5,6 +5,7 @@ import { Header } from "@/components/zk/Header";
 import { GelatoCup } from "@/components/zk/GelatoCup";
 import { CUPS, FLAVORS, maxFlavors, type FlavorId } from "@/lib/zikelato";
 import { Button } from "@/components/ui/button";
+import { Share2 } from "lucide-react";
 
 export const Route = createFileRoute("/orders")({
   head: () => ({
@@ -59,7 +60,7 @@ function Orders() {
 
         <ul className="mt-8 space-y-3">
           {past.map((p) => (
-            <li key={p.session.id} className="card-soft flex items-center gap-4 p-4">
+            <li key={p.session.id} className="card-soft flex flex-wrap items-center gap-4 p-4">
               <GelatoCup flavors={p.order.flavors} capacity={maxFlavors(p.order.cup)} remaining={p.finished ? 0.12 : 0.6} size={48} />
               <div className="min-w-0 flex-1">
                 <h2 className="truncate text-lg">{title(p)}</h2>
@@ -68,6 +69,7 @@ function Orders() {
                 </p>
               </div>
               <button className="btn-ghost" onClick={() => { reopen(p.session.id); navigate({ to: "/" }); }}>Reopen</button>
+              <Button asChild variant="outline"><Link to="/community" search={{ order: p.session.id }}><Share2 />Post your flavour</Link></Button>
               <button className="text-xs text-muted-foreground underline" onClick={() => set((s) => ({ ...s, past: s.past.filter((x) => x.session.id !== p.session.id) }))} aria-label={`Delete ${title(p)}`}>Delete</button>
             </li>
           ))}

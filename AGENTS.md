@@ -23,3 +23,5 @@
 - First-time visitors are routed to /welcome to sign in before the idea page; the greeted flag in src/lib/greeting.ts gates / — always keep the skip path so signing in is never required.
 - Idea pages store notes, colours, pinned sketch snapshots as vectors, and to-dos in browser storage; mood board uploads use in-memory object URLs revoked on removal/unmount, never persisted, so raw media stays out of local storage.
 - To-do schedules keep date-only ranges inclusive and reminders as UTC instants in the browser-local idea store; reminders run only while the to-do planner is mounted, avoiding any claim of closed-app delivery.
+- Sketch brush appearance is derived from vector strokes, pressure, size and opacity with one shared segment renderer for canvas and pinned snapshots, preserving legacy strokes without raw media persistence.
+- Community posts contain only explicitly confirmed story, flavour mix, topic, suggestion and optional photo; private-bucket drafts become publicly readable only through a published post, authenticated RLS scopes writes/deletes to the caller, and past-order drafts never copy private answers automatically.
