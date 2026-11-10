@@ -1,4 +1,5 @@
 # Requested changes
+- [x] Trim the community profile avatar area to only “Make an AI gelato avatar”; removed the flavour pattern picker, “Match my past orders”, “Surprise me” and the profile photo URL field; verified on screen.
 - [x] Remove example profile names, bios and portraits for anonymous-style story cards; retained real account posting and replies, verified fresh loading without errors.
 - [x] Add full names, bios and portraits to fictional example personas; verified portraits and mobile layout.
 - [x] Connect real signed-in community profiles, persistent posts and replies with owner-only changes; verified active ownership policies and reply publication/reload/removal.
