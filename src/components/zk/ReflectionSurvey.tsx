@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Compass, Link2, Users, HeartPulse, Sparkles, HelpingHand, UserRound, Leaf, Globe, CircleHelp, CircleMinus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useStore, stripPhotos } from "@/lib/store";
-import { emptyReflection, PROCESS_MEANINGS, CONNECTION_OPTIONS, CONNECTION_EXCLUSIVE, UNEXPECTED_EFFECTS, updateConnection, updateUnexpected, type Reflection } from "@/lib/reflection";
+import { emptyReflection, PROCESS_MEANINGS, CONNECTION_OPTIONS, CONNECTION_EXCLUSIVE, UNEXPECTED_EFFECTS, updateConnection, updateUnexpected, reflectionProgress, type Reflection } from "@/lib/reflection";
 import { StepTrail } from "./Header";
 import { ReflectionScale } from "./ReflectionScale";
 
@@ -33,6 +33,7 @@ export function ReflectionSurvey({ onView }: { onView: () => void }) {
   if (!session) return null;
   const patch = (values: Partial<Reflection>) => setAnswers((current) => ({ ...current, ...values }));
   const connected = answers.connectionTargets?.some((target) => !CONNECTION_EXCLUSIVE.includes(target));
+  const completedSteps = reflectionProgress(answers);
   const finish = (skip: boolean) => {
     const result = skip ? { ...emptyReflection(), completed: true, skipped: true } : { ...answers, completed: true, skipped: false };
     setAnswers(result);
@@ -47,7 +48,7 @@ export function ReflectionSurvey({ onView }: { onView: () => void }) {
   if (answers.completed) return <section><StepTrail current={5} /><h2 className="text-4xl">Thanks for stopping to notice.</h2><p className="mt-4 text-muted-foreground">{answers.skipped ? "Reflection skipped. Your session and takeaway are still available in Past orders." : "Your reflection is saved in this browser. You can revisit it in Reflection history."}</p><div className="mt-8"><Button asChild variant="plain" className="btn-primary"><Link to="/reflections">Reflection history</Link></Button> <Button asChild variant="outline"><Link to="/idea">Open my idea pages</Link></Button></div></section>;
   return <section className="max-w-3xl"><StepTrail current={5} />
     <h2 className="text-4xl md:text-5xl">One last scoop.</h2><p className="mt-3 text-lg">Think about your making process. Answer what you like.</p>
-    <div className="relative mt-6 rounded-full border border-dashed px-4 py-4"><div className="mb-3 flex items-center justify-center gap-2 text-sm"><UserRound className="size-5" />You in the loop</div><nav aria-label="Reflection questions" className="flex flex-wrap justify-center gap-3">{QUESTION_STYLES.map((item, index) => { const Icon = item.icon; return <Button key={item.label} variant="plain" size="icon" title={item.label} aria-label={`Go to ${item.label}`} className="rounded-full border" style={{ background: `color-mix(in oklab, var(${item.colour}) 25%, var(--card))` }} onClick={() => document.getElementById(`reflection-question-${index}`)?.scrollIntoView({ block: "start", behavior: "smooth" })}><Icon /></Button>; })}</nav></div>
+    <div className="relative mt-6 rounded-full border border-dashed px-4 py-4"><div className="mb-3 flex items-center justify-center gap-2 text-sm"><UserRound className="size-5" />You in the loop · {completedSteps.filter(Boolean).length} of 6 answered</div><nav aria-label="Reflection questions" className="flex flex-wrap justify-center gap-3">{QUESTION_STYLES.map((item, index) => { const Icon = item.icon; return <Button key={item.label} variant="plain" size="icon" title={`${item.label}${completedSteps[index] ? " — answered" : " — optional"}`} aria-label={`Go to ${item.label}${completedSteps[index] ? ", answered" : ""}`} className="relative rounded-full border" style={{ background: `color-mix(in oklab, var(${item.colour}) 25%, var(--card))` }} onClick={() => document.getElementById(`reflection-question-${index}`)?.scrollIntoView({ block: "start", behavior: "smooth" })}><Icon />{completedSteps[index] && <Check className="absolute -right-1 -top-1 size-4 rounded-full bg-card" />}</Button>; })}</nav></div>
     <div className="mt-6 space-y-6">
       <QuestionBand index={0}><ReflectionScale label="How much agency did you feel while working with AI?" helper="Could you make your own choices and shape the direction?" value={answers.agency} meanings={PROCESS_MEANINGS.agency} onChange={(agency) => patch({ agency })} /></QuestionBand>
       <QuestionBand index={1}><Choices legend="What did you feel connected to during the process?" options={CONNECTION_OPTIONS} values={answers.connectionTargets ?? null} onChange={(value) => setAnswers((current) => updateConnection(current, value))} />

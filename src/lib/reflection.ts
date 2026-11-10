@@ -52,6 +52,9 @@ export function updateUnexpected(reflection: Reflection, value: Reflection["unex
   const next = reflection.unexpected === value ? null : value ?? null;
   return { ...reflection, unexpected: next, unexpectedWhat: next === "Yes" || next === "Maybe" ? reflection.unexpectedWhat ?? null : null, unexpectedEffect: next === "Yes" || next === "Maybe" ? reflection.unexpectedEffect ?? null : null };
 }
+export function reflectionProgress(reflection: Reflection): boolean[] {
+  return [reflection.agency !== null, !!reflection.connectionTargets?.length, reflection.belonging != null, reflection.aliveness != null, reflection.unexpected != null, reflection.usefulness != null];
+}
 export function toggleChoice(values: string[] | null, value: string, exclusive: string[]): string[] | null {
   const current = values ?? [];
   const next = current.includes(value) ? current.filter((v) => v !== value) : exclusive.includes(value) ? [value] : [...current.filter((v) => !exclusive.includes(v)), value];
