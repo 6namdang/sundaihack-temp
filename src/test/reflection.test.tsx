@@ -31,14 +31,13 @@ describe("optional reflection", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
   it("allows deselecting a rating", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating); expect(rating).toBeChecked(); fireEvent.click(rating); expect(rating).not.toBeChecked();
+    setup(); const rating = setSlider(0, 1);
+    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Not at all");
+    fireEvent.click(screen.getByRole("button", { name: "Clear answer: I was focused." }));
+    expect(screen.getAllByRole("slider")[0]).toHaveAttribute("aria-valuetext", "No answer selected");
   });
   it("skipping discards answers as null and preserves access", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "1 of 5, Not at all" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating);
+    setup(); setSlider(0, 1);
     fireEvent.click(screen.getByRole("button", { name: "Skip reflection" }));
     expect(JSON.parse(screen.getByTestId("result").textContent ?? "{}")).toEqual({ ...emptyReflection(), completed: true, skipped: true });
     expect(screen.getByRole("link", { name: "Reflection history" })).toHaveAttribute("href", "/reflections");
@@ -52,9 +51,8 @@ describe("optional reflection", () => {
     expect(encounteredMethods({ messages: [], usedFlavors: ["tinker"] } as unknown as Parameters<typeof encounteredMethods>[0])).toEqual([]);
   });
   it("saves answers in past sessions with unanswered items null", () => {
-    setup(); const rating = screen.getAllByRole("radio", { name: "3 of 5, Somewhat" })[0];
-    if (!rating) throw new Error("Missing rating control");
-    fireEvent.click(rating); fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    setup(); setSlider(0, 3);
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     const saved = JSON.parse(screen.getByTestId("past").textContent ?? "[]");
     expect(saved[0].session.reflection.presence).toBe(3);
     expect(saved[0].session.reflection.meaning).toBeNull();
