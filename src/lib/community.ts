@@ -1,6 +1,9 @@
 import { z } from "zod";
 import type { PastOrder } from "./store";
 export const COMMUNITY_TOPICS = ["Creative stories", "Creative blocks", "Works in progress"] as const;
+export function filterCommunityStories<T extends { topic: string }>(stories: readonly T[], topic: string): T[] {
+  return stories.filter((story) => topic === "All stories" || story.topic === topic);
+}
 const FLAVOR_ID = "(tinker|reflect|spark|express)";
 export const GELATO_AVATAR = new RegExp(`^gelato:${FLAVOR_ID}(,${FLAVOR_ID}){0,3}$`);
 /** Avatar value for a generated gelato avatar built from a creative flavour pattern. */

@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { communityPostSchema, orderStory, replySchema, profileSchema } from "@/lib/community";
+import { communityPostSchema, orderStory, replySchema, profileSchema, filterCommunityStories } from "@/lib/community";
 import type { PastOrder } from "@/lib/store";
 describe("community publication consent", () => {
+  it("groups examples and member stories with the same category filter, examples first", () => {
+    const stories = [
+      { id: "example", topic: "Creative stories" },
+      { id: "member", topic: "Creative stories" },
+      { id: "block", topic: "Creative blocks" },
+      { id: "progress", topic: "Works in progress" },
+    ];
+    expect(filterCommunityStories(stories, "All stories").map((story) => story.id)).toEqual(["example", "member", "block", "progress"]);
+    expect(filterCommunityStories(stories, "Creative stories").map((story) => story.id)).toEqual(["example", "member"]);
+    expect(filterCommunityStories(stories, "Creative blocks").map((story) => story.id)).toEqual(["block"]);
+    expect(filterCommunityStories(stories, "Works in progress").map((story) => story.id)).toEqual(["progress"]);
+  });
   it("requires public consent and a real post id for replies", () => {
     const reply = { postId: "12345678-1234-4234-8234-123456789abc", body: "I like your Challenge and Support mix.", consent: true };
     expect(replySchema.safeParse(reply).success).toBe(true);

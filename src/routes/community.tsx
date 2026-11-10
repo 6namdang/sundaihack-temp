@@ -12,7 +12,7 @@ import { useAccountMedia } from "@/hooks/use-account-media";
 import { supabase } from "@/integrations/supabase/client";
 import { useSpeech } from "@/hooks/use-speech";
 import { useStore } from "@/lib/store";
-import { communityPostSchema, orderStory, COMMUNITY_TOPICS } from "@/lib/community";
+import { communityPostSchema, orderStory, COMMUNITY_TOPICS, filterCommunityStories } from "@/lib/community";
 import { GelatoCup } from "@/components/zk/GelatoCup";
 import { FLAVORS, FLAVOR_IDS, flavorPercentages, type FlavorId } from "@/lib/zikelato";
 import { getCommunityPosts, publishCommunityPost, removeCommunityPost, getMyCommunityProfile, getMyCommunityPostIds } from "@/lib/community.functions";
@@ -44,6 +44,8 @@ function Community() {
   const search = Route.useSearch();
   const [flavours, setFlavours] = useState<FlavorId[]>([]);
   const [topic, setTopic] = useState<(typeof COMMUNITY_TOPICS)[number]>("Creative stories");
+  const [storyTopic, setStoryTopic] = useState("All stories");
+  const visiblePosts = filterCommunityStories(posts, storyTopic);
   const [tip, setTip] = useState("");
   const appliedOrder = useRef("");
   const fileInput = useRef<HTMLInputElement>(null);
@@ -123,14 +125,13 @@ function Community() {
     </div></section>
     <p role="status" className="mt-4 text-sm">{notice}</p>{inputError && <p role="alert" className="text-destructive">{inputError}</p>}{(share.error || deletion.error) && <p role="alert" className="text-destructive">{share.error?.message || deletion.error?.message}</p>}
     {tab === "feed" && <section role="tabpanel" id="panel-feed" aria-labelledby="tab-feed"><div id="shared-ideas" className="mt-6 flex scroll-mt-6 items-center justify-between gap-3"><h2 className="text-2xl">Stories</h2><Button variant="outline" size="icon" title="Refresh community" aria-label="Refresh community" onClick={() => void cache.invalidateQueries({ queryKey: ["community-posts"] })}><RefreshCw /></Button></div>
-    {!posts.length && <p className="mt-5 text-muted-foreground">Be the first to share your flavour. </p>}
-    <CommunityExamples />
-    <h3 className="mt-10 text-xl">Member stories</h3>
-    <ul className="mt-6 grid items-start gap-6 md:grid-cols-3">{posts.map((post) => { const postFlavours = post.flavours.filter((item): item is FlavorId => FLAVOR_IDS.includes(item as FlavorId)); return <li key={post.id} className="overflow-hidden rounded-lg border bg-card">
+    <div aria-label="Story categories" className="mt-5 flex flex-wrap gap-2">{["All stories", ...COMMUNITY_TOPICS].map((item) => <Button key={item} variant={storyTopic === item ? "default" : "outline"} aria-pressed={storyTopic === item} onClick={() => setStoryTopic(item)}>{item}</Button>)}</div>
+    <CommunityExamples topic={storyTopic}>
+    {visiblePosts.map((post) => { const postFlavours = post.flavours.filter((item): item is FlavorId => FLAVOR_IDS.includes(item as FlavorId)); return <li key={post.id} className="overflow-hidden rounded-lg border bg-card">
       <div className="flex items-center gap-3 px-5 py-3"><MemberIdentity anonymous={post.is_anonymous} profile={post.profile} yours={!!mine.data?.includes(post.id)} onOpen={setOpenProfile} /><span className="ml-auto text-xs text-muted-foreground">{post.created_at.slice(0, 10)}</span></div>
       {post.photoUrl && <img src={post.photoUrl} alt={post.photo_alt || post.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />}
       <div className="p-5"><p className="text-xs text-muted-foreground">{post.topic}</p><h4 className="mt-2 break-words text-xl">{post.title}</h4><div className="mt-3 flex items-center gap-3"><GelatoCup flavors={postFlavours} capacity={Math.max(postFlavours.length, 1)} size={68} label="Creative flavour mix" /><p className="text-sm">{flavorPercentages(postFlavours).map((part) => `${FLAVORS[part.flavor].label} ${part.percent}%`).join(" · ")}</p></div><p className="mt-3 whitespace-pre-wrap break-words leading-relaxed">{post.body}</p>{post.tip && <blockquote className="mt-5 border-t pt-4"><p className="mb-2 text-xs text-muted-foreground">A scoop for when you're stuck</p><p className="text-sm leading-relaxed">{post.tip}</p></blockquote>}{mine.data?.includes(post.id) && <div className="mt-4">{deleting === post.id ? <div className="flex flex-wrap items-center gap-2"><span className="text-sm">Remove this public post?</span><Button variant="outline" disabled={deletion.isPending} onClick={() => deletion.mutate({ data: { id: post.id } })}>Remove post</Button><Button variant="outline" onClick={() => setDeleting(null)}>Cancel</Button></div> : <Button variant="outline" size="icon" title="Remove my post" aria-label="Remove my post" onClick={() => setDeleting(post.id)}><Trash2 /></Button>}</div>}<CommunityReplies postId={post.id} replies={post.replies} user={user} onOpenProfile={setOpenProfile} /></div>
-    </li>; })}</ul></section>}
+    </li>; })}</CommunityExamples></section>}
     <PublicProfileDialog id={openProfile} onClose={() => setOpenProfile(null)} />
   </main></div>;
 }
