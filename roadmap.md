@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
 - [ ] Add community sharing — awaiting the Zikelato community destination or confirmation to create an in-app community.
 - [ ] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
 - [ ] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
