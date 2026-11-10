@@ -4,11 +4,11 @@ import type { Rating } from "@/lib/reflection";
 
 // Stops run light -> dark: icy blue, peach, lavender, rose, purple.
 const STOP_COLORS = [
-  { color: "var(--color-reflect)", text: "var(--foreground)" },
-  { color: "var(--color-spark)", text: "var(--foreground)" },
-  { color: "var(--color-tinker)", text: "var(--foreground)" },
-  { color: "var(--color-express)", text: "var(--foreground)" },
-  { color: "var(--color-primary)", text: "var(--primary-foreground)" },
+  { color: "var(--reflection-stop-1)", text: "var(--foreground)" },
+  { color: "var(--reflection-stop-2)", text: "var(--foreground)" },
+  { color: "var(--reflection-stop-3)", text: "var(--foreground)" },
+  { color: "var(--reflection-stop-4)", text: "var(--foreground)" },
+  { color: "var(--reflection-stop-5)", text: "var(--primary-foreground)" },
 ] as const;
 
 export function ReflectionScale({ label, value, onChange, meanings, connection = false }: {
@@ -27,8 +27,8 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
     <legend id={`${id}-label`} className="font-medium">{label}</legend>
     <div className="mt-3">
       <p aria-live="polite" className="min-h-8">
-        {numeric !== null
-          ? <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold" style={{ backgroundColor: stop!.color, color: stop!.text }}>{meanings[numeric - 1]}</span>
+        {numeric !== null && stop
+          ? <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold" style={{ backgroundColor: stop.color, color: stop.text }}>{meanings[numeric - 1]}</span>
           : <span className="text-sm text-muted-foreground">Slide to answer</span>}
       </p>
       <input
