@@ -41,6 +41,7 @@ export type Database = {
           created_at: string
           flavours: string[]
           id: string
+          is_anonymous: boolean
           photo_alt: string
           photo_path: string | null
           tip: string
@@ -53,6 +54,7 @@ export type Database = {
           created_at?: string
           flavours?: string[]
           id?: string
+          is_anonymous?: boolean
           photo_alt?: string
           photo_path?: string | null
           tip?: string
@@ -65,6 +67,7 @@ export type Database = {
           created_at?: string
           flavours?: string[]
           id?: string
+          is_anonymous?: boolean
           photo_alt?: string
           photo_path?: string | null
           tip?: string
@@ -139,18 +142,21 @@ export type Database = {
           bio: string
           display_name: string
           id: string
+          is_public: boolean
         }
         Insert: {
           avatar_url?: string
           bio?: string
           display_name?: string
           id: string
+          is_public?: boolean
         }
         Update: {
           avatar_url?: string
           bio?: string
           display_name?: string
           id?: string
+          is_public?: boolean
         }
         Relationships: []
       }
