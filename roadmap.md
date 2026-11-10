@@ -1,5 +1,5 @@
 # Requested changes
-- [ ] Put YouTube tutorials second in the example links, after More pictures.
+- [x] Put YouTube tutorials second in the example links, after More pictures.
 - [x] Add mood board pictures/videos and place saved vector sketches on the board; verify uploads and reload.
 - [ ] Open an in-app tutorial page from the YouTube link — blocked: search connection declined.
 - [x] Ensure the reflection gradient runs clearly from light to dark.
