@@ -40,6 +40,8 @@ export type Database = {
           body: string
           created_at: string
           id: string
+          photo_alt: string
+          photo_path: string | null
           title: string
           user_id: string
         }
@@ -47,6 +49,8 @@ export type Database = {
           body: string
           created_at?: string
           id?: string
+          photo_alt?: string
+          photo_path?: string | null
           title: string
           user_id?: string
         }
@@ -54,6 +58,8 @@ export type Database = {
           body?: string
           created_at?: string
           id?: string
+          photo_alt?: string
+          photo_path?: string | null
           title?: string
           user_id?: string
         }
