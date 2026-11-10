@@ -32,7 +32,7 @@ export function ProfileAvatar({ profile, size = 48 }: { profile: CommunityProfil
 }
 
 /** Author line. Anonymous authors never link; profile authors open their public profile when `onOpen` is given. */
-export function MemberIdentity({ profile, yours = false, anonymous = false, onOpen, showBio = true }: { profile: CommunityProfile | null; yours?: boolean; anonymous?: boolean; onOpen?: (id: string) => void; showBio?: boolean }) {
+export function MemberIdentity({ profile, yours = false, anonymous = false, onOpen, showBio = true }: { profile: CommunityProfile | null; yours?: boolean; anonymous?: boolean; onOpen?: ((id: string) => void) | undefined; showBio?: boolean }) {
   if (anonymous) return <div className="flex items-start gap-3"><GenericAvatar label="Anonymous creator's avatar" /><div className="min-w-0"><p className="font-medium">{ANONYMOUS_NAME}{yours ? " · You" : ""}</p></div></div>;
   const name = profile?.display_name || "Community member";
   const body = <><ProfileAvatar profile={profile} /><div className="min-w-0 text-left"><p className="break-words font-medium">{name}{yours ? " · You" : ""}</p>{showBio && profile?.bio && <p className="mt-1 break-words text-sm text-muted-foreground">{profile.bio}</p>}</div></>;

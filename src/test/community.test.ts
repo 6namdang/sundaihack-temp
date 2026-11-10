@@ -30,3 +30,16 @@ describe("community publication consent", () => {
     expect(draft).toEqual({ title: "Garden", flavours: ["tinker", "spark"], body: "", tip: "" });
   });
 });
+import { communityPostSchema as authorSchema, gelatoAvatar, parseGelatoAvatar, profileSchema as avatarProfileSchema } from "@/lib/community";
+describe("post author choice", () => {
+  const base = { title: "Idea", body: "Story", consent: true as const };
+  it("defaults to posting with profile and accepts anonymous", () => {
+    expect(authorSchema.parse(base).anonymous).toBe(false);
+    expect(authorSchema.parse({ ...base, anonymous: true }).anonymous).toBe(true);
+  });
+  it("gelato avatar round-trips the flavour pattern and is a valid profile avatar", () => {
+    expect(parseGelatoAvatar(gelatoAvatar(["spark", "express"]))).toEqual(["spark", "express"]);
+    expect(avatarProfileSchema.safeParse({ displayName: "Kiki", bio: "", avatarUrl: "gelato:tinker,reflect" }).success).toBe(true);
+    expect(parseGelatoAvatar("https://example.com/a.png")).toBeNull();
+  });
+});
