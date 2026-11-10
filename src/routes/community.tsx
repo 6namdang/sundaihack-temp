@@ -78,7 +78,7 @@ function Community() {
     <p className="eyebrow">Ideas in good company</p><h1 className="mt-3 text-4xl">Zikelato community</h1>
     <section className="mt-8 border-y py-6"><h2 className="text-2xl">Post your flavour</h2>
       <p className="mt-2 text-sm text-muted-foreground">Posts are public. Only the words and photo you confirm are shared. Your reflections, conversations, other photos and to-dos stay private.</p>
-      {<form className="mt-4 space-y-4" onSubmit={(event) => { event.preventDefault(); setPreview(true); }}>
+      <form className="mt-4 space-y-4" onSubmit={(event) => { event.preventDefault(); setPreview(true); }}>
         <label className="block text-sm font-medium">Title<input className="field mt-2" maxLength={120} value={title} onChange={(event) => { setTitle(event.target.value); setPreview(false); }} /></label>
         <label className="block text-sm font-medium">Your idea<textarea className="field mt-2" rows={4} maxLength={3000} value={body} onChange={(event) => { setBody(event.target.value); setPreview(false); }} /></label>
         <div className="flex flex-wrap gap-2"><Button type="button" variant="outline" title="Add a photo" onClick={() => fileInput.current?.click()}><ImagePlus />Photo</Button><Button type="button" variant="outline" title={speech.listening ? "Stop voice input" : "Voice input"} aria-pressed={speech.listening} onClick={() => { if (speech.listening) speech.stop(); else setVoiceConsent(true); }}>{speech.listening ? <Square /> : <Mic />}{speech.listening ? "Stop" : "Voice"}</Button></div>

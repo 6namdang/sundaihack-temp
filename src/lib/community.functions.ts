@@ -22,7 +22,7 @@ export const getCommunityPosts = createServerFn({ method: "GET" }).handler(async
   if (error) throw new Error("Community could not be loaded. Please try again.");
   return Promise.all(data.map(async (post) => {
     const signed = post.photo_path ? await client.storage.from("community-photos").createSignedUrl(post.photo_path, 3600) : null;
-    return { ...post, photoUrl: signed?.data?.signedUrl?.replace(url, import.meta.env.VITE_SUPABASE_URL) ?? null };
+    return { ...post, photoUrl: signed?.data?.signedUrl?.replace(url, import.meta.env['VITE_SUPABASE_URL']) ?? null };
   }));
 });
 export const publishCommunityPost = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => communityPostSchema.parse(input)).handler(async ({ data, context }) => {
