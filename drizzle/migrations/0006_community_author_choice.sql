@@ -1,0 +1,3 @@
+ALTER TABLE public.community_posts ADD COLUMN is_anonymous boolean NOT NULL DEFAULT false;
+ALTER TABLE public.profiles ADD COLUMN is_public boolean NOT NULL DEFAULT false;
+CREATE OR REPLACE FUNCTION public.create_community_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$ BEGIN INSERT INTO public.profiles(id) VALUES (NEW.id) ON CONFLICT (id) DO NOTHING; RETURN NEW; END; $$;

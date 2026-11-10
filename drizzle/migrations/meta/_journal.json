@@ -43,6 +43,13 @@
       "when": 1794287045007,
       "tag": "0005_community_profiles_and_replies",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794287701942,
+      "tag": "0006_community_author_choice",
+      "breakpoints": true
     }
   ]
 }
