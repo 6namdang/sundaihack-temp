@@ -1,7 +1,7 @@
 /** Browser-local idea pages: mood board notes/colours, vector sketch strokes, to-dos. No raw images stored. */
 export type MoodItem = { id: string; kind: "note" | "colour"; text: string } | { id: string; kind: "sketch"; text: string; strokes: Stroke[] };
 export type Stroke = { color: string; points: [number, number][] };
-export type Todo = { id: string; text: string; done: boolean };
+export type Todo = { id: string; text: string; done: boolean; startDate?: string; endDate?: string; reminderAt?: string; reminderDismissedAt?: string };
 export type IdeaPages = { mood: MoodItem[]; strokes: Stroke[]; todos: Todo[] };
 
 const KEY = "zikelato-idea-pages-v1";
