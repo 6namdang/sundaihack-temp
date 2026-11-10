@@ -1,4 +1,6 @@
 # Requested changes
+- [ ] Open an in-app tutorial page from the YouTube link after connecting search.
+- [ ] Ensure the reflection gradient runs clearly from light to dark.
 - [x] Add selected-reflection PDF preview and confirmation with clear file-save explanation.
 - [x] Add consent-based natural-language AI search of browser-local saved reflection answers and verify matching, stop, and privacy.
 - [x] Put flavors before cups and explain percentages.
