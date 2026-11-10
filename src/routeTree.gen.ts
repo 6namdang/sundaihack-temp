@@ -15,6 +15,7 @@ import { Route as IdeaRouteImport } from './routes/idea'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
 import { Route as WelcomeRouteImport } from './routes/welcome'
+import { Route as ApiGelatoAvatarRouteImport } from './routes/api/gelato-avatar'
 import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
 import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
 
@@ -48,6 +49,11 @@ const WelcomeRoute = WelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGelatoAvatarRoute = ApiGelatoAvatarRouteImport.update({
+  id: '/api/gelato-avatar',
+  path: '/api/gelato-avatar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiIdeaPhotoRoute = ApiIdeaPhotoRouteImport.update({
   id: '/api/idea-photo',
   path: '/api/idea-photo',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
   '/welcome': typeof WelcomeRoute
+  '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
   '/welcome': typeof WelcomeRoute
+  '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
   '/welcome': typeof WelcomeRoute
+  '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/reflections'
     | '/welcome'
+    | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/reflections'
     | '/welcome'
+    | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/reflections'
     | '/welcome'
+    | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
   WelcomeRoute: typeof WelcomeRoute
+  ApiGelatoAvatarRoute: typeof ApiGelatoAvatarRoute
   ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
   ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gelato-avatar': {
+      id: '/api/gelato-avatar'
+      path: '/api/gelato-avatar'
+      fullPath: '/api/gelato-avatar'
+      preLoaderRoute: typeof ApiGelatoAvatarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/idea-photo': {
       id: '/api/idea-photo'
       path: '/api/idea-photo'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
   WelcomeRoute: WelcomeRoute,
+  ApiGelatoAvatarRoute: ApiGelatoAvatarRoute,
   ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,
   ApiReflectionSearchRoute: ApiReflectionSearchRoute,
 }
