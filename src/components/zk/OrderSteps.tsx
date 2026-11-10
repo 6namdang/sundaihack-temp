@@ -225,8 +225,8 @@ export function Review() {
       <StepTrail current={3} />
       <p className="eyebrow">Review your session</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Your <em className="text-primary">session plan.</em></h2>
-      <p className="mt-4 max-w-xl text-muted-foreground">Here’s what you’ve chosen for your creative session. There’s no ice cream to buy — cups and flavors represent your activities.</p>
-      <div className="card-soft mt-10 max-w-xl border-dashed p-6 sm:p-8">
+      <p className="mt-4 max-w-2xl text-muted-foreground">Here’s what you’ve chosen for your creative session. There’s no ice cream to buy — cups and flavors represent your activities.</p>
+      <div className="card-soft mt-10 max-w-2xl border-dashed p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-dashed pb-5">
           <GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} size={70} />
           <div><p className="eyebrow">Zikelato · your session</p><p className="font-display text-2xl">{order.flavors.length} way{order.flavors.length === 1 ? "" : "s"} to explore</p></div>
@@ -234,13 +234,13 @@ export function Review() {
         <dl className="divide-y divide-dashed">
           {rows.map((r) => (
             <div key={r.label} className="flex items-start justify-between gap-4 py-4">
-              <div className="min-w-0 border-l-4 pl-4" style={{ borderColor: r.label === "Your starting point" ? "var(--primary)" : r.label === "Your ways to explore" ? `var(--${order.flavors[0] ?? "tinker"})` : order.ai ? `var(--${order.ai})` : "var(--border)" }}><dt className="eyebrow">{r.label}</dt><dd className="mt-1 font-display text-lg font-semibold">{r.value}<p className="mt-2 font-sans text-sm font-normal text-muted-foreground">{r.hint}</p>{r.label === "Your ways to explore" && <ul className="mt-3 space-y-2 font-sans text-sm font-normal">{order.flavors.map((flavor) => <li key={flavor} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full" style={{ background: `var(--${flavor})` }} /><span className="font-medium">{FLAVORS[flavor].label}:</span> {FLAVORS[flavor].tagline}</li>)}</ul>}</dd></div>
+              <div className="min-w-0 border-l-4 pl-4" style={{ borderColor: r.label === "Your starting point" ? "var(--primary)" : r.label === "Your ways to explore" ? `var(--${order.flavors[0] ?? "tinker"})` : order.ai ? `var(--${order.ai})` : "var(--border)" }}><dt className="eyebrow">{r.label}</dt><dd className="mt-1 font-display text-lg font-semibold">{r.value}<p className="mt-2 font-sans text-[0.95rem] leading-relaxed font-normal text-muted-foreground">{r.hint}</p>{r.label === "Your ways to explore" && <ul className="mt-3 space-y-2 font-sans text-[0.95rem] leading-relaxed font-normal">{order.flavors.map((flavor) => <li key={flavor} className="flex items-center gap-2"><span aria-hidden="true" className="inline-block size-3 shrink-0 rounded-full" style={{ background: `var(--${flavor})` }} /><span className="font-medium">{FLAVORS[flavor].label}:</span> {FLAVORS[flavor].tagline}</li>)}</ul>}</dd></div>
               <Button variant="plain" onClick={r.edit} className="rounded-full p-2 hover:bg-secondary" aria-label={`Edit ${r.label}`}><Pencil className="size-4" /></Button>
             </div>
           ))}
         </dl>
       </div>
-      <p className="mt-6 max-w-xl text-muted-foreground">Next, you’ll explore one short question at a time. The help modes use prepared questions and examples in this prototype, not live AI.</p>
+      <p className="mt-6 max-w-2xl text-muted-foreground">Next, you’ll explore one short question at a time. The help modes use prepared questions and examples in this prototype, not live AI.</p>
       <Nav back={() => go("cup")} next={startSession} nextLabel="Start my session" disabled={!order.cup || !order.ai || !order.flavors.length} />
     </section>
   );
