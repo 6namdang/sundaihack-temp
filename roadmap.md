@@ -1,5 +1,5 @@
 # Requested changes
-- [ ] Remove example profile names, bios and portraits for anonymous-style story cards; retain real account posting and replies.
+- [x] Remove example profile names, bios and portraits for anonymous-style story cards; retained real account posting and replies, verified fresh loading without errors.
 - [x] Add full names, bios and portraits to fictional example personas; verified portraits and mobile layout.
 - [x] Connect real signed-in community profiles, persistent posts and replies with owner-only changes; verified active ownership policies and reply publication/reload/removal.
 - [x] Add saved creative journal writing entries and an independent progress tracker; verified entry text and stages survive reload in this browser.
