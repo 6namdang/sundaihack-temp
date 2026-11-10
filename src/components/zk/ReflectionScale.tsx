@@ -21,7 +21,7 @@ export function ReflectionScale({ label, value, onChange, meanings, connection =
   const id = useId();
   const numeric = typeof value === "number" ? value : null;
   const shown = numeric ?? 3;
-  const stopColor = numeric !== null ? STOP_COLORS[numeric - 1] : null;
+  const stop = numeric !== null ? STOP_COLORS[numeric - 1] : null;
   const selectedMeaning = numeric !== null ? `${numeric} of 5 · ${meanings[numeric - 1]}` : value === "not-sure" ? "Not sure" : value === "not-part" ? "Not part of this session" : "No answer selected";
   return <fieldset className="min-w-0">
     <legend id={`${id}-label`} className="font-medium">{label}</legend>
