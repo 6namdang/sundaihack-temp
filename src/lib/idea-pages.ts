@@ -2,10 +2,14 @@
 export type MoodItem = { id: string; kind: "note" | "colour"; text: string } | { id: string; kind: "sketch"; text: string; strokes: Stroke[] };
 export type Stroke = { color: string; points: [number, number][]; brush?: "pen" | "pencil" | "marker" | "watercolour"; width?: number; opacity?: number; pressures?: number[] };
 export type Todo = { id: string; text: string; done: boolean; startDate?: string | undefined; endDate?: string | undefined; reminderAt?: string | undefined; reminderDismissedAt?: string | undefined };
-export type IdeaPages = { mood: MoodItem[]; strokes: Stroke[]; todos: Todo[] };
+export type JournalEntry = { id: string; title: string; body: string; stage: "idea" | "exploring" | "making" | "complete"; createdAt: string; updatedAt: string };
+export type IdeaPages = { mood: MoodItem[]; strokes: Stroke[]; todos: Todo[]; entries: JournalEntry[] };
 
 const KEY = "zikelato-idea-pages-v1";
-export const emptyPages = (): IdeaPages => ({ mood: [], strokes: [], todos: [] });
+export const emptyPages = (): IdeaPages => ({ mood: [], strokes: [], todos: [], entries: [] });
+export function journalProgress(entries: JournalEntry[]) {
+  return { total: entries.length, completed: entries.filter((entry) => entry.stage === "complete").length };
+}
 
 export function starterTodos(idea: string): Todo[] {
   const what = idea.trim() || "your idea";
