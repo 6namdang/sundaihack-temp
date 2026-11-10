@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Let Past orders open a community story draft with its personal flavour mix and optional creative-process story, tip and community topic.
 - [ ] Match each reflection slider to its question icon colour with a light-to-dark gradient.
 - [ ] Add story-style voice, text and photo community posts labelled “Post your flavour”, with explicit public preview/consent.
 - [x] Simplify reflection presentation with distinct question colours/icons and a human-in-the-loop selection layout, keeping all requested answer semantics.
