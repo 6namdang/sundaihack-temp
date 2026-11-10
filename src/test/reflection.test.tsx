@@ -35,8 +35,8 @@ describe("optional reflection", () => {
   });
   it("allows deselecting a rating", () => {
     setup(); const rating = setSlider(0, 1);
-    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Not at all");
-    fireEvent.click(screen.getByRole("button", { name: "Clear answer: I was focused." }));
+    expect(rating).toHaveAttribute("aria-valuetext", "1 of 5, Very little");
+    fireEvent.click(screen.getByRole("button", { name: "Clear answer: How much agency did you feel while working with AI?" }));
     expect(screen.getAllByRole("slider")[0]).toHaveAttribute("aria-valuetext", "No answer selected");
   });
   it("skipping discards answers as null and preserves access", () => {
@@ -57,13 +57,13 @@ describe("optional reflection", () => {
     setup(); setSlider(0, 3);
     fireEvent.click(screen.getByRole("button", { name: "Finish" }));
     const saved = JSON.parse(screen.getByTestId("past").textContent ?? "[]");
-    expect(saved[0].session.reflection.presence).toBe(3);
+    expect(saved[0].session.reflection.agency).toBe(3);
     expect(saved[0].session.reflection.meaning).toBeNull();
     expect(saved[0].session.reflection.connection.myself).toBeNull();
     expect(saved[0].session.reflection.sharePermission).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Next session" }));
     const persisted = JSON.parse(localStorage.getItem("zikelato-prototype-v1") ?? "{}");
     expect(persisted.past).toHaveLength(1);
-    expect(persisted.past[0].session.reflection.presence).toBe(3);
+    expect(persisted.past[0].session.reflection.agency).toBe(3);
   });
 });

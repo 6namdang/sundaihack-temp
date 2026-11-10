@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Trash2, Plus, Eraser, ImagePlus, Pin } from "lucide-react";
+import { Trash2, Plus, Eraser, ImagePlus, Pin, Undo2, Redo2, Paintbrush, Pencil, PenTool, Highlighter } from "lucide-react";
 import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
 import { loadPages, savePages, pinSketch, type IdeaPages, type Stroke } from "@/lib/idea-pages";
+import { SketchDrawing } from "@/components/zk/SketchDrawing";
+import { BRUSHES, SKETCH_INKS, strokeSegments } from "@/lib/sketch-brush";
 import { TodoPlanner } from "@/components/zk/TodoPlanner";
 import { useHydrated } from "@tanstack/react-router";
 
@@ -23,7 +25,6 @@ export const Route = createFileRoute("/idea")({
 const TABS = [["mood", "Mood board"], ["sketch", "Sketch"], ["todo", "To-do list"]] as const;
 type Tab = (typeof TABS)[number][0];
 const uid = () => Math.random().toString(36).slice(2, 9);
-const INKS = ["--foreground", "--lead", "--first", "--express"];
 type BoardMedia = { id: string; url: string; name: string; kind: "image" | "video" };
 
 function IdeaPagesView() {
@@ -87,7 +88,7 @@ function Mood({ pages, update, media, addMedia, removeMedia }: P & { media: Boar
         <ul aria-label="Mood board items" className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {pages.mood.map((m) => (
             <li key={m.id} className="relative flex min-h-28 items-center justify-center rounded-2xl border bg-card p-3 text-center font-medium" style={m.kind === "colour" ? { background: m.text } : undefined}>
-              {m.kind === "sketch" ? <svg role="img" aria-label="My sketch" viewBox="0 0 800 500" className="aspect-[8/5] w-full"><title>My sketch</title>{m.strokes.map((s, i) => <polyline key={i} points={s.points.map((p) => p.join(",")).join(" ")} fill="none" stroke={`var(${s.color})`} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />)}</svg> : m.kind === "note" ? m.text : <span className="sr-only">Colour {m.text}</span>}
+              {m.kind === "sketch" ? <SketchDrawing strokes={m.strokes} /> : m.kind === "note" ? m.text : <span className="sr-only">Colour {m.text}</span>}
               <Button variant="plain" aria-label={`Remove ${m.kind === "colour" ? "colour" : m.text}`} onClick={() => update((p) => ({ ...p, mood: p.mood.filter((x) => x.id !== m.id) }))} className="absolute right-1 top-1 grid h-11 w-11 place-items-center rounded-full bg-card/80"><Trash2 className="h-4 w-4" /></Button>
             </li>
           ))}
@@ -100,33 +101,45 @@ function Mood({ pages, update, media, addMedia, removeMedia }: P & { media: Boar
 
 function Sketch({ pages, update, onPin }: P & { onPin: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [ink, setInk] = useState(0);
+  const [ink, setInk] = useState<string>("--foreground");
+  const [customColour, setCustomColour] = useState("#8855bb");
+  const [brush, setBrush] = useState<NonNullable<Stroke["brush"]>>("pen");
+  const [width, setWidth] = useState(4);
+  const [opacity, setOpacity] = useState(100);
+  const [redo, setRedo] = useState<Stroke[]>([]);
   const current = useRef<Stroke | null>(null);
   const draw = (strokes: Stroke[]) => {
-    const c = ref.current; if (!c) return; const g = c.getContext("2d"); if (!g) return;
-    g.clearRect(0, 0, c.width, c.height); g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
-    const css = getComputedStyle(c);
-    for (const s of strokes) {
-      g.strokeStyle = css.getPropertyValue(s.color).trim() || "#333";
-      g.beginPath(); s.points.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+    const canvas = ref.current; if (!canvas) return;
+    const context = canvas.getContext("2d"); if (!context) return;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.lineCap = "round";
+    const css = getComputedStyle(canvas);
+    for (const stroke of strokes) {
+      context.strokeStyle = stroke.color.startsWith("--") ? css.getPropertyValue(stroke.color).trim() : stroke.color;
+      for (const segment of strokeSegments(stroke)) {
+        context.lineWidth = segment.width; context.globalAlpha = segment.opacity;
+        context.beginPath(); context.moveTo(segment.x1, segment.y1); context.lineTo(segment.x2, segment.y2); context.stroke();
+        if (segment.x1 === segment.x2 && segment.y1 === segment.y2) { context.fillStyle = context.strokeStyle; context.beginPath(); context.arc(segment.x1, segment.y1, segment.width / 2, 0, Math.PI * 2); context.fill(); }
+      }
     }
+    context.globalAlpha = 1;
   };
   useEffect(() => draw(pages.strokes), [pages.strokes]);
-  const pt = (e: React.PointerEvent<HTMLCanvasElement>): [number, number] => { const r = e.currentTarget.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 800, ((e.clientY - r.top) / r.height) * 500]; };
-  return (
-    <div>
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        {INKS.map((c, i) => <button key={c} aria-label={`Ink ${i + 1}`} aria-pressed={ink === i} onClick={() => setInk(i)} className={`h-11 w-11 rounded-full border-2 ${ink === i ? "outline-2 outline-offset-2" : ""}`} style={{ background: `var(${c})` }} />)}
-        <Button variant="outline" onClick={() => update((p) => ({ ...p, strokes: p.strokes.slice(0, -1) }))}>Undo</Button>
-        <Button variant="outline" onClick={() => update((p) => ({ ...p, strokes: [] }))}><Eraser /> Clear</Button>
-        <Button disabled={!pages.strokes.length} onClick={onPin}><Pin /> Add sketch to mood board</Button>
+  const point = (event: React.PointerEvent<HTMLCanvasElement>): [number, number] => { const r = event.currentTarget.getBoundingClientRect(); return [((event.clientX - r.left) / r.width) * 800, ((event.clientY - r.top) / r.height) * 500]; };
+  const finish = () => { const stroke = current.current; current.current = null; if (stroke) { update((p) => ({ ...p, strokes: [...p.strokes, stroke] })); setRedo([]); } };
+  const icons = { pen: PenTool, pencil: Pencil, marker: Highlighter, watercolour: Paintbrush };
+  return <div>
+    <div className="mb-4 space-y-4 border-y py-4">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Brush styles">{BRUSHES.map((item) => { const Icon = icons[item.id]; return <Button key={item.id} variant="outline" className={brush === item.id ? "min-h-11 border-primary bg-secondary" : "min-h-11"} aria-pressed={brush === item.id} onClick={() => { setBrush(item.id); setWidth(item.width); }}><Icon />{item.label}</Button>; })}
+        <div className="ml-auto flex gap-1"><Button variant="outline" size="icon" title="Undo" aria-label="Undo" disabled={!pages.strokes.length} onClick={() => { const last = pages.strokes.at(-1); if (!last) return; setRedo((items) => [...items, last]); update((p) => ({ ...p, strokes: p.strokes.slice(0, -1) })); }}><Undo2 /></Button><Button variant="outline" size="icon" title="Redo" aria-label="Redo" disabled={!redo.length} onClick={() => { const last = redo.at(-1); if (!last) return; update((p) => ({ ...p, strokes: [...p.strokes, last] })); setRedo((items) => items.slice(0, -1)); }}><Redo2 /></Button><Button variant="outline" size="icon" title="Clear sketch" aria-label="Clear sketch" disabled={!pages.strokes.length} onClick={() => { update((p) => ({ ...p, strokes: [] })); setRedo([]); }}><Eraser /></Button></div>
       </div>
-      <canvas ref={ref} width={800} height={500} aria-label="Sketch area — draw with mouse, finger or pen"
-        className="w-full touch-none rounded-2xl border bg-card"
-        onPointerDown={(e) => { const color = INKS[ink]; if (!color) return; e.currentTarget.setPointerCapture(e.pointerId); current.current = { color, points: [pt(e)] }; }}
-        onPointerMove={(e) => { if (!current.current) return; current.current.points.push(pt(e)); draw([...pages.strokes, current.current]); }}
-        onPointerUp={() => { const s = current.current; current.current = null; if (s && s.points.length > 1) update((p) => ({ ...p, strokes: [...p.strokes, s] })); }} />
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Ink colours">{SKETCH_INKS.map(([colour, label]) => <Button variant="plain" key={colour} title={label} aria-label={`${label} ink`} aria-pressed={ink === colour} onClick={() => setInk(colour)} className={`h-11 w-11 rounded-full border-2 p-0 ${ink === colour ? "outline-2 outline-ring outline-offset-2" : ""}`} style={{ background: `var(${colour})` }} />)}<label className="flex items-center gap-2 text-sm"><input type="color" aria-label="Custom ink colour" value={customColour} onChange={(event) => { setCustomColour(event.target.value); setInk(event.target.value); }} className="h-11 w-11 cursor-pointer" />Custom</label></div>
+      <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">Brush size · {width}<input type="range" aria-label="Brush size" min="1" max="60" value={width} onChange={(event) => setWidth(Number(event.target.value))} className="block h-11 w-full accent-primary" /></label><label className="text-sm font-medium">Opacity · {opacity}%<input type="range" aria-label="Brush opacity" min="5" max="100" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} className="block h-11 w-full accent-primary" /></label></div>
     </div>
-  );
+    <canvas ref={ref} width={800} height={500} aria-label="Sketch area — draw with mouse, finger or pen" className="w-full touch-none rounded-lg border bg-card"
+      onPointerDown={(event) => { if (event.button !== 0) return; event.currentTarget.setPointerCapture(event.pointerId); current.current = { color: ink, brush, width, opacity: opacity / 100, points: [point(event)], pressures: [event.pointerType === "pen" ? event.pressure : 0.5] }; draw([...pages.strokes, current.current]); }}
+      onPointerMove={(event) => { const stroke = current.current; if (!stroke) return; stroke.points.push(point(event)); stroke.pressures?.push(event.pointerType === "pen" ? event.pressure : 0.5); draw([...pages.strokes, stroke]); }}
+      onPointerUp={finish} onPointerCancel={finish} />
+    <div className="mt-4"><Button disabled={!pages.strokes.length} onClick={onPin}><Pin />Add sketch to mood board</Button></div>
+  </div>;
 }
-

@@ -16,7 +16,7 @@
 - Flavor selection is independent of cup capacity; derive percentages from the selected flavors and preserve the mix when changing cups — cup choice controls session length and paired help mode.
 - Guidance questions and optional starting suggestions are separate content — every mode presents one question at a time.
 - Final reflection is stored separately from recap on the existing local session; sharing permission records intent only until a transmission integration exists — preserve takeaway and export independently.
-- Reflection scale meanings are centralized and reused by native-radio star controls; questionnaire versions separate changed scale semantics from legacy saved answers.
+- Reflection scale meanings are centralized and reused by accessible range controls; questionnaire versions separate changed scale semantics from legacy saved answers, and shared record formatting drives history, PDF and consented search without aggregating scores.
 - Completed reflections are saved with photo-stripped past sessions in the existing browser-local store; the history reads these records without duplicating answers or changing future session behavior.
 - Reflection PDF exports are generated locally from selected records using shared answer formatting and an embedded Unicode font; preparation is separate from download to preserve mobile user activation.
 - Reflection search transmits only consented answer text and opaque entry IDs, streams model matching through a same-origin server route, and validates results against original local records; no cloud reflection copies or embeddings are retained.

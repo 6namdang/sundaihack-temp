@@ -1,4 +1,4 @@
-import { CONNECTION_MEANINGS, INVOLVEMENT_MEANINGS, type Rating, type Reflection } from "./reflection";
+import { CONNECTION_MEANINGS, INVOLVEMENT_MEANINGS, PROCESS_MEANINGS, type Rating, type Reflection } from "./reflection";
 
 function answer(value: Rating | null | undefined, meanings: readonly string[]) {
   if (typeof value === "number") return `${value} of 5 · ${meanings[value - 1]}`;
@@ -6,6 +6,20 @@ function answer(value: Rating | null | undefined, meanings: readonly string[]) {
 }
 
 export function reflectionRows(reflection: Reflection): string[][] {
+  if (reflection.version === 3) return [
+    ["How much agency did you feel while working with AI?", answer(reflection.agency, PROCESS_MEANINGS.agency)],
+    ["What did you feel connected to during the process?", reflection.connectionTargets?.join(", ") || "Not answered"],
+    ["Something else — connection", reflection.connectionOther || "Not answered"],
+    ["How strong did that connection feel?", answer(reflection.connectionStrength, PROCESS_MEANINGS.connectionStrength)],
+    ["How much did you feel a sense of belonging during the process?", answer(reflection.belonging, PROCESS_MEANINGS.belonging)],
+    ["Where or with whom did you feel you belonged?", reflection.belongingWhere || (reflection.belongingAlternative ? answer(reflection.belongingAlternative, []) : "Not answered")],
+    ["How alive did you feel while making?", answer(reflection.aliveness, PROCESS_MEANINGS.aliveness)],
+    ["Did anything surprise you or lead you somewhere unexpected?", reflection.unexpected || "Not answered"],
+    ["What happened?", reflection.unexpectedWhat || "Not answered"],
+    ["How did it affect your process?", reflection.unexpectedEffect || "Not answered"],
+    ["How helpful was Zikelato for your creative process?", answer(reflection.usefulness, PROCESS_MEANINGS.usefulness)],
+    ["What helped, or what would you change?", reflection.usefulnessComment || "Not answered"],
+  ];
   const rows = [
     ...(reflection.version === 2 ? [
       ["I felt present in what I was doing.", answer(reflection.presence, INVOLVEMENT_MEANINGS)],
