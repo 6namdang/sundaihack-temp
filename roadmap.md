@@ -1,4 +1,5 @@
 # Requested changes
+- [ ] Add community sharing — awaiting the Zikelato community destination or confirmation to create an in-app community.
 - [ ] Add more sketch colours and brush styles inspired by Procreate; preserve saved sketches and mood-board pins.
 - [ ] Update only final reflection to the uploaded six-question specification; preserve legacy answers, optionality, history and exports.
 - [x] Add to-do dates, calendar view, Gantt chart and page-open time reminders; verify dates persist and reminders work.
