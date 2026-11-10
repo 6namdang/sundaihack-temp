@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { emptyReflection, updateConnection, updateUnexpected, PROCESS_MEANINGS } from "@/lib/reflection";
+import { emptyReflection, updateConnection, updateUnexpected, PROCESS_MEANINGS, reflectionProgress } from "@/lib/reflection";
 import { reflectionRows } from "@/lib/reflection-record";
 
 describe("exploratory process reflection", () => {
+  it("tracks answered steps without requiring optional follow-ups or aggregating ratings", () => {
+    expect(reflectionProgress(emptyReflection())).toEqual([false, false, false, false, false, false]);
+    expect(reflectionProgress({ ...emptyReflection(), agency: "not-sure", connectionTargets: ["Not sure"], belonging: 1 })).toEqual([true, true, true, false, false, false]);
+  });
   it("starts all six answers and follow-ups unanswered", () => {
     const r = emptyReflection();
     expect([r.agency, r.connectionTargets, r.connectionStrength, r.belonging, r.belongingWhere, r.belongingAlternative, r.aliveness, r.unexpected, r.unexpectedWhat, r.unexpectedEffect, r.usefulness, r.usefulnessComment]).toEqual(Array(12).fill(null));
