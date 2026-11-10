@@ -26,3 +26,5 @@
 - Sketch brush appearance is derived from vector strokes, pressure, size and opacity with one shared segment renderer for canvas and pinned snapshots, preserving legacy strokes without raw media persistence.
 - Community posts contain only explicitly confirmed story, flavour mix, topic, suggestion and optional photo; private-bucket drafts become publicly readable only through a published post, authenticated RLS scopes writes/deletes to the caller, and past-order drafts never copy private answers automatically.
 - Community example personas stay in a separate browser-safe presentation component and are labelled fictional; never insert them as real account posts or mix them into public member records.
+- Real community identities use public profile fields only; replies persist against real post IDs with authenticated owner-scoped writes, and profile edits update identity displays without copying email or private journal content.
+- Journal writing entries and their user-selected stages extend the existing browser-local idea store additively; journal progress counts completed entries independently of reflection answers and to-do progress.

@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { emptyPages, pinSketch, savePages, loadPages } from "@/lib/idea-pages";
+import { emptyPages, pinSketch, savePages, loadPages, journalProgress } from "@/lib/idea-pages";
 
 describe("mood board sketches", () => {
+  it("saves journal thoughts and stages across reload and new sessions", () => {
+    const pages = emptyPages();
+    pages.entries = [{ id: "entry", title: "Garden", body: "Start with one pot", stage: "complete", createdAt: "2026-11-10T00:00:00Z", updatedAt: "2026-11-10T00:00:00Z" }];
+    savePages(pages);
+    expect(loadPages("A new idea").entries).toEqual(pages.entries);
+    expect(journalProgress(loadPages("").entries)).toEqual({ total: 1, completed: 1 });
+  });
   it("pins an independent vector snapshot that survives reload", () => {
     const pages = emptyPages();
     pages.strokes = [{ color: "--foreground", points: [[10, 20], [30, 40]], brush: "watercolour", width: 32, opacity: 0.5, pressures: [0.2, 0.8] }];
