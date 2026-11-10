@@ -114,7 +114,8 @@ export function Create() {
         </form>
       </div>
       <div className="flex flex-col gap-2">
-        <Button variant="plain" className="btn-ghost" onClick={() => { freeze(); setSaved(true); }}><Snowflake className="size-4" /> {saved ? "Saved to the freezer" : "Save for later"}</Button>
+        <Button variant="plain" className="btn-ghost" onClick={() => { freeze(); setSaved(true); }}><Snowflake className="size-4" /> Freeze your gelato</Button>
+        {saved && <p className="text-center text-xs text-muted-foreground" role="status">Saved. Your idea won’t melt.</p>}
         <Button variant="plain" className="btn-ghost" onClick={() => { setText(""); go("flavors"); set((s) => ({ ...s, returnToCreate: true })); }}>Change flavors</Button>
         <Button variant="plain" className="text-sm text-muted-foreground underline underline-offset-4" onClick={finish}>Finish this round</Button>
       </div>
