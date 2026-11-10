@@ -1,6 +1,9 @@
 import { z } from "zod";
 import type { PastOrder } from "./store";
 export const COMMUNITY_TOPICS = ["Creative stories", "Creative blocks", "Works in progress"] as const;
+export const profileSchema = z.object({ displayName: z.string().trim().min(1).max(80), bio: z.string().trim().max(300), avatarUrl: z.union([z.literal(""), z.string().url().refine((url) => url.startsWith("https://"), "Use an HTTPS photo address.")]) }).strict();
+export const replySchema = z.object({ postId: z.string().uuid(), body: z.string().trim().min(1).max(1000), consent: z.literal(true) }).strict();
+export type CommunityProfile = { id: string; display_name: string; bio: string; avatar_url: string };
 export function orderStory(entry: PastOrder) {
   return { title: (entry.order.idea.trim() || "My creative flavour").slice(0, 120), flavours: entry.order.flavors, body: "", tip: "" };
 }

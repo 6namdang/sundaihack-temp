@@ -2,6 +2,7 @@
 - [ ] Add full names, bios and portraits to fictional example personas.
 - [ ] Connect real signed-in community profiles, persistent posts and replies with owner-only changes.
 - [ ] Add saved creative journal writing entries and an independent progress tracker.
+- [ ] Verify story posting reaches success and persists after reload with a signed-in account.
 - [x] Add clearly labelled community example personas and visual creative stories; return to real posts after publication. Example filters, story preview, photos and desktop/mobile layout verified without publishing a test story.
 - [x] Verify idea, session plan, mood board, reflection and sharing journey in-browser; calendar persistence covered by scheduling tests and previous browser checks.
 - [x] Verify tasks and dates carry over after reload and a new session in browser storage.
