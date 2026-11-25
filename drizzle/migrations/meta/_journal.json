@@ -57,6 +57,13 @@
       "when": 1794288031891,
       "tag": "0007_community_generated_avatars",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795649506297,
+      "tag": "0008_tighten_profile_and_photo_reads",
+      "breakpoints": true
     }
   ]
 }

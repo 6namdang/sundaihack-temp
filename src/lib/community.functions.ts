@@ -29,11 +29,17 @@ async function loadPublicProfiles(client: ReturnType<typeof publicClient>["clien
   return Promise.all((data ?? []).map(async (profile) => profile.avatar_url.startsWith("avatar:") ? { ...profile, avatar_url: await signAvatar(client, profile.avatar_url) } : profile));
 }
 async function signAvatar(client: ReturnType<typeof publicClient>["client"], value: string) {
-  const signed = await client.storage.from("community-photos").createSignedUrl(value.slice(7), 3600);
+  void client;
+  // Path comes only from a public profile row; files themselves are owner-only, so sign server-side.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const signed = await supabaseAdmin.storage.from("community-photos").createSignedUrl(value.slice(7), 3600);
   return signed.data?.signedUrl?.replace(process.env["SUPABASE_URL"] ?? "", import.meta.env["VITE_SUPABASE_URL"]) ?? "";
 }
 async function signPhoto(client: ReturnType<typeof publicClient>["client"], url: string, path: string | null) {
-  const signed = path ? await client.storage.from("community-photos").createSignedUrl(path, 3600) : null;
+  void client;
+  // Path comes only from a published post row; files themselves are owner-only, so sign server-side.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const signed = path ? await supabaseAdmin.storage.from("community-photos").createSignedUrl(path, 3600) : null;
   return signed?.data?.signedUrl?.replace(url, import.meta.env["VITE_SUPABASE_URL"]) ?? null;
 }
 
