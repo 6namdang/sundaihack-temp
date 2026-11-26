@@ -10,9 +10,9 @@ import { Share2 } from "lucide-react";
 export const Route = createFileRoute("/orders")({
   head: () => ({
     meta: [
-      { title: "Past orders — Zikelato" },
+      { title: "My ideas — Zikelato" },
       { name: "description", content: "Reopen your saved Zikelato sessions and recaps." },
-      { property: "og:title", content: "Past orders — Zikelato" },
+      { property: "og:title", content: "My ideas — Zikelato" },
       { property: "og:description", content: "Reopen your saved Zikelato sessions and recaps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -37,7 +37,7 @@ function Orders() {
     <div className="min-h-screen">
       <Header />
       <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 pb-24 pt-6">
-        <p className="eyebrow">Past orders</p>
+        <p className="eyebrow">My ideas</p>
         <h1 className="mt-3 text-4xl md:text-5xl">From the <em className="text-primary">freezer.</em></h1>
         <p className="mt-3 text-muted-foreground">Saved in this browser only.</p>
         <Button asChild variant="plain" className="btn-ghost mt-4"><Link to="/reflections">Reflection history</Link></Button>

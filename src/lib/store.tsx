@@ -1,3 +1,4 @@
+import { startAgainTest } from "./test-log";
 import type React from "react";
 import type { Reflection } from "./reflection";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
@@ -126,7 +127,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(KEY);
     setState(empty);
   };
-  const newOrder = () => setState((s) => ({ ...empty, past: upsertPast(s, s.session?.status === "done") }));
+  const newOrder = () => { startAgainTest(); setState((s) => ({ ...empty, past: upsertPast(s, s.session?.status === "done") })); };
 
   return <C.Provider value={{ ...state, set, go, startSession, freeze, reopen, clearAll, newOrder }}>{children}</C.Provider>;
 }

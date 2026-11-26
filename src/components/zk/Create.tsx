@@ -12,6 +12,9 @@ import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
 import { useSpeech } from "@/hooks/use-speech";
 import { VoiceMix } from "./VoiceMix";
+import { ProgressTrail } from "./ProgressTrail";
+import { markTest } from "@/lib/test-log";
+import { useSearch } from "@tanstack/react-router";
 
 export function Create() {
   const { order, session, set, go, freeze } = useStore();
@@ -28,6 +31,8 @@ export function Create() {
   const endRef = useRef<HTMLDivElement>(null);
   const speech = useSpeech((t) => setText((p) => (p ? p + " " : "") + t));
 
+  const quick = (useSearch({ strict: false }) as { flow?: string }).flow === "quick";
+  useEffect(() => { if (session) markTest("result_shown"); }, [session]);
   useEffect(() => { setShowExample(false); }, [session?.pos]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [session?.messages.length]);
 
@@ -124,7 +129,9 @@ export function Create() {
 
   return (
     <section>
-      <StepTrail current={4} />
+      <ProgressTrail current={3} quick={quick} />
+      {!quick && <StepTrail current={4} />}
+      <p className="mb-4 max-w-xl text-base font-medium">This step: answer one short question at a time to find your next step.</p>
       <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
           {/* Mobile order tray */}

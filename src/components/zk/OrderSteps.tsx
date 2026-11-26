@@ -9,6 +9,15 @@ import { GelatoCup, Tub } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
 import { IdeaMediaInput } from "./IdeaMediaInput";
+import { useEffect } from "react";
+import { ContextFields } from "./ContextFields";
+import { ProgressTrail } from "./ProgressTrail";
+import { splitContext, withContext } from "@/lib/idea-context";
+import { markTest, startTest } from "@/lib/test-log";
+
+function StepLine({ children }: { children: string }) {
+  return <p className="mt-3 max-w-xl text-base font-medium">{children}</p>;
+}
 
 function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => void; next: () => void; nextLabel?: string; disabled?: boolean }) {
   return (
@@ -21,11 +30,18 @@ function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => vo
 
 export function Arrive() {
   const { order, set, go, session } = useStore();
+  const { base, ctx } = splitContext(order.idea);
+  useEffect(() => { startTest("full"); }, []);
+  const setIdea = (b: string, c = ctx) => {
+    if (b.trim()) markTest("idea_entered");
+    set((s) => ({ ...s, order: { ...s.order, idea: withContext(b, c) } }));
+  };
   return (
     <section>
       <StepTrail current={0} />
       <p className="eyebrow">Welcome in</p>
       <h1 className="mt-3 text-5xl leading-[1.05] md:text-7xl">What brings <span className="text-primary">you in?</span></h1>
+      <StepLine>This step: tell us what you are working on, so the session starts from your idea.</StepLine>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">A makerspace that feels like a gelato shop. Bring an idea, a question, or nothing at all — no account needed.</p>
       <fieldset className="mt-8">
         <legend className="sr-only">Choose one</legend>
@@ -44,7 +60,8 @@ export function Arrive() {
       <div className="mt-8 max-w-2xl">
         <label htmlFor="idea" className="text-sm text-muted-foreground">Your idea (optional)</label>
         <textarea id="idea" rows={3} className="field mt-2 resize-none" placeholder="e.g. a neighbourhood tool library, a zine about my grandmother’s recipes…"
-          value={order.idea} onChange={(e) => set((s) => ({ ...s, order: { ...s.order, idea: e.target.value } }))} />
+          value={base} onChange={(e) => setIdea(e.target.value)} />
+        <ContextFields value={ctx} onChange={(c) => setIdea(base, c)} />
         <IdeaMediaInput />
       </div>
       {session && session.status !== "done" && (
@@ -59,14 +76,16 @@ export function Arrive() {
 
 export function ChooseCup() {
   const { order, set, go } = useStore();
-  const pick = (c: CupSize) => set((s) => ({ ...s, order: { ...s.order, cup: c, ai: CUP_AI[c], flavors: s.order.flavors } }));
+  const pick = (c: CupSize) => { markTest("level_chosen"); set((s) => ({ ...s, order: { ...s.order, cup: c, ai: CUP_AI[c], flavors: s.order.flavors } })); };
   return (
     <section>
+      <ProgressTrail current={2} />
       <StepTrail current={2} />
-      <p className="eyebrow">Choose your cup</p>
+      <p className="eyebrow">Cup · how much AI helps</p>
       <h2 className="mt-3 text-4xl md:text-5xl">How much AI do you want <em className="text-primary">with you?</em></h2>
+      <StepLine>This step: choose how much the AI helps you during the session.</StepLine>
       <p className="mt-4 max-w-xl text-muted-foreground">Your cup is the amount of AI in the conversation — and how long you stay. Your flavor mix stays the same in every cup.</p>
-      <div role="radiogroup" aria-label="Cup and AI mode" className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div role="radiogroup" aria-label="Cup · how much AI helps" className="mt-10 grid gap-4 sm:grid-cols-3">
         {(Object.keys(CUPS) as CupSize[]).map((c, i) => {
           const m = CUP_AI[c];
           const col = AI_MODES[m];
@@ -88,7 +107,7 @@ export function ChooseCup() {
               <span className={`mt-4 inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium ${col.border}`}>
                 <span className={`h-2 w-2 rounded-full ${col.dot}`} />{col.label} · {col.amount}
               </span>
-              <p className="mt-2 text-xs text-muted-foreground">{col.blurb}</p>
+              <p className="mt-2 text-sm font-medium">{col.oneLine}</p>
             </Button>
           );
         })}
@@ -139,14 +158,16 @@ export function ChooseFlavors() {
   const max = 4;
   const mix = flavorPercentages(order.flavors.length ? order.flavors : FLAVOR_IDS);
   const full = order.flavors.length >= max;
-  const add = (f: FlavorId) => set((s) => ({ ...s, order: { ...s.order, flavors: addFlavor(s.order.flavors, f, null) } }));
+  const add = (f: FlavorId) => { markTest("flavor_chosen"); set((s) => ({ ...s, order: { ...s.order, flavors: addFlavor(s.order.flavors, f, null) } })); };
   const remove = (f: FlavorId) => set((s) => ({ ...s, order: { ...s.order, flavors: s.order.flavors.filter((x) => x !== f) } }));
 
   return (
     <section>
+      <ProgressTrail current={1} />
       <StepTrail current={1} />
       <p className="eyebrow">Try and decide</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Pick your <em className="text-primary">flavors.</em></h2>
+      <StepLine>This step: pick the ways you want to work on your idea.</StepLine>
       <p className="mt-4 max-w-xl text-muted-foreground">Start with four equal flavors: 25% each. Choose the ones you want; your selected mix shares 100% equally.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_260px]">
@@ -218,13 +239,15 @@ export function Review() {
     { label: "Your starting point", value: order.idea.trim() || (order.intent ? INTENTS.find((i) => i.id === order.intent)?.label : null) || "Just exploring", hint: "This is what you’ll explore. You don’t need a finished idea.", edit: () => go("arrive") },
     { label: "Your session length", value: order.cup ? `${CUPS[order.cup].label} cup · ${CUPS[order.cup].activities} short activities` : "—", hint: "The cup stands for how many activities you’ll try, not how many flavors you can choose.", edit: () => go("cup") },
     { label: "Your ways to explore", value: flavorPercentages(order.flavors).map(({ flavor, percent }) => `${FLAVORS[flavor].label} ${percent}%`).join(", ") || "—", hint: "Flavors are different ways to work on your idea. Each chosen flavor gets an equal share of your mix. These percentages are not scores.", edit: () => go("flavors") },
-    { label: "How you’ll get help", value: order.ai ? AI_MODES[order.ai].label : "—", hint: helpDescription, edit: () => go("cup") },
+    { label: "Cup · how much AI helps", value: order.ai ? AI_MODES[order.ai].label : "—", hint: helpDescription, edit: () => go("cup") },
   ];
   return (
     <section>
+      <ProgressTrail current={3} />
       <StepTrail current={3} />
       <p className="eyebrow">Review your session</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Your <em className="text-primary">session plan.</em></h2>
+      <StepLine>This step: check your choices before the session starts.</StepLine>
       <p className="mt-4 max-w-2xl text-muted-foreground">Here’s what you’ve chosen for your creative session. There’s no ice cream to buy — cups and flavors represent your activities.</p>
       <div className="card-soft mt-10 max-w-2xl border-dashed p-6 sm:p-8">
         <div className="flex items-center gap-4 border-b border-dashed pb-5">
@@ -241,7 +264,7 @@ export function Review() {
         </dl>
       </div>
       <p className="mt-6 max-w-2xl text-muted-foreground">Next, you’ll explore one short question at a time. The help modes use prepared questions and examples in this prototype, not live AI.</p>
-      <Nav back={() => go("cup")} next={startSession} nextLabel="Start my session" disabled={!order.cup || !order.ai || !order.flavors.length} />
+      <Nav back={() => go("cup")} next={() => { markTest("create_clicked"); startSession(); }} nextLabel="Start my session" disabled={!order.cup || !order.ai || !order.flavors.length} />
     </section>
   );
 }

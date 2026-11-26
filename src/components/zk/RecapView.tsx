@@ -5,6 +5,10 @@ import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
 import { ReflectionSurvey } from "./ReflectionSurvey";
+import { useEffect } from "react";
+import { useSearch } from "@tanstack/react-router";
+import { ProgressTrail } from "./ProgressTrail";
+import { markTest } from "@/lib/test-log";
 
 const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
   { key: "started", label: "My starting idea", hint: "The idea or question you brought." },
@@ -17,12 +21,14 @@ const FIELDS: { key: keyof Recap; label: string; hint: string }[] = [
 export function RecapView() {
   const { session } = useStore();
   const [viewSession, setViewSession] = useState(Boolean(session?.reflection?.completed));
+  useEffect(() => { markTest("recap_reached"); }, []);
   return viewSession ? <SessionTakeaway /> : <ReflectionSurvey onView={() => setViewSession(true)} />;
 }
 
 function SessionTakeaway() {
   const { session, order, set, freeze, newOrder, go } = useStore();
   const [saved, setSaved] = useState(false);
+  const quick = (useSearch({ strict: false }) as { flow?: string }).flow === "quick";
   if (!session?.recap) return <div className="py-20 text-center"><Button variant="plain" className="btn-primary" onClick={() => go("arrive")}>Start an order</Button></div>;
   const recap = session.recap;
   const edit = (k: keyof Recap, v: string) => {
@@ -39,11 +45,13 @@ function SessionTakeaway() {
   };
   return (
     <section>
+      <ProgressTrail current={4} quick={quick} large />
       <StepTrail current={5} />
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="eyebrow">Take something with you</p>
           <h2 className="mt-3 text-4xl md:text-5xl">Your <em className="text-primary">recap.</em></h2>
+          <p className="mt-3 max-w-xl text-base font-medium">This step: see what you made and keep it.</p>
           <p className="mt-3 text-muted-foreground">Everything is editable. Make it sound like you.</p>
         </div>
         <GelatoCup flavors={order.flavors} capacity={Math.max(order.flavors.length, 1)} remaining={0.12} size={90} />
@@ -58,12 +66,12 @@ function SessionTakeaway() {
           </div>
         ))}
       </div>
-      <p role="status" className="mt-6 min-h-6 text-sm text-muted-foreground">{saved ? "Your recap is saved in Past orders in this browser." : ""}</p>
+      <p role="status" className="mt-6 min-h-6 text-sm text-muted-foreground">{saved ? "Your recap is saved in My ideas in this browser." : ""}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="plain" className="btn-primary" onClick={() => { freeze(); setSaved(true); }}><Check className="size-4" /> Save recap</Button>
         <Button variant="plain" className="btn-ghost" onClick={download}><Download className="size-4" /> Download</Button>
         <Button variant="plain" className="btn-ghost" onClick={() => set((s) => (s.session ? { ...s, step: "create", session: { ...s.session, status: "roundEnd" } } : s))}>Back to session</Button>
-        <Button variant="plain" className="btn-ghost" onClick={newOrder}>New order</Button>
+        <Button variant="plain" className="btn-ghost" onClick={newOrder}>New idea</Button>
       </div>
     </section>
   );

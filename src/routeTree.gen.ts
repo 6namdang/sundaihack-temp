@@ -14,6 +14,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IdeaRouteImport } from './routes/idea'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
+import { Route as TestLogRouteImport } from './routes/test-log'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiGelatoAvatarRouteImport } from './routes/api/gelato-avatar'
 import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
@@ -44,6 +45,11 @@ const ReflectionsRoute = ReflectionsRouteImport.update({
   path: '/reflections',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestLogRoute = TestLogRouteImport.update({
+  id: '/test-log',
+  path: '/test-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   IdeaRoute: typeof IdeaRoute
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
+  TestLogRoute: typeof TestLogRoute
   WelcomeRoute: typeof WelcomeRoute
   ApiGelatoAvatarRoute: typeof ApiGelatoAvatarRoute
   ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReflectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test-log': {
+      id: '/test-log'
+      path: '/test-log'
+      fullPath: '/test-log'
+      preLoaderRoute: typeof TestLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/welcome': {
       id: '/welcome'
       path: '/welcome'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   IdeaRoute: IdeaRoute,
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
+  TestLogRoute: TestLogRoute,
   WelcomeRoute: WelcomeRoute,
   ApiGelatoAvatarRoute: ApiGelatoAvatarRoute,
   ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,

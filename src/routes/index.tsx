@@ -6,6 +6,7 @@ import { Header } from "@/components/zk/Header";
 import { Arrive, ChooseCup, ChooseFlavors, Review } from "@/components/zk/OrderSteps";
 import { Create } from "@/components/zk/Create";
 import { RecapView } from "@/components/zk/RecapView";
+import { QuickStart } from "@/components/zk/QuickStart";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,11 +19,13 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>): { flow?: "quick" } => (s["flow"] === "quick" ? { flow: "quick" } : {}),
   component: Index,
 });
 
 function Index() {
   const { step } = useStore();
+  const quick = Route.useSearch().flow === "quick";
   const hydrated = useHydrated();
   const navigate = useNavigate();
   const greeted = hydrated && hasBeenGreeted();
@@ -52,7 +55,7 @@ function Index() {
     <div className="min-h-screen">
       <Header />
       <main id="main" tabIndex={-1} className="mx-auto max-w-6xl px-5 pb-24 pt-6">
-        {step === "arrive" && <Arrive />}
+        {step === "arrive" && (quick ? <QuickStart /> : <Arrive />)}
         {step === "cup" && <ChooseCup />}
         {step === "flavors" && <ChooseFlavors />}
         {step === "review" && <Review />}

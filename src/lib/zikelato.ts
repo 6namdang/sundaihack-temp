@@ -11,12 +11,12 @@ export const CUPS: Record<CupSize, { label: string; flavors: number; activities:
   large: { label: "Large", flavors: 3, activities: 6, blurb: "A longer exploration." },
 };
 
-export type ModeColor = { label: string; blurb: string; amount: string; level: 1 | 2 | 3; fill: string; soft: string; bg: string; dot: string; border: string; outline: string };
+export type ModeColor = { label: string; oneLine: string; blurb: string; amount: string; level: 1 | 2 | 3; fill: string; soft: string; bg: string; dot: string; border: string; outline: string };
 
 export const AI_MODES: Record<AiMode, ModeColor> = {
-  lead: { label: "You lead", blurb: "AI asks; you develop the possibilities.", amount: "A little AI", level: 1, fill: "var(--lead)", soft: "var(--lead-soft)", bg: "bg-lead-soft", dot: "bg-lead", border: "border-lead/55", outline: "outline-lead" },
-  together: { label: "Explore together", blurb: "AI asks and offers possibilities when useful.", amount: "Some AI", level: 2, fill: "var(--together)", soft: "var(--together-soft)", bg: "bg-together-soft", dot: "bg-together", border: "border-together/55", outline: "outline-together" },
-  first: { label: "AI first", blurb: "AI provides a starting point for you to question and reshape.", amount: "A lot of AI", level: 3, fill: "var(--first)", soft: "var(--first-soft)", bg: "bg-first-soft", dot: "bg-first", border: "border-first/55", outline: "outline-first" },
+  lead: { label: "You lead", oneLine: "AI asks one question", blurb: "AI asks; you develop the possibilities.", amount: "A little AI", level: 1, fill: "var(--lead)", soft: "var(--lead-soft)", bg: "bg-lead-soft", dot: "bg-lead", border: "border-lead/55", outline: "outline-lead" },
+  together: { label: "Explore together", oneLine: "AI offers two directions", blurb: "AI asks and offers possibilities when useful.", amount: "Some AI", level: 2, fill: "var(--together)", soft: "var(--together-soft)", bg: "bg-together-soft", dot: "bg-together", border: "border-together/55", outline: "outline-together" },
+  first: { label: "AI first", oneLine: "AI drafts one version", blurb: "AI provides a starting point for you to question and reshape.", amount: "A lot of AI", level: 3, fill: "var(--first)", soft: "var(--first-soft)", bg: "bg-first-soft", dot: "bg-first", border: "border-first/55", outline: "outline-first" },
 };
 
 /** Colour-coded pairing shown on the cup step: small = You lead, medium = Explore together, large = AI first. */

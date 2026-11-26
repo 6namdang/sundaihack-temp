@@ -60,3 +60,10 @@
 
 - [x] AI gelato avatar from flavours/preference or uploaded photo
 - [x] Community tabs order: My community profile, Stories, Post my story
+- [x] Quick start (?flow=quick)
+- [x] Optional context fields on Quick start and Start
+- [x] Cup · how much AI helps labels + option descriptions
+- [x] Nav: New idea / My ideas
+- [x] One-line explanation under each full-flow step heading
+- [x] Progress trail (Idea → Flavor → AI help → Next step → What I made), larger on Recap
+- [x] Test timing log (zk_test_log) + hidden /test-log page with CSV/Clear

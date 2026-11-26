@@ -93,6 +93,6 @@ function ReflectionHistory() {
       </li>;
     })}</ul>
     {!records.length && <p className="mt-8 text-muted-foreground">No saved reflections yet. Finish a reflection to save your answers here. Skipping does not add answers.</p>}
-    <Button asChild variant="plain" className="btn-ghost mt-8"><Link to="/orders">Past orders</Link></Button>
+    <Button asChild variant="plain" className="btn-ghost mt-8"><Link to="/orders">My ideas</Link></Button>
   </main></div>;
 }
