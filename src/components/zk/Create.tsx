@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X } from "lucide-react";
+import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X, Puzzle, HeartHandshake, Sparkles, Users } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
 import exChallenge from "@/assets/example-challenge.jpg";
 import exSupport from "@/assets/example-support.jpg";
@@ -197,8 +197,17 @@ export function Create() {
           {!voiceMode && session.status === "active" && cur && (
             <div className="mt-8">
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
-                <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
-                <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
+                <div className="flex items-start gap-4">
+                  {(() => { const Icon = QUESTION_ICONS[cur.flavor]; return (
+                    <div className="flex shrink-0 flex-col items-center gap-1" aria-hidden="true">
+                      <span className="grid size-16 place-items-center rounded-full border-2 border-foreground/15 bg-card sm:size-20"><Icon className="size-8 text-foreground sm:size-10" strokeWidth={1.75} /></span>
+                      <span className="text-xs font-medium">{FLAVORS[cur.flavor].label}</span>
+                    </div>); })()}
+                  <div className="min-w-0">
+                    <p className="eyebrow">Guide Question {session.pos - session.roundStart + 1}</p>
+                    <h2 className="mt-3 whitespace-pre-wrap text-2xl leading-snug md:text-3xl">{activityText(cur, order.idea, ai)}</h2>
+                  </div>
+                </div>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Button variant="plain" className="chip bg-card" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> {showExample ? "Hide hint" : "Need a hint?"}</Button>
                   <Button variant="plain" className="chip bg-card" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
@@ -213,16 +222,6 @@ export function Create() {
                 </div>
               ) : (
                 <>
-                <fieldset className="mt-4">
-                  <legend className="eyebrow mb-2">Tap a picture to answer</legend>
-                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                    {PICTURE_ANSWERS.map((c) => { const on = text.includes(c.text); return (
-                      <button key={c.text} type="button" aria-pressed={on} onClick={() => setText((t) => on ? t.replace(c.text, "").replace(/\s*·\s*$|^\s*·\s*/g, "").trim() : (t.trim() ? `${t.trim()} · ${c.text}` : c.text))}
-                        className={`card-soft flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl p-2 text-center text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none ${on ? "ring-2 ring-primary bg-accent" : ""}`}>
-                        <span aria-hidden="true" className="text-3xl leading-none">{c.icon}</span>{c.label}
-                      </button>); })}
-                  </div>
-                </fieldset>
                 <div className="card-soft focus-within-ring mt-4 p-4">
                   <label htmlFor="reply" className="sr-only">Your response</label>
                   <textarea id="reply" rows={3} className="w-full resize-none bg-transparent outline-none" placeholder={speech.listening ? "Listening… your words will appear here to edit." : "Share what you thought, made, or noticed…"}
@@ -289,11 +288,4 @@ export function Create() {
   );
 }
 
-const PICTURE_ANSWERS = [
-  { icon: "💡", label: "New idea", text: "I had a new idea" },
-  { icon: "✏️", label: "Sketched", text: "I sketched something" },
-  { icon: "🧩", label: "Stuck", text: "I feel stuck" },
-  { icon: "🔄", label: "Changed it", text: "I changed my approach" },
-  { icon: "🎨", label: "Colour/mood", text: "I found a colour or mood" },
-  { icon: "❤️", label: "Love it", text: "I love where this is going" },
-];
+const QUESTION_ICONS = { tinker: Puzzle, reflect: HeartHandshake, spark: Sparkles, express: Users } as const;
