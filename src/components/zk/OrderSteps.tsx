@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Pencil, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CircleHelp, Compass, Lightbulb, Pencil, X } from "lucide-react";
 import { useStore } from "@/lib/store";
 import {
   AI_MODES, CUPS, CUP_AI, FLAVORS, FLAVOR_IDS, HELP_QUESTIONS, INTENTS, WHY, addFlavor, flavorPercentages,  recommend, tastePreview,
@@ -18,6 +18,9 @@ import { markTest, startTest } from "@/lib/test-log";
 function StepLine({ children }: { children: string }) {
   return <p className="mt-3 max-w-xl text-base font-medium">{children}</p>;
 }
+
+/** One line icon per starting point, so the three choices are recognisable at a glance. */
+const INTENT_ICONS = { idea: Lightbulb, stuck: CircleHelp, exploring: Compass } as const;
 
 function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => void; next: () => void; nextLabel?: string; disabled?: boolean }) {
   return (
@@ -48,10 +51,12 @@ export function Arrive() {
         <div className="flex flex-wrap gap-2">
           {INTENTS.map((i) => {
             const on = order.intent === i.id;
+            const Icon = INTENT_ICONS[i.id];
             return (
               <Button variant="plain" key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
-                className={`chip px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
-                {on && <Check className="size-3.5" />}{i.label}
+                className={`chip inline-flex min-h-11 items-center gap-2 px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
+                <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />{i.label}
+                {on && <Check className="size-3.5" aria-hidden="true" />}
               </Button>
             );
           })}
