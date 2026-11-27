@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X, Puzzle, HeartHandshake, Sparkles, Users } from "lucide-react";
+import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X, Puzzle, HeartHandshake, Sparkles, Users, Minimize2, SlidersHorizontal, TrafficCone, Heart, UserRound, Repeat, Blocks, MapPin, Combine, MessageSquareHeart, Palette, Eye, type LucideIcon } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
 import exChallenge from "@/assets/example-challenge.jpg";
 import exSupport from "@/assets/example-support.jpg";
 import exSurprise from "@/assets/example-surprise.jpg";
 import exConnect from "@/assets/example-connect.jpg";
 const EXAMPLE_PHOTOS = { tinker: exChallenge, reflect: exSupport, spark: exSurprise, express: exConnect } as const;
-import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply } from "@/lib/zikelato";
+import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply, type FlavorId } from "@/lib/zikelato";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
@@ -198,7 +198,7 @@ export function Create() {
             <div className="mt-8">
               <div className={`${FLAVORS[cur.flavor].bg} rounded-3xl p-6 sm:p-8`} aria-live="polite">
                 <div className="flex items-start gap-4">
-                  {(() => { const Icon = QUESTION_ICONS[cur.flavor]; return (
+                  {(() => { const Icon = QUESTION_SYMBOLS[cur.flavor][cur.index] ?? QUESTION_ICONS[cur.flavor]; return (
                     <div className="flex shrink-0 flex-col items-center gap-1" aria-hidden="true">
                       <span className="grid size-16 place-items-center rounded-full border-2 border-foreground/15 bg-card sm:size-20"><Icon className="size-8 text-foreground sm:size-10" strokeWidth={1.75} /></span>
                       <span className="text-xs font-medium">{FLAVORS[cur.flavor].label}</span>
@@ -289,3 +289,11 @@ export function Create() {
 }
 
 const QUESTION_ICONS = { tinker: Puzzle, reflect: HeartHandshake, spark: Sparkles, express: Users } as const;
+
+/** One symbol per guide question, in the same order as the questions in src/lib/zikelato.ts. */
+const QUESTION_SYMBOLS: Record<FlavorId, readonly LucideIcon[]> = {
+  tinker: [Minimize2, SlidersHorizontal, TrafficCone],
+  reflect: [Heart, UserRound, Repeat],
+  spark: [Blocks, MapPin, Combine],
+  express: [MessageSquareHeart, Palette, Eye],
+};

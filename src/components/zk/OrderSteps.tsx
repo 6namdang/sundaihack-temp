@@ -22,6 +22,13 @@ function StepLine({ children }: { children: string }) {
 /** One line icon per starting point, so the three choices are recognisable at a glance. */
 const INTENT_ICONS = { idea: Lightbulb, stuck: CircleHelp, exploring: Compass } as const;
 
+/** Each starting point carries its own Zikelato logo colour. */
+const INTENT_COLORS = {
+  idea: { bg: "bg-intent-idea-soft", border: "border-intent-idea", icon: "text-intent-idea", outline: "outline-intent-idea" },
+  stuck: { bg: "bg-intent-stuck-soft", border: "border-intent-stuck", icon: "text-intent-stuck", outline: "outline-intent-stuck" },
+  exploring: { bg: "bg-intent-exploring-soft", border: "border-intent-exploring", icon: "text-intent-exploring", outline: "outline-intent-exploring" },
+} as const;
+
 function Nav({ back, next, nextLabel = "Continue", disabled }: { back?: () => void; next: () => void; nextLabel?: string; disabled?: boolean }) {
   return (
     <div className="mt-12 flex items-center justify-between gap-3">
@@ -52,11 +59,12 @@ export function Arrive() {
           {INTENTS.map((i) => {
             const on = order.intent === i.id;
             const Icon = INTENT_ICONS[i.id];
+            const c = INTENT_COLORS[i.id];
             return (
               <Button variant="plain" key={i.id} aria-pressed={on} onClick={() => set((s) => ({ ...s, order: { ...s.order, intent: on ? null : i.id } }))}
-                className={`chip inline-flex min-h-11 items-center gap-2 px-4 py-2 text-sm ${on ? "border-primary bg-secondary" : ""}`}>
-                <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />{i.label}
-                {on && <Check className="size-3.5" aria-hidden="true" />}
+                className={`chip inline-flex min-h-11 items-center gap-2 px-4 py-2 text-sm ${c.bg} ${c.border} ${on ? `outline-2 outline-offset-2 ${c.outline}` : ""}`}>
+                <Icon className={`size-4 shrink-0 ${c.icon}`} strokeWidth={1.75} aria-hidden="true" />{i.label}
+                {on && <Check className={`size-3.5 ${c.icon}`} aria-hidden="true" />}
               </Button>
             );
           })}

@@ -47,6 +47,12 @@
   --color-together-soft: var(--together-soft);
   --color-first: var(--first);
   --color-first-soft: var(--first-soft);
+  --color-intent-idea: var(--intent-idea);
+  --color-intent-idea-soft: var(--intent-idea-soft);
+  --color-intent-stuck: var(--intent-stuck);
+  --color-intent-stuck-soft: var(--intent-stuck-soft);
+  --color-intent-exploring: var(--intent-exploring);
+  --color-intent-exploring-soft: var(--intent-exploring-soft);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -100,6 +106,14 @@
   --together-soft: oklch(0.96 0.025 225);
   --first: oklch(0.65 0.14 55);
   --first-soft: oklch(0.96 0.032 55);
+
+  /* Homepage starting-point colours: peach, rose, icy blue — the Zikelato logo palette. */
+  --intent-idea: oklch(0.65 0.14 55);
+  --intent-idea-soft: oklch(0.96 0.03 55);
+  --intent-stuck: oklch(0.62 0.11 350);
+  --intent-stuck-soft: oklch(0.955 0.028 350);
+  --intent-exploring: oklch(0.62 0.1 225);
+  --intent-exploring-soft: oklch(0.96 0.025 225);
   --sketch-red: oklch(0.6 0.21 25);
   --sketch-yellow: oklch(0.87 0.17 90);
   --sketch-green: oklch(0.63 0.15 145);

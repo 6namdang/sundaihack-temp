@@ -67,3 +67,5 @@
 - [x] One-line explanation under each full-flow step heading
 - [x] Progress trail (Idea → Flavor → AI help → Next step → What I made), larger on Recap
 - [x] Test timing log (zk_test_log) + hidden /test-log page with CSV/Clear
+- [x] Give each guide question its own visual symbol instead of the flavour icon; verified on screen
+- [x] Colour the three homepage starting-point tabs in the Zikelato palette (peach, rose, icy blue); verified contrast and mobile
