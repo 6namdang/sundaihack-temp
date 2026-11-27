@@ -212,6 +212,17 @@ export function Create() {
                   <Button variant="plain" className="btn-ghost" onClick={() => upd((s) => ({ ...s, awaitingNext: false }))}>Add more first</Button>
                 </div>
               ) : (
+                <>
+                <fieldset className="mt-4">
+                  <legend className="eyebrow mb-2">Tap a picture to answer</legend>
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                    {PICTURE_ANSWERS.map((c) => { const on = text.includes(c.text); return (
+                      <button key={c.text} type="button" aria-pressed={on} onClick={() => setText((t) => on ? t.replace(c.text, "").replace(/\s*·\s*$|^\s*·\s*/g, "").trim() : (t.trim() ? `${t.trim()} · ${c.text}` : c.text))}
+                        className={`card-soft flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl p-2 text-center text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none ${on ? "ring-2 ring-primary bg-accent" : ""}`}>
+                        <span aria-hidden="true" className="text-3xl leading-none">{c.icon}</span>{c.label}
+                      </button>); })}
+                  </div>
+                </fieldset>
                 <div className="card-soft focus-within-ring mt-4 p-4">
                   <label htmlFor="reply" className="sr-only">Your response</label>
                   <textarea id="reply" rows={3} className="w-full resize-none bg-transparent outline-none" placeholder={speech.listening ? "Listening… your words will appear here to edit." : "Share what you thought, made, or noticed…"}
@@ -251,6 +262,7 @@ export function Create() {
                   </div>
                   {speech.listening && <p className="mt-2 text-xs text-muted-foreground">Dictating is on — your words appear in the box above, ready to edit before you send.</p>}
                 </div>
+                </>
               )}
               {!session.awaitingNext && (
                 <>
@@ -276,3 +288,12 @@ export function Create() {
     </section>
   );
 }
+
+const PICTURE_ANSWERS = [
+  { icon: "💡", label: "New idea", text: "I had a new idea" },
+  { icon: "✏️", label: "Sketched", text: "I sketched something" },
+  { icon: "🧩", label: "Stuck", text: "I feel stuck" },
+  { icon: "🔄", label: "Changed it", text: "I changed my approach" },
+  { icon: "🎨", label: "Colour/mood", text: "I found a colour or mood" },
+  { icon: "❤️", label: "Love it", text: "I love where this is going" },
+];
