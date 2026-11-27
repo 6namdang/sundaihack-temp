@@ -181,7 +181,7 @@ export function ChooseFlavors() {
       <p className="eyebrow">Try and decide</p>
       <h2 className="mt-3 text-4xl md:text-5xl">Pick your <em className="text-primary">flavors.</em></h2>
       <StepLine>This step: pick the ways you want to work on your idea.</StepLine>
-      <p className="mt-4 max-w-xl text-muted-foreground">Start with four equal flavors: 25% each. Choose the ones you want; your selected mix shares 100% equally.</p>
+      <p className="mt-4 max-w-xl text-muted-foreground">Each flavor is a different kind of help from the guide. Start with four equal flavors: 25% each. Choose the ones you want; your selected mix shares 100% equally.</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_260px]">
         <div>
@@ -193,8 +193,9 @@ export function ChooseFlavors() {
                   <div className={`${FLAVORS[f].bg} flex justify-center pt-6`}><Tub flavor={f} /></div>
                   <div className="p-5">
                     <h3 className="text-2xl">{FLAVORS[f].label}</h3>
-                    <p className="mt-1 text-sm font-medium">{mix.find((part) => part.flavor === f)?.percent ?? 0}% of your mix</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{FLAVORS[f].tagline}</p>
+                    <p className="mt-1 text-sm font-medium">{FLAVORS[f].tagline}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{FLAVORS[f].detail}</p>
+                    <p className="mt-2 text-xs text-muted-foreground">{mix.find((part) => part.flavor === f)?.percent ?? 0}% of your mix</p>
                     {tasting === f && (
                       <p className="mt-4 rounded-2xl bg-secondary p-4 text-sm" aria-live="polite">
                         <span className="eyebrow block">Example</span>{tastePreview(f, order.idea)}

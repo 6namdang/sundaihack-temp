@@ -30,11 +30,11 @@ export const INTENTS: { id: Exclude<Intent, null>; label: string }[] = [
   { id: "exploring", label: "I’m just exploring." },
 ];
 
-export const FLAVORS: Record<FlavorId, { label: string; tagline: string; fill: string; soft: string; bg: string; dot: string }> = {
-  tinker: { label: "Challenge", tagline: "Try a small change.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
-  reflect: { label: "Support", tagline: "Think about what matters.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
-  spark: { label: "Surprise", tagline: "Find a new connection.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
-  express: { label: "Connect", tagline: "Share a feeling through making.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
+export const FLAVORS: Record<FlavorId, { label: string; tagline: string; detail: string; fill: string; soft: string; bg: string; dot: string }> = {
+  tinker: { label: "Challenge", tagline: "Challenges your idea.", detail: "The guide pushes back on what you said and asks you to test one small change.", fill: "var(--tinker)", soft: "var(--tinker-soft)", bg: "bg-tinker-soft", dot: "bg-tinker" },
+  reflect: { label: "Support", tagline: "Supports you with leading questions.", detail: "The guide asks one question at a time so you can find what matters to you.", fill: "var(--reflect)", soft: "var(--reflect-soft)", bg: "bg-reflect-soft", dot: "bg-reflect" },
+  spark: { label: "Surprise", tagline: "Asks random questions.", detail: "The guide throws in odd angles — objects, places, other fields — to jog something new.", fill: "var(--spark)", soft: "var(--spark-soft)", bg: "bg-spark-soft", dot: "bg-spark" },
+  express: { label: "Connect", tagline: "Leads you out and back.", detail: "You connect with yourself, people and the real world, learn from it, then bring it back to your idea.", fill: "var(--express)", soft: "var(--express-soft)", bg: "bg-express-soft", dot: "bg-express" },
 };
 export const FLAVOR_IDS = Object.keys(FLAVORS) as FlavorId[];
 
@@ -180,8 +180,8 @@ export function recommend(answers: FlavorId[]): FlavorId {
 }
 
 export const WHY: Record<FlavorId, string> = {
-  tinker: "You mentioned wanting to make and test — Challenge keeps things hands-on.",
-  reflect: "You mentioned wanting time to think — Support gives room for what matters.",
-  spark: "You mentioned wanting something fresh — Surprise looks for unexpected connections.",
-  express: "You mentioned feelings and mood — Connect helps turn that into something made.",
+  tinker: "You mentioned wanting to make and test — Challenge keeps pushing you to test it.",
+  reflect: "You mentioned wanting time to think — Support walks you through with leading questions.",
+  spark: "You mentioned wanting something fresh — Surprise asks random questions for new angles.",
+  express: "You mentioned feelings and mood — Connect leads you out to the real world and back.",
 };

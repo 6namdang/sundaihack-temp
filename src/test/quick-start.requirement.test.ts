@@ -7,8 +7,8 @@ describe("Quick start uses Explore together unless changed", () => {
   it("The default AI help level for Quick start is Explore together", () => {
     expect(QUICK_DEFAULT_AI).toBe("together");
   });
-  it("Quick start offers Support, Challenge, Surprise and Space", () => {
-    expect(QUICK_CHOICES.map((c) => c.label)).toEqual(["Support", "Challenge", "Surprise", "Space"]);
+  it("Quick start offers Support, Challenge, Surprise and Connect", () => {
+    expect(QUICK_CHOICES.map((c) => c.label)).toEqual(["Support", "Challenge", "Surprise", "Connect"]);
   });
 });
 

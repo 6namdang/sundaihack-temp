@@ -44,6 +44,13 @@ describe("cup capacity", () => {
     expect(FLAVOR_IDS.map((f) => FLAVORS[f].label)).toEqual(["Challenge", "Support", "Surprise", "Connect"]);
   });
   it("keeps each tagline as one plain instruction", () => {
-    expect(FLAVOR_IDS.map((f) => FLAVORS[f].tagline)).toEqual(["Try a small change.", "Think about what matters.", "Find a new connection.", "Share a feeling through making."]);
+    expect(FLAVOR_IDS.map((f) => FLAVORS[f].tagline)).toEqual(["Challenges your idea.", "Supports you with leading questions.", "Asks random questions.", "Leads you out and back."]);
+  });
+  it("explains each flavor in one short detail line", () => {
+    for (const f of FLAVOR_IDS) {
+      const words = FLAVORS[f].detail.split(/\s+/);
+      expect(words.length).toBeGreaterThan(8);
+      expect(words.length).toBeLessThanOrEqual(20);
+    }
   });
 });

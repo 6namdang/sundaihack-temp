@@ -69,3 +69,5 @@
 - [x] Test timing log (zk_test_log) + hidden /test-log page with CSV/Clear
 - [x] Give each guide question its own visual symbol instead of the flavour icon; verified on screen
 - [x] Colour the three homepage starting-point tabs in the Zikelato palette (peach, rose, icy blue); verified contrast and mobile
+- [x] Rewrite each flavor description so it says what the guide does: Challenge pushes back and asks for one small test, Support asks one leading question at a time, Surprise asks random questions, Connect leads out to yourself, people and the real world then back; verified on screen.
+- [x] Rename the Quick start "Space" card to "Connect" so the flavor name matches everywhere, including the progress trail.
