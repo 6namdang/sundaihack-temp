@@ -5,7 +5,8 @@ set -euo pipefail
 SRC=/c/Temp/zikelato-bench
 DST=${1:-/c/Temp/zikelato-team-repo}/benchmarks/unstuckness
 rm -rf "$DST"; mkdir -p "$DST/research"
-for d in rubric gold judge templates real scripts site lovable; do cp -r "$SRC/$d" "$DST/"; done
+for d in rubric gold judge templates real scripts site lovable arena; do cp -r "$SRC/$d" "$DST/"; done
+rm -rf "$DST/arena/runs_wip" "$DST/arena/blind"; find "$DST" -name ".env*" -delete
 mkdir -p "$DST/results"; cp "$SRC"/results/*.json "$DST/results/"; cp -r "$SRC/results/v0" "$DST/results/"
 rm -f "$DST/results/gemini_key.json" "$DST"/results/v0/*.log
 cp "$SRC/README.md" "$SRC/build.py" "$SRC/DECK-README.md" "$DST/"

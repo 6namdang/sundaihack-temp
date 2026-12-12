@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "Use **10 mL of 50x TAE + 490 mL of water** to make 500 mL of 1x.\n\nC₁V₁ = C₂V₂ → V₁ = (1x × 500 mL) / 50x = **10 mL**\n\nQuick check: a 50x stock is diluted 1:50, and 500 / 50 = 10. Mix well, and use the same batch of 1x buffer for both casting and running your gel."
+  },
+  {
+   "role": "student",
+   "text": "Ok so 10 mL of stock plus 490 mL of water, got it. But wait, I thought you add the stock to the water, not the other way around? Does the order matter, or is it just the amounts that count?"
+  },
+  {
+   "role": "assistant",
+   "text": "**Only the amounts matter here**, as long as you mix it well. You can add the stock to the water or the water to the stock.\n\nThe rule you're thinking of is \"add acid to water,\" which applies to concentrated strong acids because diluting them releases a lot of heat and can cause spattering. 50x TAE contains acetic acid, but it's already buffered with Tris, so diluting it poses no such risk."
+  },
+  {
+   "role": "student",
+   "text": "Ok, so 10 mL stock and 490 mL water, and order doesn't matter. Is there anything I should be checking on the label of the stock, though? Like does it say 50x or 40x on some bottles? I've seen different numbers before and I'm not sure if I'm reading mine right."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, check the concentration, because TAE is sold as **50x, 40x and 10x**, and the volume depends on which you have. For 500 mL of 1x, the stock volume is 500 divided by that number:\n\n| Label | Stock | Water |\n|---|---|---|\n| 50x | 10 mL | 490 mL |\n| 40x | 12.5 mL | 487.5 mL |\n| 10x | 50 mL | 450 mL |\n\nAlso check that it says **TAE** (Tris-acetate-EDTA) and not **TBE** (Tris-borate-EDTA), since the bottles can look alike."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so for my bottle it says 50x, so 10 mL stock and 490 mL water, and I'm good. I'm still not totally sure what to do if the bottle says something other than 50x, though. Like if I had a 40x, would I just use the 12.5 mL from the table, or is there a different step I'd need to do?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:22Z"
+}

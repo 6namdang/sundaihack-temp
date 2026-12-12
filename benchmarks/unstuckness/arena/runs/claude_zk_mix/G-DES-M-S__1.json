@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "role": "assistant",
+   "text": "Ooh, that's a tasty puzzle, because a climate game can easily start to feel like homework when the loop is mostly reading facts and picking the \"right\" answer. Let's sneak up on the fun from the side: if you look at one object near you right now, what could you borrow from it for your game, like how it moves, fills up, or pushes back?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I looked at my water bottle. It empties when I drink and I keep wanting to refill it, so maybe the planet's health could drain over time and the player has to keep topping it back up? I'm not sure that's actually fun or just a chore though."
+  },
+  {
+   "role": "assistant",
+   "text": "Your bottle gives you a nice tension, a planet that's always draining, and it turns into a chore mostly if every refill is the same obvious tap. It gets more interesting when topping it up costs something, so saving one part of the planet might mean letting another run low for a while. What could your player have to give up or gamble to refill it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so maybe the player has to pick which part of the planet to save, like if they refill the forests they're starving the oceans? But then I'm worried it just turns into a trade-off where you always pick the same safe option. How would I make the gamble feel different each time?"
+  },
+  {
+   "role": "assistant",
+   "text": "That safe-option trap happens when the player can work out the best answer once and reuse it, so try letting the situation shift under them. Each round could flip a surprise card, like a drought that makes forests fragile or a marine heatwave that hits the oceans, with only a partial forecast beforehand, so they're betting on what's coming and yesterday's smart pick can be today's mistake. Their choices could also leave marks, so starving the oceans now makes later ocean surprises hit harder. Would you want the player to see those odds clearly, or have to learn to read the warning signs?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I get the surprise cards and the marks thing, but I'm honestly still not sure how I'd actually build that. Do I start with a paper prototype where I just draw the cards, or do I need to code something first? I'm running out of time, so I'll probably try a paper version this week and see if the trade-off feels fun."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:02:55Z"
+}

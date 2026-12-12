@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "What change in leaf width matters most to you?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not totally sure what you mean. I guess I care most about whether the light actually made the leaves bigger on average? Like, is that the question I'm supposed to be asking?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes—since you measured the same 12 basil plants twice, a paired t-test fits. It tests whether leaf width changed on average, not whether the light caused the change.\n\nWho else would care whether the basil leaves got bigger?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess the people who'd care are my professor and maybe the grow light company? But I'm not sure that's what you mean. Does it matter who cares, or is it more about what question the result answers?"
+  },
+  {
+   "role": "assistant",
+   "text": "It’s more about what question the result answers: whether you’re talking to your professor or the grow light company, your measurements tell you about leaf width, not what caused it to change.\n\nWhat pattern shows up across your 12 plants?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not sure what the pattern is, honestly. I just have a bunch of before and after numbers for each plant, so I guess I'd compare each plant's own before and after? I don't know if that's the pattern you mean or if I still need to pick which t-test to run."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:07:12Z"
+}

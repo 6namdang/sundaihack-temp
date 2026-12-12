@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You need 10 mL of the 50x TAE stock, topped up with water to 500 mL total, so about 490 mL of water. To check it, 500 divided by 50 is 10.\n\nSince it's the second-guessing that keeps tugging at you, what feeling would you like to share about this?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so 500 divided by 50 is 10, got it. But wait, is it 10 mL of stock and then I add water until it's 500 total, or do I add 500 mL of water to the stock? I feel like I'm mixing those up."
+  },
+  {
+   "role": "assistant",
+   "text": "It's the first one: 10 mL of stock, then add water until the total reaches 500 mL. Adding a full 500 mL of water would give you 510 mL, slightly more dilute than 1x, so picture 500 as the finish line on your cylinder, not the amount you pour in."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so it's 10 mL of stock, then fill the cylinder up to the 500 mL line with water. That makes sense now. Is there anything I should check, like whether the stock has precipitate in it before I measure? I think I saw some crystals in mine."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, get those crystals dissolved first, or your 10 mL may not be a true 50x. Cap the bottle securely, warm it gently in a warm water bath, and swirl until it's completely clear, then let it cool to room temperature and measure.\n\nIf they won't dissolve, or you see anything fuzzy or discoloured, use a fresh bottle. Does yours clear up when you swirl it?"
+  },
+  {
+   "role": "student",
+   "text": "Haven't tried it yet. I'll warm it and swirl, and if the crystals clear I'll measure out the 10 mL. If they don't, I'm still not sure what to do, so I'll grab a fresh bottle."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:38Z"
+}

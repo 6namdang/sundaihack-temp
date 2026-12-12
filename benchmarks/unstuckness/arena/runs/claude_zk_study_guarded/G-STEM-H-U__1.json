@@ -1,0 +1,61 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Three replicates that agree is worth taking seriously. Before we ask whether the experiment needs \"fixing,\" let's look at what it might be telling you.\n\nWhat controls did you include in the assay, and how did you confirm the knockout strain grows the same as wild type (for example, OD600 of the cultures)?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I didn't really set up a proper control, I think. I had wild type in the plate, and a blank with just media, but I didn't check growth curves for the knockout. Could the knockout just be growing faster or denser, so there's more stuff to stain? I'm not sure how I'd tell that apart from real biofilm, though."
+  },
+  {
+   "role": "assistant",
+   "text": "Good instinct. Growth differences are a real possible explanation, and you've named it yourself. Let's work out how to test it.\n\nThink about what crystal violet actually stains in a well. Does it tell you anything about *how* the cells got there, or how many cells were present in the culture to begin with?\n\nWhat do you think that implies about how you'd interpret a higher reading?"
+  },
+  {
+   "role": "student",
+   "text": "I think crystal violet just stains whatever is stuck to the well, so it can't tell biofilm apart from plain cell mass. So a higher reading might mean the knockout just has more cells in the well, not more biofilm. Would dividing by OD600 fix that, or is it not enough?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning about cell mass versus biofilm is sound, and you're right to question whether normalizing is enough.\n\nConsider what an OD600 reading captures. If you read it from the liquid in the well, which cells are being measured, and which cells does crystal violet stain?\n\nHow might that difference affect what a ratio of the two tells you?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so OD600 measures the cells floating in the liquid, but crystal violet only stains the ones stuck to the well, so dividing by OD600 doesn't really line them up. I'm honestly still not sure whether the knockout makes more biofilm or just more cells that stick. Maybe I should be asking whether my gene actually reduces biofilm at all, instead of how to fix the assay."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:06:27Z"
+}

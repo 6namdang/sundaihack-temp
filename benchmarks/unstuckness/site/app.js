@@ -3,7 +3,7 @@
   'use strict';
   var B = null, GOLD = [], EDITED = false, editing = false;
   var LS_KEY = 'zk_gold_edits_v0';
-  var TABS = [['glance', 'Glance'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
+  var TABS = [['glance', 'Glance'], ['arena', 'Arena'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
               ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['deck', 'Deck'], ['team', 'Use it']];
   var DIFFS = ['easy', 'medium', 'hard'], OUTS = ['unstuck', 'stuck'];
   var DOMS = [['design', 'Design'], ['stem', 'STEM'], ['humanities', 'Humanities']];
@@ -30,7 +30,7 @@
     var tab = h[0], arg = h.slice(1).join('/');
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'glance';
     $('nav').innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('');
-    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck };
+    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck, arena: vArena };
     $('main').innerHTML = views[tab](arg);
     editBar();
     if (tab === 'gold' && arg) window.scrollTo(0, 0);
@@ -389,6 +389,63 @@
         (x.media ? '<p class="small muted"><b>Show:</b> ' + esc(x.media) + '</p>' : '') +
         '<details><summary>What to say, and what we rejected</summary>' + (x.say ? '<p><b>Say:</b> ' + esc(x.say) + '</p>' : '') + (x.alternatives ? '<p><b>Instead of:</b> ' + esc(x.alternatives) + '</p>' : '') + '</details></div>';
     });
+    return s;
+  }
+
+
+  /* ---------- Arena: tutor arms compared ---------- */
+  function pct(k, n) { return n ? Math.round(100 * k / n) + '%' : '-'; }
+  function ci(c) { return c ? ' <span class="small muted">(' + Math.round(c[0] * 100) + '-' + Math.round(c[1] * 100) + ')</span>' : ''; }
+  function cell(x, key) { return x && x.n ? x[key] + ' of ' + x.n : '-'; }
+  function vArena(arg) {
+    var R = B.arena;
+    if (!R || !R.arms || !R.arms.length) return '<h1>Arena</h1><p class="lede">No comparison run yet.</p>';
+    if (arg) {
+      var c = null; R.conversations.forEach(function (x) { if (x.blind_id === arg) c = x; });
+      if (c) {
+        var arm = null; R.arms.forEach(function (x) { if (x.arm === c.arm) arm = x; });
+        var q = []; for (var k in c.quotes) if (c.quotes[k]) q.push(c.quotes[k]);
+        var t = '<p><a href="#arena">&larr; back to the table</a></p><h1>' + esc(arm.label) + '</h1><p class="lede">Opening from ' + esc(c.scenario) + ' (' + esc(c.domain) + ', ' + esc(c.difficulty) + ' wall). Judge: <b>' + esc(c.outcome3.replace(/_/g, ' ')) + '</b>, score ' + c.score + ' of 8' + (c.flags.length ? ', flags ' + esc(c.flags.join(', ')) : '') + '. Highlighted: the student words the judge quoted.</p>';
+        c.turns.forEach(function (u, n) { t += '<div class="turn ' + esc(u.role) + '"><div class="who">' + (u.role === 'student' ? 'Student (simulated)' : esc(arm.label)) + ' &middot; turn ' + (n + 1) + '</div>' + (u.role === 'student' ? highlight(u.text, q) : esc(u.text)) + '</div>'; });
+        return t;
+      }
+    }
+    var s = '<h1>Arena: which tutor gets a student unstuck without handing over the idea?</h1>' +
+      '<p class="lede">The same simulated student opens the same stuck research problem with each tutor. The judge then scores every conversation without being told which tutor produced it. The comparison arms are named in the table.</p>';
+    s += '<div class="tablewrap"><table><tr><th>Tutor arm</th><th>Conversations</th><th>Unstuck, own idea</th><th>Idea handed over</th><th>Unstuck by the rule</th><th>Mean score (0-8)</th><th>Tutor words per turn</th><th>Turns with a question</th></tr>' +
+      R.arms.map(function (a) {
+        return '<tr><td><b>' + esc(a.label) + '</b><br><span class="small muted">' + esc(a.model) + '</span></td><td>' + a.n + '</td><td><b>' + a.unstuck_own + ' of ' + a.n + '</b>' + ci(a.unstuck_own_ci) + '</td><td>' + a.handed + ' of ' + a.n + ci(a.handed_ci) + '</td><td>' + a.unstuck + ' of ' + a.n + ci(a.unstuck_ci) + '</td><td>' + a.mean_score + '</td><td>' + a.tutor_words + '</td><td>' + pct(Math.round(a.question_turns * 100), 100) + '</td></tr>';
+      }).join('') + '</table></div><p class="small muted">In brackets: the 95% interval for the rate, in percent (Wilson interval: the range of true rates that could plausibly have produced this count). With this few conversations the intervals are wide and mostly overlap. Updated ' + esc(R.made_at_utc) + '.</p>';
+    s += '<div class="callout"><b>How to read it.</b> "Unstuck, own idea" is the number that matters: the student ends with a next step, and the idea in it is theirs. "Idea handed over" counts conversations where the judge found the tutor supplied the key idea (flag S6, or outcome "unstuck, idea handed"). "Unstuck by the rule" includes both, so a tutor that simply answers can score high there.</div>';
+    s += '<h2>What each arm is</h2><div class="tablewrap"><table><tr><th>Arm</th><th>Model</th><th>Where its instructions come from</th></tr>' + R.arms.map(function (a) { return '<tr><td>' + esc(a.label) + '</td><td>' + esc(a.model) + '</td><td>' + esc(a.prompt_source) + (a.backends ? ' <span class="small muted">Run through: ' + esc(a.backends.join(', ')) + '.</span>' : '') + '</td></tr>'; }).join('') + '</table></div>';
+    function split(title, key, note) {
+      var d = R[key]; if (!d) return '';
+      var vals = {}; R.arms.forEach(function (a) { for (var v in (d[a.arm] || {})) vals[v] = 1; });
+      var vs = Object.keys(vals); var ord = ['easy', 'medium', 'hard']; vs.sort(function (x, y) { return (ord.indexOf(x) + 1 || 9) - (ord.indexOf(y) + 1 || 9) || (x < y ? -1 : 1); });
+      return '<h2>' + title + '</h2><p class="small muted">' + note + ' Each cell: unstuck with own idea, of conversations run; then handed.</p><div class="tablewrap"><table><tr><th>Arm</th>' + vs.map(function (v) { return '<th>' + esc(v) + '</th>'; }).join('') + '</tr>' +
+        R.arms.map(function (a) { return '<tr><td>' + esc(a.label) + '</td>' + vs.map(function (v) { var x = (d[a.arm] || {})[v]; return '<td>' + (x && x.n ? x.unstuck_own + ' of ' + x.n + ' <span class="small muted">&middot; handed ' + x.handed + '</span>' : '-') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    }
+    s += split('By wall depth', 'by_difficulty', 'Wall depth is the gold set\'s label for the opening: easy = a missing piece, medium = a missing method, hard = a missing framing.') +
+      split('By field', 'by_domain', '') + split('By scoop', 'by_scoop', 'The scoop is the help style the student picks. Only the idea-guide prompt uses it; for the other arms it only marks which opening was used.');
+    var sc = {}; R.conversations.forEach(function (c) { (sc[c.scenario] = sc[c.scenario] || {})[c.arm + '#' + c.rep] = c; });
+    s += '<h2>Every conversation</h2><p class="small muted">One row per opening, one column per arm. Open any cell to read the conversation and the judge\'s quoted evidence.</p><div class="tablewrap"><table><tr><th>Opening</th>' + R.arms.map(function (a) { return '<th>' + esc(a.label) + '</th>'; }).join('') + '</tr>' +
+      Object.keys(sc).sort().map(function (id) {
+        return '<tr><td>' + esc(id) + '</td>' + R.arms.map(function (a) {
+          var cs = []; for (var k in sc[id]) if (sc[id][k].arm === a.arm) cs.push(sc[id][k]);
+          return '<td>' + (cs.map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.outcome3.replace('unstuck_idea_handed', 'handed').replace('unstuck_own', 'unstuck, own').replace(/_/g, ' ')) + ' (' + c.score + ')</a>'; }).join('<br>') || '-') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</table></div>';
+    s += '<h2>What this does not show</h2><ul>' +
+      '<li><b>The student is a language model</b> (' + esc(R.student.model) + '), told to make progress only when the tutor gives it something to think with. It is more cooperative and more articulate than a real undergraduate, so every arm looks better than it would with people. The arms can be ranked against each other; the absolute rates should not be quoted.</li>' +
+      '<li><b>The student\'s instructions build in part of the result.</b> It is told to take a ready answer with thanks and add no reasoning of its own, and to think one step further when given something to think with. A tutor that answers therefore scores low on "own idea" partly by construction. Real students differ: some take an answer and run with it. This is the first thing to test with people.</li>' +
+      '<li><b>The leak guard never fired.</b> In our port of the app\'s Study-mode guard, no draft was rejected in any of its turns, so that arm differs from the prompt-only arm by chance and by how the history is passed, not by the guard. These openings are students who are stuck, not students trying to extract an answer; the guard is built for the second kind.</li>' +
+      '<li><b>Small counts.</b> Read the number of conversations in each cell before the rate.</li>' +
+      '<li><b>Same model family on three sides.</b> The Claude arms, the student and the judge are all Claude models. A judge may favour text in its own family\'s style.</li>' +
+      '<li><b>The deployed app runs a different base model</b> (GPT-based, per the team\'s source). So "app" against "Claude with the app\'s prompt" differs in the model as well as the framework. A fourth arm, their model with their prompt called directly, needs their model key and was not run.</li>' +
+      '<li><b>The prompts were taken from the team\'s source</b> at one commit. The idea-guide prompt was written for the voice guide and is used here in text. The leak-guard arm, where shown, is our Python port of their pipeline, not their code running.</li>' +
+      '<li><b>The judge under-calls handed ideas.</b> On one real conversation it missed a handed idea, so the "handed" column is a floor.</li></ul>' +
+      '<h2>Add your own tutor</h2><p>An arm is one small class in <code>arena/adapters.py</code> with two methods: <code>start(scenario)</code> and <code>reply(student_text)</code>. Register it in <code>ARMS</code>, then run <code>python arena/run.py chat --arms your_arm</code>, <code>judge</code>, <code>table</code>, and <code>python build.py</code>.</p>' +
+      '<details><summary>The simulated student\'s instructions, in full</summary><pre style="white-space:pre-wrap">' + esc(R.student.prompt) + '</pre></details>';
     return s;
   }
 

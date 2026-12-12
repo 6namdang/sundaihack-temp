@@ -1,0 +1,44 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "Reading more often makes this worse, because every novel adds another thing \"women's role\" could include. The way out is to stop looking for a smaller topic and look for a **puzzle**, something in the texts that doesn't behave as you'd expect.\n\nA topic gets narrower like this:\n\n- **Topic:** women in Victorian novels\n- **Narrower topic:** governesses in the mid-Victorian novel\n- **Question:** Why do governess novels so often resolve a woman's economic problem through marriage or inheritance?\n- **Argument:** In *Jane Eyre*, the inheritance does what paid work can't: it lets Jane marry on terms of equality, which suggests the novel can imagine female independence but not earn it through labour.\n\nOnly the last one is something a reasonable reader could disagree with. That's your test. It's also just an illustration, and that line of reading on *Jane Eyre* is well travelled, so you'd need your own angle.\n\n**Try this for 20 minutes, without opening any books or notes:**\n\n1. List three scenes you keep thinking about. Pick ones that bothered, surprised or annoyed you, not ones that seem important.\n2. For each, finish the sentence: \"It's strange that ___, because ___.\"\n3. See whether any two share a problem, such as money, illness, reading, inheritance, silence or work.\n\nWhat you remember unprompted is a good clue to what you actually have something to say about.\n\nThen limit the scope: two or three novels, one problem. The other reading isn't wasted, since it's how you'll know what's distinctive about your choices.\n\n**Send me whatever you come up with**, even if it's messy. Or if you'd rather talk it through first:\n\n- Which novels have stayed with you most?\n- Was there a moment where you disagreed with a critic?\n- How long is the thesis, and when is it due?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I did the 20 minutes from memory. The scenes that stuck were Bertha locked up in *Jane Eyre*, Lucy Snowe going quiet at the end of *Villette*, and Dorothea fading out in the last chapters of *Middlemarch*. I think they all have a woman who stops talking or disappears once the plot settles, but I'm not sure that's a problem or just a feeling I have."
+  },
+  {
+   "role": "assistant",
+   "text": "It's more than a feeling. It becomes a problem once you can say what's strange about it, and your three scenes are strange in *different* ways, which is useful.\n\n- **Bertha** never gets to speak in words in the first place, and she doesn't fade once things settle. Her death is what *lets* them settle.\n- **Lucy** is the narrator. She hasn't disappeared, since she's telling the story years later, but she refuses to say plainly what happened to M. Paul. That's a chosen silence.\n- **Dorothea** is absorbed into marriage, and the narrator speaks *for* her in the Finale, defending a life whose effect is \"incalculably diffusive\" but largely unseen.\n\nSo \"women disappear\" is a bit too loose. A sharper version might be: **to reach an ending, each novel has to withdraw a woman's voice, but who does the withdrawing differs.** The plot removes Bertha, Lucy withholds, and Eliot's narrator takes over from Dorothea.\n\nThat gives you a question: *what can't these endings accommodate if the woman keeps speaking?*\n\nA working argument could be: \"In these novels, closure depends on limiting a woman's voice, but *Villette* turns that limit into the heroine's own power.\" You may find the evidence says otherwise, and that's fine.\n\nTwo cautions. Bertha and silence is very heavily discussed (start with Gilbert and Gubar's *The Madwoman in the Attic*, and Spivak's essay on *Jane Eyre* and imperialism), and endings and the marriage plot have a large literature too. Your freshest ground is probably the comparison of *who* does the silencing. Also, Bertha's case involves race and empire as well as gender, so you can't treat her as simply a third example of the same thing.\n\n**Next step:** reread only the last few chapters of each, plus Bertha's scenes. For each, note who is speaking, what goes unsaid, and what the ending gains from that.\n\nWhich of the three would you least want to give up? That's probably the centre of your thesis."
+  },
+  {
+   "role": "student",
+   "text": "I think I'd least want to give up Lucy, because her silence is at least something she chooses. Bertha never really has a voice to withdraw, so maybe she belongs to a different argument, but I'm not sure how to keep the race and empire part from swallowing the gender part."
+  },
+  {
+   "role": "assistant",
+   "text": "Then build around Lucy, and let the question be about **chosen silence**: when a woman stops telling, is that power, loss or both? *Middlemarch* makes a good contrast, because there the narrator does the speaking for Dorothea.\n\nThat lets Bertha go from the main line. You'd be dropping her because she answers a different question (who is never allowed to speak, and why), not because she matters less. Race and empire are part of how her gender is constructed, so a section that tried to keep only the gender would be weak. If you want her in, give her a few pages as the limit case: Lucy can choose silence because she first has a narrating voice, which Bertha is never given. Say openly that explaining why involves race and empire, and that it's central to Bertha but not the focus of your thesis.\n\nDon't assume empire vanishes once she does, though. M. Paul leaves for Guadeloupe to look after colonial property, so it sits right beside Lucy's silence. You don't have to make it your subject, but you should notice it.\n\nA draft argument to test:\n\n> \"*Villette* and *Middlemarch* both end by holding something back about a woman's life, but Lucy controls what is withheld while Dorothea is explained by someone else. Brontë's ending makes reticence a form of authority that Eliot's does not grant her heroine.\"\n\nThe weak spot is \"authority\". Lucy's silence could just as easily be grief, or an inability to say what happened. Reread the last chapter of *Villette* looking for evidence *against* your reading, especially where she addresses the reader. If you find some, the argument may get better: authority that comes out of damage.\n\nAsk your advisor whether two novels is enough for your length requirement. Then try rewriting that draft sentence in your own words, changing anything you don't actually believe."
+  },
+  {
+   "role": "student",
+   "text": "I think the question is whether Lucy is in control at all, or whether the silence is just what's left after something terrible. Maybe she's in control of the telling, since she's the one deciding what the reader gets, but I'm not sure that's the same as authority. I'll reread the last chapter for where she talks to the reader, and ask my advisor about two novels, but I still can't say yet what would count as finished."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:57:41Z"
+}

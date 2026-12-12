@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Exciting, your first playtest! I'll help you build the questions yourself, so they fit your game.\n\nGood playtest questions start with what *you* don't know yet. Think about the decisions you might change after Friday, such as something you argued with yourself about while designing.\n\n**What's the one part of your game you're most unsure will work the way you intend?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not totally sure. Honestly I think the part I'm least sure about is the trading mechanic, since it could make one player way ahead. But I don't really know what I'd ask people about that, or whether I should ask about it at all."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful worry to have found, and a specific one is worth asking about. One hint: players can often describe what happened to them more reliably than they can judge whether a mechanic is \"balanced.\"\n\n**If trading really were letting one player run away with the game on Friday, what would the *other* players be doing or feeling at the table?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the other players would probably be bored or checking their phones while one person gets richer? But I'm not sure if that's really what I'd need to ask about. Would I just ask \"were you bored?\" or something more specific than that?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've named a sign you can **watch for** during the game, so consider what you'll note while they play as well as what you'll ask after.\n\nAbout the wording: a yes/no question points the player toward one answer, and playtesters often want to be kind.\n\n**If a friend had been bored but didn't want to hurt your feelings, what could you ask that would get them describing a particular moment instead of just saying yes or no?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so instead of \"were you bored?\" I could ask something like \"walk me through the last turn you remember, what were you doing?\" or \"when did you first feel like you couldn't catch up?\" I'm still not sure how many questions I need beyond the trading ones, though, so I'll probably write a few and see what the players say."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:02:28Z"
+}

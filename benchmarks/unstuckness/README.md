@@ -2,7 +2,8 @@
 
 > This folder is self-contained and touches no app code. It lives on the branch `unstuckness-benchmark`.
 > Open `site/index.html` through any static server (`python -m http.server` inside `site/`) or use the live link below.
-> Start with the dashboard's **Compare** tab: a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
+> New: the **Arena** tab compares the live app, Claude with the app's prompts, and plain Claude on the same simulated students (`arena/README.md`).
+> The **Compare** tab puts a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
 > Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
 
 Does a conversation with Zikelato leave an undergraduate researcher unstuck? This folder holds a rubric,
@@ -72,3 +73,7 @@ node <path-to>/wrangler/bin/wrangler.js deploy
   model family. Agreement on 18 self-written examples is a smoke test.
 - No human labels, no real students yet.
 - The rubric is a new instrument. It is seeded from published work and does not inherit its validity.
+
+## Arena: compare tutors
+
+`arena/` runs the same simulated student against several tutors (the live app, Claude with the app's prompts, plain Claude) and scores every conversation with the judge, blind to which tutor it was. See `arena/README.md`.

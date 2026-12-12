@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a frustrating gap, but getting about 20% both times is a useful clue, because it hints at something consistent that we can track down rather than a one-off slip. What matters most to you here: matching the paper's 85%, understanding why yours falls short, or just getting enough ester to carry on with?"
+  },
+  {
+   "role": "student",
+   "text": "Matching the paper's 85% is the main goal, but I honestly don't know where to start looking. I'm guessing it's something about water in the reaction or how I'm working up the product, but I'm not sure how I'd check. What would you look at first?"
+  },
+  {
+   "role": "assistant",
+   "text": "I'd first find out whether the ester is failing to form or getting lost afterwards. On your next run, take a small sample of the crude mixture before any workup and check it by NMR or GC if you can, or TLC for a rougher look. Lots of unreacted starting material points to the reaction, where water, catalyst, temperature and time are worth comparing with the paper. Plenty of ester there but only 20% at the end points to the workup or purification. Which of those tools can you get to?"
+  },
+  {
+   "role": "student",
+   "text": "I don't have NMR or GC access, honestly. I've got TLC plates and a UV lamp in the teaching lab, though, so I could probably spot the crude before workup. How would I read the spots, though? I'm not totally sure what a \"lot of starting material\" versus \"plenty of ester\" would look like on the plate."
+  },
+  {
+   "role": "assistant",
+   "text": "Run three lanes: your starting material, the crude, and both spotted on top of each other. The ester is usually less polar, so it should run higher than the acid or alcohol, and a strong crude spot level with your starting material means a fair amount is left over. Spot darkness is only a rough guide, and UV will miss compounds without something like an aromatic ring, so you might need a stain. Which acid and alcohol are you using?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm still not sure. I'd need to look up the exact acid and alcohol in the paper before I could say, and I don't have the bottle labels in front of me right now. I think I'll spot the crude next run and see what the plate looks like, but I may need you to check my reading of it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:57Z"
+}

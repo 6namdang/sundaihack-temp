@@ -1,0 +1,44 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Build the room so a single jump *almost* works, and failing costs nothing.\n\n**The room, left to right**\n\n1. **A safe floor and a ledge that's slightly too high.** It should sit about half a character above single-jump height, so the player's near miss reads as \"I need a bit more,\" not \"wrong way.\" There are no enemies, pits or timers, and the exit is visibly up there.\n\n2. **A hint above the ledge.** Put the double jump pickup, if you have one, on a small pedestal on the floor before the ledge, so they can't walk past it. Behind it, a mural or background silhouette can show a figure with two puffs of dust under its feet. A moth or bird that visibly flaps twice to reach the ledge also works well.\n\n3. **The first success is generous.** Once they have the ability, that same ledge should be easy to clear with sloppy timing. A second jump pressed early, at the peak or late should all make it.\n\n4. **Then a shallow pit.** Make a gap that is only crossable with the second jump, ideally while falling. If they miss, they drop two tiles and walk up a short ramp to retry, with no death or reload.\n\n5. **Then the real test.** A wider gap or taller shaft with actual consequences, which tells them the lesson is over.\n\n```\n                                                    EXIT\n                    ______                      ___________\n                   |      |                    |\n   pickup          |      |                    |\n____▲______________|      |____        ________|\n                                \\_____/\n      1. the ledge               2. safe pit    3. real gap (next room)\n```\n\n**Make the move teach itself**\n\nThe second jump needs its own sound, a puff under the feet and a distinct animation, so an accidental press is obvious. Also let players use it after walking off a ledge, not just after a first jump, unless you intend otherwise.\n\nThe main risk is that players don't think to press jump again in midair. Many will from habit, but test with two or three people who haven't seen the game, and watch silently. If they stall at the ledge, strengthen the visual hint or have the pickup animation bounce the character twice.\n\nIs the double jump an item they collect, or something the character has from the start? If it's innate, I'd drop the pedestal and lean on the flapping creature."
+  },
+  {
+   "role": "student",
+   "text": "Okay, the flapping bird idea makes sense to me. But I'm not sure if the ledge should be too high on purpose or just a little high. Also do I need the pickup at all if the double jump is built in? I think it's innate for my character."
+  },
+  {
+   "role": "assistant",
+   "text": "**Just a little high.** Aim for about half a character above single-jump height, so their head or hands almost reach the lip. A ledge that's far too high looks like scenery or somewhere to come back to later, and players stop trying. Make sure a double jump clears it with room to spare.\n\n**No pickup.** If the move is innate, a pickup would suggest they couldn't do it before. Drop the pedestal and put the bird where the player will see it on the way in: it hops once, falls short, then flaps again in midair and lands on the ledge. Exaggerate that second flap with a small puff and sound, and use the same puff for your character's double jump so the two connect.\n\nIt helps if the bird only does this when the player gets close, and repeats it if they hang around below without succeeding."
+  },
+  {
+   "role": "student",
+   "text": "Okay, the bird makes sense now. One thing I'm still fuzzy on: if the bird does the double flap, how do I make the player think \"I can do that too\" and not just \"the bird is doing a cool thing\"? Would the character's own puff need to match the bird's exactly, or should it look a bit different?"
+  },
+  {
+   "role": "assistant",
+   "text": "**Match it exactly:** same puff and same sound. That repetition is what tells the player the two moves are the same thing. Your character's animation can differ, since a bird flaps and a person might tuck or spin.\n\nTo get \"I can do that too,\" **make the bird copy the player before the player copies it.** Have it land near your character and face the same ledge from the same spot. Its first hop should be the same height and arc as your single jump, so it misses the way they just did. Then it does the second flap and makes it. Now it reads as someone with their problem showing the answer.\n\nThat works best if the player has already tried and missed, so trigger the bird after the first failed jump, or after a few seconds if they haven't tried. Once they double jump and see the same puff under their own feet, the connection is confirmed."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I get it now: the bird misses first, then flaps again and makes it, so the player sees the answer right after failing. I'm still not sure whether the bird starts on the floor next to the player or somewhere closer to the ledge. I'll probably build it with the bird on the floor and test it with a couple of people, since I'm running out of time."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:54:38Z"
+}

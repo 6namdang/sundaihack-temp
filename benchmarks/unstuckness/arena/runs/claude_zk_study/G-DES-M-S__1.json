@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good problem to be stuck on, because \"educational\" and \"fun\" can easily pull against each other. Let's start with what you have now, even if it's rough or only on paper. It helps to separate what the player *does* from what you want them to *learn*.\n\n**Can you walk me through one turn or round of your current loop: what does the player see, what choice do they make, and what happens as a result?**"
+  },
+  {
+   "role": "student",
+   "text": "I don't really have a loop yet, honestly. Right now it's just a map with some cities, and the player clicks to build things like solar farms or sea walls, then the game shows a little graph of emissions going up or down. I'm not sure if that's even a choice or just a slideshow with buttons."
+  },
+  {
+   "role": "assistant",
+   "text": "You do have a starting point: click, build, see the graph. And your doubt about whether it's really a choice is a useful thing to test.\n\nTry a quick experiment on paper. Play two rounds: one where you think carefully about each build, and one where you click completely at random.\n\n**How different would those two playthroughs feel and end up, and what in your current rules causes that?**"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure how the two playthroughs would feel different. If I click randomly, the graph still moves a bit, so it might look the same to the player. I think the problem is that every build just nudges the emissions number up or down, so there's no real tradeoff between cities or costs. Should I give each build a price and a limited budget, or is that just making it more of a spreadsheet?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your diagnosis is well reasoned: if random clicking looks much like careful play, the player's thinking isn't mattering. You found that yourself.\n\nOn budget versus spreadsheet, you can test it rather than guess. Sketch three builds with rough prices, two cities, and money for only some of them. Then hand it to a friend and listen for hesitation or arguing.\n\n**For your sketch, what would make someone who's done the math still find the choice hard?**"
+  },
+  {
+   "role": "student",
+   "text": "Last one for me, so honestly I'm still not sure. I think it might be harder if the best build for one city makes another city worse, or if the payoff shows up a few turns later so you have to guess. I'll try a quick sketch with that and see if my friend hesitates, but I don't know yet if that's enough to make it fun."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:02:47Z"
+}

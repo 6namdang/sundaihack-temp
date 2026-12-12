@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Running it twice is useful: a consistent 20% suggests something systematic rather than a one-off slip. We can narrow it down by comparing your run with the paper's, stage by stage.\n\nFirst, when you stopped the reaction, what did you observe or measure that told you how much starting material had been converted to ester (for example by TLC or NMR)?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, honestly. I didn't run TLC, I just let it reflux for the time the paper said and then did the workup. I weighed the crude product at the end, but I think that was more like 60% of the theoretical mass, so I'm not sure what that tells me."
+  },
+  {
+   "role": "assistant",
+   "text": "That actually tells you something! You have two checkpoints: about 60% crude mass and about 20% final yield. So there may be more than one place to investigate. A crude mass only says how much material you have, not what it is.\n\nHow could you find out what's actually in that crude (for example, how much is ester versus something else), using a technique available to you?"
+  },
+  {
+   "role": "student",
+   "text": "I think you mean run TLC or NMR on the crude? I have access to TLC plates in the lab, but I've never really done it myself. Would I spot the crude next to the starting acid and see if there's a second spot? And would that tell me how much ester I actually made, or just that some of it formed?"
+  },
+  {
+   "role": "assistant",
+   "text": "Putting the crude beside the starting acid is a sensible plan, because it gives you a reference to compare against. Your \"how much\" question is a great one to test before relying on the plate.\n\nPicture two different compounds spotted in exactly equal amounts and viewed under UV or with a stain: what would determine how dark or large each spot looks, and would you expect that to be the same for both?"
+  },
+  {
+   "role": "student",
+   "text": "I think the spots wouldn't look the same, since the ester and the acid probably absorb UV differently and stain differently too. So eyeballing the plate wouldn't give me a real percentage. I'm still not sure how to get a number from it, so next I'll run a TLC with the crude and the starting acid side by side and ask my TA how to quantify it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:45Z"
+}

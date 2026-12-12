@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "role": "assistant",
+   "text": "Which moment from the interviews has stayed with you?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, that's a good question, and honestly I'm not sure. There was one bit where my neighbour talked about the bakery closing and how people just stopped meeting on the corner, but I don't know if that's the thing or if I just remember it because it was sad. How would I even tell which moments matter?"
+  },
+  {
+   "role": "assistant",
+   "text": "A moment can stick because it’s sad and still tell you something: your neighbour links the bakery closing to a change in everyday life—people just stopped meeting on the corner.\n\nWho would you want to hear the bakery story?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think my neighbour would want to hear it, maybe the other interviewees too? But I'm not sure that's the point. Do I pick the stories that people keep coming back to, or the ones that surprised me? Because I feel like I could pull a bunch of different quotes and they'd all look important."
+  },
+  {
+   "role": "assistant",
+   "text": "For a pattern, put two quotes side by side about something people keep coming back to. For a surprise, take the bakery story and jot down what it made you see differently.\n\nWhat echoes the bakery story in another interview?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. The bakery bit is the only thing I can think of that echoes anywhere, and I don't remember anyone else mentioning it. I think I'll reread the other five transcripts and search for \"corner\" or anything about people getting together, and see if that gives me two quotes to put side by side."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:09:48Z"
+}

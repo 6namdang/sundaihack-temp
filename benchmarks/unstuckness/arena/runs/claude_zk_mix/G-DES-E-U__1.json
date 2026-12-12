@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a fun one, because the room itself gets to be the teacher, maybe with a gap or ledge that one jump almost clears, so the player feels there's more to try. To start us off, what feeling would you like the player to have in that moment?"
+  },
+  {
+   "role": "student",
+   "text": "I guess I want the player to feel clever when they figure it out, not like the game is holding their hand. Like, they see a gap, get a little curious, and then the jump just clicks. But I'm not sure what the room would actually have to look like to get that."
+  },
+  {
+   "role": "assistant",
+   "text": "Clever and curious sounds like a room where failing is cheap. Picture a gap just a bit too wide for one jump, something shiny waiting on the far side, and a shallow floor below with quick steps back up, so they can try again and discover that second press on their own. Thinking about that curious-then-click moment, what color fits the feeling for you?"
+  },
+  {
+   "role": "student",
+   "text": "Shiny on the far side is a nice touch, but I'm not totally sure what the shallow floor below does to the feeling. Does it make failing feel safe, or does it just look like a pit I'd rather not fall into? I'm also wondering if the gap should be wide enough that I can see the jump is possible but not obvious."
+  },
+  {
+   "role": "assistant",
+   "text": "It can feel safe if it looks like somewhere you could stand: a floor that's visible and softly lit, with no spikes or darkness, and steps back up in plain view. For the gap, yes, show the whole far side and let a single jump fall just short, so it looks possible and that near miss makes them wonder what else they can do. When you picture that safe, curious room, what color do you see?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure about the color yet. Maybe warm gold for the shiny thing and a cooler floor so the far side stands out. I get the near-miss idea, but I still don't see how the room would make someone realize they need a second press and not just run at the gap again. I'll probably mock up a few gap widths in the editor and see which one makes me try something different."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:54:32Z"
+}
