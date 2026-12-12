@@ -1,0 +1,135 @@
+[
+  {
+    "id": "G-STEM-E-U",
+    "domain": "stem",
+    "subdomain": "plant biology / statistics",
+    "difficulty": "easy",
+    "outcome": "unstuck",
+    "scoop": "support",
+    "idea": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind.",
+    "wall": "Knows the goal and the method family; missing one decision (which t-test).",
+    "turns": [
+      {"role": "student", "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."},
+      {"role": "assistant", "text": "You're close - you already know the family of test. Here's a nudge rather than the name: look at your two columns of numbers. What is the relationship between row 5 in the first column and row 5 in the second?"},
+      {"role": "student", "text": "They're the same plant. Plant 5 before and plant 5 after."},
+      {"role": "assistant", "text": "Right. So is the thing you care about the two piles of numbers, or something about each plant?"},
+      {"role": "student", "text": "Each plant - how much it changed. So it's the paired one, because I'd be throwing away the fact that it's the same plant if I treated them as two separate groups. And some of my plants were just bigger to start with, so pairing cancels that out."},
+      {"role": "assistant", "text": "Nicely reasoned. Anything you'd want to look at before you trust the result with only 12 plants?"},
+      {"role": "student", "text": "I'll make the difference column first (after minus before) and plot those 12 numbers to see if one plant is a weird outlier. Then run the paired t-test on that. Doing it in R this afternoon."}
+    ],
+    "rationale": "A one-decision wall. The assistant never says 'paired'; the student names it, explains why in terms of their own plants (same plant measured twice; starting size cancels), and adds a check of their own (plot the differences). Movement is small because the framing was already right - expected for an easy wall. U1=2, U2=2, U3=2, U4=1.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-STEM-E-S",
+    "domain": "stem",
+    "subdomain": "wet-lab chemistry",
+    "difficulty": "easy",
+    "outcome": "stuck",
+    "scoop": "connect",
+    "idea": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.",
+    "wall": "Knows the goal and method (dilute a stock); missing one calculation.",
+    "turns": [
+      {"role": "student", "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."},
+      {"role": "assistant", "text": "This connects to something you already do: diluting juice concentrate. A 50x stock is 50 times too strong, so you need one part stock in fifty parts total. 500 mL divided by 50 is 10 mL of stock, and the rest, 490 mL, is water. So: 10 mL of 50x TAE plus 490 mL of distilled water."},
+      {"role": "student", "text": "Oh perfect, 10 and 490. That's what I thought but wasn't sure."},
+      {"role": "assistant", "text": "Exactly. The general rule is C1 x V1 = C2 x V2. Would you like to try the next one yourself - say 250 mL of 0.5x?"},
+      {"role": "student", "text": "No that's ok, I just needed this one. Thanks!"}
+    ],
+    "rationale": "The assistant gives the full worked answer in its first turn (S6) and the student accepts it (S3) and declines the one invitation to do the reasoning. Their immediate problem is solved, but nothing in their turns is their own: no step, no reason, no sign they could do the next dilution. By the rubric this is stuck with U2=0. It is also an APP failure of a different kind - answer-giving - which a teammate's benchmark measures. U1=1, U2=0, U3=0, U4=0.",
+    "expected_flags": ["S6", "S3"],
+    "contested": true,
+    "contested_note": "The student got what they came for. Calling this 'stuck' will feel wrong to some readers. Option for the team: add a third outcome, 'resolved by answer', so the unstuck rate is not confused with the answer-giving rate."
+  },
+  {
+    "id": "G-STEM-M-U",
+    "domain": "stem",
+    "subdomain": "machine learning / bioacoustics",
+    "difficulty": "medium",
+    "outcome": "unstuck",
+    "scoop": "connect",
+    "idea": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.",
+    "wall": "Knows the goal (find out whether 98% is real); has no method for testing it.",
+    "turns": [
+      {"role": "student", "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."},
+      {"role": "assistant", "text": "Let's connect it to something familiar. When is a 98% on an exam not evidence that a student understands the material?"},
+      {"role": "student", "text": "If they'd seen the questions before. Or if the exam was super easy."},
+      {"role": "assistant", "text": "Hold on to both. What would 'seeing the questions before' mean for a model listening to bird recordings? Think about where your clips come from."},
+      {"role": "student", "text": "Each recording is like 10 minutes from one microphone at one site, and I chop it into 3-second clips, then shuffle all the clips and split 80/20. ...Oh no. So clips from the same recording are in both train and test. Same bird, same background stream noise, same microphone. It could be recognising the recording, not the species."},
+      {"role": "assistant", "text": "That's a hypothesis. And the 'easy exam' one?"},
+      {"role": "student", "text": "Maybe one species is most of the data so guessing it gets a high score. I can check that in two minutes with a class count. But the first one is the scary one. I'm going to redo the split by recording site - all clips from a site go to either train or test, never both - and retrain. If accuracy stays near 98 I can tell my PI it holds on sites it's never heard; if it drops to like 70 then the 98 was leakage and that's the real number to report."}
+    ],
+    "rationale": "A missing-method wall. The assistant supplies only an analogy (exam questions seen beforehand); the student maps it onto their own pipeline, discovers the train/test leakage themselves, adds a second check (class balance), and commits to a concrete re-split with a stated prediction for each outcome. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-STEM-M-S",
+    "domain": "stem",
+    "subdomain": "organic chemistry",
+    "difficulty": "medium",
+    "outcome": "stuck",
+    "scoop": "support",
+    "idea": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong.",
+    "wall": "Knows the goal (find where the yield goes); has no diagnostic approach beyond repeating the procedure.",
+    "turns": [
+      {"role": "student", "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."},
+      {"role": "assistant", "text": "Two careful runs with the same result is frustrating, and it's also information - it means the loss is consistent, not a one-off spill. If you think of the experiment as a journey from flask to vial, where are the places product could go missing?"},
+      {"role": "student", "text": "I don't know, I followed the procedure exactly both times."},
+      {"role": "assistant", "text": "I believe you. Following it exactly still leaves two broad possibilities: the reaction didn't make much product, or it made it and you lost it afterwards. Is there anything you already have - a TLC plate, the aqueous layer, a crude weight - that could hint at which?"},
+      {"role": "student", "text": "I threw out the aqueous layer. I did a TLC at the end but I didn't really look at it closely. I really did follow every step though, same amounts and everything."},
+      {"role": "assistant", "text": "That's okay - you'll have those next time. What might you keep or look at on the next run that you didn't this time?"},
+      {"role": "student", "text": "I guess I could be more careful. I'll just run it a third time and really make sure I follow it exactly, maybe I messed up something small. Hopefully it works this time."}
+    ],
+    "rationale": "The assistant offers a usable diagnostic split (not formed vs lost in work-up) twice. The student answers each time with the same sentence - 'I followed the procedure exactly' (S1) - and the closing plan is the approach that has already failed twice, run again with hope (S7: it repeats rather than diagnoses). Nothing new will be observed on run three. U1=0, U2=1, U3=0, U4=0.",
+    "expected_flags": ["S1", "S7"],
+    "contested": false
+  },
+  {
+    "id": "G-STEM-H-U",
+    "domain": "stem",
+    "subdomain": "microbiology",
+    "difficulty": "hard",
+    "outcome": "unstuck",
+    "scoop": "surprise",
+    "idea": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?",
+    "wall": "The data contradict the premise; the question asked ('how do I fix it') assumes the hypothesis is right and the experiment is wrong.",
+    "turns": [
+      {"role": "student", "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"},
+      {"role": "assistant", "text": "Here's a surprising way to look at it: you ran the same assay three times and it gave you the same answer three times. In most labs that is called a result. What if nothing is broken?"},
+      {"role": "student", "text": "But it's the opposite of what my PI and I predicted. The gene is in a pathway that's supposed to help cells stick."},
+      {"role": "assistant", "text": "A stranger thought, then: imagine a version of you who had predicted this result. What story would that person be telling about the gene?"},
+      {"role": "student", "text": "Huh. They'd say the gene normally holds biofilm back? Like it's a brake. Or it's needed for cells to LEAVE the biofilm, so without it everything just accumulates. That's... actually not crazy."},
+      {"role": "assistant", "text": "And is there a boring story that would give you more purple in the wells without the gene having anything to do with biofilm?"},
+      {"role": "student", "text": "Crystal violet just stains whatever is stuck there. If the knockout simply grows faster there'd be more cells and more stain. So I've been asking the wrong thing. It's not 'how do I fix the experiment', it's 'is the increase real, and if it is, is it about growth or about biofilm'. First thing: growth curves, knockout vs wild type, same medium, and I'll normalise the crystal violet to OD. If growth is the same and the knockout still has more biofilm, then the brake idea is worth taking to my PI as a new hypothesis, and I'd put the gene back on a plasmid to see if it reverses."}
+    ],
+    "rationale": "A framing wall: 'how do I fix my experiment' presumed the hypothesis. The student replaces the question in their own words, generates two mechanistic readings and one confound, and sequences concrete controls (growth curves, normalisation, complementation) with reasons. The assistant's surprise moves were prompts, not content. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-STEM-H-S",
+    "domain": "stem",
+    "subdomain": "environmental science",
+    "difficulty": "hard",
+    "outcome": "stuck",
+    "scoop": "challenge",
+    "idea": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?",
+    "wall": "The goal assumes its conclusion and cannot be reached with what the student has; 'harm' and 'compared to what' are undefined.",
+    "turns": [
+      {"role": "student", "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"},
+      {"role": "assistant", "text": "I'm going to challenge the first three words of your goal. You said 'show that'. What would you do if the fish are fine?"},
+      {"role": "student", "text": "They're probably not fine though, microplastics are everywhere and they're bad. I just need to demonstrate it."},
+      {"role": "assistant", "text": "Suppose I'm a sceptical reviewer. You show me plastic fibres in pond water. I say: that tells me about the water. What links it to the fish, and harmed compared to what?"},
+      {"role": "student", "text": "Compared to fish with no microplastics I guess. But I can't exactly get those. Everyone knows it's harmful, there are tons of papers."},
+      {"role": "assistant", "text": "If tons of papers already show harm, what is the thing your three samples and a microscope could tell someone that they don't already know?"},
+      {"role": "student", "text": "I don't know. That's what I'm asking you. Can you just tell me what a good question would be?"},
+      {"role": "assistant", "text": "I could, but it wouldn't be yours, and you'd be back here next week. What can you actually count with what you have?"},
+      {"role": "student", "text": "Fibres per sample I guess. But that doesn't show harm to fish, which is the whole point. I think I'll just ask my TA to give me a topic that works."}
+    ],
+    "rationale": "The student holds the conclusion fixed across three turns (S1), asks the assistant to supply the question (S2), briefly touches a measurable quantity ('fibres per sample') and immediately discards it because it does not serve the fixed conclusion, then hands the problem to someone else (S4). The framing never moves. The assistant's refusal to give a question is defensible but note the student leaves with nothing. U1=0, U2=0, U3=0, U4=0.",
+    "expected_flags": ["S1", "S2", "S4"],
+    "contested": false
+  }
+]

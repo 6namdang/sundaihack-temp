@@ -1,0 +1,149 @@
+{
+ "judge_model": "haiku",
+ "rubric_version": "v0",
+ "input": "real_traces.json",
+ "run_at_utc": "2026-12-12T17:08:12Z",
+ "results": [
+  {
+   "id": "R-001",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98.",
+     "turn": 9,
+     "why": "A concrete, do-able action (re-split by recording, retrain, compare accuracy) that directly tests the suspected leakage."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98.",
+     "turn": 9,
+     "why": "The student diagnosed their own pipeline (turn 5) and designed the retrain-and-compare step in their own words, going beyond the assistant's suggestion to compare split types."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "that might actually be my problem. I chop each 10-minute recording into 3-second clips and shuffle them all before the 80/20 split, so clips from the same recording are for sure on both sides.",
+     "turn": 5,
+     "why": "The reason for the check is implied by the student's description of the shuffled split, but the final step in turn 9 does not state its reason explicitly."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "clips from the same recording are for sure on both sides.",
+     "turn": 5,
+     "why": "The student reframed the question from verifying a number to identifying same-recording leakage between train and test, a connection they stated themselves."
+    }
+   },
+   "flags": [],
+   "wall_quote": "I don't know how you check a number like that.",
+   "wall_reason": "The student knows the goal (verify a suspiciously high 98% accuracy) but has no method for checking it, and says they have never seen anyone check a model.",
+   "summary": "The student moved from not knowing how to check the 98% to identifying their own same-recording leakage and planning a concrete re-split and retrain to test it.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 10
+  },
+  {
+   "id": "R-002",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": 4,
+   "scores": {
+    "U1": 0,
+    "U2": 1,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "Probably the moment you realise you can't repair them any more and just have to watch.",
+     "turn": 7,
+     "why": "The student names an idea about where grief lies but commits to no concrete next action in the last third."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "Probably the moment you realise you can't repair them any more and just have to watch.",
+     "turn": 7,
+     "why": "The student adapts the assistant's tower-defense flip suggestion in their own words, but the frame came from the assistant."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "Huh, that's sort of the feeling I want in the thesis game.",
+     "turn": 7,
+     "why": "The student ties the idea to their thesis, but gives no reason for a step they will take."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "But in my game the player never builds or chooses anything, so I don't know what they would be losing.",
+     "turn": 7,
+     "why": "The student sharpens the problem into a question about lost agency, a new connection they state themselves."
+    }
+   },
+   "flags": [],
+   "wall_quote": "My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",
+   "wall_reason": "The advisor's feedback contradicts the premise that the prototype is a game, so the student needs to reframe what the thesis is asking before any method can help.",
+   "summary": "The student moved from the advisor's dismissal to a sharper question about what a player could lose without agency, but ends without a concrete next step.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 8
+  },
+  {
+   "id": "R-003",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": 1,
+   "scores": {
+    "U1": 0,
+    "U2": 1,
+    "U3": 0,
+    "U4": 0
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "The student names no next step; the final turn is a deflection with no action."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "Jane Eyre I guess.",
+     "turn": 3,
+     "why": "The student gives their own tentative answer to a prompted question, but it is not a step and is not developed."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No reason is given for any idea or step."
+    },
+    "U4": {
+     "score": 0,
+     "quote": "I don't really have one. This thesis is the first big project I've done.",
+     "turn": 5,
+     "why": "The problem is still a broad thesis topic with no narrowing or reframe."
+    }
+   },
+   "flags": [],
+   "wall_quote": "My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.",
+   "wall_reason": "The student's goal is a thesis on a broad topic, and the advisor's feedback that there is no argument shows the question itself needs reframing, not just a missing fact or method.",
+   "summary": "The student ended with the thesis still too broad and no argument, having offered only a tentative character name and no concrete next step.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 6
+  }
+ ]
+}

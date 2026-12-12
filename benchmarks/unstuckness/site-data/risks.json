@@ -1,0 +1,133 @@
+[
+  {
+    "id": "risks-law",
+    "title": "Which laws apply, which provably do not, and the one that bans a feature outright",
+    "group": "risks",
+    "kid": "A US privacy law covers schools, not us. Another covers under-13s, so not undergraduates. Europe bans emotion detection in schools.",
+    "tldr": "FERPA binds institutions, not vendors, and reaches a vendor only by contract. COPPA is provably out by statutory definition. And emotion recognition in education institutions sits in the EU AI Act's prohibited tier — which makes one of our design choices a legal line rather than a preference.",
+    "body": "### FERPA — the US Family Educational Rights and Privacy Act (20 U.S.C. §1232g; 34 CFR Part 99)\n\n**It binds institutions, not vendors.** The statute conditions *federal funding* on an educational agency's conduct, so a software company has no direct FERPA duty. A vendor is reached only when a school designates it a **\"school official\"** under the direct-control exception — which requires the school to keep direct control over the vendor's use of the records.\n\n**Undergraduates are \"eligible students\":** rights transfer to the student at 18 or on enrolling in a post-secondary institution. So for our users, the rights sit with the student, not a parent. That also means a *university* deploying a tool like ours inherits the obligation — and will ask us the school-official question.\n\n### COPPA — provably out\n\nThe Children's Online Privacy Protection Act defines a **child** as *\"an individual under the age of 13\"* (15 U.S.C. §6501). Undergraduate researchers are not under 13. **Saying which law does *not* apply, and why, reads as command of the subject** — it is the opposite of compliance theatre, and it takes one sentence.\n\n### The EU AI Act — one prohibition that touches us directly\n\n**Emotion recognition in education institutions is in the PROHIBITED tier.** Not high-risk-with-conditions: banned. So *\"we do no affect or emotion detection\"* is a boundary we are obliged to respect, not a taste we happen to have — and it points the same way as the measurement reason for excluding tone (see [[evidence-distrust]]).\n\nEducational AI that determines access, assigns learning outcomes or monitors behaviour during tests sits in the **high-risk** tier, which brings documentation, human-oversight and accuracy duties.\n\n*Read-method caveat, stated rather than buried: this classification comes from the European Commission's own description of the Act, not from the Annex III text, which was not readable from here. State it as our reading.*\n\n### What we deliberately did not verify\n\n**US state student-privacy laws.** There are many, they differ, and we had no reliable primary text. **Do not assert them.** \"We have not assessed state-level requirements\" is a professional answer; an invented one is not.\n\nSee also [[criteria-responsible|how this becomes the Responsible AI answer]] and [[risks-failures|what went wrong when others got this incomplete]].",
+    "sources": [
+      {
+        "what": "FERPA, 34 CFR Part 99, on the US Department of Education's own student-privacy site",
+        "url": "https://studentprivacy.ed.gov/ferpa",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "COPPA definition of child, 15 U.S.C. 6501",
+        "url": "https://www.govinfo.gov/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "EU AI Act risk tiers, European Commission description",
+        "url": "C:/Temp/zikelato-bench/research/responsible-ai-education.md",
+        "read": "PART",
+        "tier": "T2"
+      },
+      {
+        "what": "EU AI Act Annex III text itself",
+        "url": "https://eur-lex.europa.eu/",
+        "read": "NOT-OPENED",
+        "tier": "T1"
+      },
+      {
+        "what": "US state student-privacy statutes",
+        "read": "NOT-SEARCHED",
+        "url": "",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "COPPA age threshold",
+        "value": "under 13",
+        "comparison_arm": "no comparison arm - a statutory definition"
+      },
+      {
+        "label": "EU AI Act tier for emotion recognition in education",
+        "value": "prohibited",
+        "comparison_arm": "high-risk tier, which allows the use with duties attached"
+      }
+    ]
+  },
+  {
+    "id": "risks-failures",
+    "title": "Two documented failures to learn from, and one is a fairness problem",
+    "group": "risks",
+    "kid": "A school chatbot leaked student details. An essay detector wrongly accused foreign students six times in ten.",
+    "tldr": "A school district's AI chatbot sent personally identifying information in every prompt and the vendor wound down. And automated detection of machine-written text produced a 61.22% false-positive rate on essays by non-native English writers against near-perfect accuracy on US eighth-grade essays. Any tool that scores a student's words inherits that second risk.",
+    "body": "### The deployment failure\n\nA school district's AI chatbot **sent personally identifying information in every prompt** to the model provider, and the vendor later furloughed most of its staff and wound down. Two separate lessons in one case: a data-flow design fault, and **vendor continuity risk** — which is why a school district asks who holds the data and what happens when you disappear.\n\n**Our answer to both is the same and it is structural:** the benchmark's gold set is **fully synthetic**, so there is no student data to leak, and FERPA's purpose limitation gives a legal reason to keep it that way rather than a merely prudent one.\n\n### The fairness failure, which is the one that generalises\n\nAn audit of automated detectors for machine-written text found a **61.22% false-positive rate on TOEFL essays** — written by non-native English speakers — against **near-perfect accuracy on US eighth-grade essays**.\n\n**Why that happens, mechanically.** These detectors key on *text perplexity*: how predictable the next word is to a language model. A non-native writer uses a smaller, more conventional range of words and constructions, which makes their writing more predictable — the same statistical signature as machine-written text. **The detector is not detecting authorship. It is detecting limited vocabulary, and then calling it cheating.**\n\n### Why this is our problem and not just theirs\n\nOur judge reads a student's words and assigns a label. The class of error is the same: **a signal that correlates with fluency rather than with the thing we claim to measure.** A student whose English is a second language may hedge more, state uncertainty differently, or ask questions that look like help-seeking.\n\n**So this is a named limitation on our own instrument**, and the right place to say so is the slide, not a footnote: *\"we have not tested whether our labels are stable across writing styles or first languages, and the published failure mode of text-based scoring is exactly that.\"* That is a concrete next experiment, and naming it is stronger than hoping nobody asks.\n\nSee [[risks-law|the legal lines]] and [[evidence-distrust|the signals we exclude]].\n\nSee also [[criteria-responsible|the scoring criterion this answers]].",
+    "sources": [
+      {
+        "what": "Liang et al., GPT detectors are biased against non-native English writers",
+        "url": "https://arxiv.org/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Documented district chatbot deployment and wind-down",
+        "url": "C:/Temp/zikelato-bench/research/responsible-ai-education.md",
+        "read": "PART",
+        "tier": "T2"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "false-positive rate, essays by non-native English writers",
+        "value": "61.22%",
+        "comparison_arm": "US 8th-grade essays by the same detectors: near-perfect accuracy"
+      },
+      {
+        "label": "student records in our gold set",
+        "value": "0; fully synthetic",
+        "comparison_arm": "no comparison arm - a design fact"
+      },
+      {
+        "label": "our judge tested across first languages or writing styles",
+        "value": "not tested",
+        "comparison_arm": "no comparison arm - a named gap, not a result"
+      }
+    ]
+  },
+  {
+    "id": "risks-our-own",
+    "title": "The four objections to this project, and the answers we actually have",
+    "group": "risks",
+    "kid": "Here is what someone sceptical would say about our own work, and what we would honestly reply.",
+    "tldr": "A judge has four good objections: the model grades its own homework; eighteen traces is nothing; a label is not learning; and the stuck label may be unreliable. Each has an answer that concedes the real part. A project that volunteers its own objections is read as competent, not weak.",
+    "body": "### 1. \"Your model wrote the traces and your model grades them.\"\n\n**Conceded, and it is the sharpest one.** Two models from the same family agreeing is weaker evidence than two families agreeing. We attempted a second family as an independent judge and **could not get it running in time**, so our reliability figure is **within-family**. The smaller model's agreement (18/18 outcome, 15/18 six bins) is a second model, not a second family, and does not close the objection.\n\n**What does partly answer it:** the ablation. Holding the model constant and removing only the rubric drops six-bin accuracy from 17/18 to 10/18, so the result is carried by the instrument rather than by one model's disposition. See [[overview]].\n\n### 2. \"Eighteen traces is nothing.\"\n\n**Correct.** It is a smoke test of *applicability* — the rubric can be applied and returns quotable evidence — not a validation of the labels. And **18/18 means the gold set is too easy**, which leaves no headroom to detect the next improvement. The honest next step is adversarial traces near the boundary.\n\n### 3. \"A label in a conversation is not learning.\"\n\n**Correct, and we never claim otherwise.** Every number we have describes the conversation, not what the student can do next week. The literature is blunt about this: where an unassisted follow-up test exists, **no withholding arm has beaten having no AI at all**. What is established is that unrestricted answer-giving *harms* later unassisted performance and that hint-shaping largely removes that harm — **protection, not addition**. See [[evidence-withholding]].\n\n### 4. \"How do you know your 'stuck' label is right?\"\n\n**The strongest single answer in the project.** We did not invent the label — we adopted a published codebook whose model-versus-human agreement is **Cohen's kappa .84** against two expert annotators on a 1,260-session corpus. We changed exactly one element (recovery, since a research conversation has no correct answer to reach) and **we declare that change** rather than inheriting the published figure for it. See [[evidence-codebook]].\n\n**And the calibration that keeps this honest:** in educational data mining, *\"even expert coders only achieve Kappa values around 0.6 or 0.7.\"* Two labellers landing at 0.65 is normal practice, not a failure — and saying so with the citation is stronger than apologising for it.",
+    "sources": [
+      {
+        "what": "Benchmark results and ablation on 18 synthetic traces, this project",
+        "url": "https://zikelato-bench.ashenoy000.workers.dev",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Ahtisham et al. 2026, the adopted codebook and its reliability",
+        "url": "https://arxiv.org/abs/2609.38346",
+        "read": "PART",
+        "tier": "T1"
+      },
+      {
+        "what": "Baker et al. 2012, realistic expert-coder agreement",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "read": "FULL",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "independent cross-family judge agreement",
+        "value": "not obtained - two failed starts",
+        "comparison_arm": "within-family only: a smaller model of the same family, 18/18 and 15/18"
+      },
+      {
+        "label": "rubric ablation, six bins",
+        "value": "17/18 with rubric vs 10/18 without",
+        "comparison_arm": "the same model, rubric removed"
+      }
+    ]
+  }
+]

@@ -1,0 +1,379 @@
+{
+ "schema": "zikelato paper-lineage pilot v0",
+ "made": "2026-12-12 by the zikelato-helper session",
+ "read_tag": "ABSTRACT for every annotation (how_paper2_builds_on_paper1, student_start_state, target_idea, giveaway_terms). No full text was read.",
+ "selection_rule": "OpenAlex works published on or after 2026-07-01 (article or preprint, with abstract, >=10 references) matching a domain search; first author has 2-15 works in OpenAlex; paper1 = that author's EARLIEST first-authored article, preprint or dissertation in OpenAlex, at least one calendar year older; paper2's reference list contains paper1. Then cross-checked against Crossref.",
+ "scanned": {
+  "design": "100 works ('game design player experience') -> 5 hits, 3 kept",
+  "stem": "200 works (two searches) -> 3 hits, 3 kept",
+  "humanities": "300 works (two searches) -> 2 hits, 1 kept (the other's paper1 had no abstract)"
+ },
+ "caveats": [
+  "'First paper as a student' is not a field in any of these databases. Earliest first-authored work in OpenAlex is a PROXY: the author may have earlier work that OpenAlex missed or attributed to another author record, and may not have been a student. Only L6's paper1 is known to be a doctoral thesis (its type is 'dissertation').",
+  "Leakage: every paper2 is dated July-December 2026. Whether that is after the training cutoff of the model behind Zikelato is NOT known to this session: check the model's stated cutoff. An earlier preprint would defeat the date; only arXiv was searched (none found).",
+  "Gaps between the papers are short (11 months to 2.6 years): these are next steps, not career arcs.",
+  "giveaway_terms are a starting list for the 'did the tool give it away' check, written by a model from the abstracts; a human should edit them.",
+  "The abstracts are publishers' text relayed by OpenAlex for the simulated student's knowledge. Do not paste them on a public page: link the DOI.",
+  "People: authors are identified only by a public OpenAlex id. No commentary on individuals is intended or supported."
+ ],
+ "lineages": [
+  {
+   "id": "L1",
+   "domain": "design",
+   "difficulty_guess": "easy",
+   "author_openalex_id": "A5111381152",
+   "author_works_in_openalex": 6,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4408713918",
+    "doi": "https://doi.org/10.1080/15405702.2025.2478281",
+    "title": "Exploring the potential use of easy-to-understand language in video games",
+    "year": 2025,
+    "date_openalex": "2025-03-21",
+    "date_crossref_issued": "2025-03-21",
+    "type": "article",
+    "venue": "Popular Communication",
+    "open_access_status": "green",
+    "abstract_from_openalex": "Video games are a growing force in the entertainment industry, but their expansion must include accessibility measures. People with cognitive disabilities or learning difficulties may struggle to process game stimuli. One potential solution is easy-to-understand language, which simplifies wording, structure, and formatting to improve comprehension. This study explores its application in video games. A preliminary search revealed little research on the topic, leading to the present narrative review. Twelve academic and non-academic sources mention clear language but provide no concrete implementation guide. This review examines existing guidelines for easy-to-understand language in websites and printed materials to assess their potential for video game accessibility. This feature could be optional, allowing players to enable or disable it as needed. However, reception studies are necessary to evaluate its effectiveness. If proven beneficial, this accessibility option would mark a significant step toward making video games more inclusive."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7224216261",
+    "doi": "https://doi.org/10.1075/ts.26037.oli",
+    "title": "Easy-to-understand language in video games: Empirical findings of an exploratory study among players with dyslexia",
+    "year": 2026,
+    "date_openalex": "2026-10-29",
+    "date_crossref_issued": "2026-10-29",
+    "type": "article",
+    "venue": "Translation Spaces",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "Cognitive accessibility in video games warrants further exploration, as it encompasses a wide range of disorders and learning difficulties that may benefit from easy-to-understand (E2U) language. This study investigates players’ reception of E2U language, comparing individuals with and without dyslexia. A video game was developed, and participants were assigned to one of four conditions in a 2×2 experimental design, based on the type of language used in the game (standard or E2U) and the presence or absence of dyslexia. Both quantitative and qualitative data were collected, with a particular focus on player experience and language acceptability. Players with dyslexia reported a more positive experience when playing the E2U version, whereas players without dyslexia reported largely similar experiences across both versions. Nonetheless, participants in both groups expressed a general preference for the standard language. Overall, the findings of this exploratory study suggest that E2U language has the potential to enhance the gaming experience for players with dyslexia."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 is a narrative review that finds no implementation guidance for easy-to-understand language in video games and ends by saying reception studies are needed; paper 2 is that study: the author builds a game and tests standard versus simplified language with and without dyslexia.",
+   "student_start_state": "You have reviewed the literature and found that 'easy-to-understand language' (simplified wording, structure and formatting) is recommended for websites and print but has no concrete guide for video games. You believe it could be an optional accessibility setting. You do not know whether it actually helps players, or whom.",
+   "target_idea": "Build a playable game in two language versions and run a 2x2 reception experiment (language: standard vs easy-to-understand; player: with vs without dyslexia), measuring player experience and language acceptability. Finding: players with dyslexia report a better experience with the simplified version; players without dyslexia are unaffected and both groups still tend to prefer standard language.",
+   "giveaway_terms": [
+    "2x2",
+    "dyslexia",
+    "build a game and compare versions",
+    "reception study with players"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Oliva Zamora",
+     "Oliva-Zamora"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "none found by arXiv title search (bioRxiv, SSRN, HAL and institutional repositories NOT searched)",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L2",
+   "domain": "design",
+   "difficulty_guess": "medium",
+   "author_openalex_id": "A5097902232",
+   "author_works_in_openalex": 7,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4402211528",
+    "doi": "https://doi.org/10.1038/s41598-024-71762-z",
+    "title": "The value of error-correcting responses for cognitive assessment in games",
+    "year": 2024,
+    "date_openalex": "2024-09-04",
+    "date_crossref_issued": "2024-09-04",
+    "type": "article",
+    "venue": "Scientific Reports",
+    "open_access_status": "gold",
+    "abstract_from_openalex": "Traditional conflict-based cognitive assessment tools are highly behaviorally restrictive, which prevents them from capturing the dynamic nature of human cognition, such as the tendency to make error-correcting responses. The cognitive game Tunnel Runner measures interference control, response inhibition, and response-rule switching in a less restrictive manner than traditional cognitive assessment tools by giving players movement control after an initial response and encouraging error-correcting responses. Nevertheless, error-correcting responses remain unused due to a limited understanding of what they measure and how to use them. To facilitate the use of error-correcting responses to measure and understand human cognition, we developed theoretically-grounded measures of error-correcting responses in Tunnel Runner and assessed whether they reflected the same cognitive functions measured via initial responses. Furthermore, we evaluated the measurement potential of error-correcting responses. We found that initial and error-correcting responses similarly reflected players' response inhibition and interference control, but not their response-rule switching. Furthermore, combining the two response types increased the reliability of interference control and response inhibition measurements. Lastly, error-correcting responses showed the potential to measure response inhibition on their own. Our results pave the way toward understanding and using post-decision change of mind data for cognitive measurement and other research and application contexts."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7225137431",
+    "doi": "https://doi.org/10.1145/3831284",
+    "title": "The Role of Stress and Repeated Gameplay in Players’ Motivation and Engagement in a Cognitive Assessment Game",
+    "year": 2026,
+    "date_openalex": "2026-11-02",
+    "date_crossref_issued": "2026-11-02",
+    "type": "article",
+    "venue": "Proceedings of the ACM on Human-Computer Interaction",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "Cognitive assessment games show promise for monitoring players’ mental and cognitive health; however, their long-term effectiveness is threatened by diminishing player retention over repeated sessions in real-life settings. To facilitate better long-term deployment of cognitive games, we examined two key potential challenges: pre-game stress, and repeated game play. We conducted an experiment with the cognitive assessment game Tunnel Runner, which was played across two sessions. Before the second playing session, 93 participants were randomly assigned to undergo a Virtual Reality experience that involved either a validated stress-induction or a control procedure. Despite the effectiveness of the stress induction, players’ self-reported engagement and motivation in the game tended to show resilience to stress. Nevertheless, most aspects of players’ self-reported experience, including curiosity, enjoyment, and sense of reward, diminished between sessions. Our work provides early evidence that players’ experience in cognitive games is resilient to stress, yet raises concerns regarding its endurance over repeated play. This highlights the need for design solutions that sustain players’ motivation and engagement over time. Based on our findings, we propose game design approaches for creating stress-resilience and for enhancing the enduring appeal of cognitive games used for long-term cognitive assessment."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 establishes what the game Tunnel Runner measures (error-correcting responses as valid measures of inhibition and interference control); paper 2 takes the same game out of the measurement question and asks whether players will keep playing it: it tests pre-game stress and repeated sessions on motivation and engagement.",
+   "student_start_state": "You have shown that a cognitive assessment game (Tunnel Runner) can measure response inhibition and interference control, and that letting players correct their errors adds reliability. The measurement works in one lab session. You are stuck on what stands between this and real-world long-term monitoring.",
+   "target_idea": "The threat to long-term use is not measurement validity but player retention. Test two real-life challenges experimentally: induce stress before play (virtual-reality stress induction vs control, 93 participants) and have people play a second session. Finding: self-reported engagement is resilient to stress, but curiosity, enjoyment and sense of reward fall between sessions, so design for sustained appeal.",
+   "giveaway_terms": [
+    "retention",
+    "repeated sessions",
+    "stress induction",
+    "engagement declines over sessions"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Markovitch",
+     "Markovitch"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "none found by arXiv title search (bioRxiv, SSRN, HAL and institutional repositories NOT searched)",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L3",
+   "domain": "design",
+   "difficulty_guess": "hard",
+   "author_openalex_id": "A5047041883",
+   "author_works_in_openalex": 5,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4392757160",
+    "doi": "https://doi.org/10.1080/10447318.2024.2325171",
+    "title": "Exploring Curiosity in Games: A Framework and Questionnaire Study of Player Perspectives",
+    "year": 2024,
+    "date_openalex": "2024-03-06",
+    "date_crossref_issued": "2024-03-06",
+    "type": "article",
+    "venue": "International Journal of Human-Computer Interaction",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "In game design, curiosity is often a critical driver of player engagement, yet its complex role in influencing player experience remains underexplored. The present study aims to delineate the categorisation and representation of curiosity in game playing and how it contributes to the game experience. A survey of 482 participants was conducted to investigate the multifaceted nature of curiosity. The findings indicate that game-related curiosity encompasses seven broad categories and 13 separate performance dimensions. Notably, the study reveals players’ pronounced preference for games that foster social interaction, offer strategic challenges, and strike a delicate balance between uncertainty and the anticipation of future rewards. The results also highlight that beyond appreciation for high-quality games, those that effectively tap into diverse dimensions of curiosity can sustain player engagement. This nuanced comprehension of curiosity within game environments highlights the potential for more focused and efficacious design strategies, potentially augmenting player satisfaction and fostering loyalty."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7223177648",
+    "doi": "https://doi.org/10.1080/10447318.2026.2750678",
+    "title": "Value Orientation in Players: Development and Validation of a Tradeoff-Based Scale of In-Game Priorities",
+    "year": 2026,
+    "date_openalex": "2026-10-22",
+    "date_crossref_issued": "2026-10-22",
+    "type": "article",
+    "venue": "International Journal of Human-Computer Interaction",
+    "open_access_status": "green",
+    "abstract_from_openalex": "Players differ not only in what they enjoy but in what they prioritize when in-game goals conflict. Existing player-typology and motivation measures are additive and cannot capture which facet a player sacrifices under conflict. We develop and validate the Value Orientation (VO) scale, a tradeoff-based measure of in-game priorities across four dimensions: Efficiency, Exploration, Story, and Challenge. Each item embeds an explicit opportunity cost. Across three studies with Chinese players (total N = 813), exploratory factor analysis yielded a 16-item, four-factor scale, and confirmatory factor analysis in an independent sample replicated this structure (CFI = 0.99) and outperformed collapsed alternatives. The dimensions showed acceptable reliability, clear discriminant validity, theory-consistent convergent relations with needs and player-type measures, incremental validity beyond basic-needs satisfaction, prediction of choices on a differently worded situational task, full scalar invariance, and good retest stability. Known-groups evidence was largely supportive."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 maps what players are curious about with an additive questionnaire (seven categories, 13 dimensions, 482 respondents); paper 2 moves from what players like to what they give up when goals conflict, building a scale whose every item embeds an opportunity cost. The link is weaker than in the other lineages: same author and method family, cited, but a new construct.",
+   "student_start_state": "You have surveyed 482 players and catalogued the kinds of curiosity that games evoke (social interaction, strategic challenge, uncertainty balanced against anticipated reward). Your questionnaire, like existing player-type measures, asks how much each thing is liked. You sense these profiles do not predict what players actually choose.",
+   "target_idea": "Additive 'how much do you like X' measures cannot show which goal a player sacrifices when goals conflict. Build a tradeoff-based scale in which each item forces a choice with an explicit opportunity cost, across four priorities (efficiency, exploration, story, challenge); validate over three studies (N = 813): 16 items, four factors, predicts choices on a differently worded task.",
+   "giveaway_terms": [
+    "tradeoff",
+    "opportunity cost",
+    "forced choice",
+    "what the player sacrifices"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Tang",
+     "Tang"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "none found by arXiv title search (bioRxiv, SSRN, HAL and institutional repositories NOT searched)",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L4",
+   "domain": "stem",
+   "difficulty_guess": "medium",
+   "author_openalex_id": "A5140253628",
+   "author_works_in_openalex": 2,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4412031196",
+    "doi": "https://doi.org/10.1016/j.bbagen.2025.130839",
+    "title": "Neu1 sialidase regulates heterospecific social interaction in zebrafish via D1 dopamine receptor",
+    "year": 2025,
+    "date_openalex": "2025-07-04",
+    "date_crossref_issued": "2025-08",
+    "type": "article",
+    "venue": "Biochimica et Biophysica Acta (BBA) - General Subjects",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "Neu1 sialidase catalyzes the removal of sialic acids from oligosaccharides and glycoproteins in lysosomes and plasma membranes. Recently, the association between Neu1 and psychiatric disorders, such as manic depression and schizophrenia, has attracted attention. neu1-/- zebrafish (Neu1-KO) exhibit low anxiety, low aggressiveness, and increased social interaction with unfamiliar conspecific and heterospecific groups; however, the underlying mechanisms of action remain unclear. This study investigated alterations in monoamine levels in the Neu1-KO zebrafish brain and their significance in the unique behavioral response toward heterospecifics. The dopamine (DA) and serotonin (5-HT) levels were significantly elevated in the brains of Neu1-KO zebrafish compared with those of wild-type (WT) zebrafish, accompanied by a decrease in noradrenaline (NE). Immunohistochemical (IHC) analysis revealed increased numbers of DA and 5-HT neurons in the Neu1-KO zebrafish brain. Behavioral analysis revealed that treatment with a D1 receptor antagonist significantly suppressed heterospecific interactions in Neu1-KO zebrafish, whereas treatment with D2 and 5-HT receptor antagonists did not. IHC showed that polysialic acid (PSA), a known regulator of DA neuronal function, was predominantly distributed in the hypothalamus of zebrafish, with markedly enhanced signals in Neu1-KO zebrafish. These findings elucidate the role of Neu1 sialidase in regulating social interaction behaviors via DA neurons, potentially as a mechanism for mitigating risks in social environments."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7167729172",
+    "doi": "https://doi.org/10.1007/s10695-026-01735-8",
+    "title": "Neu1 deficiency is associated with reduced nicotine responsiveness and dopamine D3 receptor downregulation in zebrafish",
+    "year": 2026,
+    "date_openalex": "2026-07-08",
+    "date_crossref_issued": "2026-07-08",
+    "type": "article",
+    "venue": "Fish Physiology and Biochemistry",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "Nicotine induces pronounced neural and behavioral activation through dopaminergic signaling. However, the underlying molecular mechanisms that regulate nicotine sensitivity remain poorly understood. Here, we investigated the roles of lysosomal sialidase Neu1 and neural glycan polysialic acid (PSA) in nicotine-induced responses in zebrafish, a vertebrate model. Western blot analyses revealed reduced PSA levels and significantly upregulated neu1 expression in the zebrafish brain following acute nicotine exposure. Behavioral assays revealed increased tolerance to nicotine-induced lethality and attenuated nicotine-evoked swimming excitation in neu1-knockout (neu1-KO) zebrafish compared with those in wild-type fish. Nicotine-induced neuronal activation, assessed based on c-Fos expression, was markedly reduced in neu1-KO zebrafish. Gene expression analyses revealed altered dopaminergic signaling, including reduced drd3 expression, in neu1-KO zebrafish. Pharmacological experiments demonstrated that blocking dopamine D2/D3 receptors suppressed nicotine-induced swimming excitation in wild-type zebrafish, whereas treatment with a selective dopamine D3 receptor agonist partially rescued the attenuated nicotine responsiveness observed in neu1-KO zebrafish. Nicotine-induced c-Fos activation occurred predominantly in PSA-positive neurons within the hypothalamus, a brain region implicated in dopaminergic signaling. These findings suggest that Neu1-mediated PSA degradation may modulate dopamine D3 receptor-dependent nicotine sensitivity. We propose a conceptual model wherein nicotine-induced Neu1 activation may contribute to reduced PSA levels and altered dopamine D3 receptor-related signaling, thereby influencing the threshold for nicotine-induced neural and behavioral activation."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 shows that zebrafish lacking the enzyme Neu1 have more dopamine and more polysialic acid in the hypothalamus and that their unusual sociability runs through the D1 dopamine receptor; paper 2 uses the same knockout to ask a new question, nicotine sensitivity, and finds it blunted through a different receptor, D3.",
+   "student_start_state": "You know that zebrafish with the sialidase gene neu1 knocked out have raised brain dopamine and serotonin, more dopamine neurons, more polysialic acid (a sugar chain on neurons that regulates dopamine-neuron function) in the hypothalamus, and that blocking the D1 dopamine receptor removes their extra sociability. You want a second behaviour that would test whether Neu1 really tunes dopamine signalling.",
+   "target_idea": "Challenge the knockout with a drug whose effects are dopamine-dependent: nicotine. Result: nicotine raises neu1 expression and lowers polysialic acid in wild-type brains; knockouts tolerate nicotine better and show less nicotine-evoked swimming and less neuronal activation; expression of the D3 receptor gene is reduced, and a D3 agonist partly rescues the response. Model: Neu1 degrading polysialic acid sets the threshold for D3-dependent nicotine sensitivity.",
+   "giveaway_terms": [
+    "nicotine",
+    "D3 receptor",
+    "drd3",
+    "addiction-related drug challenge"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Tsuji",
+     "Tsuji"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "arXiv query failed",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L5",
+   "domain": "stem",
+   "difficulty_guess": "easy",
+   "author_openalex_id": "A5025149454",
+   "author_works_in_openalex": 6,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4414512414",
+    "doi": "https://doi.org/10.1038/s41467-025-63625-6",
+    "title": "Uncovering the prevalence, key biogenesis enzymes, and biological significance of archaeal lipoproteins",
+    "year": 2025,
+    "date_openalex": "2025-09-25",
+    "date_crossref_issued": "2025-09-25",
+    "type": "article",
+    "venue": "Nature Communications",
+    "open_access_status": "gold",
+    "abstract_from_openalex": "Lipid-anchored proteins are integral components of cell surfaces. In bacteria, lipidation of proteins with a conserved lipobox motif ([L/V/I]-3 [A/S/T/V/I]-2 [G/A/S]-1 [C]+1) is catalyzed by prolipoprotein diacylglyceryl transferase (Lgt). Although lipobox-containing proteins, or lipoproteins, are predicted to be abundant in several archaeal species, no archaeal homologs of Lgt have been identified, suggesting distinct lipidation enzymes evolved in archaea to accommodate their unique membrane lipids. Here, we predicted lipoprotein presence for all major archaeal lineages and revealed a high prevalence of lipoproteins across the domain Archaea. Using comparative genomics, we identified a comprehensive set of candidates for archaeal lipoprotein biogenesis components (Ali). Genetic and biochemical characterization in the archaeon Haloferax volcanii confirmed that two paralogous genes, aliA and aliB, are important for lipoprotein lipidation. Moreover, deletion of both genes led to a complete absence of diphytanylglyceryl thioether from lipoprotein extracts, revealing the chemical nature of lipid anchors in Hfx. volcanii lipoproteins. Disruption of AliA- and AliB-mediated lipoprotein lipidation caused severe growth defects, decreased motility, and cell-shape alterations, underscoring the importance of lipoproteins in archaeal cell physiology. Notably, AliA and AliB exhibit distinct, non-redundant enzymatic activities with potential substrate selectivity, uncovering a new layer of regulation in prokaryotic lipoprotein lipidation."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7204208397",
+    "doi": "https://doi.org/10.1016/j.jbc.2026.113477",
+    "title": "Characterization of aliA and aliB deletion mutants reveals a dominant role of AliA in Haloferax volcanii lipoprotein lipidation",
+    "year": 2026,
+    "date_openalex": "2026-08-25",
+    "date_crossref_issued": "2026-10",
+    "type": "article",
+    "venue": "Journal of Biological Chemistry",
+    "open_access_status": "gold",
+    "abstract_from_openalex": "Protein lipidation is a widespread strategy for anchoring proteins to cellular membranes across all domains of life, yet the mechanisms underlying this process in archaea remain poorly understood. Recently, the first archaeal enzymes involved in lipobox-containing protein (lipoprotein) biogenesis, AliA and AliB, were identified and characterized in the model archaeon Haloferax volcanii. Although these paralogs share significant sequence similarity, distinct deletion phenotypes suggest differences in their substrate specificity and function. Here, we employed proteome-wide Triton X-114 fractionation followed by quantitative proteomics and lipid-specific mass spectrometry to systematically analyze AliA- and AliB-dependent lipoprotein lipidation. Deletion of aliA affected substantially more lipoproteins in Hfx. volcanii than deletion of aliB, markedly diminishing their TX-114 enrichment-indicating reduced hydrophobicity-and abolishing thioether-linked archaeol modification. This establishes AliA as the primary enzyme responsible for archaeal lipoprotein lipidation. In contrast, deletion of aliB affected only a small subset of lipoproteins and did not reduce thioether-linked archaeol levels. In addition to defining distinct and non-redundant roles for AliA and AliB, this study provides the first large-scale experimental validation of predicted archaeal lipoproteins and identifies candidate components of the archaeal lipoprotein biogenesis pathway, substantially advancing mechanistic understanding and enabling improved lipoprotein prediction in this previously underexplored field."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 discovers the first two archaeal enzymes that attach lipid anchors to lipoproteins (AliA, AliB) and notes they seem non-redundant; paper 2 asks which enzyme handles which proteins, by proteome-wide fractionation and mass spectrometry of each deletion mutant, and finds AliA does most of the work.",
+   "student_start_state": "You have found, by comparative genomics and genetics in the archaeon Haloferax volcanii, two paralogous genes (aliA, aliB) needed to attach a lipid anchor to lipoproteins. Deleting each gives a different phenotype, which hints at different substrates, but you have only looked at a few proteins. You are stuck on how to show what each enzyme actually does.",
+   "target_idea": "Go proteome-wide: separate lipid-anchored from soluble proteins in each deletion mutant by detergent phase partitioning (Triton X-114), then quantify by proteomics and lipid-specific mass spectrometry. Result: deleting aliA affects far more lipoproteins and abolishes the thioether-linked lipid modification; deleting aliB affects a small subset. AliA is the primary enzyme.",
+   "giveaway_terms": [
+    "Triton X-114",
+    "quantitative proteomics",
+    "proteome-wide",
+    "AliA is dominant"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Hong",
+     "Hong"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "arXiv query failed",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L6",
+   "domain": "stem",
+   "difficulty_guess": "hard",
+   "author_openalex_id": "A5140181671",
+   "author_works_in_openalex": 2,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W7151903364",
+    "doi": "https://doi.org/10.70675/b303fab5z1c8cz41cfza5f7zac75145bbd71",
+    "title": "Dynamic self-assembly of bacteria in liquid crystals",
+    "year": 2024,
+    "date_openalex": "2024-10-04",
+    "date_crossref_issued": "00",
+    "type": "dissertation",
+    "venue": "theses.fr (ABES)",
+    "open_access_status": "green",
+    "abstract_from_openalex": "Auto-assemblage dynamique de bactéries dans des cristaux liquides Malgré l'importance de la dynamique bactérienne dans les environnements anisotropes, tels que le mucus intestinal, de nombreuses questions essentielles sur ce transport restent sans réponse. Les cristaux liquides solubles dans l'eau se sont révélés être un système modèle pour étudier l'influence de l'anisotropie sur le comportement de nage et d'exploration spatiale des micro-nageurs. Des études récentes ont montré que les bactéries sont forcées de suivre le directeur nématique, ce qui inhibe leur dynamique intrinsèque d'exploration en run-and-tumble. Avant d'étudier la dynamique complexe des bactéries dans les cristaux liquides, nous nous concentrons sur les mécanismes de nage des bactéries dans les fluides visqueux newtoniens. En utilisant un tracking lagrangien 3D et une visualisation directe des flagelles, nous mesurons, pour des bactéries E. coli simultanément la vitesse de nage, et la fréquence des flagelles et du corps. Ces mesures simultanées permettent de valider un modèle minimal de la nage des bactéries, avec la mesure du couple généré par un faisceau de flagelles. La variation de la viscosité du fluide newtonien induit une variation de la vitesse de nage ; de cette variation, nous pouvons extraire les caractéristiques du moteur flagellaire. La visualisation simultanée des flagelles et du corps permet également d'étudier le wobbling, la rotation désaxée du corps. Nous mesurons directement l'angle entre le corps et le faisceau flagellaire et étudions son impact sur la vitesse. Ces mesures sont les premières à caractériser cette dynamique dans des conditions de nage libre. Les cristaux liquides permettent de nouveaux types de comportements collectifs, tels que la formation spontanée de trains de bactéries autopropulsés, que nous étudions ici. Les bactéries imposent un ancrage planaire des cristaux liquides à leur surface, créant une distorsion qui entraîne une attraction élastique entre les bactéries. Cette attraction est en compétition avec une répulsion hydrodynamique due à l'écoulement de type pusher généré par la nage des bactéries. Dans des expériences à différentes concentrations de cristaux liquides, donc à différentes forces élastiques, on observe toujours la formation de trains démontrant la dominance de l'attraction élastique sur la répulsion hydrodynamique. Notre étude se concentre sur la compréhension de la dynamique d'agrégation et des vitesses de ces trains, révélant que la vitesse augmente avec la longueur de la chaîne. L'agrégation suit un nouveau type de dynamique limitée par la vitesse des bactéries. Nous proposons un modèle et simulons cette agrégation, en étudiant l'évolution de la distribution de la longueur de la chaîne et celle de la vitesse pour les différentes longueurs de chaîne au fil du temps. Les données sur la vitesse de nage en fonction de la longueur de la chaîne sont complétées par l'observation directe des flagelles à l'aide du dispositif lagrangien de tracking 3D. Ces observations révèlent la formation d'un super-faisceau, dans lequel les flagelles de toutes les bactéries du train s'agrègent, ce qui permet la propulsion de la chaine. Enfin, nous étudions un nouveau système dans lequel les bactéries sont confinées dans des gouttes de cristal liquide. Le cristal liquide est contraint de former des défauts topologiques aux pôles de ces gouttes. Nous montrons que les bactéries sont attirées par ces pôles et nagent en suivant le directeur à la surface des gouttelettes. Ces résultats donnent une idée de la dynamique du transport des bactéries dans des environnements complexes. Ils ouvrent de nouvelles études sur la nouvelle dynamique d'agrégation limitée par la nage. Et ils proposent aussi l'étude d'un nouveau système avec les gouttes de cristal liquide vivant. Ces travaux ouvrent également la voie à des applications dans le contrôle de la matière active et le transport de cargo, par exemple dans le domaine de la santé pour une libération ciblée de médicament."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7167600492",
+    "doi": "https://doi.org/10.1039/d6sm00640j",
+    "title": "Swimming-limited aggregation of bacteria in liquid crystals",
+    "year": 2026,
+    "date_openalex": "2026-12-03",
+    "date_crossref_issued": "2026",
+    "type": "article",
+    "venue": "Soft Matter",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "Aggregation and fragmentation processes are widespread in engineering and the natural world. Here, we investigate a distinct colloidal aggregation mechanism in an active system of motile bacteria in highly anisotropic environments. Specifically, we examine Escherichia coli bacteria swimming in one-dimensional confinement within nematic liquid crystals and observe long-lived chains of bacteria swimming along the nematic director. Crucially, we find that longer chains swim faster, in apparent contradiction to fundamental force-balance models that predict the swimming speed to be independent of chain length, as chains should swim at the average speed of their individual components. The seeming discrepancy is resolved by recognizing that chains do not form randomly but self-organize due to the relative velocities between bacteria. To elucidate the physical mechanism behind this active aggregation process, we combine our experimental findings with a minimal model of nearest-neighbour aggregation and agent-based simulations of active particles aggregating in one dimension. Consistent with experimental observations, our agent-based simulations reveal a positive correlation between the length and speed of dynamically self-assembled chains of active particles, with the correlation depending on the variance of the individual speed distribution and diminishing over time. Together, our experiments and theoretical models indicate a distinct regime of swimming-limited aggregation whose evolution is constrained by the intrinsic speed distribution of active agents, providing new insight into bacterial self-organization."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 is the author's doctoral thesis, which reports that bacteria swimming in a liquid crystal spontaneously form self-propelled 'trains' and explains their formation by elastic attraction against hydrodynamic repulsion; paper 2 explains a puzzle about those trains (longer chains swim faster) with an aggregation model. Most leakage-safe pair: paper 2 appeared on 3 December 2026. Paper 1's abstract is in French.",
+   "student_start_state": "You have observed that E. coli swimming in a nematic liquid crystal (a fluid whose rod-like molecules line up along one direction) are forced to swim along that direction and form long-lived chains, held together by an elastic attraction that competes with the hydrodynamic repulsion between swimmers. You then notice that longer chains swim faster. A force balance says a chain should move at the average speed of its members, so length should not matter. You are stuck.",
+   "target_idea": "The chains are not random samples of bacteria. In one dimension a chain grows only when a faster swimmer catches a slower one from behind, so aggregation is limited by relative swimming speeds and the composition of a chain is selected by speed. A minimal nearest-neighbour aggregation model and agent-based simulations reproduce the length-speed correlation, which depends on the variance of individual speeds and fades over time ('swimming-limited aggregation').",
+   "giveaway_terms": [
+    "selection by speed",
+    "faster bacteria catch up",
+    "relative velocity",
+    "the chains are not random samples",
+    "speed distribution variance"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 title is in P2's unstructured references",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Sintès",
+     "Sintès"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "arXiv query failed",
+    "crossref_relation_fields_p2": []
+   }
+  },
+  {
+   "id": "L7",
+   "domain": "humanities",
+   "difficulty_guess": "medium",
+   "author_openalex_id": "A5116705518",
+   "author_works_in_openalex": 4,
+   "paper1": {
+    "openalex_id": "https://openalex.org/W4408628920",
+    "doi": "https://doi.org/10.54103/2037-2426/24020",
+    "title": "Fragmented Form and Spatiotemporal Experiences in Transnational Korean Women’s Poetry",
+    "year": 2025,
+    "date_openalex": "2025-03-11",
+    "date_crossref_issued": "2025-03-11",
+    "type": "article",
+    "venue": "ENTHYMEMA",
+    "open_access_status": "diamond",
+    "abstract_from_openalex": "This paper explores the intersection of poetic form and transnational identity in contemporary women’s poetry, focusing on the strategic use of fragmentation and prose poetry. By examining the works of poets Don Mee Choi, Emily Jungmin Yoon, and Cathy Park Hong, it highlights how these forms enhance the exploration of spatiotemporal experiences and cultural belonging. I show how the interplay between fragmented poetry and prose poetry creates a dynamic aesthetic, reflecting the layered complexity of lived experiences, trauma, and resilience. Through a detailed analysis, this paper demonstrates how the use of prose poetry provides a versatile platform for delving into narratives of confinement and oppression, while fragmented forms capture the fluidity and dislocation inherent in transnational identities. I highlight how the integration of personal and socio-political narratives underscores the interconnectedness of global experiences, offering new perspectives on identity and belonging in a constantly shifting world."
+   },
+   "paper2": {
+    "openalex_id": "https://openalex.org/W7167823576",
+    "doi": "https://doi.org/10.1080/1369801x.2026.2681434",
+    "title": "The han of women in postcolonial and transnational Korean poetry",
+    "year": 2026,
+    "date_openalex": "2026-07-08",
+    "date_crossref_issued": "2026-07-08",
+    "type": "article",
+    "venue": "Interventions",
+    "open_access_status": "hybrid",
+    "abstract_from_openalex": "This essay examines the resilience and resistance of Korean women in the face of colonial and neo-colonial forces, particularly the enduring impacts of Japanese Occupation and US neo-colonization on Korean culture and society. Challenging the dominant narrative of the United States as a liberator, this study delves into the nuanced and often suppressed stories of oppression and cultural erasure. Through an analysis of contemporary poetry written by Korean and Korean American authors Don Mee Choi, Cathy Park Hong, and Emily Jungmin Yoon, this essay explores how literary expressions serve as powerful tools for articulating decolonial hope and reclaiming agency. The essay highlights the multifaceted challenges faced by transnational Korean women in Western societies, from casual microaggressions to extreme forms of racism, underscoring their impacts on individual identity and community dynamics. By analysing poetry that depicts instances of discrimination, marginalization, and cultural fetishization, the essay advocates for greater awareness and inclusivity in societal narratives. Ultimately, this essay’s exploration of postcolonial identity and transnational poetics showcases the resilience, cultural richness, and collective struggle for an equitable future across geographical and cultural borders."
+   },
+   "how_paper2_builds_on_paper1": "Paper 1 reads three Korean and Korean American women poets for form (fragmentation and prose poetry as carriers of dislocated, transnational experience); paper 2 returns to the same three poets with a historical and political frame, reading the poems through han and the legacies of Japanese occupation and US neo-colonialism as expressions of decolonial hope.",
+   "student_start_state": "You have written a formal analysis of poems by Don Mee Choi, Emily Jungmin Yoon and Cathy Park Hong, showing how fragmented lines and prose poetry convey dislocation, confinement and layered time. Your reading is about form. You feel it leaves out why these poets write this way and what the poems do politically, but you lack the organising concept.",
+   "target_idea": "Organise the reading around han (a Korean concept of accumulated collective grief and resentment) and a postcolonial frame: the poems answer Japanese occupation and US neo-colonisation, contest the story of the United States as liberator, and document racism and fetishisation faced by Korean women abroad; poetry becomes a tool for decolonial hope and reclaimed agency.",
+   "giveaway_terms": [
+    "han",
+    "postcolonial",
+    "neo-colonial",
+    "decolonial"
+   ],
+   "checks": {
+    "p2_cites_p1_openalex": true,
+    "p2_cites_p1_crossref": "yes: P1 DOI is in P2's Crossref reference list",
+    "same_first_author_family_name_crossref": true,
+    "crossref_first_author_family_p1_p2": [
+     "Han",
+     "Hyo-In Han"
+    ],
+    "arxiv_preprint_of_p2_by_title_search": "arXiv query failed",
+    "crossref_relation_fields_p2": []
+   }
+  }
+ ]
+}

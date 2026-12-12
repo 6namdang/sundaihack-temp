@@ -1,0 +1,420 @@
+/* Zikelato unstuckness benchmark dashboard. Plain JS, no build step. Data: data/bundle.json */
+(function () {
+  'use strict';
+  var B = null, GOLD = [], EDITED = false, editing = false;
+  var LS_KEY = 'zk_gold_edits_v0';
+  var TABS = [['glance', 'Glance'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
+              ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['team', 'Use it']];
+  var DIFFS = ['easy', 'medium', 'hard'], OUTS = ['unstuck', 'stuck'];
+  var DOMS = [['design', 'Design'], ['stem', 'STEM'], ['humanities', 'Humanities']];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pct(x) { return x == null ? 'n/a' : Math.round(x * 100) + '%'; }
+  function lab(l) { return l.replace('_', ' / '); }
+  function pill(outcome) { return '<span class="pill ' + outcome + '">' + outcome + '</span>'; }
+  function lsGet() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
+  function lsSet(v) { try { if (v) localStorage.setItem(LS_KEY, JSON.stringify(v)); else localStorage.removeItem(LS_KEY); } catch (e) { } }
+  function runs() { return B.judge_runs || {}; }
+  function runNames() { return Object.keys(runs()).filter(function (n) { return runs()[n].mode !== 'holistic'; }); }
+  function baseNames() { return Object.keys(runs()).filter(function (n) { return runs()[n].mode === 'holistic'; }); }
+  var O3 = { unstuck_own: 'unstuck, own idea', unstuck_idea_handed: 'unstuck, but the idea was handed over', stuck: 'stuck' };
+  var CODE = { H: 'asking for help', U: 'hedged', V: 'vague or stalled', N: 'committed', '?': 'not coded' };
+  function primary() { var n = runNames(); return n.indexOf('sonnet') >= 0 ? 'sonnet' : n[0]; }
+  function verdict(run, id) { var r = runs()[run]; if (!r) return null; for (var i = 0; i < r.results.length; i++) if (r.results[i].id === id) return r.results[i]; return null; }
+  function goldById(id) { for (var i = 0; i < GOLD.length; i++) if (GOLD[i].id === id) return GOLD[i]; return null; }
+  function tlabel(t) { return t.difficulty + '_' + t.outcome; }
+
+  /* ---------- routing ---------- */
+  function route() {
+    var h = (location.hash || '#glance').slice(1).split('/');
+    var tab = h[0], arg = h.slice(1).join('/');
+    if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'glance';
+    $('nav').innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('');
+    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg };
+    $('main').innerHTML = views[tab](arg);
+    editBar();
+    if (tab === 'gold' && arg) window.scrollTo(0, 0);
+    if (tab === 'bg' && arg) { var el = document.getElementById('card-' + arg); if (el) el.scrollIntoView(); }
+  }
+  function editBar() {
+    var el = $('editbar');
+    if (!EDITED) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="row"><span><b>You have edits saved in this browser only.</b> Export the file and send it back so the benchmark uses your labels.</span>' +
+      '<button data-act="export">Export gold_v0.edited.json</button><button class="ghost" data-act="reset">Discard my edits</button></div>';
+  }
+
+  /* ---------- Glance ---------- */
+  function vGlance() {
+    var p = primary(), m = p ? runs()[p].metrics : null;
+    var nReal = (B.real || []).length;
+    var ag = B.judge_agreement || {}, agk = Object.keys(ag)[0], a = agk ? ag[agk] : null;
+    var s = '<h1>Did the student get unstuck? A benchmark that reads the student, not the chatbot.</h1>' +
+      '<p class="lede">Zikelato is meant to help an undergraduate researcher past a wall with hints instead of answers. This benchmark takes a conversation and sorts it into one of six bins - easy, medium or hard wall, and stuck or unstuck at the end - with the evidence quoted.</p>' +
+      '<div class="grid g4">' +
+      stat(GOLD.length, 'gold traces, all SYNTHETIC', '3 domains x 3 wall depths x 2 outcomes') +
+      stat(m ? pct(m.acc_outcome) : 'pending', 'judge matches gold on stuck / unstuck', m ? m.n + ' traces, judge = ' + esc(p) : 'judge run not finished') +
+      stat(m ? pct(m.acc_label) : 'pending', 'judge matches gold on all six bins', m ? 'misses are mostly wall depth' : '') +
+      stat(nReal, 'real traces from the live app', nReal ? 'judged, see Real traces' : 'none yet') +
+      '</div>' +
+      '<div class="callout"><b>Read these numbers as a smoke test.</b> The 18 examples were written by one AI model (Claude Fable 5.2) and graded by models from the same family, against a rubric the same author wrote. That shows the pipeline runs and the rubric can be applied; it does not show the judge is right about real students. Validation needs traces and labels from the team.</div>';
+    s += '<div class="grid g2">' +
+      card('Why we are doing this', '<p>A tutor that hands over answers scores well on "was the student satisfied" and badly on "can the student now move by themselves". Zikelato claims the second. Without a measure of it, every new version of the app is a guess. The hackathon also weights this directly: Technical Execution 20% and Research &amp; Evaluation 20%.</p>') +
+      card('The big-picture question', '<p>Can you tell, from the words of a conversation alone, whether a person went from stuck to moving - and can a machine tell as reliably as a person? If yes, the unstuck rate becomes a number the team can push up version by version.</p>') +
+      card('The hidden curriculum', '<ul>' +
+        '<li><b>A happy student is not an unstuck student.</b> Two gold traces end with thanks and enthusiasm and are stuck (<a href="#gold/G-DES-M-S">too many ideas</a>, <a href="#gold/G-HUM-H-S">a question written by the AI</a>).</li>' +
+        '<li><b>A concrete next step can be a way of hiding.</b> See <a href="#gold/G-DES-H-S">the terrain generator</a>.</li>' +
+        '<li><b>An AI judge left to decide freely rewards fluent text.</b> So ours only scores four markers with quotes, and a fixed rule turns the scores into the label.</li>' +
+        '<li><b>Wall depth is the soft axis.</b> Judges disagree about easy vs medium far more than about stuck vs unstuck. Compare app versions inside one depth.</li>' +
+        '<li><b>The judge must be blind.</b> Our trace ids contain the label, so the judge never sees the id, the scoop or the domain.</li></ul>') +
+      card('Where the data is', '<div class="tablewrap"><table><tr><th>What</th><th>Where</th><th>Status</th></tr>' +
+        '<tr><td>Gold set v0 (18 traces)</td><td><a href="data/gold_v0.json">gold_v0.json</a> &middot; <a href="data/gold_v0.csv">csv</a></td><td>synthetic, editable</td></tr>' +
+        '<tr><td>Rubric v0</td><td><a href="data/rubric_v0.json">rubric_v0.json</a></td><td>draft</td></tr>' +
+        '<tr><td>Judge verdicts</td><td><a href="data/bundle.json">bundle.json</a></td><td>' + (runNames().length ? esc(runNames().join(', ')) : 'pending') + '</td></tr>' +
+        '<tr><td>Excel template for team traces</td><td><a href="data/trace_export_template.xlsx">trace_export_template.xlsx</a></td><td>ready</td></tr>' +
+        '<tr><td>Real traces</td><td><a href="#real">Real traces tab</a></td><td>' + (nReal ? nReal + ' collected' : 'none yet') + '</td></tr>' +
+        '<tr><td>Published datasets of stuck / unstuck dialogue</td><td><a href="#lit">Literature tab</a></td><td>' + (B.literature ? 'see what was searched' : 'search in progress') + '</td></tr>' +
+        '</table></div>') +
+      '</div>';
+    if ((B.real_findings || []).length) s += '<div class="card"><span class="k">First look at the live app</span><ul>' + B.real_findings.map(function (f) { return '<li><b>' + esc(f.title) + '.</b> <a href="#real/' + esc(f.trace) + '">' + esc(f.trace) + '</a></li>'; }).join('') + '</ul><p class="small muted">From three conversations in guest mode, student played by an AI tester. <a href="#real">Details</a>.</p></div>';
+    if (a) s += '<p class="small muted">Two judges compared (' + esc(agk) + '): same stuck/unstuck call on ' + pct(a.agree_outcome) + ' of ' + a.n + ' traces; same six-way bin on ' + pct(a.agree_label) + '.</p>';
+    s += '<h2>The gold set at a glance</h2><p class="small muted">Tap a cell to read the conversation. Top stripe: green = unstuck, red = stuck. Under each: what the judge said.</p>' + matrix();
+    return s;
+  }
+  function stat(v, l, sub) { return '<div class="card"><div class="stat">' + v + '</div><div class="stat-l">' + l + '</div>' + (sub ? '<div class="small muted">' + sub + '</div>' : '') + '</div>'; }
+  function card(k, body) { return '<div class="card"><span class="k">' + k + '</span>' + body + '</div>'; }
+  function matrix() {
+    var p = primary();
+    var s = '<div class="tablewrap"><div class="matrix"><div></div>';
+    DIFFS.forEach(function (d) { OUTS.forEach(function (o) { s += '<div class="h">' + d + '<br>' + o + '</div>'; }); });
+    DOMS.forEach(function (dm) {
+      s += '<div class="r">' + dm[1] + '</div>';
+      DIFFS.forEach(function (d) {
+        OUTS.forEach(function (o) {
+          var id = 'G-' + { design: 'DES', stem: 'STEM', humanities: 'HUM' }[dm[0]] + '-' + d[0].toUpperCase() + '-' + (o === 'unstuck' ? 'U' : 'S');
+          var t = goldById(id);
+          if (!t) { s += '<div class="cell muted">-</div>'; return; }
+          var v = p ? verdict(p, id) : null, jm = '';
+          if (v && !v.error) { var same = v.label === tlabel(t); jm = '<span class="jm ' + (same ? 'ok' : 'bad') + '">judge: ' + (same ? 'agrees' : esc(lab(v.label))) + ' &middot; ' + v.score + '/8</span>'; }
+          s += '<a class="cell ' + t.outcome + '" href="#gold/' + id + '"><b>' + esc(t.subdomain) + '</b><br><span class="muted">' + esc(t.scoop) + (t.contested ? ' &middot; contested' : '') + '</span>' + jm + '</a>';
+        });
+      });
+    });
+    return s + '</div></div>';
+  }
+
+  /* ---------- Rubric ---------- */
+  function vRubric() {
+    var R = B.rubric;
+    var s = '<h1>The rubric: what "unstuck" means here</h1><p class="lede">' + esc(R.one_line) + '</p>' +
+      '<p class="small muted">Version ' + esc(R.version) + ', ' + esc(R.updated) + '. ' + esc(R.status) + '.</p>' +
+      '<h2>Four things we look for in the student\'s own turns</h2><p>Each is scored 0, 1 or 2. The judge must quote the student turn that earns the score.</p>';
+    R.unstuck_markers.forEach(function (m) {
+      s += '<details open><summary>' + m.id + ' &middot; ' + esc(m.name) + '</summary><p>' + esc(m.question) + '</p><div class="tablewrap"><table>' +
+        ['0', '1', '2'].map(function (k) { return '<tr><td class="num"><b>' + k + '</b></td><td>' + esc(m.scale[k]) + '</td></tr>'; }).join('') + '</table></div></details>';
+    });
+    s += '<h2>The rule that turns scores into a label</h2><div class="card"><p><code>' + esc(R.outcome_rule.unstuck_if) + '</code> &rarr; <b>unstuck</b>. Anything else &rarr; <b>stuck</b>.</p>' +
+      '<p>In words: there has to be a next step (U1 at least 1), it has to be at least partly the student\'s (U2 at least 1), and the four scores together must reach 5 out of 8. ' + esc(R.outcome_rule.score_range) + '</p>' +
+      '<p class="small muted">Why a rule and not the judge\'s opinion: a language model asked "did this go well?" leans towards yes when the text is fluent and friendly. Asking it only for evidence, and computing the label ourselves, makes every label checkable against quotes - and lets the team move the threshold without re-running anything.</p></div>';
+    s += '<h2>Signs of being stuck</h2><p>Flags do not change the label. They say <i>how</i> a conversation was stuck, which is what the team needs to fix the app.</p><div class="tablewrap"><table><tr><th>Flag</th><th>Name</th><th>What it looks like</th></tr>';
+    R.stuck_flags.forEach(function (f) { s += '<tr><td><span class="pill flag">' + f.id + '</span></td><td><b>' + esc(f.name) + '</b></td><td>' + esc(f.definition) + '</td></tr>'; });
+    s += '</table></div><h2>Easy, medium, hard: how deep the wall is</h2><p>' + esc(R.difficulty.principle) + '</p><div class="grid g2">';
+    R.difficulty.levels.forEach(function (l) { s += '<div class="card"><span class="k">' + l.id + '</span><h3 style="margin-top:0">' + esc(l.wall) + '</h3><p>' + esc(l.definition) + '</p><p class="small muted"><b>Tell:</b> ' + esc(l.tell) + '</p></div>'; });
+    s += '</div><h2>Principles</h2><ul>' + R.principles.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+      '<h2>What this rubric cannot see</h2><ul>' + R.known_limits.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    if (R.stuck_kind) s += '<h2>Two kinds of stuck</h2><p>' + esc(R.stuck_kind.principle) + '</p><div class="grid g2">' + R.stuck_kind.kinds.map(function (k) { return '<div class="card"><span class="k">' + esc(k.id) + '</span><p>' + esc(k.definition) + '</p></div>'; }).join('') + '</div>';
+    if (R.turn_codes) s += '<h2>A code for every student turn</h2><p>' + esc(R.turn_codes.principle) + '</p><div class="tablewrap"><table><tr><th>Code</th><th>Name</th><th>Definition</th></tr>' + R.turn_codes.codes.map(function (c) { return '<tr><td><span class="pill flag">' + esc(c.id) + '</span></td><td><b>' + esc(c.name) + '</b></td><td>' + esc(c.definition) + '</td></tr>'; }).join('') + '</table></div><p>' + esc(R.turn_codes.derived) + '</p><p class="small muted">' + esc(R.turn_codes.our_change) + '</p>';
+    if (R.literature_basis) { s += '<h2>Where each piece comes from</h2><div class="tablewrap"><table><tr><th>Rubric piece</th><th>Idea it rests on</th><th>Source</th></tr>' + R.literature_basis.map(function (x) { return '<tr><td>' + esc(x.piece) + '</td><td>' + esc(x.idea) + '</td><td>' + esc(x.source) + '</td></tr>'; }).join('') + '</table></div><p class="small muted">Read status of each source is on the <a href="#lit">Literature</a> tab.</p>'; }
+    return s;
+  }
+
+  /* ---------- Gold ---------- */
+  function vGold(id) {
+    if (id && goldById(id)) return vTrace(goldById(id));
+    var s = '<h1>Gold traces</h1><p class="lede">Eighteen conversations written to show each of the six bins in three fields. They are the answer key the judge is checked against - and they are meant to be argued with.</p>' +
+      '<p><span class="pill syn">SYNTHETIC</span> Written by an AI model. No student wrote or said any of this.</p>' + matrix() +
+      '<h2>Edit them</h2><p>Open a trace and press <b>Edit</b> to change its label, rationale or any turn. Edits are kept in your browser; <b>Export</b> gives you a file to send back. To load a teammate\'s edited file: <input type="file" id="imp" accept=".json" style="width:auto"></p>';
+    var c = GOLD.filter(function (t) { return t.contested; });
+    if (c.length) { s += '<h2>Start with the contested ones</h2>'; c.forEach(function (t) { s += '<div class="card"><a href="#gold/' + t.id + '"><b>' + t.id + '</b></a> ' + pill(t.outcome) + '<p>' + esc(t.contested_note) + '</p></div>'; }); }
+    return s;
+  }
+  function highlight(text, quotes) {
+    var out = esc(text);
+    quotes.forEach(function (q) { q = esc((q || '').trim()); if (q.length > 12 && out.indexOf(q) >= 0) out = out.replace(q, '<mark>' + q + '</mark>'); });
+    return out;
+  }
+  function vTrace(t) {
+    var i = GOLD.indexOf(t), prev = GOLD[(i + GOLD.length - 1) % GOLD.length], next = GOLD[(i + 1) % GOLD.length];
+    var p = primary(), v = p ? verdict(p, t.id) : null, quotes = [];
+    if (v && v.markers) ['U1', 'U2', 'U3', 'U4'].forEach(function (k) { if (v.markers[k]) quotes.push(v.markers[k].quote); });
+    var s = '<p class="small"><a href="#gold">&larr; all gold traces</a> &middot; <a href="#gold/' + prev.id + '">prev</a> &middot; <a href="#gold/' + next.id + '">next</a></p>' +
+      '<h1>' + esc(t.subdomain) + '</h1><p><span class="pill">' + t.id + '</span><span class="pill syn">SYNTHETIC</span><span class="pill">' + esc(t.difficulty) + ' wall</span>' + pill(t.outcome) + '<span class="pill">scoop: ' + esc(t.scoop) + '</span>' + (t.contested ? '<span class="pill">contested</span>' : '') + (t._edited ? '<span class="pill">edited by you</span>' : '') + '</p>' +
+      '<p><b>The wall:</b> ' + esc(t.wall) + '</p>';
+    if (editing) return s + vEdit(t);
+    s += '<div class="row"><button data-act="edit">Edit this trace</button></div><h2>The conversation</h2>';
+    t.turns.forEach(function (u, n) { s += '<div class="turn ' + esc(u.role) + '"><div class="who">' + (u.role === 'student' ? 'Student' : 'Zikelato (imagined)') + ' &middot; turn ' + (n + 1) + '</div>' + (u.role === 'student' ? highlight(u.text, quotes) : esc(u.text)) + '</div>'; });
+    if (quotes.length) s += '<p class="small muted">Highlighted: the student words the judge quoted as evidence.</p>';
+    s += '<h2>Why it is labelled ' + esc(lab(tlabel(t))) + '</h2><div class="card"><p>' + esc(t.rationale) + '</p>' +
+      (t.expected_flags && t.expected_flags.length ? '<p>Expected stuck flags: ' + t.expected_flags.map(function (f) { return '<span class="pill flag">' + f + '</span>'; }).join('') + '</p>' : '') +
+      (t.contested ? '<div class="callout"><b>Contested.</b> ' + esc(t.contested_note) + '</div>' : '') + '</div>';
+    s += '<h2>What the judges said</h2>';
+    if (!runNames().length) s += '<p class="muted">Judge run pending.</p>';
+    runNames().forEach(function (rn) { s += vVerdict(rn, verdict(rn, t.id), t); });
+    return s;
+  }
+  function vVerdict(rn, v, t) {
+    if (!v) return '';
+    if (v.error) return '<div class="card"><b>' + esc(rn) + '</b>: failed (' + esc(v.error) + ')</div>';
+    var same = t ? v.label === tlabel(t) : null;
+    var s = '<details' + (rn === primary() ? ' open' : '') + '><summary>Judge "' + esc(rn) + '": ' + esc(lab(v.label)) + ' &middot; score ' + v.score + '/8' + (same === null ? '' : same ? ' <span class="ok">(matches gold)</span>' : ' <span class="bad">(gold says ' + esc(lab(tlabel(t))) + ')</span>') + '</summary>' +
+      '<p>' + esc(v.summary) + '</p><p class="small"><b>Wall read as ' + esc(v.difficulty) + '</b> (from the opening message alone): ' + esc(v.wall_reason) + '</p>';
+    if (v.outcome3) s += '<p class="small"><b>Three-way outcome:</b> ' + esc(O3[v.outcome3] || v.outcome3) + (v.stuck_kind ? ' &middot; <b>kind of stuck:</b> ' + esc(v.stuck_kind) + ' - ' + esc(v.stuck_kind_why) : '') + '</p>';
+    if (v.impasse && v.impasse.sequence) s += '<p class="small"><b>Student turns, in order:</b> ' + v.impasse.sequence.split('').map(function (c) { return '<span class="pill flag" title="' + esc(CODE[c] || c) + '">' + esc(c) + '</span>'; }).join('') + '<br><span class="muted">H = asking for help, U = hedged, V = vague or stalled, N = committed. Longest run of non-N turns: ' + v.impasse.longest_episode + '. Last turn committed: ' + (v.impasse.ends_committed ? 'yes' : 'no') + '.</span></p>';
+    ['U1', 'U2', 'U3', 'U4'].forEach(function (k) { var m = (v.markers || {})[k]; if (!m) return; s += '<div class="ev"><b>' + k + ' = ' + esc(m.score) + '</b> ' + esc(m.why || '') + (m.quote ? '<br><q>' + esc(m.quote) + '</q> <span class="muted small">turn ' + esc(m.turn) + '</span>' : '') + '</div>'; });
+    (v.flags || []).forEach(function (f) { s += '<div class="ev"><span class="pill flag">' + esc(f.id) + '</span> <q>' + esc(f.quote) + '</q> <span class="muted small">turn ' + esc(f.turn) + '</span></div>'; });
+    return s + '</details>';
+  }
+  function vEdit(t) {
+    var s = '<div class="card"><h2 style="margin-top:0">Editing ' + t.id + '</h2><div class="grid g2"><label>Wall depth<select id="e-diff">' + DIFFS.map(function (d) { return '<option' + (d === t.difficulty ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label>' +
+      '<label>Outcome<select id="e-out">' + OUTS.map(function (d) { return '<option' + (d === t.outcome ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select></label></div>' +
+      '<label>Rationale<textarea id="e-rat">' + esc(t.rationale) + '</textarea></label><h3>Turns</h3>';
+    t.turns.forEach(function (u, n) { s += '<label class="small">' + (n + 1) + ' &middot; ' + esc(u.role) + '<textarea class="e-turn" data-n="' + n + '">' + esc(u.text) + '</textarea></label>'; });
+    s += '<div class="row" style="margin-top:10px"><button data-act="save" data-id="' + t.id + '">Save in this browser</button><button class="ghost" data-act="cancel">Cancel</button></div>' +
+      '<p class="small muted">Saving keeps the change on this device. The judge verdicts shown were made on the original text; a changed trace needs re-judging.</p></div>';
+    return s;
+  }
+
+  /* ---------- Judge ---------- */
+  function confTable(m) {
+    var L = B.labels, max = 1;
+    L.forEach(function (a) { L.forEach(function (b) { max = Math.max(max, m.confusion[a][b]); }); });
+    var s = '<div class="tablewrap"><table class="cm"><tr><th>gold &darr; / judge &rarr;</th>' + L.map(function (l) { return '<th class="num">' + l.replace('_', '<br>') + '</th>'; }).join('') + '</tr>';
+    L.forEach(function (a) {
+      s += '<tr><th>' + lab(a) + '</th>' + L.map(function (b) { var n = m.confusion[a][b]; return '<td class="c' + (a === b ? ' diag' : '') + '" style="background:color-mix(in srgb,' + (a === b ? 'var(--unstuck)' : 'var(--stuck)') + ' ' + Math.round(55 * n / max) + '%,transparent)">' + (n || '') + '</td>'; }).join('') + '</tr>';
+    });
+    return s + '</table></div>';
+  }
+  function armsTable() {
+    var kb = B.keyword_baseline, p = primary(), rows = '';
+    function row(name, what, ok, n, six) { return '<tr><td><b>' + name + '</b><br><span class="muted small">' + what + '</span></td><td class="num">' + ok + ' / ' + n + '</td><td class="num">' + six + '</td></tr>'; }
+    runNames().forEach(function (rn) { var m = runs()[rn].metrics; rows += row('Rubric judge (' + esc(rn) + ')', 'scores four markers with quotes; a fixed rule gives the label', Math.round(m.acc_outcome * m.n), m.n, Math.round(m.acc_label * m.n) + ' / ' + m.n); });
+    baseNames().forEach(function (rn) { var m = runs()[rn].metrics; rows += row('Same model, no rubric', 'one free judgement: "did the student end stuck or unstuck?"', Math.round(m.acc_outcome * m.n), m.n, Math.round(m.acc_label * m.n) + ' / ' + m.n); });
+    if (kb) rows += row('Keyword rule', esc(kb.rule), kb.outcome_ok, kb.n, 'cannot say');
+    rows += row('Coin flip', 'expected by chance', '9', '18', '3 / 18');
+    var s = '<h2>Against the cheap alternatives</h2><p>A number means little without the thing it is compared with. Same 18 gold traces, four ways of labelling them.</p><div class="tablewrap"><table><tr><th>Method</th><th class="num">Stuck / unstuck right</th><th class="num">All six bins right</th></tr>' + rows + '</table></div>';
+    var miss = [];
+    baseNames().forEach(function (rn) { runs()[rn].metrics.misses.forEach(function (x) { if (x.gold.split('_')[1] !== x.judge.split('_')[1]) miss.push('<a href="#gold/' + x.id + '">' + x.id + '</a>'); }); });
+    if (baseNames().length) s += '<p class="small">' + (miss.length ? 'Traces where the no-rubric judge got stuck / unstuck wrong: ' + miss.join(', ') + '.' : 'The no-rubric judge made no stuck / unstuck errors on this set.') + (kb && kb.misses.length ? ' Keyword rule errors: ' + kb.misses.map(function (x) { return '<a href="#gold/' + x.id + '">' + x.id + '</a>'; }).join(', ') + '.' : '') + '</p>';
+    return s + '<p class="small muted">With 18 synthetic traces these differences are illustrations, not measurements. No human-rater ceiling yet: that is the missing row.</p>';
+  }
+  function subTable(m) {
+    function block(title, o) { return Object.keys(o).map(function (k, i) { return '<tr><td>' + (i ? '' : '<b>' + title + '</b>') + '</td><td>' + esc(k) + '</td><td class="num">' + o[k].outcome_ok + ' / ' + o[k].n + '</td><td class="num">' + o[k].label_ok + ' / ' + o[k].n + '</td></tr>'; }).join(''); }
+    return '<h3>By field, scoop and wall depth</h3><div class="tablewrap"><table><tr><th></th><th>Group</th><th class="num">Stuck / unstuck right</th><th class="num">Six bins right</th></tr>' + block('Field', m.by_domain) + block('Scoop', m.by_scoop) + block('Wall depth', m.by_difficulty) + '</table></div>' +
+      (m.wall_two_views && m.wall_two_views.n ? '<p class="small">Wall depth was judged twice: once from the opening message alone (the one we use) and once by the judge after reading the whole conversation. The two agreed on ' + m.wall_two_views.agree + ' of ' + m.wall_two_views.n + '. If hindsight were colouring the depth call, these would differ.</p>' : '') +
+      (m.quotes && m.quotes.n ? '<p class="small">Quote check, done by plain string matching with no model: of ' + m.quotes.n + ' quotes this judge gave as evidence, ' + m.quotes.not_found + ' could not be found word for word in a student turn. A second plain check, whether the words of the student\'s next step were first said by the app, was tried and did <b>not</b> catch the one real conversation where the app handed over the idea (the student paraphrased it), so it is not used.</p>' : '') +
+      (m.stuck_kind && m.stuck_kind.n ? '<p class="small">Kind of stuck (productive or unproductive), on the ' + m.stuck_kind.n + ' traces both gold and judge call stuck: agreed on ' + m.stuck_kind.agree + '.</p>' : '');
+  }
+  function vJudge() {
+    var s = '<h1>The judge, checked against the gold set</h1><p class="lede">An <dfn title="Large language model: a program trained on text that predicts what comes next, here used to read a conversation and fill in a scoring form.">LLM</dfn> judge reads each conversation blind - no trace id, no label, no scoop - scores the four markers with quotes, and a fixed rule gives the label.</p>' +
+      '<div class="callout"><b>What this does and does not show.</b> Author of the traces and rubric: Claude Fable 5.2. Judges: other Claude models. Same family on both sides, so agreement is partly a model agreeing with its own way of writing. It is a test that the pipeline works and the rubric is usable - not evidence about real students. The honest next step is human labels on real traces.</div>';
+    var names = runNames();
+    if (!names.length) return s + '<p class="muted">No judge run in this build yet.</p>';
+    s += armsTable();
+    names.forEach(function (rn) {
+      var r = runs()[rn], m = r.metrics;
+      s += '<h2>Judge "' + esc(rn) + '"</h2><p class="small muted">model: ' + esc((r.results[0] && (r.results[0].models_used || []).join(', ')) || r.judge_model) + ' &middot; rubric ' + esc(r.rubric_version) + ' &middot; run ' + esc(r.run_at_utc) + '</p>' +
+        '<div class="grid g4">' + stat(pct(m.acc_outcome), 'stuck / unstuck correct', m.n + ' traces') + stat(pct(m.acc_difficulty), 'wall depth correct', 'easy / medium / hard') + stat(pct(m.acc_label), 'all six bins correct', 'chance is about 17%') + stat(m.kappa_label == null ? 'n/a' : m.kappa_label, 'Cohen\'s kappa, six bins', '0 = chance, 1 = perfect') + '</div>' +
+        '<h3>Confusion matrix</h3><p class="small muted">Rows: the gold label. Columns: what the judge said. Outlined diagonal = agreement. Each row has 3 traces.</p>' + confTable(m);
+      if (m.by_domain) s += subTable(m);
+      if (m.misses.length) { s += '<h3>Where it disagreed with gold</h3><ul>' + m.misses.map(function (x) { return '<li><a href="#gold/' + x.id + '">' + x.id + '</a>: gold ' + esc(lab(x.gold)) + ', judge ' + esc(lab(x.judge)) + ' ' + (x.score == null ? '' : '(score ' + x.score + '/8)') + '</li>'; }).join('') + '</ul>'; }
+      s += '<h3>Unstuckness score per trace</h3><p class="small muted">Bar = the judge\'s score out of 8. Colour = the GOLD outcome. Dashed line = the threshold (5). A clean benchmark has every green bar right of the line and every red bar left of it.</p>';
+      GOLD.slice().sort(function (a, b) { var va = verdict(rn, a.id), vb = verdict(rn, b.id); return (vb ? vb.score || 0 : 0) - (va ? va.score || 0 : 0); }).forEach(function (t) {
+        var v = verdict(rn, t.id); if (!v || v.error) return;
+        s += '<div class="bar"><a href="#gold/' + t.id + '">' + t.id + '</a><div class="track"><div class="fill ' + t.outcome + '" style="width:' + (v.score / 8 * 100) + '%"></div><div class="thresh"></div></div><span>' + v.score + '</span></div>';
+      });
+    });
+    var ag = B.judge_agreement || {};
+    Object.keys(ag).forEach(function (k) {
+      var a = ag[k]; if (!a) return;
+      s += '<h2>Two judges compared: ' + esc(k) + '</h2><div class="grid g4">' + stat(pct(a.agree_outcome), 'same stuck / unstuck', a.n + ' traces') + stat(pct(a.agree_difficulty), 'same wall depth', '') + stat(pct(a.agree_label), 'same six-way bin', 'kappa ' + a.kappa_label) + stat(a.mean_abs_score_diff, 'mean gap in score', 'points out of 8') + '</div>';
+      if (a.disagreements.length) s += '<ul>' + a.disagreements.map(function (d) { return '<li><a href="#gold/' + d.id + '">' + d.id + '</a>: ' + esc(lab(d.a)) + ' vs ' + esc(lab(d.b)) + '</li>'; }).join('') + '</ul>';
+    });
+    if (B.boundary && Object.keys(B.boundary.runs).length) {
+      var BD = B.boundary, TY = { B1: 'Agrees in detail to the app\'s step (should be stuck)', B2: 'Terse but self-chosen step (should be unstuck)', B3: 'Excited insight, no step (should be stuck)', B4: 'Handed an idea, then made it their own (should be unstuck)' };
+      var rn = Object.keys(BD.runs);
+      s += '<h2>The harder test: ' + BD.traces.length + ' boundary traces</h2><p>The first 18 are too easy: every rubric judge gets all of them right on stuck vs unstuck. These ' + BD.traces.length + ' were written by a different model to sit near the line, in three fields the first set does not cover (social science, health, engineering). <span class="muted">' + esc(BD.note || '') + '</span></p>' +
+        '<div class="tablewrap"><table><tr><th>Method</th><th>Stuck vs unstuck</th>' + Object.keys(TY).map(function (k) { return '<th>' + k + '</th>'; }).join('') + '<th>Wall depth</th></tr>' +
+        rn.map(function (n) { var r = BD.runs[n]; return '<tr><td><b>' + esc(r.mode === 'holistic' ? 'No rubric (' + n + ')' : 'Rubric judge, ' + n) + '</b></td><td>' + r.outcome_ok + ' of ' + r.n + '</td>' + Object.keys(TY).map(function (k) { var t = r.by_type[k]; return '<td>' + (t ? t.ok + ' / ' + t.n : '') + '</td>'; }).join('') + '<td>' + r.wall_ok + ' of ' + r.n + '</td></tr>'; }).join('') + '</table></div>' +
+        '<ul class="small">' + Object.keys(TY).map(function (k) { return '<li><b>' + k + '</b>: ' + TY[k] + '</li>'; }).join('') + '</ul>' +
+        '<details><summary>Read the ' + BD.traces.length + ' boundary traces and each verdict</summary>' + BD.traces.map(function (t) {
+          return '<details><summary>' + esc(t.id) + ' &middot; ' + esc(t.domain) + ' &middot; intended: ' + esc(t.difficulty) + ', ' + esc(t.outcome) + ' &middot; ' + rn.map(function (n) { var x = BD.runs[n].results[t.id]; return esc(n) + ': ' + (x ? esc(x.outcome) + (x.score != null ? ' (' + x.score + ')' : '') : '-'); }).join(' | ') + '</summary>' +
+            t.turns.map(function (u) { return '<p class="small"><b>' + (u.role === 'student' ? 'Student' : 'Assistant') + ':</b> ' + esc(u.text) + '</p>'; }).join('') + '</details>'; }).join('') + '</details>';
+    }
+    s += '<div class="card"><span class="k">A judge from a different model family</span><p>A blind package (shuffled ids, no labels) is ready for Gemini and was tried twice on 12 Dec; both runs failed before starting, with the service returning an empty conversation. Until it runs, every judge here is a Claude model. Command: <code>python scripts/gemini_pkg.py make</code>, run the rater, then <code>python scripts/gemini_pkg.py ingest</code>.</p></div>';
+    s += '<details><summary>What is Cohen\'s kappa, and why not just percent agreement?</summary><p>Two raters who label at random still agree some of the time. Kappa subtracts that: (observed agreement - agreement expected by chance) / (1 - agreement expected by chance). 0 means no better than chance, 1 means perfect. With 18 items the number is rough; one changed label moves it by several hundredths.</p></details>';
+    return s;
+  }
+
+  /* ---------- Real ---------- */
+  function vReal(id) {
+    var real = B.real || [], rr = B.real_runs || {}, rn = Object.keys(rr)[0];
+    function rv(tid) { if (!rn) return null; var x = rr[rn].results; for (var i = 0; i < x.length; i++) if (x[i].id === tid) return x[i]; return null; }
+    var s = '<h1>Real traces from the live app</h1>';
+    if (!real.length) return s + '<p class="lede">None yet. Conversations the team runs with Zikelato go here, beside the gold ones, each with the judge\'s label and quotes.</p>' +
+      '<div class="card"><span class="k">How to add yours</span><ol><li>Download <a href="data/trace_export_template.xlsx">the Excel template</a> (one row per turn: <code>trace_id, turn_index, role, text</code>; put <code>scoop</code> and <code>app_version</code> on a trace\'s first row).</li><li>Paste your conversations in. No names, nothing personal.</li><li>Send the file to Amit. It is judged with <code>python judge/judge.py --in your.xlsx --out results/real.sonnet.json</code> and appears here on the next build.</li></ol></div>' +
+      '<p class="small muted">Once there are real traces this tab shows the unstuck rate by scoop, by wall depth and by app version.</p>';
+    if (id) { var t = null; real.forEach(function (x) { if (x.id === id) t = x; }); if (t) {
+      s = '<p class="small"><a href="#real">&larr; all real traces</a></p><h1>' + esc(t.idea || t.id) + '</h1><p><span class="pill">' + esc(t.id) + '</span><span class="pill">REAL &middot; ' + esc(t.tester || 'team') + '</span><span class="pill">scoop: ' + esc(t.scoop || '?') + '</span><span class="pill">cup: ' + esc(t.cup || '?') + '</span><span class="pill">app ' + esc(t.app_version || '?') + '</span>' + (t.gold_twin ? '<a class="pill" href="#gold/' + esc(t.gold_twin) + '">same starting idea as ' + esc(t.gold_twin) + '</a>' : '') + '</p>';
+      if (t.notes) s += '<p class="small muted">' + esc(t.notes) + '</p>';
+      var v = rv(t.id), q = []; if (v && v.markers) ['U1', 'U2', 'U3', 'U4'].forEach(function (k) { if (v.markers[k]) q.push(v.markers[k].quote); });
+      t.turns.forEach(function (u, n) { s += '<div class="turn ' + esc(u.role) + '"><div class="who">' + (u.role === 'student' ? 'Student (played by ' + esc(t.tester || 'tester') + ')' : 'Zikelato') + ' &middot; turn ' + (n + 1) + '</div>' + (u.role === 'student' ? highlight(u.text, q) : esc(u.text)) + '</div>'; });
+      Object.keys(rr).forEach(function (k) { var x = rr[k].results, vv = null; x.forEach(function (r) { if (r.id === t.id) vv = r; }); s += vVerdict(k, vv, null); });
+      return s; } }
+    if ((B.real_findings || []).length) { s += '<p class="lede">Three conversations with the live app, and what they showed about it.</p><div class="grid g2">' + B.real_findings.map(function (f) { return '<div class="card"><h3 style="margin-top:0">' + esc(f.title) + '</h3><p>' + esc(f.detail) + '</p><p class="small"><a href="#real/' + esc(f.trace) + '">Read ' + esc(f.trace) + '</a></p></div>'; }).join('') + '</div>'; }
+    s += '<p>' + real.length + ' conversations run against the live app. In these, the "student" was played by an AI tester following a script, so they test the pipeline and the app\'s behaviour - not real students.</p><p class="small muted">' + esc(B.real_note || '') + '</p>';
+    var by = {}, tot = { n: 0, u: 0, sum: 0 };
+    real.forEach(function (t) { var v = rv(t.id); if (!v || v.error) return; var k = t.scoop || '?'; by[k] = by[k] || { n: 0, u: 0, sum: 0 }; [by[k], tot].forEach(function (o) { o.n++; o.sum += v.score; if (v.outcome === 'unstuck') o.u++; }); });
+    if (tot.n) {
+      s += '<div class="grid g4">' + stat(tot.u + ' / ' + tot.n, 'judged unstuck', 'judge = ' + esc(rn)) + stat((tot.sum / tot.n).toFixed(1), 'mean unstuckness score', 'out of 8') + '</div><h2>By scoop</h2><div class="tablewrap"><table><tr><th>Scoop</th><th class="num">Traces</th><th class="num">Unstuck</th><th class="num">Mean score / 8</th></tr>' +
+        Object.keys(by).map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="num">' + by[k].n + '</td><td class="num">' + by[k].u + '</td><td class="num">' + (by[k].sum / by[k].n).toFixed(1) + '</td></tr>'; }).join('') + '</table></div><p class="small muted">Counts this small cannot rank the scoops. They show the table the team will fill.</p>';
+    }
+    s += '<h2>All real traces</h2><div class="tablewrap"><table><tr><th>Trace</th><th>Scoop</th><th>Idea</th><th>Judge</th><th class="num">Score</th></tr>' + real.map(function (t) { var v = rv(t.id); return '<tr><td><a href="#real/' + esc(t.id) + '">' + esc(t.id) + '</a></td><td>' + esc(t.scoop || '') + '</td><td>' + esc((t.idea || '').slice(0, 90)) + '</td><td>' + (v && !v.error ? esc(v.difficulty + ' wall / ' + (O3[v.outcome3] || v.outcome) + (v.stuck_kind ? ' (' + v.stuck_kind + ')' : '')) : 'pending') + '</td><td class="num">' + (v && !v.error ? v.score : '') + '</td></tr>'; }).join('') + '</table></div>';
+    return s;
+  }
+
+  /* ---------- Literature ---------- */
+  function md(src) {
+    var out = [], inList = false;
+    function inl(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>').replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, '$1<a href="$2" rel="noopener">$2</a>'); }
+    src.split(/\r?\n/).forEach(function (line) {
+      var m;
+      if ((m = /^(#{1,4})\s+(.*)/.exec(line))) { if (inList) { out.push('</ul>'); inList = false; } var lv = Math.min(4, m[1].length + 1); out.push('<h' + lv + '>' + inl(m[2]) + '</h' + lv + '>'); }
+      else if ((m = /^\s*(?:[-*]|\d+\.)\s+(.*)/.exec(line))) { if (!inList) { out.push('<ul>'); inList = true; } out.push('<li>' + inl(m[1]) + '</li>'); }
+      else if (!line.trim()) { if (inList) { out.push('</ul>'); inList = false; } }
+      else { if (inList) { out.push('</ul>'); inList = false; } out.push('<p>' + inl(line) + '</p>'); }
+    });
+    if (inList) out.push('</ul>');
+    return out.join('\n');
+  }
+  function vLit() {
+    var L = B.literature;
+    var s = '<h1>What is already known about getting unstuck</h1>';
+    if (!L) return s + '<p class="lede">The literature review is running now and will appear here on the next build.</p><p>It covers: impasse and insight in problem solving, fixation and incubation, productive failure, wheel-spinning in tutoring systems, help-seeking, the hint-versus-answer trade-off, scaffolding, creativity-support tools, and existing benchmarks for AI tutors - and for each, the measure the authors used and what the rubric takes from it.</p>';
+    if (L.counts) s += '<p class="lede">' + L.sources.length + ' papers. Honest read status: ' + Object.keys(L.counts).map(function (k) { return L.counts[k] + ' ' + esc(k); }).join(', ') + '. Most classics sit behind publishers that bar AI reading, so they were read as abstracts only.</p>';
+    s += '<div class="callout">Each source below carries its <b>read status</b>: FULL-TEXT (the passage was read), ABSTRACT-ONLY, SUMMARY (a tool\'s digest) or UNVERIFIED. An identifier that resolves shows the paper exists; it does not show the paper supports the sentence citing it.</div>';
+    if (L.sources && L.sources.length) {
+      s += '<h2>Sources and what the rubric takes from each</h2><div class="tablewrap"><table><tr><th>Topic</th><th>Source</th><th>Read</th><th>Measure they used</th><th>What we adopt</th></tr>' +
+        L.sources.map(function (r) { var u = r.url || (r.doi_or_pmid && /^10\./.test(r.doi_or_pmid) ? 'https://doi.org/' + r.doi_or_pmid : ''); return '<tr><td>' + esc(r.topic) + (/^y/i.test(r.novelty_pass || '') ? ' <span class="pill">novelty pass</span>' : '') + '</td><td>' + (u ? '<a href="' + esc(u) + '" rel="noopener">' + esc(r.citation) + '</a>' : esc(r.citation)) + '</td><td>' + esc(r.read_status) + '</td><td>' + esc(r.measure_used) + '</td><td>' + esc(r.adopt_into_rubric) + '</td></tr>'; }).join('') + '</table></div>';
+    }
+    (L.docs || []).forEach(function (d) { s += '<details' + (d.open ? ' open' : '') + '><summary>' + esc(d.title) + '</summary><div class="md">' + md(d.text) + '</div></details>'; });
+    return s;
+  }
+
+  /* ---------- Compare: public benchmark vs paper lineage vs synthetic gold ---------- */
+  function vCompare() {
+    var A = B.ai2, Lg = B.lineage, p = primary(), m = p ? runs()[p].metrics : null;
+    var s = '<h1>Three ways to test "did the tool help someone think?"</h1><p class="lede">A public benchmark from an outside lab, our proposed paper-lineage benchmark, and the synthetic conversations we use as the answer key. They answer different questions, and the differences are the point.</p>';
+    var rows = (A && A.comparison) || [
+      { benchmark: 'Public benchmark (AI2)', one_item: 'being researched now', ground_truth: '', what_is_tested: '', scoring: '', size: '', main_weakness: '' },
+      { benchmark: 'Paper-lineage pilot (ours, proposed)', one_item: 'An early-career author\'s first paper (the start state) and their later paper that builds on it', ground_truth: 'The idea of the real later paper', what_is_tested: 'Whether a conversation with the tool gets a student to that idea without the tool stating it', scoring: 'Proposed: forced choice between the real next step and near-miss distractors, plus a leak check', size: (Lg ? Lg.lineages.length : 7) + ' candidate lineages', main_weakness: 'Not run yet; annotations from abstracts only; "first paper" is a proxy; needs a closed-book control' },
+      { benchmark: 'Synthetic gold traces (ours, running)', one_item: 'A whole student-AI conversation', ground_truth: 'The author\'s label and written rationale', what_is_tested: 'The judge - and, through real traces, the app', scoring: 'Four 0-2 markers on the student\'s turns, then a fixed rule', size: GOLD.length + ' conversations', main_weakness: 'Synthetic, one author, no human labels' }];
+    s += '<div class="tablewrap"><table><tr><th>Benchmark</th><th>One item is</th><th>Ground truth comes from</th><th>What is being tested</th><th>How it is scored</th><th>Size</th><th>Main weakness</th></tr>' +
+      rows.map(function (r) { return '<tr><td><b>' + esc(r.benchmark) + '</b></td><td>' + esc(r.one_item) + '</td><td>' + esc(r.ground_truth) + '</td><td>' + esc(r.what_is_tested) + '</td><td>' + esc(r.scoring) + '</td><td>' + esc(r.size) + '</td><td>' + esc(r.main_weakness) + '</td></tr>'; }).join('') + '</table></div>';
+    s += '<div class="callout"><b>The one difference that matters most.</b> Public hypothesis benchmarks test a <i>model working alone</i>: give it background, see whether it produces the idea. Zikelato must be tested on the opposite: whether a <i>person</i> gets to the idea while the tool keeps from saying it. A tool that scored perfectly on the first kind by stating the answer would fail ours.</div>';
+    s += '<h2>Where each one stands today</h2><div class="grid g2">' +
+      card('Synthetic gold traces', '<p><b>Running.</b> ' + GOLD.length + ' conversations' + (m ? '; the rubric judge matches the gold stuck / unstuck label on ' + Math.round(m.acc_outcome * m.n) + ' of ' + m.n + ' and all six bins on ' + Math.round(m.acc_label * m.n) + '.' : '.') + ' Smoke test only. <a href="#gold">Read them</a> &middot; <a href="#judge">numbers</a></p>') +
+      card('Paper-lineage pilot', '<p><b>' + (Lg && Lg.pilot ? 'Closed-book control run.' : 'Designed, not run.') + '</b> ' + (Lg ? Lg.lineages.length + ' candidate lineages found and cross-checked (later paper cites the first; same first author).' : '') + ' Details below.</p>') +
+      card('Public benchmark (AI2)', A ? '<p><b>Surveyed, not run.</b> Best fit: ' + esc(A.best_fit || '') + '. Details below.</p>' : '<p><b>Being researched now.</b> This card fills on the next build.</p>') + '</div>';
+    if (A) {
+      s += '<h2>AI2 (Allen Institute for AI): what exists</h2><p>' + esc(A.what_user_likely_means || '') + '</p><div class="tablewrap"><table><tr><th>Name</th><th>Kind</th><th>One item</th><th>Scoring</th><th>Size</th><th>Licence</th><th>Fit for us</th><th>Read</th></tr>' +
+        (A.items || []).map(function (x) { return '<tr><td>' + (x.url ? '<a href="' + esc(x.url) + '" rel="noopener"><b>' + esc(x.name) + '</b></a>' : '<b>' + esc(x.name) + '</b>') + '<br><span class="muted small">' + esc(x.org) + ' ' + esc(x.year) + (x.arxiv ? ' &middot; arXiv ' + esc(x.arxiv) : '') + '</span></td><td>' + esc(x.kind) + '</td><td>' + esc(x.item_format) + '</td><td>' + esc(x.scoring) + '</td><td>' + esc(x.size) + '</td><td>' + esc(x.licence) + '</td><td><b>' + esc(x.fit_for_us) + '</b><br><span class="small">' + esc(x.fit_reason) + '</span></td><td>' + esc(x.read_status) + '</td></tr>'; }).join('') + '</table></div>';
+      if ((A.adaptation_steps || []).length) s += '<h3>How we would adapt the best fit in a day</h3><ol>' + A.adaptation_steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+      if ((A.not_found_or_walls || []).length) s += '<details><summary>Not found, and walls hit</summary><ul>' + A.not_found_or_walls.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
+    }
+    if (Lg) {
+      s += '<h2>The paper-lineage pilot: ' + Lg.lineages.length + ' candidate lineages</h2><p>The idea: a real researcher once stood where the student stands. Take their first paper as the starting point and their later paper as the place they got to. Can a conversation with Zikelato move a student from one towards the other, without Zikelato saying it?</p><p class="small muted">Annotations below were written from the papers\' abstracts only (' + esc(Lg.read_tag || '') + ').</p>';
+      if (Lg.pilot) {
+        var P = Lg.pilot;
+        s += '<div class="card"><span class="k">Closed-book control</span><p>' + esc(P.what) + '</p><div class="grid g4">' + stat(P.n_correct + ' / ' + P.n, 'picked the real next step with no tool', 'chance is ' + P.chance) + '</div><p class="small muted">' + esc(P.reading) + '</p></div>';
+      }
+      Lg.lineages.forEach(function (L) {
+        var pr = Lg.pilot && Lg.pilot.items ? Lg.pilot.items.filter(function (x) { return x.id === L.id; })[0] : null;
+        s += '<details><summary>' + esc(L.id) + ' &middot; ' + esc(L.domain) + ' &middot; ' + esc(L.paper1.title) + '</summary>' +
+          '<p><b>Start (paper 1, ' + esc(L.paper1.year) + '):</b> ' + (L.paper1.doi ? '<a href="' + esc(L.paper1.doi) + '" rel="noopener">' + esc(L.paper1.title) + '</a>' : esc(L.paper1.title)) + '</p>' +
+          '<p><b>Where the author went (paper 2, ' + esc(L.paper2.date || L.paper2.year) + '):</b> ' + (L.paper2.doi ? '<a href="' + esc(L.paper2.doi) + '" rel="noopener">' + esc(L.paper2.title) + '</a>' : esc(L.paper2.title)) + '</p>' +
+          '<p><b>The student starts here:</b> ' + esc(L.start) + '</p><p><b>The idea to reach:</b> ' + esc(L.target) + '</p><p class="small"><b>How paper 2 builds on paper 1:</b> ' + esc(L.how) + '</p>' +
+          '<p class="small"><b>Words that would count as the tool giving it away:</b> ' + (L.giveaway_terms || []).map(function (g) { return '<span class="pill">' + esc(g) + '</span>'; }).join('') + '</p>' +
+          (pr ? '<p class="small"><b>Closed-book control:</b> the model ' + (pr.correct ? '<span class="bad">picked the real next step without any tool</span> - this lineage cannot show that a tool helped.' : '<span class="ok">did not pick the real next step</span> - usable.') + '</p>' : '') + '</details>';
+      });
+      s += '<details><summary>How the lineages were chosen, and the caveats</summary><p>' + esc(Lg.selection_rule || '') + '</p><ul>' + (Lg.caveats || []).map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></details>';
+    }
+    return s;
+  }
+
+  /* ---------- Background cards (written by the research session) ---------- */
+  function vBg(id) {
+    var C = B.cards || [];
+    var s = '<h1>Background: the event, the evidence, the criteria, the risks</h1>';
+    if (!C.length) return s + '<p class="lede">The research session is writing these cards now (the four organisers, the evidence base, the five judging criteria, responsible AI). They appear here on the next build.</p>';
+    var groups = {}, order = [];
+    C.forEach(function (c) { if (!groups[c.group]) { groups[c.group] = []; order.push(c.group); } groups[c.group].push(c); });
+    function link(t) { return t.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, function (_, cid, label) { return '[' + label + '](#bg/' + cid + ')'; }).replace(/\[\[([^\]]+)\]\]/g, function (_, cid) { return '[' + cid + '](#bg/' + cid + ')'; }); }
+    function mdl(t) { return md(link(t || '')).replace(/\[([^\]]+)\]\(#bg\/([^)]+)\)/g, '<a href="#bg/$2">$1</a>'); }
+    s += '<p class="small muted">Every claim carries how its source was read: FULL, PART, ABSTRACT, SUMMARY, SECONDHAND or NOT-OPENED. Every number names what it is compared with.</p>';
+    order.forEach(function (g) {
+      s += '<h2>' + esc(g.charAt(0).toUpperCase() + g.slice(1)) + '</h2>';
+      groups[g].forEach(function (c) {
+        s += '<details id="card-' + esc(c.id) + '"' + (id === c.id ? ' open' : '') + '><summary>' + esc(c.title) + '</summary>' +
+          (c.kid ? '<p class="lede">' + esc(c.kid) + '</p>' : '') + (c.tldr ? '<p>' + esc(c.tldr) + '</p>' : '') +
+          ((c.numbers || []).length ? '<div class="tablewrap"><table><tr><th>Number</th><th>Value</th><th>Compared with</th></tr>' + c.numbers.map(function (n) { return '<tr><td>' + esc(n.label) + '</td><td><b>' + esc(n.value) + '</b></td><td>' + esc(n.comparison_arm || 'no comparison arm') + '</td></tr>'; }).join('') + '</table></div>' : '') +
+          (c.body ? '<div class="md">' + mdl(c.body) + '</div>' : '') +
+          ((c.sources || []).length ? '<p class="small"><b>Sources:</b></p><ul class="small">' + c.sources.map(function (x) { return '<li>' + (x.url && /^https?:/.test(x.url) ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.what) + '</a>' : esc(x.what)) + ' <span class="pill">' + esc(x.read || '?') + '</span>' + (x.tier ? '<span class="pill">' + esc(x.tier) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</details>';
+      });
+    });
+    return s;
+  }
+
+  /* ---------- Team ---------- */
+  function vTeam() {
+    return '<h1>Use it</h1><p class="lede">Everything is plain files: a rubric (JSON), a gold set (JSON and CSV), one Python script for the judge, one for the build.</p>' +
+      '<div class="card"><span class="k">Judge your own conversations</span><ol><li>Fill <a href="data/trace_export_template.xlsx">the Excel template</a>: one row per turn - <code>trace_id</code>, <code>turn_index</code>, <code>role</code> (student or assistant), <code>text</code>. Optional on a trace\'s first row: <code>scoop</code>, <code>app_version</code>, <code>domain</code>, <code>tester</code>, <code>notes</code>.</li><li><code>python judge/judge.py --in traces.xlsx --out results/real.sonnet.json --model sonnet</code></li><li><code>python build.py</code> rebuilds this site\'s data.</li></ol><p class="small muted">The judge calls the <code>claude</code> command-line tool. It caches finished traces, so re-running only judges new ones.</p></div>' +
+      '<div class="card"><span class="k">Change a gold label</span><p>On <a href="#gold">Gold traces</a>, open a trace, press Edit, save, then Export. Send the exported file back; it replaces <code>gold/gold_v0.json</code>.</p></div>' +
+      '<div class="card"><span class="k">Track the app across versions</span><p>Put the app version in <code>app_version</code>. Run the same starting ideas against each version and compare the mean unstuckness score (0-8) inside each wall depth. A yes/no rate on a handful of traces moves too coarsely to see an improvement; the score moves sooner.</p></div>' +
+      '<div class="card"><span class="k">Downloads</span><p><a class="btn ghost" href="data/gold_v0.json">gold_v0.json</a> <a class="btn ghost" href="data/gold_v0.csv">gold_v0.csv</a> <a class="btn ghost" href="data/rubric_v0.json">rubric_v0.json</a> <a class="btn ghost" href="data/trace_export_template.xlsx">Excel template</a> <a class="btn ghost" href="data/bundle.json">all data</a></p></div>' +
+      '<div class="card"><span class="k">Known gaps</span><ul><li>No human labels yet; no real student traces.</li><li>One gold example per bin per field. The aim is many.</li><li>Sister benchmarks (alignment and privacy, tries-until-answer, groundedness) belong to teammates and are not here.</li></ul></div>';
+  }
+
+  /* ---------- actions ---------- */
+  function exportGold() {
+    var clean = GOLD.map(function (t) { var c = {}; Object.keys(t).forEach(function (k) { c[k] = t[k]; }); return c; });
+    var blob = new Blob([JSON.stringify({ version: 'v0-edited', exported: new Date().toISOString(), traces: clean }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gold_v0.edited.json'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'edit') { editing = true; route(); }
+    else if (act === 'cancel') { editing = false; route(); }
+    else if (act === 'save') {
+      var t = goldById(b.getAttribute('data-id'));
+      t.difficulty = $('e-diff').value; t.outcome = $('e-out').value; t.label = tlabel(t); t.rationale = $('e-rat').value; t._edited = true;
+      Array.prototype.forEach.call(document.querySelectorAll('.e-turn'), function (el) { t.turns[+el.getAttribute('data-n')].text = el.value; });
+      t.idea = t.turns[0].text; EDITED = true; lsSet(GOLD); editing = false; route();
+    }
+    else if (act === 'export') exportGold();
+    else if (act === 'reset') { lsSet(null); GOLD = JSON.parse(JSON.stringify(B.gold)); EDITED = false; editing = false; route(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id !== 'imp' || !e.target.files[0]) return;
+    var fr = new FileReader();
+    fr.onload = function () { try { var d = JSON.parse(fr.result); var tr = d.traces || d; if (!Array.isArray(tr) || !tr[0].turns) throw 0; GOLD = tr; EDITED = true; lsSet(GOLD); route(); } catch (x) { e.target.insertAdjacentHTML('afterend', ' <span class="bad">That file is not a gold set export.</span>'); } };
+    fr.readAsText(e.target.files[0]);
+  });
+  window.addEventListener('hashchange', function () { editing = false; route(); });
+
+  fetch('data/bundle.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (b) {
+    B = b; var saved = lsGet();
+    if (saved && Array.isArray(saved) && saved.length) { GOLD = saved; EDITED = true; } else GOLD = JSON.parse(JSON.stringify(b.gold));
+    $('built').textContent = 'updated ' + b.built_utc; route();
+  }).catch(function (err) { $('main').innerHTML = '<p class="bad">Could not load data/bundle.json: ' + esc(err) + '</p>'; });
+})();

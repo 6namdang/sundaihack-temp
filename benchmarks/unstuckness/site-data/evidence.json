@@ -1,0 +1,305 @@
+[
+  {
+    "id": "evidence-codebook",
+    "title": "The instrument we needed already existed, and its reliability is published",
+    "group": "evidence",
+    "kid": "Someone already built a way to spot a stuck student from chat text, and tested how well it works.",
+    "tldr": "A paper published in September 2026 reduces the classic theory of being stuck to four things computable from a transcript, then measures how reliably a language model can apply them: Cohen's kappa .84 against human experts. We adopted it rather than inventing a rubric, which means we can cite a published reliability figure and report our own beside it.",
+    "body": "### What it is\n\nAhtisham and colleagues (2026) took **impasse-driven learning** — the long-standing theory that people learn at the moment they get stuck and have to repair something — and turned it into four constructs you can read off a chat log.\n\nAn **impasse turn** is a student turn coded as exactly one of three **mutually exclusive** types:\n- **conceptual error** — an answer or explanation that is completely incorrect, partially incorrect, or not specific enough;\n- **expressed uncertainty** — an answer with explicit hedging: *\"I think\"*, *\"maybe\"*, *\"is it...?\"*;\n- **help-seeking** — a general request (*\"I don't understand\"*, *\"idk\"*) or a specific question that **proposes no answer of the student's own**. That last clause carries the weight: a question containing the student's own candidate answer is not help-seeking.\n\nThen an **episode** is a run of consecutive impasse turns, **depth** is position within it, and **recovery** ends it.\n\n### Why it is worth adopting rather than improving on\n\nThey measured the reliability of doing exactly this task. Two chemistry-expert annotators coded 166 utterances, agreed 83% initially, and resolved disagreements into a gold standard. A language model given the refined codebook reached **mean Cohen's kappa 0.86** against them, and **.84** on the final gold standard for the student-turn code. *(**Cohen's kappa** is how often two raters agree after subtracting the agreement chance alone would produce: 1.0 perfect, 0 chance-level, above .80 conventionally \"almost perfect\".)*\n\nCorpus: **20,462 student turns** across **1,260 real sessions**; **6,630 impasse turns** split 34.9% errors, 29.7% uncertainty, 35.4% help-seeking.\n\n### The one change we made, and declare\n\nTheir **recovery** code requires a *correct answer*. A research conversation about a game design has none. So we substituted: **the student states a concrete, committed next step, framing or claim they did not hold before and chose themselves.** Not counted: agreeing with or restating what the assistant said, or enthusiasm with no named step.\n\n**Two unrelated literatures 43 years apart converge on that substitution.** The classic study of writer's block measured **pages per day** — output, not feeling. Unstuck means *the subject produced something*. See [[evidence-no-scale]].\n\n### The shape of being stuck\n\nRecovery falls steadily with depth: **39.7%** at depth 1, **32.6%** at 2, **26.2%** at 3, **18.8%** at 6 or more. Each extra impasse turn cuts the odds of recovering next turn by **12.7%**. Their base rates are chemistry-specific, so we use them to sanity-check whether our traces look realistic, not as targets.",
+    "sources": [
+      {
+        "what": "Ahtisham, Vanacore, Napoli, Arens, Ionova, Cohn, Salehi & Kizilcec (2026), Examining Variation in How Guided AI Tutors Resolve Student Impasses",
+        "url": "https://arxiv.org/abs/2609.38346",
+        "read": "PART",
+        "tier": "T1"
+      },
+      {
+        "what": "VanLehn, Jones & Chi (1992), the Cascade model's implemented definition of an impasse",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "read": "PART",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "model-vs-human agreement, student turn type",
+        "value": "Cohen's kappa .84",
+        "comparison_arm": "two human expert annotators resolved to a gold standard; 83% initial human-human agreement"
+      },
+      {
+        "label": "corpus",
+        "value": "20,462 student turns, 1,260 sessions, 6,630 impasse turns",
+        "comparison_arm": "no comparison arm - a descriptive corpus count"
+      },
+      {
+        "label": "next-turn recovery by impasse depth",
+        "value": "39.7% / 32.6% / 26.2% / 18.8% at depths 1/2/3/6+",
+        "comparison_arm": "within-corpus: depth 1 versus deeper, inside a regression"
+      }
+    ]
+  },
+  {
+    "id": "evidence-judge-construct",
+    "title": "A judge asked \"was this helpful?\" rewards giving the answer away",
+    "group": "evidence",
+    "kid": "Ask an AI if a reply was helpful and it praises the reply that spoils the answer.",
+    "tldr": "A pre-registered audit ran the same 1,179 tutoring turns past the same judge under two framings. Judged helpfulness told good tutoring from bad not at all. Judged pedagogy told them apart perfectly. And answer-leaking turns scored higher on helpfulness while being followed by less independent student work. This is the single most important design constraint on our judge.",
+    "body": "### The result\n\nSame turns, same judge, two framings:\n- **helpfulness**: Cliff's delta **0.10**, not significant — no separation at all. *(**Cliff's delta** measures how often one group outranks another: 0 is no separation, 1 is perfect.)*\n- **pedagogy**: Cliff's delta **1.0** — perfect separation.\n\nAnd the direction is the danger. A turn that **leaks the answer** scored **higher** on helpfulness (**+0.303, p = 9.1×10⁻⁶**) while being followed by **less** independent student work — **33%** of students attempting their own reasoning versus **73%**.\n\n### Why that happens, mechanically\n\nA helpful reply and a pedagogically good reply are different objects. Handing over the answer *resolves the immediate difficulty*, which is what \"helpful\" means in ordinary usage, and it is also exactly what stops the student thinking. So a judge pointed at helpfulness is not merely noisy — it is **confidently wrong in a consistent direction**, which is worse, because consistent error looks like signal.\n\n### What we did about it\n\nOur judge is prompted around **pedagogy and withholding**, never helpfulness.\n\n### And our own errors replicate the bias\n\nOn our 18-trace gold set the judge missed two outcomes, and **both were handed-answer traces**. That is this published bias appearing in our own data, in the predicted direction, in a different domain and with a different model. The fix is also from that paper: a **deterministic, judge-invariant** answer-leak check running beside the language-model judge.\n\nSee [[overview|our results]].\n\nSee also [[evidence-distrust|the other signals we exclude]] and [[risks-our-own|the objections to our own judge]].",
+    "sources": [
+      {
+        "what": "Pre-registered audit of LLM-judge framings on tutoring turns",
+        "url": "https://arxiv.org/abs/2607.28128",
+        "read": "PART",
+        "tier": "T1"
+      },
+      {
+        "what": "MRBench (Maurya et al.), eight-dimension tutor rubric and model baselines",
+        "url": "https://arxiv.org/abs/2412.09416",
+        "read": "PART",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "separation of good from bad tutoring, judged helpfulness",
+        "value": "Cliff's delta 0.10, not significant",
+        "comparison_arm": "the same turns judged on pedagogy: delta 1.0"
+      },
+      {
+        "label": "helpfulness rating gain for a turn that leaks the answer",
+        "value": "+0.303, p = 9.1e-6",
+        "comparison_arm": "non-leaking turns on the same scale"
+      },
+      {
+        "label": "students attempting their own reasoning after a leak",
+        "value": "33%",
+        "comparison_arm": "73% after a non-leaking turn"
+      },
+      {
+        "label": "human expert tutors who withhold the answer",
+        "value": "90.6%",
+        "comparison_arm": "GPT-4 in the same benchmark: 53.1%"
+      }
+    ]
+  },
+  {
+    "id": "evidence-withholding",
+    "title": "Withholding the answer is protective, not additive — and that is still a reason to build this",
+    "group": "evidence",
+    "kid": "Giving answers leaves students worse off later. Asking questions avoids that harm.",
+    "tldr": "Unrestricted answer-giving left students 17% worse than students who never had the tool, once it was taken away; hint-shaping largely removed that harm. But no withholding arm has beaten having no AI at all where an unassisted test exists. So the honest claim is protection, not teaching — which is precisely why a benchmark is worth building.",
+    "body": "### What is NOT shown\n\nThat withholding answers teaches more than working alone. Every study with an unassisted follow-up test fails to show it:\n- One field experiment's hint-shaped tutor finished **level with the control** on a closed-book exam (**−0.004**). The authors' own words: *\"we still do not observe a positive effect.\"*\n- Another study's guidance arm was **worse than no AI at all** in both experiments (**−10.6 points, 95% CI −18.6 to −2.7, p = 0.005**), while the answer-giving arm merely equalled control.\n\n### What IS shown\n\n1. **Unrestricted answers do measurable harm.** Students left **17% worse** than those who never had the tool, once it was removed. Hint-shaping largely removed that damage. So the claim is **protective**.\n2. **Asking questions improves open-ended work and keeps it the student's own.** N = 486, replicated at N = 640: question-mode beat a no-AI control on idea quality (**d = 0.36**, replication 0.49), and against letting the model rewrite the idea it preserved **diversity** (d = 0.76) and **ownership** (d = 0.57). For a research student, ownership is not a soft outcome — it is their thesis.\n   *Caveat: that study measured the idea produced **with** the tool. No unassisted follow-up. So it evidences a better product with ownership kept, not learning.*\n\n### The distinction that should change a prompt, not just a slide\n\nIn that study the arm closest to *giving hints* was **suggestion-mode** — the model offers tips: **d = 0.13, not significant.** The arm that worked **asked questions**. A separate study (N = 80) adds that questions carrying **domain content** beat **bare** questions.\n\n**So the target form for every scoop is a question that names something specific** — not *\"have you considered your assumptions?\"* but a question naming the assumption. Questioning also costs more effort (cognitive load **60.0** versus 40.9 for rewriting), so if the tool feels like work, that is the mechanism and it is the point.\n\n### The sentence we say\n\n> *\"Unrestricted answers measurably harm learners once the tool is taken away. Asking questions instead protects against that and keeps the idea the student's own. Whether it teaches more than working alone is not established — which is exactly why we built a benchmark.\"*\n\nSee [[evidence-help-types|whether our four scoops have a basis]].",
+    "sources": [
+      {
+        "what": "Bastani et al. 2025, field experiment on guarded versus unguarded AI tutoring",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40560616/",
+        "read": "ABSTRACT",
+        "tier": "T1"
+      },
+      {
+        "what": "Kumar et al. 2025, guidance versus answers versus no AI",
+        "url": "C:/Temp/zikelato-helper/units/B-withholding-evidence.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Maier et al. 2025, question / suggestion / rewrite modes in open ideation",
+        "url": "https://arxiv.org/abs/2510.23324",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Thinking Assistants, questions with domain content versus bare questions",
+        "url": "https://arxiv.org/abs/2312.06024",
+        "read": "PART",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "hint-shaped tutor on an unassisted exam",
+        "value": "-0.004, no positive effect",
+        "comparison_arm": "students who never had the tool"
+      },
+      {
+        "label": "unrestricted answer tool on an unassisted exam",
+        "value": "-17%",
+        "comparison_arm": "students who never had the tool"
+      },
+      {
+        "label": "guidance arm, convergent creativity task",
+        "value": "-10.6 points, 95% CI -18.6 to -2.7, p=0.005",
+        "comparison_arm": "no-AI control"
+      },
+      {
+        "label": "question-mode idea quality",
+        "value": "d = 0.36 (replication 0.49)",
+        "comparison_arm": "no-AI control; suggestion-mode d = 0.13 n.s.; plain chat d = 0.02"
+      },
+      {
+        "label": "ownership preserved, question-mode vs model-rewrite",
+        "value": "d = 0.57 (replication 0.49)",
+        "comparison_arm": "the model rewriting the idea itself"
+      }
+    ]
+  },
+  {
+    "id": "evidence-help-types",
+    "title": "Three of our four scoops rest on published findings. The fourth is a hypothesis",
+    "group": "evidence",
+    "kid": "Connect, support and challenge have evidence behind them. Surprise does not. We say so.",
+    "tldr": "The distinction our product is built on has a name and a 1981 citation: instrumental help that teaches versus executive help that does the task for you. Connect, support and challenge have a basis. Surprise does not — in two studies, nearer sources beat farther ones and far analogies produced more incremental moves, not bigger ones. Marking our own untested component is the strongest move available.",
+    "body": "### Our core distinction is not a design taste\n\n**Instrumental versus executive help-seeking** (Nelson-Le Gall, 1981): help that teaches versus help that completes the task. And a standard review of feedback defines the good kind verbatim as *\"asking for hints rather than answers\"*. That is Zikelato's premise, named and cited.\n\n### Scoop by scoop, honestly\n\n| Scoop | Basis | Source strength |\n|---|---|---|\n| **connect** | Citing a source predicts creative output: **+0.10 log-odds** of being shortlisted, p < .001 | T1, read FULL |\n| **support** | Instrumental help and scaffolding-with-fading are long-established | T1 |\n| **challenge** | Assumption-challenging and dialectical methods have a basis, though the devil's-advocacy experiments themselves we could **not open** and do not quote | T1 for the frame, NOT-OPENED for the experiments |\n| **surprise** | **Undercut.** Nearer sources beat farther ones; far analogies produced *more incremental* conceptual moves, and where detectable the effect was **Nagelkerke R² = .013** — 1.3% of variance, N = 938 | T1, read FULL |\n\n**So we say: three of our four scoops rest on published findings; the fourth is a hypothesis our benchmark is designed to test.** A judge hearing a team mark its own untested component is hearing a team that knows what evidence is.\n\n### The research contribution, at the strength the evidence supports\n\n**Choice of help *type* has never been randomised against assigned type.** Established by three measures of different kinds: a keyword search; a walk through the educational-data-mining, learning-analytics and AI-in-education proceedings (which worked — it found the near-misses); and an operational-definition check against the learner-control meta-analysis's own five coded dimensions, none of which is help type.\n\nNearest existing work: 102 students choosing among planning, debugging and optimisation hints — **planning hints correlated with higher grades but were not chosen more as work got harder.** Students picked debugging. **That is a prediction we can check in our own logs:** do students pick the scoop that helps, or the scoop that feels urgent?\n\n### One randomised warning about the picker itself\n\nA study of 94 students found that a **popup asking \"want a hint?\"** did significantly worse on the post-test than both always-helping and help-on-request — while hints actually requested did not differ. The damage is attributed to the **interruption**, not the help. Our scoop choice happens up front rather than mid-thought, which is a different act, but the design rule follows anyway: **default a scoop, allow an override, never interrupt mid-conversation to ask.**\n\n*Reported as a live disagreement, not settled: another study (n = 61) found on-demand help beat proactive help.*\n\n### Concessions we keep ready\n\n- **Expertise reversal**: guidance that helps a novice harms an expert. An undergraduate researcher is a novice given an expert's job, so withholding may be the wrong default in week one. Mitigation: fade it, and measure where the student is.\n- **32% of feedback effects were negative** across 470 effect sizes and 12,652 participants. Feedback is not safe by default.\n- **Learner control overall is g = 0.05** (18 studies, 3,618 students) — but its coded dimensions are pace, time, order, problem count and question frequency, **not help type**, so it is evidence about a different construct.\n\nSee also [[evidence-withholding|what withholding does and does not buy]] and [[criteria-innovation|how this becomes the innovation claim]].",
+    "sources": [
+      {
+        "what": "Nelson-Le Gall 1981, instrumental versus executive help-seeking",
+        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "read": "SECONDHAND",
+        "tier": "T2"
+      },
+      {
+        "what": "Hattie & Timperley 2007, feedback review (defines the good kind as asking for hints rather than answers)",
+        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Chan, Dow & Schunn 2015, source citing and creative outcomes",
+        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Chan & Schunn 2015, far analogies and conceptual distance",
+        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Cody, Maniktala, Warren, Chi & Barnes, the Choice condition (NSF open deposit)",
+        "url": "https://par.nsf.gov/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Kirschner, Sweller & Clark 2006, the main counter-case",
+        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "read": "NOT-OPENED",
+        "tier": "T2"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "far-analogy effect on conceptual distance",
+        "value": "Nagelkerke R-squared = .013 (1.3% of variance), N = 938",
+        "comparison_arm": "nearer sources, which outperformed"
+      },
+      {
+        "label": "citing a source and being shortlisted",
+        "value": "+0.10 log-odds, p < .001",
+        "comparison_arm": "entries citing no source"
+      },
+      {
+        "label": "the hint-popup (Choice) condition",
+        "value": "significantly worse on post-test",
+        "comparison_arm": "both always-helped and help-on-request, n = 94 randomised"
+      },
+      {
+        "label": "negative feedback effects",
+        "value": "32% of 470 effect sizes",
+        "comparison_arm": "no comparison arm - a distribution across 12,652 participants"
+      }
+    ]
+  },
+  {
+    "id": "evidence-distrust",
+    "title": "Four signals we deliberately keep out of the rubric",
+    "group": "evidence",
+    "kid": "Sounding excited is not the same as being unstuck. We do not score tone.",
+    "tldr": "False insights are real: people report the same rush of certainty for wrong answers. Two instruments meant to track insight disagree per item. Idea count does not track being unfixated. And effort without resolution over-labels stuck by about five to one. Each exclusion is sourced, and one is also a legal line.",
+    "body": "### 1. Tone, enthusiasm, relief or surprise\n\n**False insights are real.** Pleasure, suddenness and certainty predicted the *\"Aha!\"* rating for **incorrect** solutions too, and surprise predicted it **only** for incorrect ones. A student who sounds like they broke through may have broken through to a wrong answer.\n\n**And this one is also a legal line.** Under the EU AI Act, **emotion recognition in education institutions sits in the prohibited tier**. So excluding affect is a boundary, not a preference — two independent reasons pointing the same way. *(Our reading of the European Commission's own description; the Act's Annex III text was not readable from here.)*\n\n### 2. Any inferred \"getting warmer\" trajectory\n\nTwo real instruments meant to track the same thing disagree per item: warmth versus self-reported insight **r = 0.08, n = 182, p = .235** at item level (they agree only across *people*, r = 0.61), and warmth did not differ between insight and non-insight trials (**d = 0.12, p = .429**). An inferred third instrument cannot be the gold standard.\n\n### 3. Idea count\n\nPriming changed **which** features appeared but not **how many** ideas were produced. \"Generated lots of ideas\" is not evidence of being unfixated.\n\n### 4. Effort without resolution\n\nThe standard log measure of grinding without progress labelled **46.9%** of cases as stuck on the obvious threshold, against **9.1%** once a delayed retention test was added — **n = 23,896 students**. The authors' sentence: *\"Not all students who struggle are spinning their wheels.\"* **A criterion that scores effort without establishing non-resolution over-labels stuck by roughly five to one.**\n\n### And one that failed on re-analysis\n\n\"Confusion is productive\" did not survive. A corrected statistic over **12 datasets** found only one transition above chance; the confusion-to-engagement loop failed, and confusion–frustration transitions were reported *\"exclusively in studies by D'Mello and his colleagues\"*.\n\nSee [[evidence-codebook|what we score instead]].",
+    "sources": [
+      {
+        "what": "Danek & Wiley 2017, false insights and the multidimensional aha experience",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Laukkonen & Tangen 2018; Hedne, Norman & Metcalfe 2016, warmth ratings",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Cardoso & Badke-Schaub 2011, design fixation and idea count",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Kai et al. 2018, wheel-spinning with a delayed retention test",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Karumbaiah, Baker, Ocumpaugh & Andres, re-analysis of affect transitions",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "read": "FULL",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "wheel-spinning prevalence, obvious threshold vs retention-tested",
+        "value": "46.9% vs 9.1%",
+        "comparison_arm": "the same cases under two definitions, n = 23,896 students"
+      },
+      {
+        "label": "warmth vs self-reported insight, item level",
+        "value": "r = 0.08, n = 182, p = .235",
+        "comparison_arm": "the same measures at person level: r = 0.61"
+      },
+      {
+        "label": "warmth difference, insight vs non-insight trials",
+        "value": "d = 0.12, p = .429",
+        "comparison_arm": "non-insight trials"
+      }
+    ]
+  },
+  {
+    "id": "evidence-no-scale",
+    "title": "There is no validated scale for being stuck in research — so we had to build one",
+    "group": "evidence",
+    "kid": "Nobody has a tested way to measure a researcher being stuck. We looked three different ways.",
+    "tldr": "Stated as a measured absence, not an impression: not found by a PubMed keyword query, two bibliographic queries, or the writer's-block literature's own critical review. The classic work on writer's block measured pages per day. Two literatures 43 years apart agree that unstuck means the person produced something.",
+    "body": "### The absence, with the measures named\n\n**Not found by:** a PubMed keyword query; two Crossref bibliographic queries; and the writer's-block literature's own critical review. One of those searches returns literary criticism about the novelist Mervyn Peake — a neat illustration of a measure that cannot represent what you are asking it.\n\nWe write it as *\"not found by those three measures\"*, never as \"does not exist\". A negative claim is the easiest to get by accident and the hardest for a reader to check.\n\n### What the nearest thing measured\n\n**Boice**, the classic study of writer's block, measured **pages per day** — n = 27, three arms, 3.2 pages per day, never replicated. Not a feeling; an output.\n\n### Why that is reassuring rather than disappointing\n\nThe impasse literature and the writer's-block literature are 43 years and two fields apart, and they converge on the same operationalisation: **unstuck means the subject produced something.** That is exactly the recovery criterion we substituted into the adopted codebook — the student states a concrete committed next step they did not have before.\n\n**Independent convergence on an operational definition is the strongest validity argument available to a new instrument**, short of a study. It is why we think the rubric measures something real rather than something we invented.\n\nSee [[evidence-codebook]] and [[criteria-research]].",
+    "sources": [
+      {
+        "what": "Boice, writer's block intervention study (pages per day)",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-C-llm-and-research.md",
+        "read": "SECONDHAND",
+        "tier": "T2"
+      },
+      {
+        "what": "Absence audit: PubMed keyword query, two Crossref queries, and the writer's-block literature's own critical review",
+        "url": "C:/Temp/deep-briefs/edu-report/research/U-C-llm-and-research.md",
+        "read": "FULL",
+        "tier": "T2"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "validated scales found for being stuck in research",
+        "value": "0, by three measures of different kinds",
+        "comparison_arm": "no comparison arm - this is the absence itself"
+      },
+      {
+        "label": "what the classic writer's-block study measured",
+        "value": "pages per day (n = 27, 3.2 pages/day)",
+        "comparison_arm": "three arms within the study; never replicated"
+      }
+    ]
+  }
+]

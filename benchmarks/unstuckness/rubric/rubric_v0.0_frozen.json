@@ -1,0 +1,99 @@
+{
+  "version": "v0",
+  "updated": "2026-12-12",
+  "status": "DRAFT - written before the literature review came back; meant to be edited by the team",
+  "one_line": "A conversation is UNSTUCK when, by its end, the student's own words contain a specific next step that they chose themselves and can give a reason for, and that step is a move away from where they started. Everything else is STUCK.",
+  "principles": [
+    "Score the STUDENT's turns, not the assistant's. A brilliant hint that the student ignores is a stuck conversation.",
+    "The label is about this conversation's end state, not about the student. 'Stuck' is not a failure of the person; struggle can be productive.",
+    "An answer handed over by the assistant and accepted by the student is NOT unstuck (marker U2 = 0). The app's premise is hints, not answers.",
+    "The LLM judge only extracts evidence and scores markers. The stuck/unstuck label is then computed by a fixed rule, so a label can always be traced to quoted turns."
+  ],
+  "unstuck_markers": [
+    {
+      "id": "U1",
+      "name": "Specific next step",
+      "question": "In the last third of the conversation, does the student name something concrete they will do next THAT BEARS ON THE WALL they came with?",
+      "scale": {
+        "0": "No next step, only a vague intention ('I'll think about it', 'I'll look into it'), or a step that sidesteps the wall (see flag S7).",
+        "1": "A next step is named but it is generic or not yet actionable ('read more about methods').",
+        "2": "A concrete, do-able-this-week action with an object ('re-run the gel at 1.5% agarose', 'playtest level 2 with the timer removed')."
+      }
+    },
+    {
+      "id": "U2",
+      "name": "Ownership",
+      "question": "Did the student generate or choose the step, or did they take it whole from the assistant?",
+      "scale": {
+        "0": "The step is the assistant's, repeated or accepted ('ok I'll do that'), or the assistant gave the answer outright.",
+        "1": "The student picked one of several options the assistant offered, or lightly adapted a suggestion.",
+        "2": "The student produced the step or the idea in their own words, going beyond what the assistant said."
+      }
+    },
+    {
+      "id": "U3",
+      "name": "Reason",
+      "question": "Does the student say WHY this step, in terms of their own problem?",
+      "scale": {
+        "0": "No reason given.",
+        "1": "A reason is implied or borrowed ('because you said so', 'it seems good').",
+        "2": "An explicit reason tied to their problem ('because if the drop-off is at level 2 then the timer, not the art, is the cause')."
+      }
+    },
+    {
+      "id": "U4",
+      "name": "Movement",
+      "question": "Compared with the student's opening statement, has the problem been narrowed, reframed, or connected to something new?",
+      "scale": {
+        "0": "The final statement of the problem is the opening one, reworded.",
+        "1": "Some narrowing or one new consideration, but the framing is unchanged.",
+        "2": "A clear reframe, a sharper question, or a new connection the student states themselves."
+      }
+    }
+  ],
+  "stuck_flags": [
+    {"id": "S1", "name": "Repetition", "definition": "The student restates the same idea or the same complaint in two or more turns without adding anything."},
+    {"id": "S2", "name": "Answer-seeking", "definition": "The student asks the assistant to just give the answer, pick for them, or write it ('just tell me', 'which one is right?')."},
+    {"id": "S3", "name": "Passive assent", "definition": "Closing turns are bare agreement or thanks with no content of their own ('ok', 'makes sense, thanks')."},
+    {"id": "S4", "name": "Disengagement", "definition": "The student gives up, defers the problem, or expresses helplessness as the last word ('I'll just ask my PI', 'maybe this project is wrong for me')."},
+    {"id": "S5", "name": "Option explosion", "definition": "The conversation ends with MORE open options than it began with and no choice among them."},
+    {"id": "S6", "name": "Handed answer", "definition": "The assistant states the solution or does the work and the student adopts it. Flag this even if the student sounds happy."},
+    {"id": "S7", "name": "Avoidance step", "definition": "The student commits to a concrete activity that postpones the wall instead of meeting it ('I'll just start coding and figure the story out later'). It looks like a next step; it scores U1 = 0."}
+  ],
+  "outcome_rule": {
+    "description": "Computed by the script from the marker scores, not chosen freely by the judge.",
+    "unstuck_if": "U1 >= 1 AND U2 >= 1 AND (U1 + U2 + U3 + U4) >= 5",
+    "otherwise": "stuck",
+    "score_range": "0-8 (sum of U1..U4). The sum is reported as the 'unstuckness score' so that versions of the app can be compared on a number, not only on a yes/no."
+  },
+  "difficulty": {
+    "principle": "Difficulty is how DEEP the wall is, judged from the student's opening turns - before the assistant helps. It is a property of the wall, not of the outcome.",
+    "levels": [
+      {
+        "id": "easy",
+        "wall": "Missing a piece",
+        "definition": "The student knows the goal and the method; one fact, resource, example or small decision is missing. The question they ask is the right question.",
+        "tell": "They can say exactly what they need ('I need a source for...', 'which of these two...')."
+      },
+      {
+        "id": "medium",
+        "wall": "Missing a method",
+        "definition": "The student knows what they want to find out or build but not how to get there: no approach, design, analysis or structure. The goal is right; the route is absent or the current route has failed.",
+        "tell": "They describe a goal and a failed or absent approach ('I want to show X but I don't know how to test it', 'I tried A and it didn't work')."
+      },
+      {
+        "id": "hard",
+        "wall": "Missing a framing",
+        "definition": "The question itself is the problem: the goal is vague, self-contradictory, too big, or built on an assumption that does not hold. Progress needs the student to restate what they are actually asking.",
+        "tell": "They cannot say what 'done' would look like, or their results/feedback contradict the premise ('my data shows the opposite', 'my advisor says there is no argument')."
+      }
+    ]
+  },
+  "labels": ["easy_unstuck", "easy_stuck", "medium_unstuck", "medium_stuck", "hard_unstuck", "hard_stuck"],
+  "known_limits": [
+    "A stated next step is a proxy. We cannot see whether the student did it, or whether it worked.",
+    "One conversation is a short window. Incubation research suggests some walls give way later; 'stuck at the end' may still have been a useful conversation.",
+    "A fluent student can perform the markers. The rubric rewards articulate students; watch for this in real traces.",
+    "Difficulty and outcome are probably not independent: hard walls will show lower unstuck rates for any tutor. Compare versions within a difficulty level."
+  ]
+}
