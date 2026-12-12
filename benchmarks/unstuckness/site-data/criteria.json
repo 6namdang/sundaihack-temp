@@ -31,7 +31,8 @@
         "value": "5, weighted 25/20/20/25/10",
         "comparison_arm": "no comparison arm - this is a record of what he said"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "criteria-innovation",
@@ -60,7 +61,8 @@
         "value": "0 of 15 read in full",
         "comparison_arm": "no comparison arm - this is the absence itself"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "criteria-technical",
@@ -83,7 +85,8 @@
         "value": "4, of which 2 are the team's own work",
         "comparison_arm": "no comparison arm - a record of what the page lists"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "criteria-research",
@@ -118,7 +121,8 @@
         "value": "kappa about 0.6 to 0.7",
         "comparison_arm": "no comparison arm - a field-wide observation"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "criteria-adoption",
@@ -165,7 +169,8 @@
         "value": "closed 25 Oct 2026",
         "comparison_arm": "no comparison arm - a date on their page"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "criteria-responsible",
@@ -212,6 +217,7 @@
         "value": "none; fully synthetic",
         "comparison_arm": "no comparison arm - a design fact"
       }
-    ]
+    ],
+    "schema": "card"
   }
 ]

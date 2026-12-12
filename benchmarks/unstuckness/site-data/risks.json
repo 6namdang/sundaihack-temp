@@ -50,7 +50,8 @@
         "value": "prohibited",
         "comparison_arm": "high-risk tier, which allows the use with duties attached"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "risks-failures",
@@ -90,7 +91,8 @@
         "value": "not tested",
         "comparison_arm": "no comparison arm - a named gap, not a result"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "risks-our-own",
@@ -131,7 +133,8 @@
         "value": "17/18 with rubric vs 10/18 without",
         "comparison_arm": "the same model, rubric removed"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "risks-leaky-control",
@@ -165,6 +168,7 @@
         "value": "withdrawn - the items leak",
         "comparison_arm": "no comparison arm - a decision about our own test"
       }
-    ]
+    ],
+    "schema": "card"
   }
 ]

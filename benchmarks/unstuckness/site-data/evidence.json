@@ -37,7 +37,8 @@
         "value": "39.7% / 32.6% / 26.2% / 18.8% at depths 1/2/3/6+",
         "comparison_arm": "within-corpus: depth 1 versus deeper, inside a regression"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-judge-construct",
@@ -81,7 +82,8 @@
         "value": "90.6%",
         "comparison_arm": "GPT-4 in the same benchmark: 53.1%"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-withholding",
@@ -143,7 +145,8 @@
         "value": "d = 0.57 (replication 0.49)",
         "comparison_arm": "the model rewriting the idea itself"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-help-types",
@@ -216,7 +219,8 @@
         "value": "32% of 470 effect sizes",
         "comparison_arm": "no comparison arm - a distribution across 12,652 participants"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-distrust",
@@ -278,7 +282,8 @@
         "value": "d = 0.12, p = .429",
         "comparison_arm": "non-insight trials"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-no-scale",
@@ -314,7 +319,8 @@
         "value": "pages per day (n = 27, 3.2 pages/day)",
         "comparison_arm": "three arms within the study; never replicated"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "evidence-boundary",
@@ -365,6 +371,7 @@
         "value": "0 of 92, by string match",
         "comparison_arm": "no comparison arm - a verification of the judge's own output"
       }
-    ]
+    ],
+    "schema": "card"
   }
 ]

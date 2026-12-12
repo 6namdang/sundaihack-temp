@@ -39,7 +39,8 @@
         "value": "0, by four measures of different kinds",
         "comparison_arm": "no comparison arm - this is the absence itself"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "orgs-sundai",
@@ -85,7 +86,8 @@
         "value": "about 30 minutes",
         "comparison_arm": "HGSE's own AI hackathon: a full day plus a listening day"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "orgs-eval",
@@ -132,7 +134,8 @@
         "value": "11 criteria scored 1-7; theory of change is criterion 2",
         "comparison_arm": "no comparison arm - governs a different competition"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "orgs-hgse",
@@ -178,6 +181,7 @@
         "value": "115+ participants, 22 experts, ~25% self-identifying as disabled",
         "comparison_arm": "no comparison arm - a descriptive count from their own report"
       }
-    ]
+    ],
+    "schema": "card"
   }
 ]

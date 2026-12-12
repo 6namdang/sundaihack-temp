@@ -54,7 +54,8 @@
         "value": "18 synthetic traces",
         "comparison_arm": "no comparison arm - this is a smoke test, not a validation sample"
       }
-    ]
+    ],
+    "schema": "card"
   },
   {
     "id": "overview-live-app",
@@ -94,6 +95,7 @@
         "value": "0 of the 3-activity session observed",
         "comparison_arm": "no comparison arm - a single observed session"
       }
-    ]
+    ],
+    "schema": "card"
   }
 ]

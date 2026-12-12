@@ -3,6 +3,7 @@
 > This folder is self-contained and touches no app code. It lives on the branch `unstuckness-benchmark`.
 > Open `site/index.html` through any static server (`python -m http.server` inside `site/`) or use the live link below.
 > Start with the dashboard's **Compare** tab: a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
+> Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
 
 Does a conversation with Zikelato leave an undergraduate researcher unstuck? This folder holds a rubric,
 a small gold set, an LLM judge (a language model that reads a conversation and fills in a scoring form),

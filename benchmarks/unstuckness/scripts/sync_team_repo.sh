@@ -8,7 +8,7 @@ rm -rf "$DST"; mkdir -p "$DST/research"
 for d in rubric gold judge templates real scripts site lovable; do cp -r "$SRC/$d" "$DST/"; done
 mkdir -p "$DST/results"; cp "$SRC"/results/*.json "$DST/results/"; cp -r "$SRC/results/v0" "$DST/results/"
 rm -f "$DST/results/gemini_key.json" "$DST"/results/v0/*.log
-cp "$SRC/README.md" "$SRC/build.py" "$DST/"
+cp "$SRC/README.md" "$SRC/build.py" "$SRC/DECK-README.md" "$DST/"
 for f in literature.md sources.tsv unstuckness-literature.md public-benchmarks.md lineages.json \
          hints-and-help-types.md prior-art-unstuck-tools.md rubric-v1-from-literature.json \
          ai2-hypothesis-benchmarks.md ai2-benchmarks.json; do

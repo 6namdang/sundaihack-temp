@@ -4,7 +4,7 @@
   var B = null, GOLD = [], EDITED = false, editing = false;
   var LS_KEY = 'zk_gold_edits_v0';
   var TABS = [['glance', 'Glance'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
-              ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['team', 'Use it']];
+              ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['deck', 'Deck'], ['team', 'Use it']];
   var DIFFS = ['easy', 'medium', 'hard'], OUTS = ['unstuck', 'stuck'];
   var DOMS = [['design', 'Design'], ['stem', 'STEM'], ['humanities', 'Humanities']];
   var $ = function (id) { return document.getElementById(id); };
@@ -30,10 +30,11 @@
     var tab = h[0], arg = h.slice(1).join('/');
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'glance';
     $('nav').innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('');
-    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg };
+    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck };
     $('main').innerHTML = views[tab](arg);
     editBar();
     if (tab === 'gold' && arg) window.scrollTo(0, 0);
+    if (tab === 'deck' && arg) { var sl = document.getElementById('slide-' + arg); if (sl) sl.scrollIntoView(); }
     if (tab === 'bg' && arg) { var el = document.getElementById('card-' + arg); if (el) el.scrollIntoView(); }
   }
   function editBar() {
@@ -370,6 +371,23 @@
           (c.body ? '<div class="md">' + mdl(c.body) + '</div>' : '') +
           ((c.sources || []).length ? '<p class="small"><b>Sources:</b></p><ul class="small">' + c.sources.map(function (x) { return '<li>' + (x.url && /^https?:/.test(x.url) ? '<a href="' + esc(x.url) + '" rel="noopener">' + esc(x.what) + '</a>' : esc(x.what)) + ' <span class="pill">' + esc(x.read || '?') + '</span>' + (x.tier ? '<span class="pill">' + esc(x.tier) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</details>';
       });
+    });
+    return s;
+  }
+
+  /* ---------- Story deck (written by the research session) ---------- */
+  function vDeck() {
+    var D = B.deck || [];
+    if (!D.length) return '<h1>Story deck</h1><p class="lede">No deck yet.</p>';
+    var s = '<h1>Story deck: ' + D.length + ' slides</h1><p class="lede">Scroll to present. Each slide has its own link (the number on the left). Order: who, why, how, what. A slide marked "draft" still needs its real screenshot or recording.</p>';
+    var sec = '';
+    D.forEach(function (x, i) {
+      if (x.section !== sec) { sec = x.section; s += '<h2>' + esc(sec) + '</h2>'; }
+      s += '<div class="card" id="slide-' + esc(x.anchor || x.id) + '" style="min-height:60vh"><span class="k"><a href="#deck/' + esc(x.anchor || x.id) + '">' + (i + 1) + ' / ' + D.length + '</a> &middot; ' + esc(x.section) + '</span>' +
+        '<h2 style="margin-top:.3em">' + esc(x.title) + '</h2>' + (x.kicker ? '<p class="lede">' + esc(x.kicker) + '</p>' : '') +
+        '<div class="md">' + md(x.body || '') + '</div>' +
+        (x.media ? '<p class="small muted"><b>Show:</b> ' + esc(x.media) + '</p>' : '') +
+        '<details><summary>What to say, and what we rejected</summary>' + (x.say ? '<p><b>Say:</b> ' + esc(x.say) + '</p>' : '') + (x.alternatives ? '<p><b>Instead of:</b> ' + esc(x.alternatives) + '</p>' : '') + '</details></div>';
     });
     return s;
   }

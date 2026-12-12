@@ -198,7 +198,7 @@ def load_cards():
             print(f"  skipped {os.path.basename(path)}: {e}")
             continue
         for c in (data if isinstance(data, list) else data.get("cards", [])):
-            if isinstance(c, dict) and c.get("id") and c.get("title"):
+            if isinstance(c, dict) and c.get("id") and c.get("title") and c.get("schema", "card") == "card":
                 c.setdefault("group", os.path.splitext(os.path.basename(path))[0])
                 cards.append(c)
     return cards
@@ -265,7 +265,7 @@ def main():
               "rubric": rubric, "gold": gold, "judge_runs": runs, "judge_agreement": pairs,
               "real": real.get("traces", []), "real_note": real.get("note", ""), "real_findings": real.get("findings", []),
               "real_runs": real_runs, "literature": lit, "keyword_baseline": keyword_baseline(gold),
-              "boundary": load_boundary(), "cards": load_cards(), "lineage": load_lineages(), "ai2": read(P("research", "ai2-benchmarks.json"), None),
+              "boundary": load_boundary(), "deck": [x for x in (read(P("site-data", "deck.json"), []) or []) if isinstance(x, dict) and x.get("schema") == "slide"], "cards": load_cards(), "lineage": load_lineages(), "ai2": read(P("research", "ai2-benchmarks.json"), None),
               "labels": LABELS}
     os.makedirs(P("site", "data"), exist_ok=True)
     with open(P("site", "data", "bundle.json"), "w", encoding="utf-8") as f:
