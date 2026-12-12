@@ -1,0 +1,142 @@
+# Branch `educator-unstuck`: the educator build of Study mode
+
+Last updated: 2026-12-12. Branched from `main` at `1dc8c7c`. Not merged, no pull request, not deployed.
+
+**What this branch is, in one line:** Study mode (`/study`) now works out what kind of wall a stuck student
+has hit before it helps, coaches with questions while leaving every idea and decision with the student, and
+ends with two things a mentor can use: the student's own next step and a copyable "stuck report". It runs on
+Claude with your own Anthropic API key, and still runs on the Lovable gateway when no Anthropic key is set.
+
+Words used below, once: a **wall** is what is missing when a student is stuck (a fact, a method, a framing,
+a manageable scope, or confidence). A **scoop** is the kind of help (Connect, Support, Surprise, Challenge:
+the app's four flavours). The **guard** is the existing Study-mode check that reads every draft reply before
+the student sees it and rewrites it if it gives too much away. A **provider** is the company whose model
+answers (Anthropic for Claude; Lovable's gateway, which was the app's only provider before).
+
+## Run it locally (5 steps)
+
+1. `git fetch origin && git checkout educator-unstuck`
+2. `npm install` (or `bun install`). One new dependency: `@anthropic-ai/sdk`, Anthropic's official library.
+3. `cp .env.example .env.local` and put your key after `ANTHROPIC_API_KEY=`.
+   **Never put the key in `.env`: that file is tracked in this repository.** `.env.local` is ignored by git.
+4. `npm run dev`, then open `/study` (there is a new "Study mode" link in the header).
+5. Type what you are stuck on, press **Find my wall**, accept or change the suggestion, and talk.
+
+No key yet? `npm run unstuck:self-test` and `npx vitest run src/test/unstuck.test.ts` exercise the whole
+pipeline offline against a stub model.
+
+## Deploy it with your own key
+
+Deploying is yours to do; nothing here touches production.
+
+- Set `ANTHROPIC_API_KEY` as a **server-side secret** on the host (Lovable project secrets, or
+  `wrangler secret put ANTHROPIC_API_KEY` on Cloudflare). It is read only on the server
+  (`src/lib/tutor/models.server.ts`), never sent to the browser, never logged.
+- Provider choice is one setting, `AI_PROVIDER` = `anthropic` | `lovable` | `openai`. Unset means: Claude when
+  `ANTHROPIC_API_KEY` is present, otherwise the Lovable gateway exactly as before. So deploying this branch
+  without an Anthropic key changes nothing about which model answers.
+- The Claude model is one line: `CLAUDE_MODEL = "claude-opus-5-5"` in `src/lib/tutor/models.server.ts`
+  (the reply check uses `CLAUDE_JUDGE_MODEL = "claude-haiku-5-5"`). Override without a code change with the
+  `TUTOR_MODEL` / `JUDGE_MODEL` environment variables, for example `TUTOR_MODEL=claude-sonnet-5-5` for a
+  cheaper, faster coach.
+- **Lockfile:** `package.json` gained a dependency but `bun.lock` was not regenerated (bun is not installed
+  where this was built). Run `bun install` once and commit the updated `bun.lock` before a build that uses a
+  frozen lockfile.
+- Cost: each coach turn is one coach call plus one small check call, and at most one rewrite.
+
+## What changed
+
+| File | Change |
+|---|---|
+| `src/lib/tutor/models.server.ts` | Claude through the Anthropic SDK; `modelsFromEnv()` picks the provider. Lovable/OpenAI paths untouched. |
+| `src/lib/tutor/tutor.server.ts` | Every model call goes through one function, `callModel`, so a provider outside the Vercel AI SDK plugs in. The guard logic is unchanged. |
+| `src/lib/tutor/unstuck.ts` (new) | Walls, scoops, the coach prompt, the reply-check prompt, next-step capture, loop detection, the stuck report, the request schema, mentor counts. Browser-safe. |
+| `src/lib/tutor/unstuck.server.ts` (new) | `diagnoseWall`, `runUnstuckTurn`, `writeStuckReport`. |
+| `src/lib/tutor/handler.server.ts` | `POST /api/tutor` accepts `kind`: `diagnose`, `turn`, `report`. A request with no `kind` is the original Study mode, unchanged (the cheating benchmark still uses it). |
+| `src/routes/study.tsx` | The page: diagnosis step, scoop override, next-step card, stuck report, permission-to-stop card, mentor view. |
+| `src/components/zk/Header.tsx` | One link to Study mode. |
+| `scripts/unstuck-turn.ts` (new) | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline. |
+| `scripts/cheating-benchmark.ts` | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15. |
+| `src/test/unstuck.test.ts` (new) | 32 offline tests. |
+| `.env.example` (new), `package.json` | Placeholders only; the SDK dependency and two scripts. |
+
+## The features, and how each one works
+
+1. **Wall diagnosis before help.** The student's first message goes to a small classifier call that returns
+   one of five walls, a suggested scoop and one sentence of why. The page shows it with a plain-words meaning,
+   and the student can change the wall or the scoop with one tap before anything starts. If the classifier
+   fails, keyword rules answer instead, so the step never blocks. *Why a suggestion and not a question:* the
+   benchmark team's literature note reports a randomised study (Cody et al., n = 94) in which interrupting
+   learners to make them decide about help did worse than never asking or letting them ask on their own
+   schedule. So the build sets a default once, at the start, and lets the student change it.
+2. **Facts given, decisions withheld.** The coach prompt (`UNSTUCK_SYSTEM_PROMPT`) may state one fact the
+   student could not derive, on a line starting `Fact:`; it may never supply the idea, design, fix or choice;
+   otherwise it replies with at most two questions. The existing guard then checks each draft with a check
+   prompt adapted to this policy (a labelled fact passes; a suggestion dressed as a question should not).
+   *Why questions:* the same notes report Maier et al. 2025 (N = 486, replicated at N = 640): the
+   question-asking condition beat no-AI on idea quality and kept the student's sense of ownership, while the
+   tip-giving condition did not reach significance. That is evidence about the work produced with the tool,
+   not about later learning.
+   (Both studies are cited here from the team's notes, which say they were read in full; the papers were
+   not re-opened while building this branch. Check the primary sources before putting a number on a slide.)
+3. **Stuck report for the mentor** (the educators' feature). One button writes five lines from the student's
+   own messages: what I am trying to do, what I tried, where it broke, my specific question, my next step.
+   The model is told to add nothing of its own and to write "not yet worked out" where the student has not
+   said. The text is editable and has a Copy button. The step the student chose always overrides the model's
+   paraphrase.
+4. **A concrete next step.** The coach is steered to end on a step the student names. When the student states
+   one, the coach confirms it and writes `Next step: ...`; the server lifts that line into a card on the page.
+   After five student messages without one (or when the student presses "Wrap up with a next step") the coach
+   asks for one and is told not to suggest it.
+5. **Smaller pieces.** A normalising line per wall on the diagnosis card. A "permission to stop" card when the
+   student's last three messages repeat or say "I don't know" twice (computed from text overlap, no model).
+   A "next time, try this first" line per wall once a step is chosen (fading: the aim is that the student
+   needs the tool less). A mentor view at the bottom of the page: counts of wall types only.
+
+## Checked, and how
+
+- `tsc --noEmit`: clean.
+- `vitest run`: 111 of 111 pass (18 files; 32 of them new).
+- `npm run dev`, then `/study` returns 200 and each request kind returns the expected status. With a
+  placeholder key the request reached Anthropic and was refused for the key (401), which confirms the wiring
+  and that `.env.local` reaches the server.
+- **Live, through the real pipeline:** a four-turn conversation plus report, run with
+  `scripts/unstuck-turn.ts --backend=claude-cli` (the `claude` command-line tool standing in for the API key
+  we did not have). Diagnosis "missing method", the "just tell me" message was caught and redirected, the
+  student's own step was captured, the report used only the student's words.
+- ESLint on every file this branch adds or rewrites: clean.
+
+## What is NOT done
+
+- **No call was made with a real `ANTHROPIC_API_KEY`.** The SDK path compiled, constructed and reached
+  Anthropic, but the first successful reply through it will be yours. If it fails, the server log line
+  starts `unstuck coach failed`; the most likely cause would be a request field the chosen model rejects.
+- **`npm run build` was not run** (the build machine was under memory pressure). Run it before deploying;
+  the Anthropic SDK is fetch-based and is expected to bundle for Cloudflare, but that is untested here.
+- **`npm run lint` fails on `main` already** (1,632 Prettier findings in 82 files this branch does not own,
+  for example `Header.tsx`). This branch adds none; it did not reformat your files.
+- **The main gelato journey is untouched.** Diagnosis, the coach and the report live in Study mode only. The
+  deployed `/api/zk` endpoint is not in `main`'s source, so it could not be changed here.
+- **The mentor view is one browser.** Counts live in `localStorage`; a real cohort view needs a server and a
+  consent decision. "Copy counts" is the stopgap.
+- **Leading questions get through sometimes.** In the live run the coach asked a question that carried the
+  idea, and the check passed it. The prompt and check forbid it; they do not yet prevent it reliably.
+- **"Discouragement" needs your responsible-AI review.** It is assigned only when the student says so in
+  their own words (the prompt forbids inferring mood from tone), and the student can change it. The team's
+  own note reads emotion recognition in education as prohibited under the EU AI Act; whether a stated-words
+  category is clear of that is a judgement for the team, not settled here.
+- **The wall-to-scoop defaults are a design choice**, not a research finding (`WALL_SCOOP` in `unstuck.ts`).
+- No streaming (the guard must read the whole reply first, as before). No sign-in, no storage of
+  conversations: nothing is saved after the page closes.
+
+## How each feature maps to the judging criteria
+
+Criteria and weights as relayed by the team (not on the public event page).
+
+| Criterion | What in this branch speaks to it |
+|---|---|
+| Innovation and educational impact (25%) | Diagnosis before help: the tool asks what is missing before it answers. A missing fact, a missing method and a wrong framing need different repairs, and most tutors treat them alike. |
+| Technical execution (20%) | Runs on two providers behind one setting; every reply passes a draft-check-rewrite guard; 111 tests; rule-based fallbacks when a model call fails. |
+| Research and evaluation (20%) | The prompt policy follows the evidence the team gathered (questions over tips; a default scoop instead of an interruption), and `scripts/unstuck-turn.ts` lets the unstuckness benchmark score this branch against the current app and plain Claude. |
+| Further development and adoption (25%) | The stuck report puts the mentor in the loop with zero integration: it is text the student pastes. The mentor view shows where a cohort gets stuck. Any team can run it with its own key. |
+| Responsible AI (10%) | Ideas and decisions stay with the student; no conversation is stored; mentor counts hold wall types only; no mood is inferred; the key never reaches the browser. |
