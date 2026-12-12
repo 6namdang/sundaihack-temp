@@ -20,6 +20,7 @@ import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiGelatoAvatarRouteImport } from './routes/api/gelato-avatar'
 import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
 import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
+import { Route as ApiUnstuckRouteImport } from './routes/api/unstuck'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,11 @@ const ApiReflectionSearchRoute = ApiReflectionSearchRouteImport.update({
   path: '/api/reflection-search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiUnstuckRoute = ApiUnstuckRouteImport.update({
+  id: '/api/unstuck',
+  path: '/api/unstuck',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -102,6 +109,7 @@ export interface FileRoutesByTo {
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/unstuck'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/unstuck'
   id:
     | '__root__'
     | '/'
@@ -157,6 +168,7 @@ export interface FileRouteTypes {
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/unstuck'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -171,6 +183,7 @@ export interface RootRouteChildren {
   ApiGelatoAvatarRoute: typeof ApiGelatoAvatarRoute
   ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
   ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
+  ApiUnstuckRoute: typeof ApiUnstuckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -252,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReflectionSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/unstuck': {
+      id: '/api/unstuck'
+      path: '/api/unstuck'
+      fullPath: '/api/unstuck'
+      preLoaderRoute: typeof ApiUnstuckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGelatoAvatarRoute: ApiGelatoAvatarRoute,
   ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,
   ApiReflectionSearchRoute: ApiReflectionSearchRoute,
+  ApiUnstuckRoute: ApiUnstuckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

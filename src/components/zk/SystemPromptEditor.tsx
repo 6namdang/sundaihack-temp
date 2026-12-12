@@ -22,7 +22,7 @@ export function SystemPromptEditor() {
     <section className="mt-8 max-w-3xl" aria-labelledby="system-prompt-heading">
       <h2 id="system-prompt-heading" className="text-2xl">System prompt</h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Voice-only calls use this prompt. Placeholders {"{{idea}}"}, {"{{flavors}}"}, {"{{help}}"}, and {"{{questions}}"} are filled from the session when the call starts. Typed guide replies stay prepared and do not use this prompt.
+        Voice-only calls use this prompt. Placeholders {"{{idea}}"}, {"{{flavors}}"}, {"{{help}}"}, and {"{{questions}}"} are filled from the session when the call starts. Typed replies look up free web sources and do not use this prompt.
       </p>
       <label htmlFor="system-prompt" className="mt-4 block text-sm font-medium">
         Prompt text

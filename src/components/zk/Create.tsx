@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X, Puzzle, HeartHandshake, Sparkles, Users, Minimize2, SlidersHorizontal, TrafficCone, Heart, UserRound, Repeat, Blocks, MapPin, Combine, MessageSquareHeart, Palette, Eye, type LucideIcon } from "lucide-react";
-import { uid, useStore, type Recap, type Session } from "@/lib/store";
+import { uid, useStore, type CitedSource, type Recap, type Session } from "@/lib/store";
 import { questionExampleVisual } from './question-visuals';
-import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply, type FlavorId } from "@/lib/zikelato";
+import { AI_MODES, FLAVORS, activityExample, activityText, planRound, type FlavorId } from "@/lib/zikelato";
+import { askGuide, composeUnstuck } from "@/lib/unstuck";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,8 @@ export function Create() {
   const [tray, setTray] = useState(false);
   const [newDisc, setNewDisc] = useState("");
   const [voiceMode, setVoiceMode] = useState(false);
+  const [looking, setLooking] = useState(false);
+  const busy = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const speech = useSpeech((t) => setText((p) => (p ? p + " " : "") + t));
@@ -44,13 +47,36 @@ export function Create() {
   const remaining = (session.plan.length - session.pos) / roundLen;
   const upd = (fn: (s: Session) => Session) => set((st) => (st.session ? { ...st, session: fn(st.session) } : st));
 
-  const send = () => {
-    if (!cur || (!text.trim() && !photos.length)) return;
-    const me = { id: uid(), role: "me" as const, text: text.trim(), photos: photos.map((p) => p.url), flavor: cur.flavor };
-    const reply = { id: uid(), role: "ai" as const, text: preparedReply(cur, text, photos.length > 0, ai), flavor: cur.flavor };
+  const send = async () => {
+    if (busy.current || !cur || (!text.trim() && !photos.length)) return;
+    busy.current = true;
+    setLooking(true);
+    const said = text.trim();
+    const me = { id: uid(), role: "me" as const, text: said, photos: photos.map((p) => p.url), flavor: cur.flavor };
     const q = { id: uid(), role: "ai" as const, text: activityText(cur, order.idea, ai), flavor: cur.flavor, note: `q${session.pos}` };
-    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me, reply], awaitingNext: true }));
+    const interest = [order.idea.trim(), said].filter(Boolean).join(". ") || "this";
+    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me] }));
     setText(""); setPhotos([]); speech.stop();
+    let replyText = composeUnstuck(interest, []).message;
+    let sources: CitedSource[] = [];
+    try {
+      const result = await askGuide(interest.slice(0, 500));
+      replyText = result.message;
+      sources = result.sources;
+    } catch {
+      replyText = composeUnstuck(interest, []).message;
+    }
+    const reply = {
+      id: uid(),
+      role: "ai" as const,
+      text: replyText,
+      flavor: cur.flavor,
+      note: "sourced",
+      ...(sources.length ? { sources } : {}),
+    };
+    upd((s) => ({ ...s, messages: [...s.messages, reply], awaitingNext: true }));
+    busy.current = false;
+    setLooking(false);
   };
   const advance = (completed: boolean) =>
     upd((s) => {
@@ -155,6 +181,16 @@ export function Create() {
                     {m.note && m.note.startsWith("q") && <p className="eyebrow mb-1">{m.flavor ? FLAVORS[m.flavor].label : ""}</p>}
                     {m.note && m.role === "me" && <p className="text-xs text-muted-foreground">({m.note})</p>}
                     {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
+                    {m.sources && m.sources.length > 0 && (
+                      <ul className="mt-3 space-y-2 border-t pt-3" aria-label="Sources">
+                        {m.sources.map((source) => (
+                          <li key={source.url}>
+                            <a className="underline underline-offset-4" href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                            <p className="mt-1 text-sm text-muted-foreground">“{source.quote}”</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   {m.role === "me" && m.text && (
                     <Button variant="plain" className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" aria-hidden />Keep as discovery</Button>
@@ -255,7 +291,7 @@ export function Create() {
                       <Button variant="plain" className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</Button>
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
                     </div>
-                    <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</Button>
+                    <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={looking || (!text.trim() && !photos.length)}><Send className="size-4" /> {looking ? "Looking up a source…" : "Send"}</Button>
                   </div>
                   {speech.listening && <p className="mt-2 text-xs text-muted-foreground">Dictating is on — your words appear in the box above, ready to edit before you send.</p>}
                 </div>
@@ -278,7 +314,7 @@ export function Create() {
               )}
             </div>
           )}
-          <p className="mt-6 text-xs text-muted-foreground">Typed replies are prepared in advance, not generated by live AI. “Talk with the guide” is a live AI voice conversation; “Dictate your answer” only turns your speech into editable text.</p>
+          <p className="mt-6 text-xs text-muted-foreground">When you send an answer, the guide looks up free web pages and cites them. It asks what step you are in and offers a small try. It does not hand you the finished answer. “Talk with the guide” is a live AI voice conversation; “Dictate your answer” only turns your speech into editable text.</p>
         </div>
         <aside className="hidden lg:block" aria-label="Your order"><div className="card-soft sticky top-6 p-5">{side}</div></aside>
       </div>

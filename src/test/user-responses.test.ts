@@ -97,6 +97,27 @@ describe("collectUserResponses", () => {
     expect(rows.some((row) => row.prompt === "My starting idea")).toBe(false);
   });
 
+  it("keeps the guide question as the prompt when the reply cites sources", () => {
+    const rows = collectUserResponses(
+      {
+        order,
+        session: session({
+          messages: [
+            { id: "q", role: "ai", text: "What matters most to you?", flavor: "reflect", note: "q0" },
+            { id: "a", role: "me", text: "Talking with my neighbours", flavor: "reflect" },
+            { id: "r", role: "ai", text: "What step are you in right now?", flavor: "reflect", note: "sourced" },
+            { id: "b", role: "me", text: "I am still choosing the first page", flavor: "reflect" },
+          ],
+        }),
+      },
+      [],
+    );
+    expect(rows.filter((row) => row.kind === "Guide").map(brief)).toEqual([
+      ["Guide", "What matters most to you?", "Talking with my neighbours"],
+      ["Guide", "Guide question", "I am still choosing the first page"],
+    ]);
+  });
+
   it("leaves skipped reflections out of the table", () => {
     const rows = collectUserResponses(
       {

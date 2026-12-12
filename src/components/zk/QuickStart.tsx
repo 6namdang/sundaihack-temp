@@ -8,6 +8,7 @@ import { markTest, startTest } from "@/lib/test-log";
 import { Button } from "@/components/ui/button";
 import { ContextFields } from "./ContextFields";
 import { ProgressTrail } from "./ProgressTrail";
+import { UnstuckAsk } from "./UnstuckNote";
 
 export function QuickStart() {
   const { order, set, startSession } = useStore();
@@ -40,6 +41,7 @@ export function QuickStart() {
           aria-describedby="quick-count" value={base} onChange={(e) => setIdea(e.target.value)} />
         <p id="quick-count" className="mt-1 text-right text-xs text-muted-foreground">{base.length}/{QUICK_IDEA_MAX}</p>
         <ContextFields value={ctx} onChange={(c) => setIdea(base, c)} />
+        <UnstuckAsk interest={base} />
       </div>
       <fieldset className="mt-8">
         <legend className="font-medium">How should the guide help?</legend>

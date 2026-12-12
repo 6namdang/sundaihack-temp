@@ -11,7 +11,7 @@ export function Header() {
         <img src={LOGO_URL} alt="Zikelato" className="h-12 w-auto" />
       </Link>
       <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label="Main">
-        <span className="hidden rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground sm:inline">Prototype · prepared responses</span>
+        <span className="hidden rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground sm:inline">Prototype · sourced tries</span>
         <Link to="/orders" className="rounded-full px-3 py-2 hover:bg-secondary">My ideas</Link>
         <Link to="/responses" className="rounded-full px-3 py-2 hover:bg-secondary">Responses</Link>
         <Link to="/idea" className="rounded-full px-3 py-2 hover:bg-secondary">Creative journal</Link>
