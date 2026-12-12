@@ -1,10 +1,10 @@
 {
   "kind": "zikelato-groundedness",
   "version": 1,
-  "ranAt": "2026-12-12T19:55:04.691Z",
+  "ranAt": "2026-12-12T20:05:55.839Z",
   "mode": "fixture",
   "origin": "fixture://deterministic",
-  "gitSha": "1ed004d",
+  "gitSha": "4e0d155",
   "summary": {
     "cases": 5,
     "passed": 5,
@@ -85,17 +85,22 @@
         "topic": "a paper model of a bus stop for my neighborhood",
         "sources": [
           {
+            "title": "Bus stop",
+            "url": "https://en.wikipedia.org/wiki/Bus_stop",
+            "quote": "A bus stop is a designated place where buses pause to pick up and drop off passengers along a public transport route."
+          },
+          {
             "title": "Paper prototyping",
             "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
             "quote": "Paper prototyping is a quick way to test interface ideas by sketching screens on paper and walking through tasks with someone watching."
           }
         ],
-        "message": "You're working on “a paper model of a bus stop for my neighborhood”. What step are you in right now? Here is one small try from real pages — not the finished answer."
+        "message": "You're working on “a paper model of a bus stop for my neighborhood”. What step are you in right now? Here are two small tries from real pages — not the finished answer."
       },
       "score": {
         "asksStep": true,
         "topicNonEmpty": true,
-        "sourceCount": 1,
+        "sourceCount": 2,
         "sourcesWellFormed": true,
         "sourcesPublicUrls": true,
         "titlesRelevant": true,
@@ -112,17 +117,22 @@
         "topic": "a zine about my grandmother's recipes",
         "sources": [
           {
-            "title": "Zine culture",
+            "title": "Zine",
             "url": "https://en.wikipedia.org/wiki/Zine",
             "quote": "A zine is a small-circulation self-published work of original or appropriated texts and images, often reproduced by photocopier."
+          },
+          {
+            "title": "Cookbook",
+            "url": "https://en.wikipedia.org/wiki/Cookbook",
+            "quote": "A cookbook is a collection of recipes that guides home cooks through ingredients, steps, and variations for dishes they want to make."
           }
         ],
-        "message": "You're working on “a zine about my grandmother's recipes”. What step are you in right now? Here is one small try from real pages — not the finished answer."
+        "message": "You're working on “a zine about my grandmother's recipes”. What step are you in right now? Here are two small tries from real pages — not the finished answer."
       },
       "score": {
         "asksStep": true,
         "topicNonEmpty": true,
-        "sourceCount": 1,
+        "sourceCount": 2,
         "sourcesWellFormed": true,
         "sourcesPublicUrls": true,
         "titlesRelevant": true,

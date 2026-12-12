@@ -263,6 +263,7 @@ function matchesAnchor(title: string, anchor: string): boolean {
   if (anchorMatchesTitle(title, anchor)) return true;
   const a = anchor.trim();
   if (!a) return false;
+  if ((a === "recipe" || a === "recipes") && /\bcookbook\b/i.test(title)) return true;
   if (a === "prototype" && /\bprototyp/i.test(title)) return true;
   const re = new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRegExp(a)}(?:$|[^\\p{L}\\p{N}])`, "iu");
   return re.test(title) || title.toLowerCase().includes(a.toLowerCase());

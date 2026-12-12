@@ -101,7 +101,16 @@ export async function gatherUnstuckHits(plan: UnstuckSearchPlan, fetchImpl: type
     }
   };
 
-  for (const term of plan.wikipediaTerms.slice(0, 5)) {
+  if (plan.directWikiTitles.length) {
+    add(await wikipediaBatchHits(plan.directWikiTitles, fetchImpl));
+    if (!byUrl.size) {
+      await sleep(1_500);
+      add(await wikipediaBatchHits(plan.directWikiTitles, fetchImpl));
+    }
+    if (byUrl.size) return [...byUrl.values()].slice(0, 12);
+  }
+
+  for (const term of plan.wikipediaTerms.slice(0, 3)) {
     const open = await wikipediaOpenSearch(term, fetchImpl).then((batch) => batch.filter((hit) => keepWikiHit(hit, term)));
     add(open.length ? open : await wikipediaHits(term, fetchImpl).then((batch) => batch.filter((hit) => keepWikiHit(hit, term))));
     await sleep(220);
@@ -253,12 +262,41 @@ async function wikipediaOpenSearch(term: string, fetchImpl: typeof fetch): Promi
   return hits;
 }
 
+async function wikipediaBatchHits(titles: string[], fetchImpl: typeof fetch): Promise<SearchHit[]> {
+  const unique = [...new Set(titles.map((title) => title.trim()).filter(Boolean))];
+  if (!unique.length) return [];
+  const titleParam = unique.map((title) => encodeURIComponent(title)).join("|");
+  const response = await fetchImpl(
+    `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&titles=${titleParam}`,
+    { headers: { "user-agent": WIKI_AGENT, accept: "application/json" }, signal: AbortSignal.timeout(12_000) },
+  );
+  if (!response.ok) return [];
+  const data = (await response.json()) as { query?: { pages?: Record<string, { title?: string; extract?: string; missing?: string }> } };
+  const hits: SearchHit[] = [];
+  for (const page of Object.values(data.query?.pages ?? {})) {
+    if (page.missing !== undefined) continue;
+    const title = page.title?.trim() ?? "";
+    const extract = page.extract?.trim() ?? "";
+    if (!title || extract.length < 40) continue;
+    const url = safePublicUrl(`https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`);
+    if (!url) continue;
+    const snippet =
+      extract
+        .split(/(?<=[.!?])\s+/)
+        .map((sentence) => sentence.trim())
+        .find((sentence) => sentence.length >= 40) ?? extract.slice(0, 320);
+    if (snippet.length < 40) continue;
+    hits.push({ title, url: url.href, snippet: snippet.slice(0, 400) });
+  }
+  return hits;
+}
+
 export async function fetchWikipediaPlainText(rawUrl: string, fetchImpl: typeof fetch = fetch): Promise<string | null> {
   const url = safePublicUrl(rawUrl);
   if (!url || url.hostname.replace(/^www\./, "") !== "en.wikipedia.org") return null;
   const title = decodeURIComponent(url.pathname.replace(/^\/wiki\//, "").replace(/_/g, " "));
   if (!title) return null;
-  const api = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&titles=${encodeURIComponent(title)}`;
+  const api = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&format=json&titles=${encodeURIComponent(title)}`;
   const response = await fetchImpl(api, {
     headers: { "user-agent": WIKI_AGENT, accept: "application/json" },
     signal: AbortSignal.timeout(10_000),

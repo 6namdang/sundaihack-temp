@@ -103,7 +103,7 @@ export async function runGroundednessBenchmark(mode: BenchmarkMode = resolveBenc
         error: message,
       });
     }
-    if (mode === "live") await new Promise((resolve) => setTimeout(resolve, 1_200));
+    if (mode === "live") await new Promise((resolve) => setTimeout(resolve, 2_500));
   }
 
   const ranAt = new Date().toISOString();

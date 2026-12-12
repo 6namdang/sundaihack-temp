@@ -18,6 +18,7 @@ export function pickSearchHits(interest: string, rawHits: SearchHit[]): SearchHi
   for (const hit of relevant) {
     const matched = focus.filter((word) => anchorMatchesTitle(hit.title, word));
     if (!matched.length) continue;
+    if (/^model$/i.test(hit.title.trim())) continue;
     if (picked.length === 1 && wantsBusinessContext(interest) && hit.title.trim() === "Nike" && /inc\./i.test(picked[0]!.title)) continue;
     const exact = focus.some((word) => hit.title.toLowerCase() === word.toLowerCase());
     const repeatsExact = picked.some(
@@ -51,23 +52,30 @@ export function relevantTo(hit: SearchHit, interest: string, words: string[], an
 }
 
 export function anchorMatchesTitle(title: string, anchor: string): boolean {
-  if (!hasWord(title, anchor)) return false;
-  const key = anchor.toLowerCase();
   const trimmed = title.trim();
+  const key = anchor.toLowerCase();
   if (key === "zine") {
     if (trimmed === "Zine" || /\b(fanzine|minizine|perzine|zine culture)\b/i.test(trimmed)) return true;
     if (/^Zine [A-Z]/.test(trimmed)) return false;
-    return /\bzine\b/i.test(trimmed) && trimmed.split(/\s+/).length <= 3;
+    return hasWord(trimmed, anchor) && trimmed.split(/\s+/).length <= 3;
   }
   if (key === "recipe" || key === "recipes") {
-    return /\brecipe/i.test(trimmed) && trimmed.split(/\s+/).length >= 2;
+    return /\b(recipe|cookbook)\b/i.test(trimmed);
   }
+  if (key === "prototyping" && /\bprototyp/i.test(trimmed)) return true;
+  if (key === "paper" && hasWord(trimmed, "paper")) return true;
+  if (key === "bus" && /\bbus\b/i.test(trimmed)) return true;
+  if (!hasWord(trimmed, anchor)) return false;
   return true;
 }
 
 export function isOffTopicTitle(title: string, interest: string): boolean {
   if (wantsBusinessContext(interest) && /\((mythology|disambiguation)\)/i.test(title)) return true;
   if (wantsBusinessContext(interest) && /\bmythology\b/i.test(title) && !/\b(company|inc\.|corporation|brand)\b/i.test(title)) return true;
+  if (wantsBusinessContext(interest) && /\bnike\b/i.test(interest)) {
+    const corporate = /\b(inc\.|company|corporation|founded|history)\b/i.test(title);
+    if (!corporate && title !== "Nike, Inc." && /\bnike\b/i.test(title)) return true;
+  }
   if (/\bpaper\b/i.test(interest) && /\bbus\b/i.test(interest) && isGenericPaperTitle(title)) return true;
   return false;
 }
@@ -85,6 +93,7 @@ export function isDistractingTitle(title: string, anchors: string[], words: stri
   const trimmed = title.trim();
   const parts = trimmed.split(/\s+/);
   if (parts.length !== 1) return false;
+  if (anchors.some((anchor) => anchorMatchesTitle(trimmed, anchor))) return false;
   const lower = trimmed.toLowerCase();
   const properAnchors = anchors.filter((anchor) => /^[A-Z]/.test(anchor));
   if (properAnchors.some((anchor) => anchor.toLowerCase() === lower)) return false;

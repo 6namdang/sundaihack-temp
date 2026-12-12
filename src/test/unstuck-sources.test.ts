@@ -26,13 +26,12 @@ describe("pickSearchHits", () => {
 
   it("prefers a multi-word bus stop guide over Paper or Model", () => {
     const picked = pickSearchHits("a paper model of a bus stop for my neighborhood", BENCHMARK_SEARCH_FIXTURES["paper-bus-stop"]!);
-    expect(picked[0]?.title).toBe("Paper prototyping");
+    expect(picked.map((hit) => hit.title)).toEqual(["Paper prototyping", "Bus stop"]);
     expect(picked.some((hit) => /^paper$/i.test(hit.title))).toBe(false);
   });
 
-  it("picks multi-word zine and recipe guides", () => {
+  it("picks canonical Zine and Cookbook articles", () => {
     const picked = pickSearchHits("a zine about my grandmother's recipes", BENCHMARK_SEARCH_FIXTURES["grandmother-zine"]!);
-    expect(picked.length).toBeGreaterThanOrEqual(1);
-    expect(picked.every((hit) => hit.title.split(/\s+/).length >= 2)).toBe(true);
+    expect(picked.map((hit) => hit.title)).toEqual(["Zine", "Cookbook"]);
   });
 });

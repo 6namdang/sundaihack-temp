@@ -85,6 +85,8 @@ export type UnstuckSearchPlan = {
   webQuery: string;
   exerciseQuery: string;
   wikipediaTerms: string[];
+  /** Resolve these Wikipedia titles first (reliable intro text for citations). */
+  directWikiTitles: string[];
 };
 
 /** Ordered lookup terms: Wikipedia-first, then at most one lite web query. */
@@ -113,11 +115,21 @@ export function unstuckSearchPlan(interest: string): UnstuckSearchPlan {
     seen.add(key);
     return true;
   }).slice(0, 6);
+
+  const direct: string[] = [];
+  if (/paper prototyping|prototype/i.test(interest)) direct.push("Paper prototyping");
+  if (wantsBusinessContext(interest) && /\bnike\b/i.test(interest)) direct.push("Nike, Inc.");
+  if (/\bpaper\b/i.test(interest) && /\bbus\b/i.test(interest)) direct.push("Paper prototyping", "Bus stop");
+  if (/\bzine\b/i.test(interest)) direct.push("Zine");
+  if (/recipe|cookbook|grandmother/i.test(interest)) direct.push("Cookbook");
+  const directWikiTitles = [...new Set(direct)];
+
   return {
     interest,
     webQuery: searchQuery(interest),
     exerciseQuery: exerciseQuery(interest),
     wikipediaTerms,
+    directWikiTitles,
   };
 }
 

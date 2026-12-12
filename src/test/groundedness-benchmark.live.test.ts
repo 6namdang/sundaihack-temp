@@ -8,6 +8,7 @@ describe.runIf(runLive)("groundedness benchmark live export", () => {
     const report = await runGroundednessBenchmark("live");
     const paths = writeBenchmarkReport(report);
     expect(report.results.length).toBeGreaterThan(0);
+    expect(report.summary.passed).toBeGreaterThanOrEqual(4);
     expect(report.validation.grounding).toContain("fetched");
     console.log(
       `Structural: ${report.summary.passed}/${report.summary.cases} (${Math.round(report.summary.passRate * 100)}%)`,

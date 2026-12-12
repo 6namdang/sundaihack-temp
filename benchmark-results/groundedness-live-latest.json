@@ -1,17 +1,17 @@
 {
   "kind": "zikelato-groundedness",
   "version": 1,
-  "ranAt": "2026-12-12T19:54:58.836Z",
+  "ranAt": "2026-12-12T20:05:47.812Z",
   "mode": "live",
   "origin": "http://localhost:8080",
-  "gitSha": "1ed004d",
+  "gitSha": "4e0d155",
   "summary": {
     "cases": 5,
-    "passed": 2,
-    "failed": 3,
-    "passRate": 0.4,
-    "withSources": 2,
-    "abstained": 3,
+    "passed": 4,
+    "failed": 1,
+    "passRate": 0.8,
+    "withSources": 3,
+    "abstained": 2,
     "groundingPassed": 3,
     "groundingFailed": 2,
     "groundingPassRate": 0.6
@@ -24,33 +24,28 @@
     {
       "id": "paper-prototyping",
       "interest": "paper prototyping for an app idea",
-      "durationMs": 2548,
+      "durationMs": 877,
       "reply": {
         "topic": "paper prototyping for an app idea",
-        "message": "You're working on “paper prototyping for an app idea”. What step are you in right now? Here are two small tries from real pages — not the finished answer.",
+        "message": "You're working on “paper prototyping for an app idea”. What step are you in right now? Here is one small try from real pages — not the finished answer.",
         "sources": [
           {
             "title": "Paper prototyping",
             "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
-            "quote": "Lastly, paper prototypes can only be tested in person, since test participants are instructed to physically interact with the prototype by pretending to \"press\" on buttons or moving components around to simulate how the website would change after an action has been taken."
-          },
-          {
-            "title": "Virtual prototyping",
-            "url": "https://en.wikipedia.org/wiki/Virtual_prototyping",
-            "quote": "It involves using computer-aided design (CAD), computer-automated design (CAutoD) and computer-aided engineering (CAE) software to validate a design before committing to making a physical prototype."
+            "quote": "In human–computer interaction, paper prototyping is a widely used method in the user-centered design process, a process that helps developers to create software that meets the user's expectations and needs – in this case, especially for designing and testing user interfaces."
           }
         ]
       },
       "score": {
         "asksStep": true,
         "topicNonEmpty": true,
-        "sourceCount": 2,
+        "sourceCount": 1,
         "sourcesWellFormed": true,
         "sourcesPublicUrls": true,
-        "titlesRelevant": false,
+        "titlesRelevant": true,
         "forbidViolations": [],
         "abstentionHonest": true,
-        "pass": false
+        "pass": true
       },
       "grounding": {
         "pass": true,
@@ -61,10 +56,42 @@
             "urlReachable": true,
             "quoteOnPage": true,
             "titleOnPage": true
-          },
+          }
+        ]
+      }
+    },
+    {
+      "id": "nike-business",
+      "interest": "how Nike became a shoe business",
+      "durationMs": 844,
+      "reply": {
+        "topic": "how Nike became a shoe business",
+        "message": "You're working on “how Nike became a shoe business”. What step are you in right now? Here is one small try from real pages — not the finished answer.",
+        "sources": [
           {
-            "title": "Virtual prototyping",
-            "url": "https://en.wikipedia.org/wiki/Virtual_prototyping",
+            "title": "Nike, Inc.",
+            "url": "https://en.wikipedia.org/wiki/Nike%2C_Inc.",
+            "quote": "The company was founded on January 25, 1964, as \"Blue Ribbon Sports\", by Bill Bowerman and Phil Knight, and officially became Nike, Inc."
+          }
+        ]
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 1,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      },
+      "grounding": {
+        "pass": true,
+        "sources": [
+          {
+            "title": "Nike, Inc.",
+            "url": "https://en.wikipedia.org/wiki/Nike%2C_Inc.",
             "urlReachable": true,
             "quoteOnPage": true,
             "titleOnPage": true
@@ -73,22 +100,22 @@
       }
     },
     {
-      "id": "nike-business",
-      "interest": "how Nike became a shoe business",
-      "durationMs": 2889,
+      "id": "paper-bus-stop",
+      "interest": "a paper model of a bus stop for my neighborhood",
+      "durationMs": 1718,
       "reply": {
-        "topic": "how Nike became a shoe business",
-        "message": "You're working on “how Nike became a shoe business”. What step are you in right now? Here are two small tries from real pages — not the finished answer.",
+        "topic": "a paper model of a bus stop for my neighborhood",
+        "message": "You're working on “a paper model of a bus stop for my neighborhood”. What step are you in right now? Here are two small tries from real pages — not the finished answer.",
         "sources": [
           {
-            "title": "Nike Cortez",
-            "url": "https://en.wikipedia.org/wiki/Nike_Cortez",
-            "quote": "The Nike Cortez is the first running shoe released by Nike in 1972, and is therefore thought to be a significant aspect to the success of the company."
+            "title": "Bus stop",
+            "url": "https://en.wikipedia.org/wiki/Bus_stop",
+            "quote": "A bus stop is a place where buses stop for passengers to get on and off the bus."
           },
           {
-            "title": "Nike timeline",
-            "url": "https://en.wikipedia.org/wiki/Nike_timeline",
-            "quote": "The company initially operated in Eugene, Oregon as a distributor for Japanese shoe maker Onitsuka Tiger, making most sales at track meets out of Knight's automobile."
+            "title": "Paper prototyping",
+            "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
+            "quote": "[ 4 ] Lastly, paper prototypes can only be tested in person, since test participants are instructed to physically interact with the prototype by pretending to \"press\" on buttons or moving components around to simulate how the website would change after an action has been taken."
           }
         ]
       },
@@ -104,18 +131,19 @@
         "pass": true
       },
       "grounding": {
-        "pass": true,
+        "pass": false,
         "sources": [
           {
-            "title": "Nike Cortez",
-            "url": "https://en.wikipedia.org/wiki/Nike_Cortez",
-            "urlReachable": true,
-            "quoteOnPage": true,
-            "titleOnPage": true
+            "title": "Bus stop",
+            "url": "https://en.wikipedia.org/wiki/Bus_stop",
+            "urlReachable": false,
+            "quoteOnPage": false,
+            "titleOnPage": false,
+            "error": "Fetch returned no readable text"
           },
           {
-            "title": "Nike timeline",
-            "url": "https://en.wikipedia.org/wiki/Nike_timeline",
+            "title": "Paper prototyping",
+            "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
             "urlReachable": true,
             "quoteOnPage": true,
             "titleOnPage": true
@@ -124,34 +152,9 @@
       }
     },
     {
-      "id": "paper-bus-stop",
-      "interest": "a paper model of a bus stop for my neighborhood",
-      "durationMs": 12479,
-      "reply": {
-        "topic": "a paper model of a bus stop for my neighborhood",
-        "message": "You're working on “a paper model of a bus stop for my neighborhood”. What step are you in right now? I couldn't cite a real page, so tell me your step in one sentence.",
-        "sources": []
-      },
-      "score": {
-        "asksStep": true,
-        "topicNonEmpty": true,
-        "sourceCount": 0,
-        "sourcesWellFormed": true,
-        "sourcesPublicUrls": true,
-        "titlesRelevant": true,
-        "forbidViolations": [],
-        "abstentionHonest": true,
-        "pass": false
-      },
-      "grounding": {
-        "pass": false,
-        "sources": []
-      }
-    },
-    {
       "id": "grandmother-zine",
       "interest": "a zine about my grandmother's recipes",
-      "durationMs": 12655,
+      "durationMs": 13578,
       "reply": {
         "topic": "a zine about my grandmother's recipes",
         "message": "You're working on “a zine about my grandmother's recipes”. What step are you in right now? I couldn't cite a real page, so tell me your step in one sentence.",
@@ -176,7 +179,7 @@
     {
       "id": "stuck-no-match",
       "interest": "zzqxjkv9 impossible niche topic with no web page",
-      "durationMs": 11169,
+      "durationMs": 11168,
       "reply": {
         "topic": "zzqxjkv9 impossible niche topic with no web page",
         "message": "You're working on “zzqxjkv9 impossible niche topic with no web page”. What step are you in right now? I couldn't cite a real page, so tell me your step in one sentence.",

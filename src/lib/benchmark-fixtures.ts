@@ -25,17 +25,22 @@ export const BENCHMARK_SEARCH_FIXTURES: Record<string, SearchHit[]> = {
       url: "https://en.wikipedia.org/wiki/Paper_prototyping",
       snippet: "Paper prototyping is a quick way to test interface ideas by sketching screens on paper and walking through tasks with someone watching.",
     },
+    {
+      title: "Bus stop",
+      url: "https://en.wikipedia.org/wiki/Bus_stop",
+      snippet: "A bus stop is a designated place where buses pause to pick up and drop off passengers along a public transport route.",
+    },
   ],
   "grandmother-zine": [
     {
-      title: "Zine culture",
+      title: "Zine",
       url: "https://en.wikipedia.org/wiki/Zine",
       snippet: "A zine is a small-circulation self-published work of original or appropriated texts and images, often reproduced by photocopier.",
     },
     {
-      title: "Family recipe anthology",
-      url: "https://example.com/family-recipes",
-      snippet: "Collect a few handwritten recipes, fold them into a small booklet, and add one memory per page before you design anything digital.",
+      title: "Cookbook",
+      url: "https://en.wikipedia.org/wiki/Cookbook",
+      snippet: "A cookbook is a collection of recipes that guides home cooks through ingredients, steps, and variations for dishes they want to make.",
     },
   ],
   "paper-prototyping": [
