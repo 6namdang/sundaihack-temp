@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:56:40Z",
+ "made_at_utc": "2026-12-12T21:03:02Z",
  "method": "What it counts: lines a tutor labels as a fact (\"Fact:\" at the start of a line), URLs, DOIs, and \"(Author, 2019)\"-style references.\nWhat it cannot say: whether an uncited statement is true, or whether a cited source supports the sentence. With zero citations found\nthere is nothing to check for existence, so the hallucinated-citation count is 0 of 0, which is not the same as 'no hallucination'.",
  "arms": {
   "claude_zk_mix": {
@@ -215,6 +215,37 @@
     }
    ],
    "label": "Zaha v4 (v3 + student predicts first)",
+   "citations_total": 0
+  },
+  "zikelato_educator_v5": {
+   "conversations": 9,
+   "tutor_turns": 27,
+   "fact_lines": 5,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-abbc64483f",
+     "turn": 6,
+     "line": "Fact: what you described is an established method called think-aloud testing, often run with only a few people, so it can fit a class project.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-d15b639b11",
+     "turn": 4,
+     "line": "Fact: A closed hospital's records don't necessarily disappear with it; they are sometimes transferred to a successor institution or an archive.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-fb4cb135ab",
+     "turn": 4,
+     "line": "Fact: A topic names what you're studying; an argument makes a claim about it that a reasonable reader could dispute.",
+     "cited": false
+    }
+   ],
+   "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
    "citations_total": 0
   }
  }

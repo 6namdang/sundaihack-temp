@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "If you had to bet, whose lives in your town did the 1918 flu disrupt enough that they might have left some trace of it behind, and what makes you pick them?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess probably the families who lost someone? Like people who were sick for weeks, or the nurses and doctors at the hospital. But I don't really know where I'd find records from people like that, since my town's hospital is long gone and I'm not sure anyone kept diaries."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A closed hospital's records don't necessarily disappear with it; they are sometimes transferred to a successor institution or an archive.\n\nYou're \"not sure anyone kept diaries,\" so when those families lost someone, who else would have had a reason to write something down?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the hospital records thing is interesting, but I'm not sure the nurses or doctors would have written much beyond charts? Maybe the families wrote letters to each other or to the town council asking for help? I don't really know where letters like that would end up though."
+  },
+  {
+   "role": "assistant",
+   "text": "You wondered if families wrote \"to the town council asking for help\": if such a letter arrived in 1918, whose hands do you imagine it passing through afterwards?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so maybe the town clerk or the council would have kept it, since it was addressed to them? I don't know if small towns keep stuff like that, but I'll check whether our town hall has old files. I'm still not totally sure that's the right kind of record, though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": true,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:58:51Z"
+}

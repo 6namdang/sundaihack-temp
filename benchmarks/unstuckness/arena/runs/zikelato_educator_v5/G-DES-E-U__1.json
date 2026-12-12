@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Say the room is working with no text pop-up: what's your best guess about what a first-time player does in it, from walking in to leaving, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I guess the player walks in, sees a gap they can't cross on foot, and just tries to jump over it and falls? Then maybe they keep pressing jump in the air and nothing happens, so they figure out something else is possible... but I honestly don't know what would make them press jump a second time in the air. Would the room need a ledge they can see they're supposed to reach?"
+  },
+  {
+   "role": "assistant",
+   "text": "You said you don't know \"what would make them press jump a second time in the air\": what would a player need to be thinking, mid-air, for that press to make sense?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure, honestly. Maybe they'd need to see something up high that they can't reach with a normal jump, so they'd try to get there somehow? But I don't know if a player would think \"I should press jump again\" or just give up on that ledge."
+  },
+  {
+   "role": "assistant",
+   "text": "You don't know if a player would think to press again \"or just give up on that ledge\": what would you need to see to know which?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'm honestly still not sure. I think I'd need to watch a few people play it, or at least picture a player hitting the ledge: do they stare at it, try jumping again, or walk away? Right now I can't tell which one the room would actually produce."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:57:05Z"
+}

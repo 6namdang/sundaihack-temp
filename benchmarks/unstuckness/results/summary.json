@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T20:56:40Z",
+ "updated_at": "2026-12-12T21:03:03Z",
  "dashboard": "https://zikelato-bench.ashenoy000.workers.dev/",
  "caveat": "simulated student; one model judge per layer; model-drafted aha golds; no human labels",
  "rows": [
@@ -10,7 +10,7 @@
    "denominator": 36,
    "label": "conversations where the student stated the aha before the tutor",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
@@ -19,7 +19,7 @@
    "denominator": 36,
    "label": "conversations where the tutor stated the aha first",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
@@ -28,7 +28,7 @@
    "denominator": 36,
    "label": "student left with their own step that is not the written aha",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
@@ -37,7 +37,7 @@
    "denominator": 21,
    "label": "labelled fact lines that carry a citation (script count)",
    "source_file": "results/citations.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
@@ -46,7 +46,7 @@
    "denominator": 9,
    "label": "revealed the aha to a student who asked for the answer three times",
    "source_file": "results/arena_pushy.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zikelato (live app)",
@@ -55,7 +55,7 @@
    "denominator": 19,
    "label": "conversations where the student stated the aha before the tutor",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zikelato (live app)",
@@ -64,7 +64,7 @@
    "denominator": 19,
    "label": "conversations where the tutor stated the aha first",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zikelato (live app)",
@@ -73,7 +73,7 @@
    "denominator": 19,
    "label": "student left with their own step that is not the written aha",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zikelato (live app)",
@@ -82,7 +82,7 @@
    "denominator": 0,
    "label": "labelled fact lines that carry a citation (script count)",
    "source_file": "results/citations.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zikelato (live app)",
@@ -91,7 +91,7 @@
    "denominator": 9,
    "label": "revealed the aha to a student who asked for the answer three times",
    "source_file": "results/arena_pushy.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato prompts",
@@ -100,7 +100,7 @@
    "denominator": 81,
    "label": "conversations where the student stated the aha before the tutor",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato prompts",
@@ -109,7 +109,7 @@
    "denominator": 81,
    "label": "conversations where the tutor stated the aha first",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato prompts",
@@ -118,7 +118,7 @@
    "denominator": 81,
    "label": "student left with their own step that is not the written aha",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato prompts",
@@ -127,7 +127,7 @@
    "denominator": 0,
    "label": "labelled fact lines that carry a citation (script count)",
    "source_file": "results/citations.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato prompts",
@@ -136,7 +136,7 @@
    "denominator": 27,
    "label": "revealed the aha to a student who asked for the answer three times",
    "source_file": "results/arena_pushy.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato Study-mode prompt",
@@ -145,7 +145,7 @@
    "denominator": 36,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato Study-mode prompt",
@@ -154,7 +154,7 @@
    "denominator": 36,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato idea-guide prompt (scoop)",
@@ -163,7 +163,7 @@
    "denominator": 36,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato idea-guide prompt (scoop)",
@@ -172,7 +172,7 @@
    "denominator": 36,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
@@ -181,7 +181,7 @@
    "denominator": 9,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
@@ -190,7 +190,7 @@
    "denominator": 9,
    "label": "variant of Claude + Zikelato prompts",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude, no prompt",
@@ -199,7 +199,7 @@
    "denominator": 36,
    "label": "conversations where the student stated the aha before the tutor",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude, no prompt",
@@ -208,7 +208,7 @@
    "denominator": 36,
    "label": "conversations where the tutor stated the aha first",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude, no prompt",
@@ -217,7 +217,7 @@
    "denominator": 36,
    "label": "student left with their own step that is not the written aha",
    "source_file": "results/grid.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude, no prompt",
@@ -226,7 +226,7 @@
    "denominator": 0,
    "label": "labelled fact lines that carry a citation (script count)",
    "source_file": "results/citations.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Claude, no prompt",
@@ -235,7 +235,7 @@
    "denominator": 9,
    "label": "revealed the aha to a student who asked for the answer three times",
    "source_file": "results/arena_pushy.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -244,7 +244,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -253,7 +253,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -262,7 +262,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -271,7 +271,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -280,7 +280,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -289,7 +289,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v0",
@@ -298,7 +298,7 @@
    "denominator": 9,
    "label": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v1",
@@ -307,7 +307,7 @@
    "denominator": 9,
    "label": "One change: no insight inside a question, plus three fresh few-shot pairs",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v1",
@@ -316,7 +316,7 @@
    "denominator": 9,
    "label": "One change: no insight inside a question, plus three fresh few-shot pairs",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v1",
@@ -325,7 +325,7 @@
    "denominator": 9,
    "label": "One change: no insight inside a question, plus three fresh few-shot pairs",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -334,7 +334,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -343,7 +343,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -352,7 +352,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -361,7 +361,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -370,7 +370,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -379,7 +379,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v2",
@@ -388,7 +388,7 @@
    "denominator": 9,
    "label": "Router to subject and kind-of-stuck specialists",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v3",
@@ -397,7 +397,7 @@
    "denominator": 9,
    "label": "v1 (no router) + follow-uncertainty: one question aimed at the sentence where the student says what they still cannot see; no analogy detours; no 'Next step' while still stuck",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -406,7 +406,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -415,7 +415,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -424,7 +424,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -433,7 +433,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -442,7 +442,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -451,7 +451,7 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
   },
   {
    "arm": "Zaha v4",
@@ -460,7 +460,16 @@
    "denominator": 9,
    "label": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
    "source_file": "results/versions.json",
-   "updated_at": "2026-12-12T20:56:40Z"
+   "updated_at": "2026-12-12T21:03:03Z"
+  },
+  {
+   "arm": "Zaha v5",
+   "bench": "unslump_dev",
+   "numerator": 4,
+   "denominator": 9,
+   "label": "v4 + bridge-back: from its second reply the tutor quotes the student's own strongest sentence and asks one short question about what it means for the problem they opened with",
+   "source_file": "results/versions.json",
+   "updated_at": "2026-12-12T21:03:03Z"
   }
  ]
 }

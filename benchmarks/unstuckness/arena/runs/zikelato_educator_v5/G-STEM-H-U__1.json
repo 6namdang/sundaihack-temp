@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Three replicates pointing the same way is worth taking seriously. You ask how to \"fix\" your experiment, but what if nothing is broken and the data are simply telling you something? If you had no hypothesis at all, what would you bet your gene is doing in this strain, and what's your reasoning?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess I'd bet the gene is somehow repressing biofilm, not promoting it? But I only thought the opposite because that's what the lab notebook and the lit I skimmed said. I'm not sure how to tell if I just read that wrong, or if my strain has some other background issue that's making it cluster more."
+  },
+  {
+   "role": "assistant",
+   "text": "You said you \"only thought the opposite because that's what the lab notebook and the lit\" said. What would have to be true for their result to apply to your strain?"
+  },
+  {
+   "role": "student",
+   "text": "I guess it would have to be the same strain background and the same growth conditions, like medium and temperature and how long the plates sat. I don't actually know if the paper used my strain or something different, though. I'd have to dig through the methods to check."
+  },
+  {
+   "role": "assistant",
+   "text": "Checking the methods sounds like a solid start. You said, \"I don't actually know if the paper used my strain or something different.\" What does that mean for how your three replicates relate to the paper's claim?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest: I'm still not sure. I think it means the paper might not even be about my strain, so their result may not say anything about what my knockout should do. But I still can't tell whether I misread the paper, or whether my strain just behaves differently. I'm going to pull the methods tonight and check the strain and conditions, and I'll probably ask my PI whether the notebook's expected result came from a different background."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: The data disagree with me",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: The papers disagree",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:57:52Z"
+}

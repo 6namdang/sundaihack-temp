@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "role": "assistant",
+   "text": "Before rereading anything, what would you bet your argument about how your neighbourhood has changed will turn out to be, and what from the interviews makes you bet that?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not really sure yet. Maybe that it's mostly about people losing the old shops and small businesses? A couple of them mentioned the rents going up and the corner store closing, but I think they also talked a lot about the people who moved away, so I don't know which one is the real point."
+  },
+  {
+   "role": "assistant",
+   "text": "You said \"I don't know which one is the real point\": what would one of them have to do, in your account of how your neighbourhood has changed, to count as that?"
+  },
+  {
+   "role": "student",
+   "text": "I think the people leaving is the bigger thing for me, because it's what they keep coming back to. But I don't know if that counts as the point or just a side effect of rents going up. Would I need to show that the leaving caused the other changes, or just that they kept mentioning it?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Oral history can support claims about why a change happened or about how people experienced it, but repeated mention alone doesn't show cause.\n\nYou wondered whether leaving is \"the point or just a side effect\": what do you want a reader to understand about how your neighbourhood has changed?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure. I think I want the reader to see that people felt the neighbourhood emptying out, and that the shops and rents were part of why. But I don't know yet how I'd show that from six interviews, so next I'll go back through the transcripts and pull out every place someone mentions leaving, then see if those line up with the rent or shop comments."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Cannot write it up",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:58:34Z"
+}
