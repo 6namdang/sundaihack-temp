@@ -15,7 +15,10 @@
     "bench:cheating": "node scripts/cheating-benchmark.ts",
     "bench:cheating:self-test": "node scripts/cheating-benchmark.ts --self-test",
     "unstuck:turn": "node scripts/unstuck-turn.ts",
-    "unstuck:self-test": "node scripts/unstuck-turn.ts --self-test"
+    "unstuck:self-test": "node scripts/unstuck-turn.ts --self-test",
+    "benchmark:groundedness": "node --env-file-if-exists=.env ./node_modules/vitest/vitest.mjs run src/test/groundedness-benchmark.fixture.test.ts",
+    "benchmark:groundedness:live": "ZIKELATO_BENCHMARK_MODE=live node --env-file-if-exists=.env ./node_modules/vitest/vitest.mjs run src/test/groundedness-benchmark.live.test.ts",
+    "benchmark:groundedness:ai": "node --env-file-if-exists=.env ./node_modules/vitest/vitest.mjs run src/test/groundedness-ai-eval.test.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

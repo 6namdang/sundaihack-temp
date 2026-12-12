@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Mic, Pause, Play, PhoneOff, Volume2 } from "lucide-react";
 import { useLiveVoice, type LiveEvent } from "@/hooks/use-live-voice";
 import { Button } from "@/components/ui/button";
 
 export type VoiceLine = { role: "me" | "ai"; text: string };
-export type VoiceContext = { idea: string; help: string; flavors: string[]; questions: string[] };
+export type VoiceContext = { idea: string; help: string; flavors: string[]; questions: string[]; instructions?: string };
 
 /** Concatenate caption fragments exactly; start a new row when the speaker changes. */
 export function addCaption(lines: VoiceLine[], role: VoiceLine["role"], delta: string): VoiceLine[] {
@@ -57,7 +58,7 @@ export function VoiceMix({ context, onSave, onExit }: { context: VoiceContext; o
 
       {idle && (
         <p className="mt-4 max-w-xl text-sm text-muted-foreground">
-          A live AI voice guide will ask your guide questions one at a time and listen. Your voice is sent to the AI to understand you and uses AI credits while the call is open. Audio is never saved — only the written transcript is added to your session.
+          A live AI voice guide will ask your guide questions one at a time and listen. Your voice is sent to the AI to understand you and uses AI credits while the call is open. Audio is never saved — only the written transcript is added to your session. This call uses the <Link to="/responses" className="underline underline-offset-4">system prompt</Link> saved in this browser.
         </p>
       )}
       {voice.error && <p className="mt-3 text-sm text-destructive" role="alert">{voice.error}</p>}

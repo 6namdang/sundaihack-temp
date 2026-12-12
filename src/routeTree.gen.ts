@@ -14,6 +14,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IdeaRouteImport } from './routes/idea'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
+import { Route as ResponsesRouteImport } from './routes/responses'
 import { Route as StudyRouteImport } from './routes/study'
 import { Route as TestLogRouteImport } from './routes/test-log'
 import { Route as WelcomeRouteImport } from './routes/welcome'
@@ -21,6 +22,7 @@ import { Route as ApiGelatoAvatarRouteImport } from './routes/api/gelato-avatar'
 import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
 import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
 import { Route as ApiTutorRouteImport } from './routes/api/tutor'
+import { Route as ApiUnstuckRouteImport } from './routes/api/unstuck'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +47,11 @@ const OrdersRoute = OrdersRouteImport.update({
 const ReflectionsRoute = ReflectionsRouteImport.update({
   id: '/reflections',
   path: '/reflections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponsesRoute = ResponsesRouteImport.update({
+  id: '/responses',
+  path: '/responses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudyRoute = StudyRouteImport.update({
@@ -82,6 +89,11 @@ const ApiTutorRoute = ApiTutorRouteImport.update({
   path: '/api/tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiUnstuckRoute = ApiUnstuckRouteImport.update({
+  id: '/api/unstuck',
+  path: '/api/unstuck',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/responses': typeof ResponsesRoute
   '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
@@ -96,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -103,6 +117,7 @@ export interface FileRoutesByTo {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/responses': typeof ResponsesRoute
   '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
@@ -110,6 +125,7 @@ export interface FileRoutesByTo {
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,6 +134,7 @@ export interface FileRoutesById {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/responses': typeof ResponsesRoute
   '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
@@ -125,6 +142,7 @@ export interface FileRoutesById {
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
   '/api/tutor': typeof ApiTutorRoute
+  '/api/unstuck': typeof ApiUnstuckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,6 +152,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/responses'
     | '/study'
     | '/test-log'
     | '/welcome'
@@ -141,6 +160,7 @@ export interface FileRouteTypes {
     | '/api/idea-photo'
     | '/api/reflection-search'
     | '/api/tutor'
+    | '/api/unstuck'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,6 +168,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/responses'
     | '/study'
     | '/test-log'
     | '/welcome'
@@ -155,6 +176,7 @@ export interface FileRouteTypes {
     | '/api/idea-photo'
     | '/api/reflection-search'
     | '/api/tutor'
+    | '/api/unstuck'
   id:
     | '__root__'
     | '/'
@@ -162,6 +184,7 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/responses'
     | '/study'
     | '/test-log'
     | '/welcome'
@@ -169,6 +192,7 @@ export interface FileRouteTypes {
     | '/api/idea-photo'
     | '/api/reflection-search'
     | '/api/tutor'
+    | '/api/unstuck'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,6 +201,7 @@ export interface RootRouteChildren {
   IdeaRoute: typeof IdeaRoute
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
+  ResponsesRoute: typeof ResponsesRoute
   StudyRoute: typeof StudyRoute
   TestLogRoute: typeof TestLogRoute
   WelcomeRoute: typeof WelcomeRoute
@@ -184,6 +209,7 @@ export interface RootRouteChildren {
   ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
   ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
   ApiTutorRoute: typeof ApiTutorRoute
+  ApiUnstuckRoute: typeof ApiUnstuckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -221,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/reflections'
       fullPath: '/reflections'
       preLoaderRoute: typeof ReflectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/responses': {
+      id: '/responses'
+      path: '/responses'
+      fullPath: '/responses'
+      preLoaderRoute: typeof ResponsesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/study': {
@@ -272,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTutorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/unstuck': {
+      id: '/api/unstuck'
+      path: '/api/unstuck'
+      fullPath: '/api/unstuck'
+      preLoaderRoute: typeof ApiUnstuckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -281,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   IdeaRoute: IdeaRoute,
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
+  ResponsesRoute: ResponsesRoute,
   StudyRoute: StudyRoute,
   TestLogRoute: TestLogRoute,
   WelcomeRoute: WelcomeRoute,
@@ -288,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,
   ApiReflectionSearchRoute: ApiReflectionSearchRoute,
   ApiTutorRoute: ApiTutorRoute,
+  ApiUnstuckRoute: ApiUnstuckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

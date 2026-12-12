@@ -6,7 +6,8 @@ import { planRound, type AiMode, type CupSize, type FlavorId, type Intent, type 
 
 export type Step = "arrive" | "cup" | "flavors" | "review" | "create" | "recap";
 
-export type Msg = { id: string; role: "ai" | "me"; text: string; photos?: string[]; flavor?: FlavorId; note?: string };
+export type CitedSource = { title: string; url: string; quote: string };
+export type Msg = { id: string; role: "ai" | "me"; text: string; photos?: string[]; flavor?: FlavorId; note?: string; sources?: CitedSource[]; guideTopic?: string };
 
 export type Recap = { started: string; explored: string; keep: string; surprised: string; next: string };
 

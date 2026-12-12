@@ -14,6 +14,7 @@ import { ContextFields } from "./ContextFields";
 import { ProgressTrail } from "./ProgressTrail";
 import { splitContext, withContext } from "@/lib/idea-context";
 import { markTest, startTest } from "@/lib/test-log";
+import { UnstuckAsk } from "./UnstuckNote";
 
 function StepLine({ children }: { children: string }) {
   return <p className="mt-3 max-w-xl text-base font-medium">{children}</p>;
@@ -76,6 +77,7 @@ export function Arrive() {
           value={base} onChange={(e) => setIdea(e.target.value)} />
         <ContextFields value={ctx} onChange={(c) => setIdea(base, c)} />
         <IdeaMediaInput />
+        <UnstuckAsk interest={base} />
       </div>
       {session && session.status !== "done" && (
         <p className="mt-8 text-sm text-muted-foreground">
@@ -277,7 +279,7 @@ export function Review() {
           ))}
         </dl>
       </div>
-      <p className="mt-6 max-w-2xl text-muted-foreground">Next, you’ll explore one short question at a time. The help modes use prepared questions and examples in this prototype, not live AI.</p>
+      <p className="mt-6 max-w-2xl text-muted-foreground">Next, you’ll explore one short question at a time. After each answer, the guide asks what step you are in and offers a small sourced try. It does not hand you the finished answer.</p>
       <Nav back={() => go("cup")} next={() => { markTest("create_clicked"); startSession(); }} nextLabel="Start my session" disabled={!order.cup || !order.ai || !order.flavors.length} />
     </section>
   );

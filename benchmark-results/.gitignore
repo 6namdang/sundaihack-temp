@@ -1,0 +1,5 @@
+# Timestamped runs stay local; *-latest.* is committed for reference.
+groundedness-*-20*
+groundedness-20*
+groundedness-latest.*
+*-summary.csv

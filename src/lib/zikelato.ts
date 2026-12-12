@@ -122,6 +122,15 @@ export function activityText(p: PlannedActivity, _idea: string, _mode: AiMode) {
 export const activityStarter = (p: PlannedActivity) => STARTERS[p.flavor][p.index] ?? "Take your time.";
 export const activityExample = (p: PlannedActivity) => A[p.flavor][p.index]?.example ?? "";
 export const activityOffline = (p: PlannedActivity) => A[p.flavor][p.index]?.offline ?? "Take a moment to think.";
+
+/** Actionable hint for the current question, tied to the member's idea when they have one. */
+export function activityHintFor(p: PlannedActivity, idea: string): { action: string; fiction: string } {
+  const offline = activityOffline(p);
+  const starter = activityStarter(p);
+  const short = idea.trim().replace(/\s+/g, " ").split(/\s+/).slice(0, 10).join(" ");
+  const action = short ? `For “${short}”: ${offline} ${starter}` : `${offline} ${starter}`;
+  return { action, fiction: activityExample(p) };
+}
 export const activityKind = (p: PlannedActivity) => A[p.flavor][p.index]?.kind ?? "question";
 
 const FOLLOW_UPS: Record<FlavorId, string> = {

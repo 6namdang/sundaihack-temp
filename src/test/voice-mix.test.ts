@@ -15,6 +15,15 @@ describe("voice-only mode", () => {
     expect(text).toContain("1. First?\n2. Second?");
     expect(text).toContain("Starting idea: a zine");
   });
+  it("uses a saved prompt and keeps its line breaks", () => {
+    const text = mixInstructions(parseMixContext({ idea: "a zine {{questions}}", instructions: "Line one\nOnly this idea: {{idea}}" }));
+    expect(text).toBe("Line one\nOnly this idea: a zine questions");
+  });
+  it("drops blank prompt overrides and keeps the built-in guide", () => {
+    const text = mixInstructions(parseMixContext({ idea: "a zine", instructions: "   " }));
+    expect(text).toContain("You are Zikelato");
+    expect(text).toContain("Starting idea: a zine");
+  });
 });
 
 describe("idea media", () => {

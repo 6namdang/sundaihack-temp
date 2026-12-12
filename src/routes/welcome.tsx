@@ -37,7 +37,7 @@ function Welcome() {
           <img src={LOGO_URL} alt="Zikelato" className="h-12 w-auto" />
         </span>
         <span className="hidden rounded-full border border-dashed px-3 py-1 text-xs text-muted-foreground sm:inline">
-          Prototype · prepared responses
+          Prototype · sourced tries
         </span>
       </header>
 

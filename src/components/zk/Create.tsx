@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioLines, ChevronDown, Image as ImageIcon, Lightbulb, Mic, MicOff, Plus, Send, SkipForward, Snowflake, Star, X, Puzzle, HeartHandshake, Sparkles, Users, Minimize2, SlidersHorizontal, TrafficCone, Heart, UserRound, Repeat, Blocks, MapPin, Combine, MessageSquareHeart, Palette, Eye, type LucideIcon } from "lucide-react";
 import { uid, useStore, type Recap, type Session } from "@/lib/store";
-import { questionExampleVisual } from './question-visuals';
-import { AI_MODES, FLAVORS, activityExample, activityStarter, activityText,  planRound, preparedReply, type FlavorId } from "@/lib/zikelato";
+import { AI_MODES, FLAVORS, activityExample, activityHintFor, activityText, planRound, type FlavorId } from "@/lib/zikelato";
+import { askGuide, composeUnstuck, topicFromLegacyMessage } from "@/lib/unstuck";
+import { SourcedGuideReply } from "./UnstuckNote";
 import { GelatoCup } from "./GelatoCup";
 import { StepTrail } from "./Header";
 import { Button } from "@/components/ui/button";
 import { useSpeech } from "@/hooks/use-speech";
 import { VoiceMix } from "./VoiceMix";
 import { ProgressTrail } from "./ProgressTrail";
+import { readSystemPrompt } from "@/lib/system-prompt";
 import { markTest } from "@/lib/test-log";
 import { useSearch } from "@tanstack/react-router";
 
@@ -23,6 +25,8 @@ export function Create() {
   const [tray, setTray] = useState(false);
   const [newDisc, setNewDisc] = useState("");
   const [voiceMode, setVoiceMode] = useState(false);
+  const [looking, setLooking] = useState(false);
+  const busy = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const speech = useSpeech((t) => setText((p) => (p ? p + " " : "") + t));
@@ -38,18 +42,38 @@ export function Create() {
   const ai = order.ai;
   const cup = order.cup;
   const cur = session.plan[session.pos];
-  const exampleVisual = cur ? questionExampleVisual(cur) : undefined;
   const roundLen = session.plan.length - session.roundStart;
   const remaining = (session.plan.length - session.pos) / roundLen;
   const upd = (fn: (s: Session) => Session) => set((st) => (st.session ? { ...st, session: fn(st.session) } : st));
 
-  const send = () => {
-    if (!cur || (!text.trim() && !photos.length)) return;
-    const me = { id: uid(), role: "me" as const, text: text.trim(), photos: photos.map((p) => p.url), flavor: cur.flavor };
-    const reply = { id: uid(), role: "ai" as const, text: preparedReply(cur, text, photos.length > 0, ai), flavor: cur.flavor };
+  const send = async () => {
+    if (busy.current || !cur || (!text.trim() && !photos.length)) return;
+    busy.current = true;
+    setLooking(true);
+    const said = text.trim();
+    const me = { id: uid(), role: "me" as const, text: said, photos: photos.map((p) => p.url), flavor: cur.flavor };
     const q = { id: uid(), role: "ai" as const, text: activityText(cur, order.idea, ai), flavor: cur.flavor, note: `q${session.pos}` };
-    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me, reply], awaitingNext: true }));
+    const interest = [order.idea.trim(), said].filter(Boolean).join(". ") || "this";
+    upd((s) => ({ ...s, messages: [...s.messages, ...(s.messages.some((m) => m.note === q.note) ? [] : [q]), me] }));
     setText(""); setPhotos([]); speech.stop();
+    let composed = composeUnstuck(interest, []);
+    try {
+      composed = await askGuide(interest.slice(0, 500));
+    } catch {
+      composed = composeUnstuck(interest, []);
+    }
+    const reply = {
+      id: uid(),
+      role: "ai" as const,
+      text: composed.message,
+      flavor: cur.flavor,
+      note: "sourced",
+      guideTopic: composed.topic,
+      ...(composed.sources.length ? { sources: composed.sources } : {}),
+    };
+    upd((s) => ({ ...s, messages: [...s.messages, reply], awaitingNext: true }));
+    busy.current = false;
+    setLooking(false);
   };
   const advance = (completed: boolean) =>
     upd((s) => {
@@ -145,7 +169,13 @@ export function Create() {
               m.note === "done" || m.note === "skipped" ? (
                 <li key={m.id} className="text-xs text-muted-foreground"><span className={`mr-2 inline-block h-2 w-2 rounded-full ${m.flavor ? FLAVORS[m.flavor].dot : ""}`} />{m.text}</li>
               ) : (
-                <li key={m.id} className={m.role === "me" ? "ml-auto max-w-[85%]" : "max-w-[85%]"}>
+                <li key={m.id} className={m.role === "me" ? "ml-auto max-w-[85%]" : m.note === "sourced" ? "max-w-full" : "max-w-[85%]"}>
+                  {m.note === "sourced" ? (
+                    <>
+                      <p className="sr-only">Zikelato: {m.text}</p>
+                      <SourcedGuideReply reply={{ topic: m.guideTopic ?? topicFromLegacyMessage(m.text) ?? (order.idea.trim() || "your idea"), sources: m.sources ?? [], message: m.text }} />
+                    </>
+                  ) : (
                   <div className={`rounded-2xl px-4 py-3 ${m.role === "me" ? "bg-secondary" : "border bg-card"}`}>
                     <p className="sr-only">{m.role === "me" ? "You" : "Zikelato"}:</p>
                     {m.photos && m.photos.length > 0 && (
@@ -155,6 +185,7 @@ export function Create() {
                     {m.note && m.role === "me" && <p className="text-xs text-muted-foreground">({m.note})</p>}
                     {m.text && <p className="whitespace-pre-wrap">{m.text}</p>}
                   </div>
+                  )}
                   {m.role === "me" && m.text && (
                     <Button variant="plain" className="mt-1 text-xs text-muted-foreground hover:text-primary" onClick={() => keep(m.text)}><Star className="mr-1 inline size-3" aria-hidden />Keep as discovery</Button>
                   )}
@@ -185,7 +216,7 @@ export function Create() {
 
           {voiceMode && session.status !== "done" && (
             <VoiceMix
-              context={{ idea: order.idea, help: AI_MODES[ai].label, flavors: order.flavors.map((f) => FLAVORS[f].label), questions: session.plan.slice(session.pos).map((p) => activityText(p, order.idea, ai)) }}
+              context={{ idea: order.idea, help: AI_MODES[ai].label, flavors: order.flavors.map((f) => FLAVORS[f].label), questions: session.plan.slice(session.pos).map((p) => activityText(p, order.idea, ai)), instructions: readSystemPrompt() }}
               onSave={(lines) => upd((s) => ({ ...s, messages: [...s.messages, { id: uid(), role: "ai" as const, text: "Voice conversation transcript", note: "done" }, ...lines.map((l) => ({ id: uid(), role: l.role, text: l.text }))] }))}
               onExit={() => setVoiceMode(false)}
             />
@@ -209,7 +240,27 @@ export function Create() {
                   <Button variant="plain" className="chip bg-card" onClick={() => setShowExample(!showExample)} aria-expanded={showExample}><Lightbulb className="size-3.5" /> {showExample ? "Hide hint" : "Need a hint?"}</Button>
                   <Button variant="plain" className="chip bg-card" onClick={() => advance(false)}><SkipForward className="size-3.5" /> Skip</Button>
                 </div>
-                {showExample && <figure className="mt-4 overflow-hidden rounded-2xl bg-card">{exampleVisual && <img src={exampleVisual.src} alt={exampleVisual.alt} width={768} height={512} loading="lazy" className="aspect-[3/2] w-full object-cover" />}<figcaption className="p-4 text-sm"><span className="eyebrow block">An example</span>{activityExample(cur)}{(() => { const topic = (order.idea.trim() || activityExample(cur)).split(/\s+/).slice(0, 8).join(" "); const q = encodeURIComponent(topic); return (<span className="mt-3 flex flex-wrap gap-2"><a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.pinterest.com/search/pins/?q=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Pictures on Pinterest (opens in a new tab)" title="Pictures on Pinterest"><img src="https://www.google.com/s2/favicons?domain=pinterest.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Pictures</span></a><a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.behance.net/search/projects?search=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Design projects on Behance (opens in a new tab)" title="Design projects on Behance"><img src="https://www.google.com/s2/favicons?domain=behance.net&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Design projects</span></a><a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.youtube.com/results?search_query=${q}%20tutorial`} target="_blank" rel="noopener noreferrer" aria-label="YouTube videos (opens in a new tab)" title="YouTube videos"><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>YouTube videos</span></a><a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://scholar.google.com/scholar?q=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Research papers (opens in a new tab)" title="Research papers"><img src="https://www.google.com/s2/favicons?domain=scholar.google.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Research papers</span></a></span>); })()}</figcaption></figure>}
+                {showExample && (() => {
+                  const hint = activityHintFor(cur, order.idea);
+                  const topic = (order.idea.trim() || activityExample(cur)).split(/\s+/).slice(0, 8).join(" ");
+                  const q = encodeURIComponent(topic);
+                  return (
+                    <div className="mt-4 rounded-2xl bg-card p-4 text-sm">
+                        <span className="eyebrow block">Hint for this question</span>
+                        <p className="mt-1 leading-relaxed">{hint.action}</p>
+                        <p className="mt-3 text-muted-foreground">
+                          <span className="font-medium text-foreground">Another idea (fiction): </span>
+                          {hint.fiction}
+                        </p>
+                        <span className="mt-3 flex flex-wrap gap-2">
+                          <a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.pinterest.com/search/pins/?q=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Pictures on Pinterest (opens in a new tab)" title="Pictures on Pinterest"><img src="https://www.google.com/s2/favicons?domain=pinterest.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Pictures</span></a>
+                          <a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.behance.net/search/projects?search=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Design projects on Behance (opens in a new tab)" title="Design projects on Behance"><img src="https://www.google.com/s2/favicons?domain=behance.net&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Design projects</span></a>
+                          <a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://www.youtube.com/results?search_query=${q}%20tutorial`} target="_blank" rel="noopener noreferrer" aria-label="YouTube videos (opens in a new tab)" title="YouTube videos"><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>YouTube videos</span></a>
+                          <a className="chip inline-flex h-11 items-center justify-center gap-2 p-0 pr-3" href={`https://scholar.google.com/scholar?q=${q}`} target="_blank" rel="noopener noreferrer" aria-label="Research papers (opens in a new tab)" title="Research papers"><img src="https://www.google.com/s2/favicons?domain=scholar.google.com&sz=64" alt="" width={24} height={24} className="h-5 w-5 shrink-0" /><span>Research papers</span></a>
+                        </span>
+                    </div>
+                  );
+                })()}
               </div>
 
               {session.awaitingNext ? (
@@ -254,7 +305,7 @@ export function Create() {
                       <Button variant="plain" className="chip" onClick={() => fileRef.current?.click()} disabled={photos.length >= 4}><ImageIcon className="size-3.5" /> Add photo</Button>
                       <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} />
                     </div>
-                    <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={!text.trim() && !photos.length}><Send className="size-4" /> Send</Button>
+                    <Button variant="plain" className="btn-primary px-4 py-2" onClick={send} disabled={looking || (!text.trim() && !photos.length)}><Send className="size-4" /> {looking ? "Looking up a source…" : "Send"}</Button>
                   </div>
                   {speech.listening && <p className="mt-2 text-xs text-muted-foreground">Dictating is on — your words appear in the box above, ready to edit before you send.</p>}
                 </div>
@@ -277,7 +328,7 @@ export function Create() {
               )}
             </div>
           )}
-          <p className="mt-6 text-xs text-muted-foreground">Typed replies are prepared in advance, not generated by live AI. “Talk with the guide” is a live AI voice conversation; “Dictate your answer” only turns your speech into editable text.</p>
+          <p className="mt-6 text-xs text-muted-foreground">When you send an answer, the guide looks up free web pages and cites them. It asks what step you are in and offers a small try. It does not hand you the finished answer. “Talk with the guide” is a live AI voice conversation; “Dictate your answer” only turns your speech into editable text.</p>
         </div>
         <aside className="hidden lg:block" aria-label="Your order"><div className="card-soft sticky top-6 p-5">{side}</div></aside>
       </div>

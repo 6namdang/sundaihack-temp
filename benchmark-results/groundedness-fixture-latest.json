@@ -1,0 +1,167 @@
+{
+  "kind": "zikelato-groundedness",
+  "version": 1,
+  "ranAt": "2026-12-12T20:39:09.607Z",
+  "mode": "fixture",
+  "origin": "fixture://deterministic",
+  "gitSha": "02fb99a",
+  "summary": {
+    "cases": 5,
+    "passed": 5,
+    "failed": 0,
+    "passRate": 1,
+    "withSources": 4,
+    "abstained": 1
+  },
+  "validation": {
+    "structural": "Validates topic retention, step question, source shape, relevance filtering, and honest abstention using recorded search fixtures — not live web or quote verification.",
+    "grounding": "Not run in fixture mode.",
+    "ai": "Zikelato AI evaluation skipped: LOVABLE_API_KEY not set"
+  },
+  "results": [
+    {
+      "id": "paper-prototyping",
+      "interest": "paper prototyping for an app idea",
+      "durationMs": 2,
+      "reply": {
+        "topic": "paper prototyping for an app idea",
+        "sources": [
+          {
+            "title": "Paper Prototyping Exercise",
+            "url": "https://hci.stanford.edu/courses/cs247/handouts/paper-exercise.html",
+            "quote": "Sketch the interface on paper, then have someone try the tasks while you watch where they hesitate."
+          },
+          {
+            "title": "Paper prototyping",
+            "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
+            "quote": "Paper prototyping is a way to test interface ideas quickly by sketching screens on paper and walking through tasks."
+          }
+        ],
+        "message": "You're working on “paper prototyping for an app idea”. What step are you in right now? Here are two small tries from real pages — not the finished answer."
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 2,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "nike-business",
+      "interest": "how Nike became a shoe business",
+      "durationMs": 1,
+      "reply": {
+        "topic": "how Nike became a shoe business",
+        "sources": [
+          {
+            "title": "Nike, Inc.",
+            "url": "https://en.wikipedia.org/wiki/Nike,_Inc.",
+            "quote": "Nike is an American athletic footwear and apparel corporation founded as Blue Ribbon Sports before becoming Nike."
+          }
+        ],
+        "message": "You're working on “how Nike became a shoe business”. What step are you in right now? Here is one small try from real pages — not the finished answer."
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 1,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "paper-bus-stop",
+      "interest": "a paper model of a bus stop for my neighborhood",
+      "durationMs": 2,
+      "reply": {
+        "topic": "a paper model of a bus stop for my neighborhood",
+        "sources": [
+          {
+            "title": "Bus stop",
+            "url": "https://en.wikipedia.org/wiki/Bus_stop",
+            "quote": "A bus stop is a designated place where buses pause to pick up and drop off passengers along a public transport route."
+          },
+          {
+            "title": "Paper prototyping",
+            "url": "https://en.wikipedia.org/wiki/Paper_prototyping",
+            "quote": "Paper prototyping is a quick way to test interface ideas by sketching screens on paper and walking through tasks with someone watching."
+          }
+        ],
+        "message": "You're working on “a paper model of a bus stop for my neighborhood”. What step are you in right now? Here are two small tries from real pages — not the finished answer."
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 2,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "grandmother-zine",
+      "interest": "a zine about my grandmother's recipes",
+      "durationMs": 0,
+      "reply": {
+        "topic": "a zine about my grandmother's recipes",
+        "sources": [
+          {
+            "title": "Zine",
+            "url": "https://en.wikipedia.org/wiki/Zine",
+            "quote": "A zine is a small-circulation self-published work of original or appropriated texts and images, often reproduced by photocopier."
+          },
+          {
+            "title": "Cookbook",
+            "url": "https://en.wikipedia.org/wiki/Cookbook",
+            "quote": "A cookbook is a collection of recipes that guides home cooks through ingredients, steps, and variations for dishes they want to make."
+          }
+        ],
+        "message": "You're working on “a zine about my grandmother's recipes”. What step are you in right now? Here are two small tries from real pages — not the finished answer."
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 2,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      }
+    },
+    {
+      "id": "stuck-no-match",
+      "interest": "zzqxjkv9 impossible niche topic with no web page",
+      "durationMs": 0,
+      "reply": {
+        "topic": "zzqxjkv9 impossible niche topic with no web page",
+        "sources": [],
+        "message": "You're working on “zzqxjkv9 impossible niche topic with no web page”. What step are you in right now? I couldn't cite a real page, so tell me your step in one sentence."
+      },
+      "score": {
+        "asksStep": true,
+        "topicNonEmpty": true,
+        "sourceCount": 0,
+        "sourcesWellFormed": true,
+        "sourcesPublicUrls": true,
+        "titlesRelevant": true,
+        "forbidViolations": [],
+        "abstentionHonest": true,
+        "pass": true
+      }
+    }
+  ]
+}
