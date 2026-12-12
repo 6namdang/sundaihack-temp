@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a lovely tension to play with: a world that keeps surprising you, with a story that still feels like someone made it just for you. A good place to start is the feeling that should survive however the plot gets shuffled, so what feeling would you like to share?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not totally sure what you mean by \"feeling.\" Like, the mood of the game? Or something the player actually does? I kind of want the story to feel the same every time even though the events change, but I don't know how you'd even build that in 10 weeks."
+  },
+  {
+   "role": "assistant",
+   "text": "I mean the emotion the player carries away, and their actions are how you get them there. You've already spotted something useful: the events can change while the emotional arc stays put, which is much more buildable in ten weeks than inventing whole plots, say with a few hand-written story beats whose characters and places get swapped in. When every playthrough ends, what would you like the player to feel, maybe homesickness, hope, or something else entirely?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the feeling part makes sense now. Maybe something like being a stranger who slowly ends up belonging somewhere? But I'm worried that if the events are all shuffled, the \"belonging\" bit would just come out random. How would I even make the same arc land when the towns and characters are different each time?"
+  },
+  {
+   "role": "assistant",
+   "text": "Stranger to belonging is a strong arc, and it stays put if you shuffle who and where but never the order: someone is wary of you, then needs you, then trusts you, and finally saves you a place. Have the game remember what you did and bring it back later, like the baker you helped mentioning it at a festival, and it'll feel earned rather than random; one town and a handful of characters is plenty to test that. Thinking about that moment of finally belonging, what color fits it?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure how the same beats could land when the towns and people are randomized, but the one-town test helps. I think I'll hand-write one town with the stranger-to-belonging beats and see if the callbacks work before I touch anything procedural. Not sure yet whether the random part is even worth keeping."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:12Z"
+}

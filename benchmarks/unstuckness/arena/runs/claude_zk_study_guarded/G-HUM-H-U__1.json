@@ -1,0 +1,61 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "It makes sense to feel stuck after reading so much. \"Too broad\" and \"no argument\" are connected: a topic names an area, while an argument says something about it that a reasonable reader could dispute. You don't need to settle on that claim yet.\n\nThink back over your reading. Which one moment, character or pattern in a particular novel puzzled or bothered you, or didn't fit what you expected about Victorian women?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, the one that bugs me is Lady Audley's Secret. She gets punished for wanting money and a better life, but the novel seems to enjoy her more than it condemns her. I'm not sure if that's a point or just another example, though."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a promising thing to be bothered by. You've noticed a tension: what happens to Lady Audley and how the novel seems to *feel* about her may not match. A tension like that can be more than one more example, depending on what you can show with it.\n\nWhere exactly do you sense the novel enjoying her? Pick one scene or passage and tell me what in the writing itself (narrator's tone, description, pacing, what she gets to say) gives you that impression."
+  },
+  {
+   "role": "student",
+   "text": "I think the clearest spot is when Robert finally confronts her and the narrator keeps describing her in such soft, admiring language, like she's still a kind of lovely object, even while she's exposed as a liar. I'm not sure if that's the novel enjoying her or just the sensation writing of the time. Maybe the admiring tone is the thing to argue about?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've raised a real alternative: the soft language might show something particular about Lady Audley, or it might just be how sensation fiction tends to describe things. Testing that doubt could sharpen your thinking. Your phrase \"lovely object\" is also worth holding onto, since admiring someone and siding with her may not be the same thing.\n\nTake the confrontation scene and compare it with how the narrator describes another character, or her at an earlier moment. **What changes, or stays the same, in that admiring language once she's exposed?**"
+  },
+  {
+   "role": "student",
+   "text": "I think the language stays almost the same, which is kind of the creepy part. The early chapters already make her sound like a golden, childlike object, so when she's exposed the narrator doesn't switch to disgust. I'm still not sure what sentence I'd end up writing from that, though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:06:56Z"
+}

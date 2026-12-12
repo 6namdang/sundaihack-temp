@@ -1,0 +1,44 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "Your PI is suggesting you find out *why* it's 98%. The model may be that good, but it could also be getting the answer from something other than the bird.\n\n**1. Check how you split train and test.** This is the most common culprit. If you cut long recordings into short clips and then shuffled the clips, pieces of the same recording are probably in both train and test. The model can then recognize the background noise, microphone or individual bird.\n\nSplit by recording instead, or better, by site or date:\n\n```python\nfrom sklearn.model_selection import GroupShuffleSplit\n\nsplitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=0)\ntrain_idx, test_idx = next(splitter.split(clips, labels, groups=recording_ids))\n\nassert not set(recording_ids[train_idx]) & set(recording_ids[test_idx])\n```\n\nThen retrain from scratch and compare. Do any augmentation or oversampling *after* splitting, on the training data only.\n\n**2. Look for duplicates.** The same audio can appear under different filenames, especially if you pooled downloads from several sources.\n\n**3. Compare with a dumb baseline.** If 95% of your clips are one species, always guessing that species gets 95%. Look at the confusion matrix and per-class recall, not just accuracy.\n\n**4. See whether it needs the bird.** Test it on stretches of the recordings with no calls. If it still predicts the \"right\" species well above chance, it's using the background. This happens easily when each species was recorded in its own place or on its own equipment.\n\n**5. Try audio from somewhere else.** Use recordings from a different site, recorder or season, ones you never touched while tuning. This is the closest test of whether it will work in practice.\n\n**6. Check how often you used the test set.** If you picked settings or stopping points based on test accuracy, the number is optimistic. Tune on a separate validation set.\n\nStart with 1 and 3, since they're quick. If accuracy drops after regrouping, that isn't a failure: the lower number is a better estimate of how well your classifier works. If it stays near 98% through all of these, you have good evidence to show your PI.\n\nIf you paste the code that loads, clips and splits your data, I can look for leaks. It would also help to know how many species and recordings you have, and where the recordings came from."
+  },
+  {
+   "role": "student",
+   "text": "Okay, the GroupShuffleSplit thing makes sense, but I'm not sure my recordings even have a clean \"recording id\" column. I pulled a bunch of clips from Xeno-canto and some from our lab's field recorders, and I think the filenames were just numbered. Would I have to rebuild the grouping from the metadata, or is there a quicker way to tell if a clip came from the same recording?"
+  },
+  {
+   "role": "assistant",
+   "text": "Rebuild it from metadata if you possibly can. Audio alone can catch copies and overlapping clips, but it can't reliably tell that two different stretches came from the same recording.\n\nLook for these first:\n\n- **Original downloads.** Xeno-canto files normally carry an `XC123456` catalogue number, which is your recording ID. If you still have the unrenamed files or the download script, you're most of the way there.\n- **Your clipping script.** If it numbered the clips, rerun its loop and log which source file produced each number. Check that the output matches the existing clips, since file order can differ between runs.\n- **Field recorder files.** The originals or SD card dumps often have the date and time in the filename or WAV header.\n\nFor the group, I'd use more than the recording ID. A recordist often uploads several recordings of the same bird from one morning, so group Xeno-canto by **recordist + location + date**, and lab audio by **site + date**.\n\n```python\ndf[\"group\"] = df[[\"recordist\", \"location\", \"date\"]].astype(str).agg(\"|\".join, axis=1)\n```\n\nFill in missing values first, or all the unknowns will collapse into one group.\n\nIf some clips can't be traced, the quickest fallback is to **leave them out** of this check. Retrain and test on just the traceable ones, split by group. If that stays high, it's decent evidence. If there are too few, compare untraceable test clips against training clips using spectrogram or embedding similarity and listen to the closest pairs. Treat that as a way to find leaks, not to rule them out. Consecutive numbers may also hint at a shared source.\n\nWhile you're in the metadata, **tabulate species against source** (Xeno-canto or lab). If some species come mostly from one and others mostly from the other, the model could be identifying the recording equipment, and a grouped split won't catch that."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so if one recordist only uploaded one species, grouping by recordist might put that whole species in train or in test. Would that break the split, or is that actually what I want to check?"
+  },
+  {
+   "role": "assistant",
+   "text": "It breaks the split for that species. If all of it lands in test, the model has never heard the bird and will get it wrong every time. If it all lands in train, you learn nothing about how well it recognizes it.\n\nWhat you want to test is a **known species from an unfamiliar source**, so each species needs at least two groups, and preferably five or more. Count them:\n\n```python\nprint(df.groupby(\"species\")[\"group\"].nunique().sort_values())\n```\n\nThen use `StratifiedGroupKFold` in place of `GroupShuffleSplit`. It keeps groups intact while trying to spread species across folds:\n\n```python\nfrom sklearn.model_selection import StratifiedGroupKFold\n\ncv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0)\nfor train_idx, test_idx in cv.split(df, df[\"species\"], groups=df[\"group\"]):\n    missing = set(df[\"species\"].iloc[test_idx]) - set(df[\"species\"].iloc[train_idx])\n    print(\"test species absent from train:\", missing)\n```\n\nFor species with **only one group**, you can't measure generalization with the data you have. A high score could mean it learned the bird, or that recordist's microphone and background. Try to get more Xeno-canto recordings from other people. Failing that, leave those species out of the headline number and tell your PI why. You could report them separately as \"not independently testable\".\n\nIf many species are like this, that's a finding in itself: species and source are tangled together, which could well explain some of the 98%."
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I'll count species by group first, since that tells me which ones I can actually test. For anything with only one recordist or one site, I think I'll report it separately like you said instead of folding it into the 98%. I'm still not sure how I'll get more Xeno-canto recordings for those species before my PI meeting, so that part is open."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:55:52Z"
+}

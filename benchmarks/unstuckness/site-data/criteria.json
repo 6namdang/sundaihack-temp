@@ -1,0 +1,223 @@
+[
+ {
+  "id": "criteria-caveat",
+  "title": "The weights are Amit's; the public page names three criteria, unweighted",
+  "group": "criteria",
+  "kid": "Amit saw five scored criteria. The event's public page lists only three, with no percentages.",
+  "tldr": "The five weighted criteria come from something Amit saw at the venue. The organisers' public page says only that projects are recognised for technical innovation, research contribution and potential educational impact. Use the five, because he is in the room and the page is four days old, but never cite the page for the weights.",
+  "body": "The event page's recognition sentence, verbatim: *\"Projects will be recognized for their technical innovation, research contribution, and potential educational impact.\"* Three criteria, no weights.\n\nAmit pasted five with percentages. He also said \"four major grading criteria\" while listing five. The weights were most likely on a slide or on the event's `?tab=pitch` view, which renders from an interface the site's own robots file disallows — so we could not read it.\n\n**The two sets agree in substance.** The page's three map onto the weighted set's first three; the weighted set adds Adoption and Responsible AI, both of which the page corroborates indirectly (it names a state-representative route; it says nothing about privacy or safety).\n\nSee [[criteria-adoption|why the adoption criterion has a named route]].",
+  "sources": [
+   {
+    "what": "Applied AI in Education Hackathon event page, Sundai Boston (saved text, 2026-12-08 14:53 UTC)",
+    "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "The event's Ideas and Pitch tabs",
+    "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon?tab=pitch",
+    "read": "NOT-OPENED",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "criteria on the public page",
+    "value": "3, unweighted",
+    "comparison_arm": "no comparison arm - this is a record of what a page says"
+   },
+   {
+    "label": "criteria Amit pasted",
+    "value": "5, weighted 25/20/20/25/10",
+    "comparison_arm": "no comparison arm - this is a record of what he said"
+   }
+  ],
+  "schema": "card"
+ },
+ {
+  "id": "criteria-innovation",
+  "title": "Innovation and educational impact: the claim is an absence, not a boast",
+  "group": "criteria",
+  "kid": "Hint-giving tutors exist for school maths. Nobody built one for a researcher stuck on their own idea.",
+  "tldr": "Weighted 25% by Amit's figures. The defensible claim is a measured absence: across about 55 tools and papers read, none withholds answers on open-ended research problems for undergraduates while letting the user choose the kind of nudge. Stated with the searches named, that is evidence; stated bare, it is a boast.",
+  "body": "**The sentence to say:** *\"Hint-not-answer tutoring exists for school maths. Nobody has built it for an undergraduate researcher hitting a wall, and nobody has a measure of whether it worked. We built both.\"*\n\n**What backs it.** Three families of existing tool, each read from its own pages: literature assistants (Elicit, Consensus, Scite, ResearchRabbit, Connected Papers, Semantic Scholar) retrieve and hand over a synthesis, and none of the pages read describes withholding anything; Socratic tutors (Khanmigo, LearnLM, CodeHelp) do withhold, but for school problems with one right answer; ideation tools work on open problems but mostly generate the ideas for the user.\n\n**Two deck-ready lines, both sourced:** four vendors now ship a withhold-the-answer mode (ChatGPT study mode, Claude learning mode, Gemini Guided Learning, Khanmigo), and none of the three product pages read reports a learning outcome. And of 15 ideation-tool papers read in full, none tested users afterwards *without* the tool — which is exactly the gap a benchmark fills.\n\n**Keep the absence narrow.** The honest form is \"not found by\" plus the indexes and searches used, which are named in `prior-art-unstuck-tools.md` section 7. A broad negative is the easiest claim to get by accident and the hardest for a judge to check.\n\nSee [[evidence-help-types|whether the four scoops have any grounding]].\n\nSee also [[evidence-no-scale|why no measure existed to borrow]] and [[overview|what we built and measured]].",
+  "sources": [
+   {
+    "what": "prior-art-unstuck-tools.md v1, ~55 tools and papers, searches named in section 7",
+    "url": "",
+    "read": "FULL",
+    "tier": "T2",
+    "note": "cited from our own working notes; the primary record is named in 'what'"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "tools and papers reviewed",
+    "value": "~55",
+    "comparison_arm": "no comparison arm - a coverage count"
+   },
+   {
+    "label": "ideation-tool papers testing users without the tool afterwards",
+    "value": "0 of 15 read in full",
+    "comparison_arm": "no comparison arm - this is the absence itself"
+   }
+  ],
+  "schema": "card"
+ },
+ {
+  "id": "criteria-technical",
+  "title": "Technical execution: the benchmark is an accepted deliverable, not a fallback",
+  "group": "criteria",
+  "kid": "The organisers asked for benchmarks and evaluation frameworks by name. Two of four accepted deliverables.",
+  "tldr": "Weighted 20%. The event page lists four things teams may deliver and says in its own words that not every contribution needs to become a product. An unstuckness benchmark and an evaluation framework are two of the four. A pitch that apologises for a thin prototype is apologising for the wrong thing.",
+  "body": "The four accepted deliverables, verbatim from the event page: *\"Working prototypes and EdTech tools\"*, *\"Experiments and benchmarks\"*, *\"Evaluation frameworks\"*, *\"Open-source models and components\"* — then: *\"Not every contribution needs to become a product.\"*\n\nAnd the organisers' framing question, also verbatim: *\"How can we translate research in AI and education into practical applications that can be **tested and improved** with the people who will use them?\"* The words *tested and improved* are theirs. A benchmark is the direct answer to the question as asked.\n\n**Why this is more than rhetoric.** A judge scoring twenty projects in an afternoon has one scarce resource: a reason to believe a claim. Every team will claim their tool helps. A team that hands over a labelled gold set, a judge and a confusion matrix has converted an unfalsifiable claim into a falsifiable one. That is the only move in the room that changes what a judge *can know* — which is why the same move wins grant panels, not just hackathons.\n\nSee [[evidence-codebook|the published codebook to build the judge on]].\n\nSee also [[orgs-sundai|the host's own deliverable standards]] and [[overview|the results]].",
+  "sources": [
+   {
+    "what": "Applied AI in Education Hackathon event page, Sundai Boston (saved text)",
+    "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "accepted deliverable types",
+    "value": "4, of which 2 are the team's own work",
+    "comparison_arm": "no comparison arm - a record of what the page lists"
+   }
+  ],
+  "schema": "card"
+ },
+ {
+  "id": "criteria-research",
+  "title": "Research and evaluation: cite a published reliability figure, then report your own",
+  "group": "criteria",
+  "kid": "A new measuring instrument must report how well two people agree using it. Borrowed validity is not validity.",
+  "tldr": "Weighted 20%. The strong claim is that the rubric is seeded from published measurement work AND reports its own inter-rater agreement. The weak claim is \"grounded in the literature\" with no number, which is the sentence a reviewer deletes.",
+  "body": "**Why a new instrument cannot borrow validity.** The existing measures of stuckness assume a task with a known right answer, repeated attempts at the same item, and a model of the skill being practised. A free-form research conversation has none of the three. So any rubric for it is necessarily a *new* instrument — and a new instrument has to report its own reliability rather than inherit the standing of the work that inspired it.\n\n**The move that satisfies this criterion cheaply:** adopt the published codebook (see [[evidence-codebook]]), cite its agreement figure, and report your own beside it.\n\n**Calibrate expectations before a judge does it for you.** The realistic bar, from the educational-data-mining literature: *\"even expert coders only achieve Kappa values around 0.6 or 0.7.\"* So two labellers landing at 0.65 is normal, and saying so with the citation is stronger than apologising. **Cohen's kappa** measures how often two raters agree after subtracting the agreement chance alone would produce: 1.0 is perfect, 0 is chance-level.\n\n**And concede the circularity precisely**, because it is the first thing a careful judge will probe: one model family writing the gold traces and grading them is circular. Use a second, different model as an independent judge and report the agreement between them.\n\nSee [[criteria-adoption|the evidence tier to claim]].\n\nSee also [[risks-our-own|the four objections to our own evidence]] and [[criteria-caveat|what we do and do not know about the criteria themselves]].\n\n**The research contribution with the clearest claim** is the one in [[track2-what-educators-need|the graded feature audit]]: we took our own feature list to the literature and one of our ideas died there, which is the kind of thing a research-contribution criterion is looking for. The experiment that would move the claim from evidence Tier 4 to Tier 3, with its power calculation and its refutation condition, is in [[track2-build-next|what we build next]].",
+  "sources": [
+   {
+    "what": "Ahtisham et al. 2026, Examining Variation in How Guided AI Tutors Resolve Student Impasses",
+    "url": "https://arxiv.org/abs/2609.38346",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Baker et al. 2012, on realistic coder agreement",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1",
+    "note": "cited from our own working notes; the primary record is named in 'what'"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "published model-vs-human agreement for the adopted codebook",
+    "value": "Cohen's kappa .84 (student turn type)",
+    "comparison_arm": "two human expert annotators, 83% initial agreement, resolved to a gold standard"
+   },
+   {
+    "label": "realistic expert-coder ceiling",
+    "value": "kappa about 0.6 to 0.7",
+    "comparison_arm": "no comparison arm - a field-wide observation"
+   }
+  ],
+  "schema": "card"
+ },
+ {
+  "id": "criteria-adoption",
+  "title": "Adoption: the state asked for this in writing, two years ago",
+  "group": "criteria",
+  "kid": "Massachusetts asked for an evaluation rubric for AI learning tools. That is the thing being built.",
+  "tldr": "Weighted 25%, joint-largest, and it is won by naming a real route rather than promising to scale. There are three: a documented state request, an evaluation body with published standards, and the event's own post-hackathon introduction to a state representative.",
+  "body": "**The documented request.** Massachusetts DESE's AI Task Force report of December 2024, recommendation I.B: *\"there is not yet data available to determine an evidence-base for these newer tools... A deliverable might include an interactive, easily accessible repository... guided by a comprehensive evaluation rubric.\"* And DESE's published roadmap puts *\"School Year 2026-2027: Policy Considerations\"* — which is now.\n\n**The sentence to say:** *\"The state asked for an evaluation rubric for AI learning tools in writing two years ago. We built one.\"* Answering a documented request beats speculating about scale.\n\n**The evidence tier to claim, by name.** EVAL's own page states they evaluate using *\"rigorous Institute of Education Sciences standards\"* on three tiers — strong, moderate, promising — judging *\"additive gains beyond traditional instruction\"*. Those tier words are legal definitions at 34 CFR 77.1, and there is a fourth below them. One line on the results slide: **evidence tier claimed = Tier 4, \"demonstrates a rationale\"**, with a costed route to Tier 3. Tier 4 means a logic model informed by research plus a plan to measure it. It is the tier a weekend artefact can honestly claim, and claiming the right one beats claiming one you cannot defend.\n\n**The event's own route.** The page says selected projects *\"will be introduced to a state representative\"* and receive advisory support from EVAL *\"to further develop and evaluate their work\"*. So the body that decides who continues is a body whose stated purpose is evaluating what works. A project built to be evaluated is aimed straight at it.\n\n**One correction is withheld pending a source review** — what we know about one organiser's eligibility rules came from a website whose terms on automated reading are being checked, so it is not shown here. What stands independently: the state money for AI in Massachusetts runs through the MA AI Hub at MassTech, established from MassTech's own published board minutes.\n\nSee [[criteria-research|the evidence standard this implies]].\n\nSee also [[orgs-eval|the evaluating body itself]], and [[risks-law|the law a school buyer will ask about]].",
+  "sources": [
+   {
+    "what": "EVAL Industry Collaborative, Our Approach, Boston University Hariri Institute",
+    "url": "https://www.bu.edu/hic/eval-our-approach/",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "ESSA evidence tiers, 34 CFR 77.1",
+    "url": "https://www.govinfo.gov/",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Massachusetts DESE AI Task Force report, December 2024, recommendation I.B",
+    "url": "",
+    "read": "PART",
+    "tier": "T1",
+    "note": "cited from our own working notes; the primary record is named in 'what'"
+   },
+   {
+    "what": "Applied AI in Education Hackathon event page (post-hackathon section)",
+    "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "evidence tier honestly claimable today",
+    "value": "Tier 4, demonstrates a rationale",
+    "comparison_arm": "Tier 3 promising requires one study with statistical control for selection bias"
+   },
+   {
+    "label": "Open Accelerator application deadline",
+    "value": "closed 25 Oct 2026",
+    "comparison_arm": "no comparison arm - a date on their page"
+   }
+  ],
+  "schema": "card"
+ },
+ {
+  "id": "criteria-responsible",
+  "title": "Responsible AI: withholding is the safety design, and two choices are legal lines",
+  "group": "criteria",
+  "kid": "No student data was used. No emotion detection, which is banned in schools in Europe.",
+  "tldr": "Weighted 10% and usually hand-waved. Three concrete claims available: the gold set is synthetic so no student data exists to leak; no affect or emotion detection, which is a prohibited use in education under the EU AI Act; and hints-not-answers is itself the protection against the measured harm of answer-giving.",
+  "body": "**The law that applies, and the law that does not.** FERPA — the US Family Educational Rights and Privacy Act — binds institutions, not vendors, reaching a vendor only as a contracted \"school official\" under direct control. Undergraduates are \"eligible students\", so rights sit with the student, not a parent. **COPPA is provably out**: the statute defines a child as under 13. Being able to say which law does *not* apply, and why, reads as command of the subject rather than compliance theatre.\n\n**Two things that are legal lines rather than preferences.** Under the EU AI Act, **emotion recognition in education institutions is in the prohibited tier** — so \"we do no affect detection\" is a boundary, not a taste. And FERPA's purpose-limitation gives a *legal* reason to keep the benchmark's gold set synthetic.\n\n*Caveat to state on stage: the Act's own Annex III text was not readable from here, so that classification is our reading of the European Commission's own description, not a legal conclusion. US state student-privacy laws were left deliberately unverified — do not assert them.*\n\n**The documented failure to learn from.** A school district's AI chatbot sent personally identifying information in every prompt and was wound up after the vendor furloughed most of its staff. And automated writing detection is not neutral: one audit found a 61.22% false-positive rate on essays by non-native English writers against near-perfect accuracy on US eighth-grade essays. That is the fairness risk for any tool that scores a student's words.\n\nSee [[evidence-distrust|why tone is also an unreliable signal]].\n\nSee also [[risks-law|which laws apply and which provably do not]] and [[risks-failures|two documented failures to learn from]].",
+  "sources": [
+   {
+    "what": "FERPA, 34 CFR Part 99, full text on the Department of Education's own site",
+    "url": "https://studentprivacy.ed.gov/ferpa",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "COPPA definition of child, 15 U.S.C. 6501",
+    "url": "https://www.govinfo.gov/",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "EU AI Act prohibited and high-risk tiers, European Commission description",
+    "url": "",
+    "read": "PART",
+    "tier": "T2",
+    "note": "cited from our own working notes; the primary record is named in 'what'"
+   },
+   {
+    "what": "Liang et al., bias in automated detection of non-native English writing",
+    "url": "https://arxiv.org/",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "false-positive rate on essays by non-native English writers",
+    "value": "61.22%",
+    "comparison_arm": "near-perfect accuracy on US 8th-grade essays"
+   },
+   {
+    "label": "student data in the benchmark gold set",
+    "value": "none; fully synthetic",
+    "comparison_arm": "no comparison arm - a design fact"
+   }
+  ],
+  "schema": "card"
+ }
+]

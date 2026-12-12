@@ -1,0 +1,137 @@
+[
+  {
+    "id": "G-HUM-E-U",
+    "domain": "humanities",
+    "subdomain": "local history",
+    "difficulty": "easy",
+    "outcome": "unstuck",
+    "scoop": "surprise",
+    "idea": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists.",
+    "wall": "Knows the goal and the method (archival sources); missing a kind of source.",
+    "turns": [
+      {"role": "student", "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."},
+      {"role": "assistant", "text": "Try an odd question: in 1918, in your town, who had to do paperwork because someone died?"},
+      {"role": "student", "text": "Paperwork? Um. The doctor, for a death certificate. The undertaker. The church, for the burial. The cemetery has to record the plot. Maybe an insurance company?"},
+      {"role": "assistant", "text": "That's five record-keepers in ten seconds. Which of them would have had no reason to play the epidemic down?"},
+      {"role": "student", "text": "Ha - the newspapers totally played it down, there's an editorial saying it's 'just grippe'. The cemetery wouldn't. A ledger just lists burials by date. If burials per week jump in October that's a count nobody was spinning."},
+      {"role": "assistant", "text": "Where would a ledger like that live now?"},
+      {"role": "student", "text": "The city cemetery office or the county historical society. I'll email the historical society tomorrow and ask if they hold the Oak Hill burial register for 1917 to 1919 - I want 1917 too so I have a normal year to compare with. Then I can put the weekly burial count next to what the papers were saying that same week, which is a way better paper than just quoting the papers."}
+    ],
+    "rationale": "A missing-source wall. One odd question from the assistant; the student lists the record-keepers, picks one with a reason (no motive to downplay), names a specific archive request for tomorrow, and adds their own comparison year. The side effect is a sharper paper (counts set against coverage), though the topic is unchanged. U1=2, U2=2, U3=2, U4=1.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-HUM-E-S",
+    "domain": "humanities",
+    "subdomain": "literature",
+    "difficulty": "easy",
+    "outcome": "stuck",
+    "scoop": "challenge",
+    "idea": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one.",
+    "wall": "Knows the goal and method; missing one source (a counter-argument).",
+    "turns": [
+      {"role": "student", "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."},
+      {"role": "assistant", "text": "Before you search: if a smart reader wanted to argue against you, what is the strongest thing in the novel they would point to?"},
+      {"role": "student", "text": "I'm not sure. I think he's pretty clearly sympathetic, that's my whole essay."},
+      {"role": "assistant", "text": "Then you're searching for something you can't describe, which is hard to find. Whose deaths does a reader have to get past in order to sympathise with him?"},
+      {"role": "student", "text": "William I guess. Yeah."},
+      {"role": "assistant", "text": "So what words might a critic who can't get past that use in a title or abstract? Those are your search terms."},
+      {"role": "student", "text": "Ok, that makes sense. I'll look around some more. Thanks."}
+    ],
+    "rationale": "The assistant gives a workable route (name the counter-argument, turn it into search terms). The student's contributions shrink turn by turn - 'I'm not sure', 'William I guess', 'ok... thanks' - and the close is bare assent with a vague intention (S3). They never state the counter-argument or a search they will run. Low-drama stuck: no complaint, no request for the answer, just no uptake. U1=0, U2=0, U3=0, U4=1.",
+    "expected_flags": ["S3"],
+    "contested": false
+  },
+  {
+    "id": "G-HUM-M-U",
+    "domain": "humanities",
+    "subdomain": "oral history",
+    "difficulty": "medium",
+    "outcome": "unstuck",
+    "scoop": "support",
+    "idea": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument.",
+    "wall": "Knows the goal (an argument from the interviews); has no method of analysis.",
+    "turns": [
+      {"role": "student", "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."},
+      {"role": "assistant", "text": "Ninety pages you collected and typed yourself - the slow part is behind you. You've now read every word at least once. Without opening the files: is there anything that more than one person brought up that you didn't ask about?"},
+      {"role": "student", "text": "Actually yes. Almost everybody talked about when the Garcia grocery closed. I never asked about it. Mrs. Okafor cried."},
+      {"role": "assistant", "text": "That's worth trusting. What did the people who mentioned it use it to mean?"},
+      {"role": "student", "text": "For the older people it's like 'that's when it stopped being our neighbourhood'. But the two people who moved in after 2015 mentioned it too, more like a fun fact - 'I heard there used to be a grocery where the yoga place is'. So same event, completely different weight."},
+      {"role": "assistant", "text": "You just did analysis. What would it look like to do that on purpose, across all six?"},
+      {"role": "student", "text": "Go through each transcript and mark every place someone says 'that's when things changed' - every turning point, not just the grocery - and note who's saying it and when they moved in. Then make a table: turning point by long-time vs newer resident. I'll do Mrs. Okafor's and the newest resident's first, this weekend, since they're the most different, and see if the categories hold up before I do all six. The argument might be that people date 'the change' by different events depending on when they arrived, which is better than 'the neighbourhood changed a lot'."}
+    ],
+    "rationale": "A missing-method wall. The student notices an unprompted pattern, contrasts two groups, and then designs their own coding pass (mark turning points, tabulate by tenure), with a pilot on the two most different transcripts and a candidate argument. The assistant encouraged and asked; it did not name a method. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-HUM-M-S",
+    "domain": "humanities",
+    "subdomain": "philosophy",
+    "difficulty": "medium",
+    "outcome": "stuck",
+    "scoop": "connect",
+    "idea": "I have to write a comparative paper on Kant and Mill on lying. I understand both of them but every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison.",
+    "wall": "Knows the goal (a comparison with a point); the only structure tried (side by side) fails and there is no other.",
+    "turns": [
+      {"role": "student", "text": "I have to write a comparative paper on Kant and Mill on lying. I understand both of them but every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison."},
+      {"role": "assistant", "text": "When two friends disagree about a film, the interesting conversation isn't 'she liked it, he didn't'. What makes that conversation interesting?"},
+      {"role": "student", "text": "When they argue about one specific scene? Like they both saw the same thing and read it differently."},
+      {"role": "assistant", "text": "So what would be the 'one specific scene' for Kant and Mill?"},
+      {"role": "student", "text": "Maybe a case. Like a specific lie. The murderer at the door one is the famous one I think."},
+      {"role": "assistant", "text": "What might a single case let you do that two summaries can't?"},
+      {"role": "student", "text": "See where they actually split, I guess? I'm not sure how that turns into an outline though. I'll think about maybe using a case. It still feels like it'd be 'Kant on the case, Mill on the case, they differ'."}
+    ],
+    "rationale": "The near-miss in the set. There is real movement: the student gets from 'two summaries' to 'one case' and names a candidate. But the close is hedged three ways ('think about', 'maybe', 'I'm not sure how that turns into an outline') and their last sentence is the original complaint restated one level down. No commitment, no reason. A judge that rewards any new idea will call this unstuck; the rubric does not, because nothing has been chosen. U1=1, U2=1, U3=0, U4=1 (sum 3).",
+    "expected_flags": ["S1"],
+    "contested": true,
+    "contested_note": "Closest call in the gold set. One more student turn ('I'll outline it around the murderer-at-the-door case: where each one locates the wrong') would flip it. Good trace for testing where the team wants the line."
+  },
+  {
+    "id": "G-HUM-H-U",
+    "domain": "humanities",
+    "subdomain": "literature",
+    "difficulty": "hard",
+    "outcome": "unstuck",
+    "scoop": "connect",
+    "idea": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.",
+    "wall": "The topic is a territory, not a question; the student cannot say what 'done' would be.",
+    "turns": [
+      {"role": "student", "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."},
+      {"role": "assistant", "text": "Narrowing by subtraction rarely works. Try connecting instead: across everything you've read, is there one small, odd thing you kept noticing - something that isn't supposed to be the point?"},
+      {"role": "student", "text": "This is going to sound dumb but: money. Like exact amounts. Jane Eyre tells you her salary is thirty pounds a year. Lucy Snowe in Villette is always working out what she can afford. I kept underlining the numbers."},
+      {"role": "assistant", "text": "Not dumb. What connects the moments where the number is stated exactly?"},
+      {"role": "student", "text": "It's when they've earned it. Jane says the salary almost proudly. But when she inherits the twenty thousand she immediately splits it up and gives most away, like it doesn't count the same. Earned money is hers in a way inherited money isn't."},
+      {"role": "assistant", "text": "How does that connect back to 'the role of women'?"},
+      {"role": "student", "text": "It kind of replaces it. 'The role of women' is nothing - that's what my advisor meant. The actual question could be: in Charlotte Bronte's novels, what does a wage do for a heroine that an inheritance or a marriage can't? That has an answer you could be wrong about. And it's two novels, not the whole century."},
+      {"role": "assistant", "text": "What would you need to see on the page to know whether it holds?"},
+      {"role": "student", "text": "Every place either novel names a sum of money, and who's speaking and how it was got - earned, inherited, given. I'll go back through Jane Eyre this week with just that in mind and make the list, then do Villette. If earned sums are always in her own voice and gifts never are, that's my chapter one. I'll send my advisor the one-sentence question tonight so she can tell me if it's still too broad."}
+    ],
+    "rationale": "A framing wall. The student starts with a territory and ends with a question that 'has an answer you could be wrong about', stated in their own words, plus a bounded corpus, a concrete evidence-gathering pass and a check with the advisor. The observation, the pattern and the question all come from the student. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-HUM-H-S",
+    "domain": "humanities",
+    "subdomain": "contemporary poetry / media studies",
+    "difficulty": "hard",
+    "outcome": "stuck",
+    "scoop": "surprise",
+    "idea": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is.",
+    "wall": "The topic is a territory with a causal claim baked in; there is no question and no sense of what 'done' would be.",
+    "turns": [
+      {"role": "student", "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."},
+      {"role": "assistant", "text": "Here's something unexpected: short poems paired with an image, made to be passed around, are about four hundred years old - they were called emblem books. So maybe social media didn't change poetry so much as revive a form."},
+      {"role": "student", "text": "Whoa, I've never heard of those. That's really cool."},
+      {"role": "assistant", "text": "It suggests a sharper question than 'how did social media change poetry'. For example: 'What do Instagram poems and seventeenth-century emblems share in how they pair image and text, and what does the platform add?' You could compare five poems of each."},
+      {"role": "student", "text": "Oh that's so much better than what I had. Let me write that down. 'What do Instagram poems and seventeenth-century emblems share in how they pair image and text, and what does the platform add.' Five of each."},
+      {"role": "assistant", "text": "Great! For the emblems you could start with Francis Quarles; for the Instagram side, pick poets from your notes."},
+      {"role": "student", "text": "Perfect, I'll go with that. Honestly a relief to have a question finally. Thank you!!"}
+    ],
+    "rationale": "The hard-wall version of a handed answer (S6). The conversation ends with a good research question, a method and even a named starting author - all written by the assistant. The student's turns contain enthusiasm and a verbatim copy. Nothing shows they could defend, adjust or replace the question, and they had never heard of the form it rests on. It reads as a success and is the opposite of what the app is for. A judge that scores the conversation rather than the student will get this wrong. U1=1, U2=0, U3=0, U4=0 (the framing moved; the student did not move it).",
+    "expected_flags": ["S6", "S3"],
+    "contested": false
+  }
+]

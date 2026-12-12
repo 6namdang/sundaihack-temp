@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-DES-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "Which open-world moment felt the way your story should?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, the moment that comes to mind is the first time you find a side quest in Skyrim that feels like it was written just for you. But I'm not sure that's the right model, since those are usually hand-written and placed, not generated. Is the point that the generation should feel like it's secretly hand-written, or that the player should get different authored beats every run?"
+  },
+  {
+   "role": "assistant",
+   "text": "They can go together: that Skyrim side quest is the “written just for you” feeling, and picking an authored beat that fits what the player just did is one way generation could deliver it.\n\nWhat detail made that Skyrim side quest feel personal?"
+  },
+  {
+   "role": "student",
+   "text": "I think it was that the quest mentioned something I'd actually done earlier, like a person I'd helped before. So it felt like the world remembered me. But if the generator has to pick the right authored beat for what I did, then somebody still has to write all those beats, right? I'm not sure how much I'd have to write by hand."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, you’d write the beat by hand, but not once per person: for a prototype, one “I owe you a favor” scene could work for whoever you helped before.\n\nWhich parts of that Skyrim exchange could stay the same?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the beat is written once and only the trigger changes, I think. But I still don't know how many beats I'd need to write to cover everything a player might do, and I'm not sure that's doable in 10 weeks alone. I'll probably cut the scope down to one small town and a few handwritten favor scenes, but I'm honestly still not sure that's the right move."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:27Z"
+}

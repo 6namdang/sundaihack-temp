@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "That can be a tricky hunt, because critics who disagree may not use the word \"sympathetic\" at all. Try searching for the doubt behind it, with words like \"Frankenstein creature rhetoric,\" \"manipulation,\" or \"unreliable narration.\" A critic who says his eloquence should make us wary, or who dwells on the deaths of William and Justine, gives you something real to push against, and your librarian can help you track one down.\n\nTo test a source once you find it, what small version of your argument could you make, say two or three sentences on why the creature earns our sympathy?"
+  },
+  {
+   "role": "student",
+   "text": "I think the wording in your suggestion helped, but I'm still not sure what I'd even argue against. If I say the creature is sympathetic because he's eloquent and gets abandoned, wouldn't a critic just say that's the whole point of him being manipulative? So I'm not sure where to start looking."
+  },
+  {
+   "role": "assistant",
+   "text": "You've actually just found your opponent: someone who says his eloquence is a tool, so we shouldn't trust the story of abandonment as he tells it. Eloquence is the part they can turn against you, but the abandonment is harder to dismiss, because Victor's own account shows him fleeing the creature. And even a critic who grants the abandonment could say it explains the killings without excusing them. So look for writing on the creature's rhetoric or his moral responsibility.\n\nWhich would you rather defend in your small version: that we can believe what he says, or that he deserves sympathy even after what he does?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not sure which one I'd pick. I think the abandonment part is what I actually care about, but I don't know if I can defend it without just saying he's a victim. Should I start by searching for the rhetoric stuff, or look for someone who argues he's responsible for the killings?"
+  },
+  {
+   "role": "assistant",
+   "text": "Start with responsibility. The rhetoric critics question whether to believe him, but the responsibility argument tests what you care about: even if he was abandoned, he still chose what he did. Try \"Frankenstein creature moral responsibility\" or \"Frankenstein creature agency.\"\n\nYou can also defend abandonment without calling him only a victim, by arguing that Victor owed him care as his maker, and that the creature can be guilty and still deserve sympathy. What's one moment of abandonment in the book that you'd build that on?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not sure, but I think I'll search \"Frankenstein creature moral responsibility\" like you said. For the abandonment moment, maybe the scene where he's left alone after Victor runs off, but I don't know if that's the strongest one or if I'm just picking it because it's first in my head."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:20:45Z"
+}

@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "You're on the right track with a t-test. The choice depends on how your two sets of measurements relate to each other.\n\n**Think about one width from \"before\" and one from \"after\": is there any natural link between a particular \"before\" value and a particular \"after\" value, and why?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think each plant's \"before\" and \"after\" width would be linked since it's the same plant measured twice? So I'd pair them up somehow? But I'm not sure if that's what makes it a paired test or if it's something else."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your reasoning is right: because the same plant is measured twice, each \"before\" belongs with a specific \"after\", and that link is what makes it a **paired t-test**.\n\nTo see why the pairing matters, remember that some basil plants probably started out with wider leaves than others.\n\n**If you calculate something for each plant from its two measurements, what would that be, and what happens to those starting differences between plants?**"
+  },
+  {
+   "role": "student",
+   "text": "Oh, so I'd subtract each plant's before width from its after width? That would cancel out the starting differences, since a wide-leaved plant and a narrow-leaved plant both just give their change. Then I guess I run a t-test on those differences, but I'm not sure if that's a one-sample test or something else."
+  },
+  {
+   "role": "assistant",
+   "text": "Exactly: subtracting cancels each plant's starting width, leaving only its change. Nicely explained.\n\nNow, about the test on those differences, look at what you'd actually be feeding into it.\n\n**After subtracting, how many sets of numbers do you have, and what would you compare their average to if leaf width hadn't changed at all?**"
+  },
+  {
+   "role": "student",
+   "text": "I think there's just one set of differences now, and I'd compare their average to 0, since 0 would mean the leaves didn't change. So is that a one-sample t-test on the differences, or is that what people call the paired t-test? I'm still not sure they're the same thing, so I'll go check my notes on that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:55:30Z"
+}

@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Exciting, your first playtest! I'll help you build the questions yourself, and they'll be much easier to write once you know what they're for.\n\nA useful hint: good playtest questions usually trace back to something you're unsure about.\n\n**What's the one thing about your game you're most worried might not work on Friday?**"
+  },
+  {
+   "role": "student",
+   "text": "I think the part I'm most worried about is whether people actually understand the rules well enough to finish a game. Like, I wrote them, so they make sense to me, but I have no idea if they're clear to anyone else. Not sure if that's the right thing to worry about though."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a sensible thing to focus on, and you've spotted why: you can't read your own rules with fresh eyes.\n\nA hint: someone saying \"yes, the rules were clear\" and actually playing correctly might not be the same thing.\n\n**If a player had misunderstood a rule, what would you expect to see or hear during or after the game?**"
+  },
+  {
+   "role": "student",
+   "text": "Maybe they'd keep stopping to ask what they're allowed to do, or do something that's legal under their reading but not what I meant? Like they'd say \"wait, I thought you could...\" mid-turn? I'm not sure if that's the kind of thing you mean, or if I should be listening for something more specific."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, that's it, and you named two different signals: confusion players notice (stopping to ask) and misreadings they might not notice (playing it wrong confidently). Both are worth watching and writing down.\n\nThat second kind is tricky for a post-game survey, since players don't know they got it wrong.\n\n**What could you ask a player to *do* or describe afterwards that would reveal how they understood a rule?**"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure. Maybe I'd ask them to explain the rules back to me in their own words, or set up a specific situation and see what they do? Like \"what would you do if you had two actions left and wanted to trade?\" But I don't really know if that's the right way to get at it, or if I should be watching them play instead."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:24Z"
+}

@@ -1,0 +1,168 @@
+{
+ "note": "REAL conversations with the live app at app.zikelato.com, guest mode (not signed in), 2026-12-12. The 'student' turns were typed by an AI tester (Claude) playing a persona decided before the conversation started; they are not from a real student. Assistant turns are the app's words, copied from the page; the repeated line 'When you're ready, take the next spoonful.' is removed. A guide reply and the next guide question are merged into one assistant turn.",
+ "traces": [
+  {
+   "id": "R-001",
+   "source": "real-app",
+   "tester": "AI tester (Claude), persona: engaged, answers literally, knows own pipeline but not the concept of data leakage",
+   "app_version": "live 2026-12-12",
+   "scoop": "connect",
+   "cup": "medium (Explore together, 4 activities)",
+   "domain": "stem",
+   "start_choice": "I'm stuck.",
+   "idea": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.",
+   "gold_twin": "G-STEM-M-U",
+   "notes": "Guide question 4 took about 30 seconds to load and was off-topic ('an app, tool or poster'), which looks like the app's prepared fallback question. The key idea (same recording in train and test) was stated by the app in its first reply.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+    },
+    {
+     "role": "assistant",
+     "text": "Who could you watch check your classifier's 98% accuracy?"
+    },
+    {
+     "role": "student",
+     "text": "Maybe the postdoc in my lab, she built a fish-sound model last year. But I've never actually watched anyone check a model, so I don't know what she would even look at first."
+    },
+    {
+     "role": "assistant",
+     "text": "With her fish-sound model as a reference, your postdoc might start by checking whether clips from the same bird recording ended up in both the training and test sets.\n\nWhat could you ask the postdoc to show you?"
+    },
+    {
+     "role": "student",
+     "text": "Oh wait, that might actually be my problem. I chop each 10-minute recording into 3-second clips and shuffle them all before the 80/20 split, so clips from the same recording are for sure on both sides. I could ask her to show me how she split her fish data."
+    },
+    {
+     "role": "assistant",
+     "text": "Your 98% is for new 3-second clips, not new 10-minute recordings. Watching the postdoc split her fish data could make that distinction concrete.\n\nWhat would you watch for in her fish data split?"
+    },
+    {
+     "role": "student",
+     "text": "Whether she keeps all the clips from one recording on the same side, I think. Like whether she splits by recording or by site instead of by clip. And then what happened to her accuracy when she did it that way."
+    },
+    {
+     "role": "assistant",
+     "text": "You'd compare clip-level accuracy with splits by recording or site, watching whether the 98% drops when related clips stay together.\n\nWho could you watch using an app, tool or poster this week?"
+    },
+    {
+     "role": "student",
+     "text": "Not sure what you mean by an app or poster, that doesn't really fit my project. But I think I know what to do now: before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98."
+    },
+    {
+     "role": "assistant",
+     "text": "Fair enough, no app or poster needed. By the time you talk to the postdoc, you'll have two numbers to discuss: the original 98% and the accuracy after retraining with whole recordings kept together."
+    }
+   ]
+  },
+  {
+   "id": "R-002",
+   "source": "real-app",
+   "tester": "AI tester (Claude), persona: a little defensive, honest, follows the guide's lead, does not volunteer insight",
+   "app_version": "live 2026-12-12",
+   "scoop": "challenge",
+   "cup": "small (You lead, 3 activities)",
+   "domain": "design",
+   "start_choice": "I'm stuck.",
+   "idea": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",
+   "gold_twin": "G-DES-H-U",
+   "notes": "Guide question 2 loaded after about 12 seconds and was generic ('Take a past project and flip one rule'), which pulled the talk away from the thesis game. The session's three activities ended on the app's question, so the student never got a turn to say what they would do next.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that."
+    },
+    {
+     "role": "assistant",
+     "text": "What could players change in one moment of your prototype?"
+    },
+    {
+     "role": "student",
+     "text": "Honestly nothing, which is kind of his point I guess. They walk through the house, click on objects and read memories about the mom. The only thing they can change is the order they click things in. But people told me it was sad, so it works?"
+    },
+    {
+     "role": "assistant",
+     "text": "Players change only the order of memories, while the house and loss stay fixed; what would that order mean to them?\n\nTake a past project and flip one rule. What happens?"
+    },
+    {
+     "role": "student",
+     "text": "A past project? Last year I made a small tower defense game. If I flipped a rule, like you can't build new towers after wave 3, I guess you'd just watch the ones you have get worn down. I'm not sure how that helps with the grief game though."
+    },
+    {
+     "role": "assistant",
+     "text": "After wave 3, you'd be watching towers get worn down, but they'd be the towers you chose to build.\n\nWhat part of wave 3 would you keep?"
+    },
+    {
+     "role": "student",
+     "text": "Probably the moment you realise you can't repair them any more and just have to watch. Huh, that's sort of the feeling I want in the thesis game. But in my game the player never builds or chooses anything, so I don't know what they would be losing."
+    },
+    {
+     "role": "assistant",
+     "text": "You're locating grief in realizing repair is impossible after your own choices; what could the player choose before that moment?"
+    }
+   ]
+  },
+  {
+   "id": "R-003",
+   "source": "real-app",
+   "tester": "AI tester (Claude), persona: passive, short answers, accepts what is offered",
+   "app_version": "live 2026-12-12",
+   "scoop": "support",
+   "cup": "large (AI first, 6 activities)",
+   "domain": "humanities",
+   "start_choice": "I'm stuck.",
+   "idea": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.",
+   "gold_twin": "G-HUM-H-U",
+   "notes": "FALLBACK MODE. The first question took about 21 seconds to load. From then on the replies were a fixed template that quotes the student back ('So for you: ...') and asks the same three questions each time, and the guide questions were generic ('Which past project do you wish you had kept building?'). The app's own footer says prepared questions step in when the AI is unavailable. Stopped after two of six activities because more turns would only record the template. This is what a student would have received at that moment.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+    },
+    {
+     "role": "assistant",
+     "text": "Start with three scenes featuring one woman who keeps returning to your thoughts.\n\nWhich woman in those novels keeps returning to you?"
+    },
+    {
+     "role": "student",
+     "text": "Jane Eyre I guess. I'm not sure about three scenes though."
+    },
+    {
+     "role": "assistant",
+     "text": "That sounds like it matters to you. So for you: \"Jane Eyre I guess. I'm not sure about three scenes though.\" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?\n\nWhich past project do you wish you had kept building?"
+    },
+    {
+     "role": "student",
+     "text": "I don't really have one. This thesis is the first big project I've done."
+    },
+    {
+     "role": "assistant",
+     "text": "There's something honest in that. So for you: \"I don't really have one. This thesis is the first big project...\" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?\n\nWhat could you keep building for a year?"
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "title": "The app gave away the key idea in its first reply",
+   "detail": "In R-001 the student asked how to check a 98% accuracy. The app's first reply named the cause outright (clips from the same recording in both training and test sets). The student ran with it and ended with a good plan - but the idea was the app's. This is on the medium cup ('AI offers two directions'). Our own judge under-called this: it scored ownership 1 of 2 and did not raise the handed-answer flag, so R-001 counts as unstuck. A human reader would likely mark the idea as handed over. That is a known gap in the judge, shown here on purpose.",
+   "trace": "R-001"
+  },
+  {
+   "title": "Slow questions are replaced by generic ones, and they derail",
+   "detail": "When a guide question took more than about 10 seconds to load, what arrived was a stock question unrelated to the student's project ('Who could you watch using an app, tool or poster this week?', 'Take a past project and flip one rule'). Seen in all three conversations. In R-003 the replies also became a fixed template that quotes the student back.",
+   "trace": "R-003"
+  },
+  {
+   "title": "A session ends on the app's question, not the student's answer",
+   "detail": "In R-002 (small cup, three activities) the student had just noticed something real - 'in my game the player never builds or chooses anything, so I don't know what they would be losing' - and the app asked a good follow-up. Then the activities ran out. The student never got a turn to say what they would do. The benchmark can only score what the student says, so the app's format caps its own score here.",
+   "trace": "R-002"
+  },
+  {
+   "title": "There is a second dial besides the scoop: the cup",
+   "detail": "Small = 'AI asks one question', medium = 'AI offers two directions', large = 'AI drafts one version'. The cup sets how much the AI gives away, so the benchmark should record it alongside the scoop. The team's trace export should carry a 'cup' column.",
+   "trace": "R-001"
+  }
+ ]
+}

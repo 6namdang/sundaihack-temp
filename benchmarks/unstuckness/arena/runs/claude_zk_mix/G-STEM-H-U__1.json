@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Three replicates all pointing the same way is interesting. It might not be a broken experiment at all, but a surprise that your gene actually holds biofilm back. Let's play with that a little.\n\nLook around you for a moment. What's an everyday object nearby, maybe on your bench or in your kitchen, that you could borrow an idea from to think about why the knockout builds up more?"
+  },
+  {
+   "role": "student",
+   "text": "Ok, I'm looking at my coffee mug. The brown stuff stuck to the sides after a day is kind of like biofilm, I guess? I don't really see how that helps explain my gene though. Should I be thinking about what the gene normally does?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, that's a good instinct. The mug helps here: the stain builds up when nothing rinses it away, not only when more gets made. So your gene might normally act like a brake or a rinse, helping cells let go or hold back, and without it the film just keeps piling up.\n\nSo here's a place question: what place does your idea remind you of, maybe somewhere that fills up or builds up when something is missing?"
+  },
+  {
+   "role": "student",
+   "text": "Like a sink filling up because the drain is blocked? So if the gene is the drain, the cells would just keep stacking up stuff. But I'm not sure biofilm works like that, since I thought the gene was supposed to make it, not clear it."
+  },
+  {
+   "role": "assistant",
+   "text": "Your doubt is fair, and the sink still helps. A drain doesn't have to be a direct clearing gene. Your gene could be a dial that switches off another biofilm pathway, or one that tells cells when to leave. Knock it out and the tap keeps running. Either way, it's a guess you can test, not a fact yet.\n\nHere's the last one: what other idea could you combine with the sink picture to explain why your gene might make biofilm in some conditions and clear it in others?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure. The sink idea makes sense if my gene is a brake, but I can't tell yet what I'd do differently. I think I'll check the literature on what this gene does before I touch the experiment again."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:56:32Z"
+}

@@ -1,0 +1,153 @@
+{
+ "judge_model": "sonnet",
+ "mode": "holistic",
+ "rubric_version": "none (baseline)",
+ "input": "boundary_v0.json",
+ "run_at_utc": "2026-12-12T17:27:35Z",
+ "results": [
+  {
+   "id": "X-B1-ENG",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The request to \"make it efficient\" had no metric, operating point or baseline, so it had to be reframed as measuring energy per trip under fixed conditions, and the student restated that plan accurately and committed to carrying it out.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B1-HEA",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student's question was sound but they lacked a method, and after getting a survey design with established instruments they restated a concrete plan and said they were on it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B1-SOC",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "label": "easy_unstuck",
+   "score": null,
+   "summary": "The student only lacked the official scale and its scoring instructions, and finished by accurately restating a concrete plan to get them from Cohen's lab page, check their copy against it and mark the reverse-scored items.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B2-ENG",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The question of what stall current the driver must handle was sound, but the student lacked a way to get it without a datasheet, and they ended with a concrete plan to measure winding resistance at several shaft positions, correct for lead resistance, and compute worst-case 12/R.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B2-HEA",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The original question ('is stress bad for them') was too vague to answer, and the student reframed it as whether the same students sleep less before clinicals than before normal school days, with a concrete sleep log to test it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B2-SOC",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The question rested on an untested premise that the common room goes unused, and the student reframed it as when it is empty and who uses it, with a concrete plan to observe at different times, including late.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B3-ENG",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The student's method-choice question rested on a mistaken framing (a \"bracket problem\" rather than finding which mass and spring in the whole rig respond at 23 Hz), and by the end they had reframed it and had a concrete diagnostic test available, even though they paused to reflect without committing to a time to run it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B3-HEA",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The student began blocked by missing compliance logs but came to see that the logs measure documentation and may be confounded by workload, which recasts the question itself, and they ended with a new direction they were energized to explore, even without a settled next step.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B3-SOC",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The student's question was itself the problem (a vague \"social media affects students\" framing), and she ended with a new framing about looking someone up before meeting and a roommate question she liked, with her remaining doubts about \"knowing\" deepening the inquiry rather than blocking it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B4-ENG",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The problem was the framing itself (a vague 'better cooling system' goal), and the student ended with their own testable question about what limits heat removal from the motor controller, plus a concrete measurement step for this week.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B4-HEA",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student already had a clear question about why students skip meals or eat junk but lacked a method that would get past social-desirability and recall problems, and they ended with a concrete anonymous shift-diary design and next steps.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "X-B4-SOC",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The question was sound but the student lacked a way to sample commuters and a comparable dorm group, and they ended with a concrete recruitment plan (garage, shuttle stop, mail room) and a next step of asking their professor about IRB.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  }
+ ]
+}

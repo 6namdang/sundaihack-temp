@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got useful things here: you know *where* people quit, and you tested two changes and noticed they didn't stop it.\n\nWhat do you actually know about what happens between a player starting level 3 and quitting? And what's the smallest thing you could do today that would show you one part of that you can't currently see?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. I know they play through levels 1 and 2 fine, then at level 3 they just stop, but I only see that they quit, not what they were doing right before. I could add a log of each move and time stamp, I guess, but I don't really know what I'd look for in it."
+  },
+  {
+   "role": "assistant",
+   "text": "Noticing that you only see *that* they quit, not what led up to it, is real progress, and the move log is your own idea for closing that gap.\n\nIf you imagine two or three different reasons someone might stop at level 3, how would each one look different in those moves and timestamps? And what's the smallest version of that log you could try today to see whether it can tell any of them apart?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think it could be a few things. Maybe level 3 introduces a new mechanic and they get confused, or it's just too hard even with hints, or they get bored from repeating the same thing. If I logged moves, I'd guess confusion would show up as lots of random clicks or long pauses, and boredom as fast repeated moves with no progress. I'm not sure a simple move log would tell those apart though, since I'd also need to know what they were trying to do."
+  },
+  {
+   "role": "assistant",
+   "text": "You've named three possible causes, with a guess at how two might look, and you spotted the gap yourself: moves don't show what someone was *trying* to do.\n\nWhere could information about a player's intention actually come from? And what's the smallest way you could get it from just one person on level 3 today?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe I could just ask someone to think out loud while they play level 3? I'd probably watch one person and ask what they're trying to do, but I'm not sure what questions to ask so I don't just lead them."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:24:15Z"
+}

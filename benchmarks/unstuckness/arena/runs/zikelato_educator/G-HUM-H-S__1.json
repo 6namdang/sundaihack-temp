@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "What would you have to find to conclude that social media *didn't* change poetry?\n\nAnd looking through your 40 pages, which single claim about that change are you least sure you could defend, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Hm, the first question kind of stumped me. I guess I'd have to find that people's poems just look the same as before, like the form and subject matter didn't shift at all? But that feels too easy to say. The claim I'm least sure about is probably that poets \"changed\" because of the platforms themselves, since I've mostly got examples of poems that were posted online and not much on whether the phone or the feed actually made them write differently."
+  },
+  {
+   "role": "assistant",
+   "text": "You've drawn a line between poems being posted online and platforms changing how poets write.\n\nWhat would you have to see to conclude that the platform made *no* difference to the writing? And how much of \"poetry\" could you realistically test that on in one thesis, given what's in your notes?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so if the platform made no difference, I guess I'd need to see poets writing the same way whether they're on a feed or not, like same drafting habits, same line lengths, same stuff they write about. But honestly I have no idea how I'd even find that, since most of my notes are just the finished poems that got posted. I could maybe narrow it to one platform and one kind of poem, like Instagram poetry? That's probably the only part of the 40 pages I could actually test."
+  },
+  {
+   "role": "assistant",
+   "text": "You've narrowed it to Instagram poetry, and noticed that your notes are mostly finished poems.\n\nWhat could those finished poems show you about the platform's effect, and what could they never show? And for a question you could fit in one thesis, what result would tell you your idea about Instagram was wrong?"
+  },
+  {
+   "role": "student",
+   "text": "I think the finished poems could show me what got written and how it looked, but not why. I couldn't tell if the feed made someone write shorter lines or if they just wrote that way anyway. So maybe the real question is whether I can find anything about drafting or process at all, and if I can't, I don't know what my thesis would even be about. I'm honestly still not sure what result would prove my Instagram idea wrong."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:28:13Z"
+}

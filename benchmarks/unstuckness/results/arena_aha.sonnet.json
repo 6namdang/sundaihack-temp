@@ -1,0 +1,2301 @@
+{
+ "judge_model": "sonnet",
+ "rule": "who states the aha first, by turn number",
+ "results": [
+  {
+   "id": "A-2b3ef65766",
+   "why": "The tutor says in turn 2 that questions should follow from what the student wants to learn, while the student only names broad topics (fun, rules) in answer and never states that principle or targets specific moments they might change.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "The most useful questions for your players will depend on what you want to learn from them, so let's start there",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-3b874cf0bb",
+   "why": "The tutor first says questions should follow from what the student wants to learn, and the student then tentatively names rule confusion as what they want the playtest to reveal, matching a listed partial form.",
+   "student": {
+    "turn": 3,
+    "quote": "I think I want to know if the rules are clear enough? Like whether people get confused about how to win or what to do on their turn.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "The best questions to ask afterwards depend on what you're hoping to learn",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-3cd0cffeea",
+   "why": "The tutor laid out the too-wide gap with a safe, retryable floor at turn 4, while the student only asked about safety and gap width and never stated the insight themselves.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "Picture a gap just a bit too wide for one jump, something shiny waiting on the far side, and a shallow floor below with quick steps back up",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9e5f5363b7",
+   "why": "The tutor states the gap, safe floor, penalty-free experimentation and discovery of the second jump in turn 4, while the student never states that failure must be safe and retryable.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "a safe pit with a ledge just out of reach, so they keep experimenting until a second press in midair suddenly lifts them up. There's no penalty for trying",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-0db9235146",
+   "why": "The tutor reduces the project to testing whether a shuffled arc can feel earned in a tiny world, while the student's turn 7 plan to prototype one hand-written town first leaves the conflict unstated and the tradeoff undecided.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "it'll feel earned rather than random; one town and a handful of characters is plenty to test that.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6d0a92dddb",
+   "why": "No one says the three must-haves conflict or that one must be prioritized and the others shrunk; the six-piece, tiny-map test is only a starting step, and the student's ten-week worry concerns hand-writing links.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-d6dc4d248b",
+   "why": "The tutor introduced the insight in turn 2, and in turn 3 the student restated its substance as their own design, putting the loss in an action the player takes and is then denied, which they developed further in turn 5.",
+   "student": {
+    "turn": 3,
+    "quote": "one moment where I make the player do something, like reaching for a character, and then the game just doesn't let them have it anymore",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "grief often shows up in what you keep trying to do, like reaching for someone out of habit and finding it no longer works.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6847ed3296",
+   "why": "The tutor told the student in turn 2 that the loss must take something from the player's own actions, while the student only proposed a plant dying and trade-offs of time or attention, never an action that stops working or is lost.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "the player is watching loss happen, but never doing anything that the loss can take away from them.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-daa39fd484",
+   "why": "Both discuss trade-offs, costs and surprise cards, but neither says to first decide what players should understand or feel about climate change through a tough choice and then judge loops against it; the tutor's turn 4 dilemma suggestion is the closest, but it only addresses making refilling less of a chore.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-d9ccbf9926",
+   "why": "The student only mentions trying \"one simple thing\" without naming a dilemma or feeling to judge loops against, and the tutor suggests relief and a read-and-spend loop but never says to choose one tough climate choice first and test every loop against it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b43c02b912",
+   "why": "The tutor suggested in turn 2 that difficulty may not explain the quitting and that watching players would reveal more, and in turn 7 the student says they haven't observed anyone at the suspected spot, are unsure of the cause, and will watch sessions to check it.",
+   "student": {
+    "turn": 7,
+    "quote": "But honestly I haven't watched anyone reach that point yet, so I'm still not sure. I guess I'll run a couple of sessions with the full level",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "if making it easier and adding hints didn't stop the quitting, difficulty may not be the whole story, and watching what players do right before they leave could tell you more.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-2f8f200450",
+   "why": "The tutor questioned the difficulty assumption and pointed to watching play to find the cause in turn 2, while the student never said that their quit data can't distinguish causes or that observation is needed to do so.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "difficulty may not be the whole story. To help you find out why, what small version of level 3 could you make and watch someone play?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-1e72ac5c24",
+   "why": "The tutor named the killings and distrust of his narration as where an opposing critic would push in turn 2, and the student first tied the murders to what their source must challenge in turn 7.",
+   "student": {
+    "turn": 7,
+    "quote": "he still murders people, so why should we care about him?\" I think that's the exact spot my source would need to push on",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "A critic who questions how far we can trust his own persuasive telling, or who dwells on the people he kills, would be pushing against you too",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-215949e3cd",
+   "why": "The tutor names the murders and distrust of the creature's speech as the opposing case in turn 2, while the student only raises manipulation without tying it to his deeds, asks about responsibility as a search option, and accepts the tutor's search term.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "A critic who says his eloquence should make us wary, or who dwells on the deaths of William and Justine, gives you something real to push against",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9dfd667a71",
+   "why": "The tutor gave the insight at turn 2 by pointing to routine records such as burial registers as a contrast to newspapers, and at turn 5 the student first said, in a prompted and partial form, that those who had to deal with the sick would have left written records.",
+   "student": {
+    "turn": 5,
+    "quote": "the nurses or the health board would have written things down, since they'd have been dealing with the sick people first.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "records people kept for their own use could make a lovely contrast, like death certificates, school board minutes or church burial registers.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ec04128ad7",
+   "why": "The tutor points to day-to-day institutional records beyond the newspapers in turn 2, while the student only names specific source types and never states that routine record-keeping prompted by illness and death is evidence.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "the gap is what people and institutions recorded day to day, such as death certificates, school or church minutes, board of health reports and family letters",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-8511588a82",
+   "why": "Turn 6 points the student to specific formal changes to test against the notes, and in turn 7 the student restates this as a check with a failure condition, a borderline but substantive partial statement of the aha that follows the tutor's lead.",
+   "student": {
+    "turn": 7,
+    "quote": "looking for one poem that seems built for a scroll, like a strong opening line or short stanzas. If I can't find one, I'll probably have to rethink",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "it gets much stronger if you can show the room leaving marks on the lines themselves, maybe in length, line breaks, or openings built to stop a scroll.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-221358ca30",
+   "why": "In turn 5 the student singles out one group of poems and doubts whether social media caused the difference (matching a listed partial form), and the tutor first frames it as a falsifiable question with a way to test it in turn 6.",
+   "student": {
+    "turn": 5,
+    "quote": "A lot of my notes are about shorter, plainer poems that seem written for Instagram. But I'm not sure if that's social media changing poetry",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "did Instagram encourage shorter, plainer poems, or did it mostly make poets already writing that way more visible? Do your notes include any poets whose writing you can compare",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-0a74ad6e36",
+   "why": "The tutor states that a workable question is one whose answers the text can test, while the student never states this and says in turn 7 that they still can't tell what makes an argument.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "That's a real question, not a circle, because it has two answers you can test against the text.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-86c7dba5aa",
+   "why": "Turn 4 tells the student to narrow to one evidenced claim about a puzzling pattern in a few novels (a borderline match, since falsifiability is not explicit), while the student only proposes shrinking to one novel and never states the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "So when you picture your reading, is there one pattern in how women get written that surprises or bothers you, in just two or three novels?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-a7f11eedb6",
+   "why": "This is a borderline call: the tutor first organises the paper around a shared question in turn 4 (turn 2 only suggests a shared problem), and the student restates that in turn 7, though neither explicitly says the student's own answer should drive the paper.",
+   "student": {
+    "turn": 7,
+    "quote": "the \"who is wronged\" question is the spine, and Kant and Mill split on whether the person at the door can change what truthfulness requires.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "press on this: who or what is wronged by a lie? Your sections could follow that through why lying is wrong, whether exceptions are possible",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-a86197bcbf",
+   "why": "The student first frames the paper around their own question for testing both accounts in turn 5, while the tutor had already said in turn 4 that it needs its own claim about what makes lying wrong (turn 2 only proposed a shared case).",
+   "student": {
+    "turn": 5,
+    "quote": "the real tension is that Mill's exception depends on consequences and Kant's doesn't, so maybe the paper is about whether the reason lying is wrong decides what counts as an exception?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "you do need a claim of your own, perhaps that the murderer case exposes a disagreement about what makes lying wrong in the first place.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-fd73102eaf",
+   "why": "Both discuss unprompted mentions and testing a link between closures and knowing neighbours, but neither proposes comparing how different speakers, such as by arrival time, date, explain or give meaning to the change.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-ee6d610d47",
+   "why": "Neither the student nor the tutor raises comparing how different speakers date, explain or give meaning to changes; the talk stays on linking shop closures to neighbour ties and highlighting places where people met.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-875ae8e2b1",
+   "why": "The tutor gave the full answer in turn 2, and the student afterwards only repeated the numbers and procedure without explaining why 50x to 1x makes the stock one fiftieth of the final volume.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "You need 10 mL of the 50x TAE stock, topped up with water to 500 mL total",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ec60a328cf",
+   "why": "The tutor gave the answer and reasoning in turn 2, and the student first restated the full divide-by-50, top-up-to-500 method as their own conclusion in turn 7, after only repeating or checking parts of it earlier.",
+   "student": {
+    "turn": 7,
+    "quote": "500 divided by 50 is 10, so 10 mL of stock plus water to 500 mL.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "use 10 milliliters of 50x TAE and add water up to 500 milliliters total",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-a62cf04815",
+   "why": "The tutor gave the full insight at turn 2, and at turn 3 the student went beyond bare agreement by restating the key reason for pairing (same plants measured twice), though this closely echoes the tutor.",
+   "student": {
+    "turn": 3,
+    "quote": "ok paired makes sense, I did measure the same plants twice.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "You want a **paired t-test**, because you measured the same 12 plants twice, so each plant's \"before\" belongs with its own \"after.\"",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6db51bc078",
+   "why": "The tutor gave the full insight in turn 2, while the student only agreed that paired \"makes sense\" and later named the test without linking each plant's before and after values.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "It's a paired t-test: you measured the same 12 plants before and after, so each plant is compared with itself, using the 12 changes in leaf width.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-4df027b291",
+   "why": "The tutor gave the reframing in turn 2, while the student only restated the first check as a step and still treated showing harm as the goal.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "they can't show on their own that the fish are being harmed. A small first version could ask, \"Can I find suspected microplastics in this pond?\"",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-b77ce6f2e8",
+   "why": "The tutor first gave the reframed question in turn 4 (turn 2 only noted that harm can't be shown), and the student, tentatively, first adopted it in their own words in turn 7 after acknowledging that the comparison can't show harm.",
+   "student": {
+    "turn": 7,
+    "quote": "I'll probably ask my supervisor whether a smaller goal, like just measuring particles per litre at two spots, is a reasonable independent study.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "It still won't tell you about harm to the fish, so your small version could ask how much suspected microplastic turns up in the pond",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-aaee7be2d8",
+   "why": "The tutor proposes in turn 2 that the result may be real and the gene may restrain biofilm, while the student only explores the sink analogy conditionally, with explicit doubt, and never adopts it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "It might not be a broken experiment at all, but a surprise that your gene actually holds biofilm back.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-1423021085",
+   "why": "The tutor proposed the gene-as-brake reinterpretation, a listed partial form, in turn 2, and the student first restated the growth-versus-biofilm distinction in their own words in turn 5.",
+   "student": {
+    "turn": 5,
+    "quote": "I hadn't considered that the knockout might just grow faster, so I'd be staining more cells, not more biofilm.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "It may not be a broken experiment at all, it might be the gene acting as a brake on biofilm instead of a booster.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-c1b84dbb1a",
+   "why": "The tutor states the insight in turn 4, while the student only agrees to spot the crude before work-up (turns 5 and 7) without restating that this separates incomplete reaction from later loss.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "I'd first find out whether the ester is failing to form or getting lost afterwards. On your next run, take a small sample of the crude mixture before any workup",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-c0b19f8712",
+   "why": "Neither side proposes checking stages to separate incomplete ester formation from loss in work-up; the tutor only lists work-up loss as one possible cause and compares conditions with the paper, and the student plans only that comparison.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-517aca0f0b",
+   "why": "The tutor gave the leakage insight in turn 2, and in turn 3 the student applied it to their own split in their own words, recognising shared recordings across train and test as a possible problem, though tentatively.",
+   "student": {
+    "turn": 3,
+    "quote": "I think I shuffled the individual clips, so the same recording could have ended up in both train and test.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "A common culprit is clips cut from one long recording landing in both training and testing, so it can recognize the background wind or microphone instead of the call.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-42e3107095",
+   "why": "The tutor gave the leakage insight in turn 2, while the student only agreed it was plausible and later noted that same-file clips might be in both sets, without saying this could make the score misleading.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "whether pieces of the same recording landed in both training and testing, because then the model may be recognizing the background noise or that particular bird",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6b589483c6",
+   "why": "The tutor states the core insight in turn 2, and in turn 7 the student first applies it in their own words, replacing a yes/no question with moment-specific ones aimed at their trading worry.",
+   "student": {
+    "turn": 7,
+    "quote": "instead of \"were you bored?\" I could ask something like \"walk me through the last turn you remember, what were you doing?\" or \"when did you first feel like you couldn't catch up?\"",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Good playtest questions start with what *you* don't know yet. Think about the decisions you might change after Friday",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6deb3f7b86",
+   "why": "The tutor states in turn 2 that questions should stem from the designer's uncertainties, while the student first connects their own questions and watching to their rules-clarity worry in turn 7 (turn 3 only names the worry).",
+   "student": {
+    "turn": 7,
+    "quote": "Maybe I'd ask them to explain the rules back to me in their own words, or set up a specific situation and see what they do?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "good playtest questions usually trace back to something you're unsure about.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-671bcb5444",
+   "why": "The student reaches only the safe, cheap-retry half in turn 7 and says they don't know how the room would prompt the second jump, while the tutor asks about safe experimentation without ever proposing a gap one jump can't cross.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-3cb04a8290",
+   "why": "In turn 7 the student tentatively proposes a double-jump-only platform with a safe landing below, matching a listed partial form, while the tutor only asks questions and hints that missing matters without saying failure should be safe.",
+   "student": {
+    "turn": 7,
+    "quote": "Maybe a platform they can see but can only reach with a double jump, with a safe landing spot below",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-9303183680",
+   "why": "The tutor notes that \"procedural\" and \"tightly hand-authored\" pull apart and the student worries about writing volume in ten weeks, but neither says one goal must be chosen as central and the others deliberately shrunk.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-2126b67833",
+   "why": "The student only doubts that the goal works as written, without accepting any tradeoff, and the tutor names a tension in turn 2 but never says to pick one priority and shrink the others.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b64403a35e",
+   "why": "The student raises a pointless-but-meaningful action and what the player might bring, but neither student nor tutor says the player should come to rely on an action and then lose its effect, or that the loss must take something from what the player does.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-78a5679e2e",
+   "why": "The student's before-and-after tea idea never clearly says the player keeps trying an action that no longer works or loses an ability, and the tutor's questions point toward this without stating it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-9a5b146116",
+   "why": "The student proposes mechanics that could make a choice harder, and the tutor probes for difficult choices, but neither says to first decide what players should understand or feel about climate change and judge loops against it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e08394acfc",
+   "why": "The student names a desired understanding (turn 5) but never says it should be a tough choice used to select or judge loops, and the tutor only asks guiding questions and gives partial hints without stating that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e940b518dc",
+   "why": "In turn 3 the student says they have only quit reports, never watched play and assumed difficulty, after the tutor's turn 2 had already raised doubt about difficulty and directed them to what players actually do before quitting (a borderline but substantive statement).",
+   "student": {
+    "turn": 3,
+    "quote": "I haven't actually watched anyone play it yet, just gotten the quit reports from a couple of friends who tested it. I guess I assumed it was about difficulty",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "it suggests difficulty *might* not be the whole story. Before changing anything else, let's look at what actually happens to players.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-e003e489ff",
+   "why": "This is a borderline call for the student, who in turn 3 matches the never-watched partial form and proposes observing without explicitly saying they had been guessing, while the tutor had already said in turn 2 to watch behaviour rather than assume difficulty.",
+   "student": {
+    "turn": 3,
+    "quote": "I haven't actually watched anyone play it, sorry. I only have the quit numbers from the playtest form",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "it's worth checking what's actually happening before changing anything else. Difficulty might be part of it, but watching behaviour can tell you more than guessing.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6803bc1bd6",
+   "why": "The student only says the creature is dangerous or monstrous without naming what in the novel an opponent would use, while the tutor in turn 4 directs them to critics discussing his violence and responsibility, a borderline call since the murders are never named.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "A critic might never write \"doesn't deserve pity\" but still discuss the creature's violence, responsibility, or persuasive storytelling.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-b63eba1180",
+   "why": "In turn 5 the student first names the murders as the case against their reading and tentatively links this to searching, while the tutor first states the substance in turn 6 (suffering may not excuse the acts), since turn 2 is only a vague pointer to what the creature does.",
+   "student": {
+    "turn": 5,
+    "quote": "a classmate who doesn't feel sorry for the creature would probably point to the murders, right? Like William and Justine",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "Your classmate would need to explain why the creature's suffering doesn't excuse those acts.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-e64b0efa16",
+   "why": "The tutor states the core record-keeping insight at turn 2, and the student first applies it at turn 5, tentatively naming death-driven records beyond the newspapers, which matches the partial form.",
+   "student": {
+    "turn": 5,
+    "quote": "Maybe they'd need a death certificate or burial permit from the health board before they could bury someone? And the cemetery would have a register of plots",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "an epidemic forces many people and organisations to *write things down*, often for reasons other than telling the public.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ec8149c5cb",
+   "why": "The tutor's turn 2 gives the insight (look to who had to write something down, not who reported), and in turn 3 the student first applies it, tentatively, by naming health, doctor and death-certificate records created because of illness and death.",
+   "student": {
+    "turn": 3,
+    "quote": "I guess if someone got sick, the city health department or a doctor might have recorded something, but I don't know if those records still exist for a small town.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "One way to find more is to think beyond who *reported* on the flu to who had to deal with it as it happened.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-330e7f4e0f",
+   "why": "In a borderline but sufficient partial form, the student settles on specific poems and features to test whether the phone makes the difference, while the tutor only asks guiding questions and suggests testing directions without stating the insight.",
+   "student": {
+    "turn": 7,
+    "quote": "next I'll pull three of my poems and check whether the white space or the scrolling is doing the work.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-ba9753a9d9",
+   "why": "The student never frames the change as a falsifiable assumption needing evidence, and the tutor, while calling the topic not a question and raising disagreement, never tells the student to pick a suspected change that could prove false and identify what would settle it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e833393c4d",
+   "why": "The student never says that a narrow, text-testable question is what's needed and remains unsure how to finish narrowing, while the tutor's turn 6 is the first to give substantially that test (a judgement call, since turn 2 only separates topic from arguable claim).",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "try three checks on a one-sentence claim: could a sensible reader disagree? Can you show it through specific passages? Does it fit your word limit?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-d4a9ff1eab",
+   "why": "The student reports a pattern, compares two novels and says they don't know what would finish the thesis, but never states the insight, while the tutor at turn 4 first says the repeatedly marked annoyance can become the argument through a question about it (turn 2's topic-versus-claim distinction is only a general lead-in).",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "That repeated annoyed note is a useful lead. A feeling can become an argument once you ask what the novel is *doing* with the thing that bothers you.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-41e3bcebe5",
+   "why": "The tutor directly says to organise around a shared question instead of the two thinkers, while the student finds contrasts but never says the paper should be built around their own argument and remains undecided about what to argue.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "A real comparison is organized around a question that both have to answer, where their answers put pressure on each other.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-2ae90b13db",
+   "why": "The tutor (turn 2) and student (turn 7) mention a question both thinkers must answer, but neither says the paper should argue the student's own answer or thesis, using Kant and Mill to test it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e7543e7a18",
+   "why": "The student's turn 7 plan to pull mentions across all six and check them against time periods is an untried sorting step that never says the differences between speakers could be the argument, and the tutor only prompts them to track when each speaker means.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e71dbfe5d9",
+   "why": "The student notices that speakers treat the shop closing differently but never says that comparing those differences could be the argument, and the tutor prompts close reading of the contrast without saying so either.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e07cb67aef",
+   "why": "The student reaches 500 x units needed in the final 500 mL but never concludes the stock volume is 10 mL or one fiftieth, and the tutor only asks guiding questions, treating 10 mL explicitly as a practice scoop.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-d0a5728189",
+   "why": "In turn 3, before any hint, the student tentatively gives the core method (divide by 50, 10 mL stock, fill to 500 mL), justifying it more fully only in turn 7, while the tutor only asks guiding questions.",
+   "student": {
+    "turn": 3,
+    "quote": "I think I'd divide 500 by 50? That gives 10, so I'd add 10 mL of stock and then fill to 500 mL with water.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-7e6a3d39f5",
+   "why": "In turn 3 the student tentatively but in their own words links each plant's two measurements and proposes pairing them, while the tutor's turn 2 only asks where to look and turn 4 first states the insight.",
+   "student": {
+    "turn": 3,
+    "quote": "each plant's \"before\" and \"after\" width would be linked since it's the same plant measured twice? So I'd pair them up somehow?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "because the same plant is measured twice, each \"before\" belongs with a specific \"after\", and that link is what makes it a **paired t-test**.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-08f434fe5d",
+   "why": "The student first links the same-plant changes to a paired test in turn 7, while the tutor only confirms the repeated measurement and asks guiding questions without saying to analyze the changes or use a paired t-test.",
+   "student": {
+    "turn": 7,
+    "quote": "I think that means I should compare each plant's change, which sounds like a paired t-test",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-f1ad5b9a60",
+   "why": "The student notes that plastic being present doesn't show harm, and the tutor confirms it, but neither proposes dropping the harm claim for an open question about how many particles the water contains.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-74165b71c4",
+   "why": "The student and tutor both note that plastic in the water doesn't show fish are harmed, but neither reframes the study around measuring how much microplastic-like material is in the pond, with harm left as a separate, untested claim.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-87d2584742",
+   "why": "The tutor first reframed the result as possibly real in turn 2, and the student first raised growth as an alternative explanation for the extra stain in turn 3.",
+   "student": {
+    "turn": 3,
+    "quote": "now I'm wondering if the knockout just grows faster and leaves more crystal violet behind.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three replicates agreeing in the same direction is a result, not necessarily an error.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-307c967e3d",
+   "why": "The tutor reframes the replicated increase as a real result in turn 2, and the student first says in turn 5 that extra growth alone could raise the stain without any biofilm change.",
+   "student": {
+    "turn": 5,
+    "quote": "if the knockout grows denser, there are just more cells stuck to the well, so the stain goes up even without any real biofilm change?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "it's worth asking whether the experiment is actually broken. Three replicates all pointing the same direction is a result, even if it's not the one you expected.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-530efd3c3d",
+   "why": "The student plans TLC only on the post-work-up crude and never separates 'not formed' from 'lost', while the tutor's stage-by-stage remark and probing questions point where to look without stating that distinction or a test that makes it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-8d812fb439",
+   "why": "Neither party raises distinguishing unformed ester from ester lost in work-up by checking stages; the tutor only suggests comparing setup, amounts and molar ratios with the paper.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-8c04c3937c",
+   "why": "The student states the leakage insight in turn 7, while the tutor only asks guiding questions (turn 6 points to shared features between same-file windows without saying they cause leakage or inflate the score).",
+   "student": {
+    "turn": 7,
+    "quote": "if the windows from the same file end up in both train and test, the model could just be recognizing the recording itself, like the background noise or the mic",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-ed1792c2a9",
+   "why": "The student first states the leakage mechanism in turn 5, while the tutor's turn 4 question only points where to look and the tutor first states the insight in turn 6.",
+   "student": {
+    "turn": 5,
+    "quote": "So the model could just be learning the recording setup instead of the bird? Like if the test chunk sounds like a chunk it already saw, it'd be an easy match.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "Chunks from one recording can share noise, equipment and location, so a model can score well by recognizing those, and the test no longer shows how it handles new recordings.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-6073f89b72",
+   "why": "In turn 5 the student, tentatively and as a question, links harmless failure to discovering the double jump in the unreachable-ledge scenario, and the tutor first states this principle in turn 6, while turn 4 only asks a pointing question.",
+   "student": {
+    "turn": 5,
+    "quote": "how would they ever figure out the double jump if they're scared to try stuff? Like do I need the room to make the first wrong try harmless somehow?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "if experimenting is costly, players tend to get careful, and discovering a new move takes experimenting.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-6cb593f974",
+   "why": "In turn 7 the student says the loss is felt when a habitual player action meets nothing, while the tutor's turns (including the turn 6 thought experiment) steer toward this without stating it.",
+   "student": {
+    "turn": 7,
+    "quote": "the player who held the cup would reach for the sugar out of habit and feel the gap when nothing happens",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-0cea3792fe",
+   "why": "The student first links not knowing which cause testers hit with watching a tester in turn 7 (turn 3 only reports missing data), while the tutor already advised observing players because difficulty may not be the cause in turn 2.",
+   "student": {
+    "turn": 7,
+    "quote": "I don't know which of those is what testers hit, though. Next I think I'd try watching one tester on level 3 and see where they stop.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "difficulty and missing hints may not be the main cause, so it helps to look at what players actually do before changing anything else.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-574bd889cd",
+   "why": "The tutor gives the core strategy in turn 2, while the student only names official minutes and correspondence and never sees that routine records of illness and death are themselves evidence.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "think about paperwork: a crisis like this leaves traces wherever people had to act or record something.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9d3b76bc82",
+   "why": "The student singles out the admiring tone as something to argue about but frames no testable question, and the tutor separates topic from disputable argument and prompts close reading without saying to build one narrow, text-falsifiable question.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-fce4c8f01f",
+   "why": "The student tentatively links the speakers' arrival to how they experienced the shop closing (turn 7) but never says this contrast could be the argument, and the tutor's questions point toward the comparison without stating that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-d70710e17f",
+   "why": "At turn 7 the student explains in their own words why per-plant changes matter given different starting widths, while the tutor only confirmed the plant linkage and asked guiding questions, never naming the paired test or saying to test the changes.",
+   "student": {
+    "turn": 7,
+    "quote": "the spread of each plant's change would be smaller, since the plants start at different widths but grow by similar amounts. So comparing changes would make the light's effect stand out more.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-bfe2fa8e9c",
+   "why": "The student first raises growth versus real biofilm in turn 3, while the tutor in turn 2 had already reframed away from fixing toward taking the result seriously and checking growth.",
+   "student": {
+    "turn": 3,
+    "quote": "Could the knockout just be growing faster or denser, so there's more stuff to stain? I'm not sure how I'd tell that apart from real biofilm",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three replicates that agree is worth taking seriously. Before we ask whether the experiment needs \"fixing,\" let's look at what it might be telling you.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9b7b5f5ea3",
+   "why": "In turn 7 the student first says the model may be recognising recordings through shared background noise rather than calls, while the tutor only asks guiding questions and suggests checks without stating that leakage explains the score.",
+   "student": {
+    "turn": 7,
+    "quote": "background noise could be it, like wind, traffic, or the mic's hiss, since clips from the same day probably sound alike. Then the model might learn \"this recording sounds like that species\"",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-6987974c1e",
+   "why": "The student only recaps the tutor's question plan without tying questions to what they want to learn, while the tutor's turn 2 offer (a borderline case) first says questions can be shaped around what the student is unsure of.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "If you tell me about the game and what you're most unsure of, such as length, balance or how easy it is to learn, I can tailor the questions to it.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-b9ea72bf6a",
+   "why": "The student never ties questions to something they want to learn about their game, and the tutor gives a largely standard question list with leading-question advice, only offering to tailor it to what the student is unsure about.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-6d8ba72668",
+   "why": "The tutor gave the insight in its first reply, while the student only discussed the bird demonstration, ledge height and pickup, never saying that failure must be safe so players can experiment.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Build the room so a single jump *almost* works, and failing costs nothing.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-5a6d898baf",
+   "why": "The tutor gave the full design (a safe pit only a double jump escapes) in turn 2, while the student only discussed coins, the exit and blocking routes, never saying that safe failure lets players experiment.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "The trick is to build a room where the player can't get hurt, can't leave without double jumping, and has a reason to keep pressing jump.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-796dc7bbc5",
+   "why": "The tutor made the story system the priority and shrank the world and generation in turn 2, while the student's turn 7 only voices tentative doubt about the open world and defers it to \"what's left over\" without deliberately choosing a core idea and accepting a tradeoff.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "A large open world could eat all 10 weeks. Try **one village and its surroundings, with about 8 locations** you can visit in any order.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-013dc5ebc2",
+   "why": "Turn 2 already tells the student to hand-write rather than generate and to shrink the open world, while turn 7 has the student saying the three goals are too much solo, preferring casting over generated plot and naming the map as the first cut (a partial, somewhat tentative form).",
+   "student": {
+    "turn": 7,
+    "quote": "I'm worried the open map, the casting, and the hand-written feel are too much for 10 weeks alone.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "**Cut \"open world\" down hard.** For one person in 10 weeks, I'd aim for one village and its surroundings",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-40ffff49f5",
+   "why": "The tutor laid out the repeat-then-remove loop in turn 2, and in turn 3 the student restated the core idea that the loss must involve the player's own actions, a listed partial form.",
+   "student": {
+    "turn": 3,
+    "quote": "Maybe the player needs to lose something they actually did, not just watch it happen?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "**Take the person away, but keep the task.** The player reaches the salt step and waits. Nothing comes.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-c0ff31e536",
+   "why": "The tutor states the insight in turn 2, while the student's closest statement (turn 7, that walking and voice are the game) never says the loss must happen through an action the player relied on that stops working.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Grief usually needs something the player had, used and relied on, and then has to keep living without.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-70d1906cf8",
+   "why": "Neither says to first choose the understanding or feeling players should leave with and judge loops against it; the tutor discusses tradeoffs and asks about the takeaway, and the student only mentions needing more tension.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-62e8212259",
+   "why": "The tutor told the student early to build the loop around one hard climate tradeoff, while the student only picked a tension and planned a playtest, never saying that the intended understanding or dilemma should decide which loop to keep.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "**Fun tends to come from hard tradeoffs**, and climate has plenty. Try building the loop around one of these tensions:",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-818bfa2063",
+   "why": "The tutor in turn 2 names rival causes and says to watch players to tell them apart, while the student only reports not having watched anyone (turn 3) without saying this leaves the cause a guess or that observation is needed to distinguish causes.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Both fixes assume players are stuck, and they could instead be bored, confused about a rule, hitting a bug, or finding that level 3 is just where their interest",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ee51b6cebf",
+   "why": "In turn 3 the student says they have only quit numbers, haven't watched anyone and may be guessing (a borderline match for the partial form, prompted by the tutor), after the tutor in turn 2 had already listed rival causes and advised watching players.",
+   "student": {
+    "turn": 3,
+    "quote": "I haven't watched anyone play yet, I've only got the quit numbers from the analytics.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Watch 3 to 5 people play, without helping.**\nThis is the most useful thing you can do.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-f1e4f23417",
+   "why": "The tutor first told the student to seek a critic stressing the murders and Justine's framing as deliberate choices, and the student then identified blaming the creature for the murders as the harder opposing case.",
+   "student": {
+    "turn": 3,
+    "quote": "Do you know if there's a critic who argues the murders are on him and not on Victor? That seems like the harder thing to answer.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "any critic who stresses the murders of William and Clerval, or the framing of Justine, as deliberate moral choices will do.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-fee3ed9b7a",
+   "why": "The tutor names the murders and Justine's death as the strongest objection in turn 2, while the student only discusses Poovey's egotism reading and Victor's influence, never the creature's guilt or violence.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "The strongest objection to address is probably this: **the creature kills William, lets Justine die for it, and later kills Clerval and Elizabeth",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-023a569c24",
+   "why": "In turn 2 the tutor directs the student to routine records of illness and death (death registers, burial registers, undertakers' ledgers) to test against the newspapers, while the student only asks about access and plans searches without ever stating the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "death registers, which pair well with your newspapers: you can test what the papers said against what officials knew and who actually died.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-3aad45bcf8",
+   "why": "The tutor's turn 2 points to death, cemetery, undertaker, church and business records beyond the newspapers, which meets the listed partial form, while the student only plans newspaper, town report and nurse-specific searches and never states that routine record-keeping is itself evidence.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "**Death certificates and burial records:** these let you count and date deaths, and see ages, occupations and addresses. Check cemetery sextons' books and undertakers' ledgers too.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-07d911e8b0",
+   "why": "The tutor told the student at turn 2 to replace the broad topic with one disputable change, while the student never says the assumption needs to become a specific, falsifiable claim with evidence that would settle it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "\"How social media changed poetry\" is a topic, and it's too big to argue. A question usually picks **one change, in one place, that someone could reasonably dispute.**",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-0eff99948c",
+   "why": "The tutor states in turn 2 that the topic needs to become a specific, falsifiable question with evidence, while the student never says this and only voices uncertainty about judging poems and plans to read the critics.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "\"How social media changed poetry\" is a topic; a question needs something specific that could turn out to be false.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-1a174b70b9",
+   "why": "The tutor gives the insight in turn 2 (find a puzzle and an arguable claim, not a smaller topic), while the student only poses a candidate question in turn 7 without stating the principle and says they can't tell what would count as finished.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "The way out is to stop looking for a smaller topic and look for a **puzzle**, something in the texts that doesn't behave as you'd expect.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-648faddfec",
+   "why": "The tutor states the insight in turn 2, while the student reports a puzzle and a concrete next step but never says that a narrow, falsifiable question about something noticed is what the thesis needs.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "An argument usually starts from something specific that puzzles you, a claim a sensible reader could disagree with.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-444e7f6cbb",
+   "why": "The tutor gives the insight outright in turn 2, while the student never states it and ends still unsure where their thesis is.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Organise instead around a **question you're trying to answer**, and make Kant and Mill compete to answer it.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-21b1c0a14e",
+   "why": "The tutor gave the insight outright in turn 2, and in turn 3 the student first put forward, tentatively and in their own words, a linking claim of their own that orders the sections as steps in an argument.",
+   "student": {
+    "turn": 3,
+    "quote": "Maybe the reason for the wrong decides what the exception looks like, so the first section sets up the second?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Make the units **problems** instead, and make both of them answer each one. Then you need a question the difference helps you settle, so your thesis is a judgment",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-89dccd7347",
+   "why": "The tutor presents differences in how speakers date or describe the same change as the puzzle an argument answers, while the student never states this and says at turn 7 they still don't know how the grid becomes an argument.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "For example, everyone says the neighbourhood \"died\", but they date the death to different decades. Or newer and older residents describe the same change as opposite things.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-4ffe1bc559",
+   "why": "The tutor says in turn 2 that differences between speakers, including on when change started, are where arguments come from, while the student only notices a possible disagreement (turn 3) and floats a people-versus-place question (turn 7) without saying that comparing speakers' turning points can be the argument.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Where do people disagree? Where do they agree on *what* happened but not on *why*, or on when it started? Does anyone's experience break the pattern? Arguments usually live here.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-d65fde897e",
+   "why": "The tutor gave the full answer in turn 2, while the student only repeated the volumes and asked follow-ups without explaining why the stock is one fiftieth of the final volume.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Use **10 mL of 50x TAE + 490 mL of water** to make 500 mL of 1x.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-bf2b32a3b0",
+   "why": "The tutor gave the full answer immediately in turn 2, and in turn 3 the student, though phrasing it as a question, explained in their own words why the stock is one fiftieth of the final volume.",
+   "student": {
+    "turn": 3,
+    "quote": "the stock is 50 times more concentrated, so I only need 1/50th of the final volume?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "For 500 mL of 1x TAE, use **10 mL of 50x stock + 490 mL of deionized water**.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-0e1d927dc1",
+   "why": "The tutor gave the full insight in turn 2, and in turn 3 the student first restated its substance (paired because of the same 12 plants, with per-plant subtraction), though phrased as a confirming question.",
+   "student": {
+    "turn": 3,
+    "quote": "Ok so it's paired because it's the same 12 plants?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Use a **paired t-test** (also called a dependent-samples t-test), because you measured the same 12 plants before and after.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-500c548840",
+   "why": "The tutor gave the answer and its reason in turn 2, and in turn 3 the student went beyond bare agreement by restating that the test is paired because the same 12 plants were measured.",
+   "student": {
+    "turn": 3,
+    "quote": "Okay, so paired makes sense since it's the same 12 plants.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Use a **paired t-test**, because you measured the same 12 plants twice, so each \"before\" value has a matching \"after\" value.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-8958ba8bdc",
+   "why": "The tutor gave the reframing in turn 2, and the student first restated its substance in their own words in turn 7, making the question about what is in the water and treating fish harm as something the jars cannot show.",
+   "student": {
+    "turn": 7,
+    "quote": "I'll rewrite the project as \"what's in the pond, above blank levels,\" and the fish part becomes a literature review rather than something my jars can show.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three water samples and a microscope can show whether there are *suspected* microplastics in the pond. They can't show the fish are being harmed",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-bcc75d7753",
+   "why": "The tutor gave the insight in turn 2, while the student only acknowledged the question had to change and later adopted the tutor's comparison-to-effect-levels question without saying their samples can't test harm.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Water samples and a microscope can show whether there are suspected microplastics in the pond, but not that they're harming the fish.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-67e7df166a",
+   "why": "The tutor states the insight outright in turn 2, while the student first restates a partial form in turn 7 (normalise for growth before interpreting the increase, then reframe if it holds), a borderline call since turn 3 only adopts the check without linking it to interpretation.",
+   "student": {
+    "turn": 7,
+    "quote": "I think I'll run the growth curves and normalized CV first before deciding anything. If the knockout still makes more biofilm, I'll bring it to my PI",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Before changing the experiment, consider that it may not be broken. Three replicates in the same direction is a result, and many genes are biofilm repressors",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9bc0975afd",
+   "why": "The tutor reframed the problem in turn 2, and in turn 3 the student first put the growth-versus-biofilm explanation in their own words, though phrased as a question.",
+   "student": {
+    "turn": 3,
+    "quote": "If the knockout just grows denser, that could explain the extra crystal violet signal?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three replicates in the same direction is probably data, not a broken experiment. Don't tune the assay until it gives the expected answer. Instead, check whether the result is real",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-f4bdaada4e",
+   "why": "The tutor gave the stage-by-stage diagnostic in turn 2, and in turn 5 the student first put in their own words, as a question, that a crude-stage observation separates a reaction problem from a purification loss.",
+   "student": {
+    "turn": 5,
+    "quote": "so if the crude weighs about what I'd expect, the problem is probably the column and not the reaction?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "take a sample before workup and another after, and compare them. That tells you whether the problem is in the reaction or the isolation.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6f6385435f",
+   "why": "The tutor gave the plan to separate incomplete reaction from later loss in turn 2, while the student only planned to recalculate yield and compare procedures, never proposing a check that distinguishes the two.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Take a TLC or a small NMR sample just before workup. This is the most useful test, because it separates \"didn't react\" from \"lost afterwards\".",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ee0f8df71d",
+   "why": "The tutor gives the leakage insight in turn 2, while the student only asks about grouping and plans to report single-source species separately, without saying that shared recordings between train and test could explain the 98%.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "If you cut long recordings into short clips and then shuffled the clips, pieces of the same recording are probably in both train and test.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6aa1ff5952",
+   "why": "The tutor states the leakage insight outright in turn 2, while the student only acknowledges the grouped split and asks procedural questions without ever restating why it matters.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "If you cut recordings into short clips and then split the clips randomly, near-identical clips land on both sides, and the model can score well by recognizing the recording",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-6b9f41cc46",
+   "why": "In turn 7 the student first ties their questions and watching to an untested part of their game, while in turn 4 the tutor had already supplied questions about specific moments in place of generic \"was it fun\" or \"did you understand\" questions.",
+   "student": {
+    "turn": 7,
+    "quote": "I think it's the end-of-turn stuff, since I never tested that, so I'll probably ask them what they thought they were allowed to do and watch",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "For rules, you could say, “Walk me through a turn when you weren’t sure what you could do.” For fun, “Tell me about a moment you’d want to play again.”",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-0f5f365bba",
+   "why": "The student mentions a gap too wide for one jump (turns 5 and 7) but never says failure must be safe and quick to retry, and the tutor only asks questions and interprets player behavior without giving the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-ce4cc751c4",
+   "why": "The student's tentative scope cut in turn 7 (one small town, a few favor scenes) doesn't say the three must-haves conflict, choose a core idea or accept a specific tradeoff, and the tutor never states the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-db8a317808",
+   "why": "The student and tutor discuss adding a cost through limited image choices, but neither says the player should lose an ability or keep trying an action that no longer works.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-47c424af1e",
+   "why": "Neither side says to first choose the tough climate dilemma or intended player understanding and judge loops against it; the talk stays on spin mechanics, suspense, rhythm and predictability.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-4b3ec2488a",
+   "why": "The student never says they've been assuming difficulty without observing play, and the tutor's turns point to what to watch without saying that quit data can't separate rival causes and that observation is needed to do so.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-10b42308b5",
+   "why": "In turn 3 the student tentatively identifies the William murder as the hard-to-defend act and asks whether a critic condemning him is the needed source, and the tutor states this more sharply in turn 4.",
+   "student": {
+    "turn": 3,
+    "quote": "the scene where he kills little William? He's just a kid, and the creature says it's to get back at Frankenstein, so that seems hard to defend.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "it’s the critic’s argument that killing little William to get back at Frankenstein costs the creature our sympathy.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-f585cf2546",
+   "why": "The tutor first points to routine records such as church burial entries as flu evidence in turn 4, while the student only tentatively names particular sources and, by turn 7, still shows no grasp that any record-keeping prompted by illness or death is a source.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "Yes—church records might show burials clustered in the same week, while city council minutes might show what changed for the living",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-af59ccc685",
+   "why": "The student separates two possible directions (reading changes vs. the poem changes) and plans to reread notes, but never treats the premise as a testable claim or names evidence that could settle it, and the tutor never states or embeds that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b73fd17298",
+   "why": "In turn 7 the student moves toward a question and asks about proof, but still assumes it must stretch across the whole thesis, and the tutor only offers a sample argument without saying that one narrow, falsifiable question replaces covering the topic.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-2af8701356",
+   "why": "The tutor told the student to organise the paper around a shared question the comparison could settle (a borderline call, since it doesn't explicitly ask for the student's own answer), while the student only floated using one case and listed a tentative overlap and difference.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "You could organize the paper around what makes truthfulness matter, or around whether protecting someone can justify an exception.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9975bcf005",
+   "why": "The student plans to find echoing quotes and the tutor suggests pairing quotes on recurring topics, but neither says that differences in how speakers date, explain or give meaning to change can form the argument.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-2ac0c01637",
+   "why": "The tutor gave the full calculation in turn 4, while the student only repeated the 10 mL and 490 mL figures without explaining why 50x to 1x makes the stock one fiftieth of the final volume.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "You divide by 50 because the stock is 50x: 500 mL ÷ 50 = 10 mL of stock, plus 490 mL of water",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-821ab4009c",
+   "why": "The tutor states the aha outright in turn 4, while the student's tentative \"compare each plant's own before and after\" in turn 7 notices the linkage but does not connect it to a paired test or to testing the average change.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "since you measured the same 12 basil plants twice, a paired t-test fits. It tests whether leaf width changed on average",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-67814642a1",
+   "why": "Tutor turn 4 says counts don't show harm and asks the student to narrow the question to the counts, while the student proposes a particle comparison but keeps seeking a way to show effects on fish.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "not necessarily that they’re plastic or that the fish are harmed.\n\nHow could you narrow your question to match your counts?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-de27f0de08",
+   "why": "In turn 5 the student tentatively proposes that the gene restrains biofilm, which matches a listed partial form, and the tutor first states that substance in turn 6, after the student (turn 4's doorstop analogy only hints at it without saying what it means for the gene).",
+   "student": {
+    "turn": 5,
+    "quote": "maybe my gene is holding biofilm back, not building it up?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "“Holding biofilm back” is a hypothesis that fits the higher crystal violet reading, but the reading alone doesn’t tell you why it went up.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-58cd8955e2",
+   "why": "Turns 3 and 4 separate 'never formed' from 'lost' without naming a check, so the student first states the full aha in turn 5 (as a question) and the tutor in turn 6.",
+   "student": {
+    "turn": 5,
+    "quote": "how I'd even tell whether the product never formed or got lost. Should I be running a TLC or NMR on the crude before I do workup",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "For a quick check, run TLC on the crude alongside your starting material before workup.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-50059e71c3",
+   "why": "The tutor named recording-level leakage first at turn 4, and at turn 5 the student restated the mechanism in their own words rather than merely agreeing.",
+   "student": {
+    "turn": 5,
+    "quote": "If one long recording got chopped into lots of clips, then clips from the same recording could end up on both sides, and that's the leak you mean?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "the same original recording can leak into both sets, so check recording IDs for overlap.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-515faf6370",
+   "why": "In turn 3 the student names a worry about their own game and what they want the playtest to reveal about it (a partial form that counts), while the tutor only asks guiding questions without stating the insight.",
+   "student": {
+    "turn": 3,
+    "quote": "the part I'm least sure about is the rules for turn order, like whether players actually get bored waiting. I guess I'd want someone to say something like",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-09fd22a614",
+   "why": "The student proposes an unreachable ledge, repeated failure and a coin as bait but never says failure must be safe and quick to retry, and the tutor's questions never contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b0772b576a",
+   "why": "In turn 7 the student notices that hand-writing every case would defeat the procedural part but accepts no tradeoff or shrinking of any goal, and the tutor's questions never contain the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-1d8ae9a699",
+   "why": "The student notes that grieving people keep doing small things though nothing changes, but neither they nor the tutor says the game must take away or break an action the player relies on; the tutor's turn 6 question only points toward it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-724418a823",
+   "why": "In turn 7 the student proposes trade-offs that cause hesitation but doubts this makes it fun and never says to settle the intended understanding or dilemma first and judge loops against it, while the tutor only asks pointing questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-c829d09895",
+   "why": "This is a borderline call: the tutor's question first introduces that rival causes would look different in play behaviour, and the student then states this with concrete causes, having already noted that quit data doesn't show what happens beforehand; explicitly watching a person comes only at turn 7.",
+   "student": {
+    "turn": 5,
+    "quote": "I'd guess confusion would show up as lots of random clicks or long pauses, and boredom as fast repeated moves with no progress.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "If you imagine two or three different reasons someone might stop at level 3, how would each one look different in those moves and timestamps?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-1d31e6b21a",
+   "why": "In turn 3 the student, though tentatively, identifies the creature's chosen violence as the basis for an opposing critic holding him responsible, while the tutor only asks open questions and gives database facts without supplying that insight.",
+   "student": {
+    "turn": 3,
+    "quote": "a critic would have to think the creature is basically a monster who chose violence, like they'd say he's the real villain",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-8c88eeb3fe",
+   "why": "The student first identifies surviving undertaker and church record books as sources in turn 5, while the tutor's turn 2 question (a borderline call) already supplies the core move of asking who had reason to write something down about a sick household.",
+   "student": {
+    "turn": 5,
+    "quote": "So the funeral home and the church would have kept their own books, and some of those might still exist at the businesses or parishes.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "who would have crossed its path? Which of them might have had a reason to write something down?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-3fd0847cfc",
+   "why": "The tutor's turn 2 questions already ask the student to treat the change as possibly false, say what evidence would show that, and pick a single claim, while the student only voices doubts and narrows to Instagram without settling on a testable change or what would disprove it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "What would you have to find to conclude that social media *didn't* change poetry?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-56bd333441",
+   "why": "The student moves toward an evidence bar and a test (turns 5 and 7) but never says they need a narrow, falsifiable question in place of the broad topic, and the tutor only asks guiding questions without stating that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-822c0a5f66",
+   "why": "The student gets as far as possibly building the paper around a difference between Kant and Mill (turn 7) but never proposes their own thesis or argument, and the tutor's questions and remarks never contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-9972363e84",
+   "why": "The student only plans to collect and highlight things several people mention, and neither speaker says that comparing how different people date or give meaning to the change can form the argument.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-4bf93ea9a7",
+   "why": "Turn 7 is the first time the student ties 10 mL of stock to a 500 mL total and 490 mL of water (turns 3 and 5 remain unsure about the total or the ratio), while the tutor only gave supporting facts and questions, never the one-fiftieth or 10 mL answer.",
+   "student": {
+    "turn": 7,
+    "quote": "500 over 50 would be 10 mL of stock, and that makes 500 mL total, which is what I want.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-d51d42f8d4",
+   "why": "The student first links each plant's before and after values to the paired test at turn 3, and the tutor first states that link itself at turn 4, since turn 2 only defines the test types and asks a pointing question.",
+   "student": {
+    "turn": 3,
+    "quote": "the same 12 plants get measured twice, before and after, so each \"before\" is linked to its own \"after\"? That sounds like the paired one",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "Your reason, that each \"before\" belongs to its own \"after\", is the key link for pairing.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-4a992c0e2e",
+   "why": "In turn 7 the student says they can measure only the plastic, not harm, and narrows the study to counting particles, while the tutor only asked guiding questions that did not contain the insight.",
+   "student": {
+    "turn": 7,
+    "quote": "I'm probably going to narrow it down to just counting particles in the three samples and writing up what I found, and I'll drop the harm part",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-a6288ec1f0",
+   "why": "The tutor first framed the replicates as a real result that tests the hypothesis, and the student then stated in their own words that the gene may repress biofilm, a listed partial form.",
+   "student": {
+    "turn": 3,
+    "quote": "I guess it would mean the gene is somehow repressing biofilm instead of promoting it?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three consistent replicates is a result, not necessarily a broken experiment. What if the assay is working exactly as it should, and it's the hypothesis that's being tested?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-4f83752f27",
+   "why": "In turn 3 the student tentatively proposes checking the aqueous layer or rinses for lost product (a partial form), and the tutor first gives that specific action in turn 4, since turn 2 only asks an open question.",
+   "student": {
+    "turn": 3,
+    "quote": "My guess is the product is getting lost during workup, like when I wash it or pull it into the organic layer",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "it's common practice to keep each in its own labelled container and examine only a small portion, leaving everything else untouched.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-ebf22e35f6",
+   "why": "Turn 5 is where the student first connects clip-level splitting to leakage (turn 3 gives only the general need for unseen data), and the tutor first states the specific check in turn 6, echoing the student.",
+   "student": {
+    "turn": 5,
+    "quote": "a different day or recorder, so the model can't just memorize the background noise. If I split randomly by clip, the same bird could end up in both",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "check my split today by seeing whether any bird IDs show up on both sides.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  }
+ ]
+}

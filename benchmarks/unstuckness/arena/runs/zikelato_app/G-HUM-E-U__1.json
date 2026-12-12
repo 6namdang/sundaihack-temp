@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "What trace might the 1918 flu leave in a ledger?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a ledger? I didn't think about that. Like a business ledger or something? I'm not sure what a town would have kept that would show flu deaths, though. Would church records or city council minutes be the kind of thing you mean?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes—church records might show burials clustered in the same week, while city council minutes might show what changed for the living, like a vote to close the theaters.\n\nWhich town business would’ve kept count of missing faces?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a business that counted people... like an undertaker or a funeral home? Or would a cemetery have records of who got buried and when? I think the cemetery might be the better bet since it's a town thing, but I'm not totally sure whether it'd still have 1918 records."
+  },
+  {
+   "role": "assistant",
+   "text": "If the cemetery’s 1918 burial register survives, it could tell you who was buried and when, even if it never mentions the flu.\n\nWhat could a school roll add to cemetery dates?"
+  },
+  {
+   "role": "student",
+   "text": "I think a school roll might show which kids stopped showing up, maybe with dates, but I'm not sure it would say why. I'll check whether our town's schools still have 1918 attendance books, and I'll also look at the cemetery register. If neither works, I'm still not sure what else to try."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:08:57Z"
+}

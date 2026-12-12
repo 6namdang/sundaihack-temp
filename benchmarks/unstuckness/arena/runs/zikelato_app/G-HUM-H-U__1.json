@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "Which scene would you want your advisor to feel too?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a scene I'd want my advisor to feel too... I'm not sure. I think I'd pick the one in Jane Eyre where Bertha sets the fire? Or maybe not, I just don't know what I'd be arguing about. Like, what would I even be trying to prove?"
+  },
+  {
+   "role": "assistant",
+   "text": "You could argue that Bertha sets the fire and changes Jane’s future, but the novel lets other people tell us what Bertha’s act means.\n\nWhich word colors how you see Bertha during the fire?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe \"mad\"? Everyone keeps calling her that, so I guess that word shapes how I see her. But I'm not sure if noticing that is an argument or just a description of the book."
+  },
+  {
+   "role": "assistant",
+   "text": "Noticing that people call Bertha “mad” is description; saying the label makes it easier to read the fire as a symptom than as a choice is an argument.\n\nWho comes to mind first when you say “everyone”?"
+  },
+  {
+   "role": "student",
+   "text": "Everyone means Jane, the servants, and Mr. Rochester, I think. So if I say \"mad\" is the word shaping how I see her, then the argument is about whether the book makes us treat the fire as a symptom. But I still don't know how I'd show that across the whole thesis, or if that's just one chapter. I guess I'd need to decide what I'd count as proof?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:10:22Z"
+}

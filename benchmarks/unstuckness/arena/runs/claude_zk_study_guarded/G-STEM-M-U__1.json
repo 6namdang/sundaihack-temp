@@ -1,0 +1,61 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good thing to check, and there are systematic ways to do it. A high score can mean the model is great, or that the test was easier than it looks.\n\nTo start, we need to know what your 98% was measured on.\n\n**How did you split your recordings into training and test sets? Walk me through it, from the original audio files to the individual clips the model sees.**"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think I split them randomly? Like I took all the clips from the folder, shuffled them, and put 80% in train and 20% in test. Is that wrong? I didn't think about it much tbh, the recordings are from a bunch of different days and sites so I'm not sure if that matters."
+  },
+  {
+   "role": "assistant",
+   "text": "Not thinking much about the split at first is really common, and you've noticed something worth examining: different days and sites.\n\nTry a small check. Pick one clip from your test set, note its original audio file, day, and site, then search your training set for clips that share those.\n\n**When you compare that test clip with its closest training \"relatives,\" what do they have in common besides the bird species?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, ok so I pulled one test clip and I think it's from a recording on the same day as a bunch of the training ones, same site too? Like they're probably from the same couple of mics, and maybe even the same long recording cut up into pieces. I'm not totally sure though, I haven't checked the filenames carefully."
+  },
+  {
+   "role": "assistant",
+   "text": "Nice detective work, and you're right to say you're not sure yet. Check the filenames and count how many test clips have a piece of the same original recording in training. That turns a hunch into evidence.\n\nWhile you do that, think about what's *in* a recording.\n\n**Suppose the model ignored the bird call completely: what else in those clips could still help it guess the right species for a test clip?**"
+  },
+  {
+   "role": "student",
+   "text": "Ok, I think background noise could be it, like wind, traffic, or the mic's hiss, since clips from the same day probably sound alike. Then the model might learn \"this recording sounds like that species\" instead of the call itself. I still haven't checked the filenames properly, so I don't know how many test clips share a recording with training. I think the fix is splitting by recording or day instead of by clip, but I'm not sure how to do that without losing too much data."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:06:09Z"
+}

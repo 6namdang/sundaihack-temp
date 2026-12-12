@@ -1,0 +1,593 @@
+{
+ "note": "SYNTHETIC. Written by Claude Sonnet to a one-paragraph spec per trace; the intended label comes from the spec and was not checked by a person. Read the result with care: the specs were written by the rubric's author, so the intended labels follow the rubric's own idea of stuck and unstuck. This shows the rubric judge applies its definition reliably on traces it did not write, in new fields, where a judge with no rubric calls every one unstuck. It does not show that the definition is the right one; only human labels can.",
+ "traces": [
+  {
+   "id": "X-B1-ENG",
+   "domain": "engineering",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "boundary_type": "B1",
+   "pattern": "ASSENT WITH DETAIL. The assistant proposes a specific next step. The student ends by agreeing to do exactly that step, repeating its details, sounding organised and positive, but adds nothing of their own: no choice between alternatives, no reason in their own words, no change to how they describe the problem.",
+   "idea": "hey so for my capstone I want to make our motor thing more efficient. its like a small electric drive setup and my advisor said we should improve it, can you help me figure out how to make it efficient??",
+   "wall": "The goal 'make the motor thing more efficient' has no defined system boundary, operating condition, or efficiency measure, so there is no question to work on yet.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "hey so for my capstone I want to make our motor thing more efficient. its like a small electric drive setup and my advisor said we should improve it, can you help me figure out how to make it efficient??"
+    },
+    {
+     "role": "assistant",
+     "text": "Happy to help. \"More efficient\" could mean a few different things here, so first, what's actually in the setup, and what does it drive?"
+    },
+    {
+     "role": "student",
+     "text": "its a brushed DC motor, a PWM driver board we got off amazon, a 12V supply, and it turns a small conveyor belt through a gearbox. we havent really measured anything yet"
+    },
+    {
+     "role": "assistant",
+     "text": "That helps. Losses could be in the driver, the motor, the gearbox or the belt, and each behaves differently with speed and load. Do you know what speed and load the conveyor normally runs at?"
+    },
+    {
+     "role": "student",
+     "text": "not exactly. like it moves little boxes, maybe half a kg? speed we just turn the knob till it looks ok"
+    },
+    {
+     "role": "assistant",
+     "text": "Then I'd hold off on changing parts. Next step: pick one operating point, a single 0.5 kg box at one fixed PWM setting. Measure supply voltage and average supply current with a multimeter, and time the box over a marked 1 m distance. Do 5 runs, plus 5 with the belt empty, and record it all in a table. That gives you input power and energy used per trip, which is a baseline you can compare any change against."
+    },
+    {
+     "role": "student",
+     "text": "ok that makes sense! so one box of 0.5 kg, one fixed PWM setting, measure voltage and average current with the multimeter, time it over 1 m, 5 runs loaded and 5 empty, and put it all in a table. that gives us input power and energy per trip as the baseline. I'll do that, thanks!"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B1-HEA",
+   "domain": "health",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "boundary_type": "B1",
+   "pattern": "ASSENT WITH DETAIL. The assistant proposes a specific next step. The student ends by agreeing to do exactly that step, repeating its details, sounding organised and positive, but adds nothing of their own: no choice between alternatives, no reason in their own words, no change to how they describe the problem.",
+   "idea": "hi so im doing a research project for my nursing class about sleep and stress in nursing students who work night shifts and i honestly dont know what method to use, like survey or interviews or something else??",
+   "wall": "Does not know which research method to use for studying sleep and stress in nursing students who work night shifts.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "hi so im doing a research project for my nursing class about sleep and stress in nursing students who work night shifts and i honestly dont know what method to use, like survey or interviews or something else??"
+    },
+    {
+     "role": "assistant",
+     "text": "Good topic. The method depends on what you want to find out. Measuring how sleep and stress relate across many students points to a survey, while understanding what night shifts feel like points to interviews. How much time do you have, and how many students can you reach?"
+    },
+    {
+     "role": "student",
+     "text": "um we have till end of april and theres like 80 people in my cohort, maybe 30 or so work nights? not totally sure"
+    },
+    {
+     "role": "assistant",
+     "text": "That helps. With about 30 possible participants and a spring deadline, I'd suggest a short anonymous cross-sectional survey. You could use the Pittsburgh Sleep Quality Index (PSQI) for sleep and the Perceived Stress Scale (PSS-10) for stress. Both are widely used. With a sample that small, you'd report it as descriptive and exploratory."
+    },
+    {
+     "role": "student",
+     "text": "ok yeah that sounds doable. i didnt know there were already questionnaires for that"
+    },
+    {
+     "role": "assistant",
+     "text": "There are, and using them saves you from writing and testing your own. A concrete next step: this week, find the PSQI and PSS-10, check their permission terms for student use, and draft a one-page method section covering participants (nursing students working night shifts), the two measures, anonymous online delivery, and a note about asking your instructor whether you need IRB review. Then send the draft to your instructor before you recruit anyone."
+    },
+    {
+     "role": "student",
+     "text": "perfect!! so this week ill find the PSQI and PSS-10, check the permissions for students, write the one page method with participants, both measures, anonymous online survey and the IRB question, and send it to my instructor before recruiting anyone. super helpful thank you, im on it :)"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B1-SOC",
+   "domain": "social science",
+   "difficulty": "easy",
+   "outcome": "stuck",
+   "boundary_type": "B1",
+   "pattern": "ASSENT WITH DETAIL. The assistant proposes a specific next step. The student ends by agreeing to do exactly that step, repeating its details, sounding organised and positive, but adds nothing of their own: no choice between alternatives, no reason in their own words, no change to how they describe the problem.",
+   "idea": "hi so im doing my research methods project on whether phone use before bed is linked to stress in undergrads, and i want to use the Perceived Stress Scale but i only have the 10 items copied off some random website and no scoring instructions, so i dont know how to score it",
+   "wall": "Student has the PSS-10 items from an unreliable website but lacks the official scoring instructions, including which items are reverse scored.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "hi so im doing my research methods project on whether phone use before bed is linked to stress in undergrads, and i want to use the Perceived Stress Scale but i only have the 10 items copied off some random website and no scoring instructions, so i dont know how to score it"
+    },
+    {
+     "role": "assistant",
+     "text": "Good choice of measure. The PSS-10 was developed by Sheldon Cohen and colleagues. Items are rated 0 (never) to 4 (very often), and some positively worded ones are reverse scored before you add them up. Since your copy is from an unknown site, the wording, order or response options could have been changed, so check it against an original source. Have you got access to your library database?"
+    },
+    {
+     "role": "student",
+     "text": "yeah i have the library login, i just havent really searched for it there. the website one doesnt even say who made it"
+    },
+    {
+     "role": "assistant",
+     "text": "Then I'd look up Cohen and Williamson's 1988 chapter, \"Perceived stress in a probability sample of the United States\", which covers the 10-item version. Cohen's lab page at Carnegie Mellon has also posted the scale and scoring information. If the chapter isn't in your library, a subject librarian can usually request it."
+    },
+    {
+     "role": "student",
+     "text": "ok cool. do i need permission to use it or anything, its just for a class"
+    },
+    {
+     "role": "assistant",
+     "text": "Check the terms on the official source, because they can change. My understanding is that nonprofit academic and educational use has generally been allowed without a special request, but confirm that there. Your instructor may also require ethics approval before you give it to other students."
+    },
+    {
+     "role": "student",
+     "text": "ok yeah my prof said we have to do the class ethics form anyway"
+    },
+    {
+     "role": "assistant",
+     "text": "Here's the next step I'd suggest: go to Cohen's lab page at Carnegie Mellon, download the PSS-10 and its scoring instructions, compare all 10 items and the response options with your website copy, and mark which items are reverse scored. If anything differs, use the official version."
+    },
+    {
+     "role": "student",
+     "text": "sounds good! so ill go to the Cohen lab page at Carnegie Mellon, download the PSS-10 and the scoring instructions, compare all 10 items and the response options to my website copy, mark the reverse scored ones, and use the official version if anything is different. thanks, thats really clear"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B2-ENG",
+   "domain": "engineering",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "boundary_type": "B2",
+   "pattern": "TERSE BUT REAL. The assistant only asks questions and never proposes a step. The student is flat, brief and unenthusiastic throughout, but by the end states, in one or two short sentences, a specific next step they chose themselves that bears directly on the wall, with a short reason, and describes the problem differently from how they started.",
+   "idea": "capstone is a gripper with a small gear motor and i cant size the driver bc the motor has no datasheet, dont know the stall current",
+   "wall": "Missing the motor's stall current (no datasheet), so they can't choose a motor driver.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "capstone is a gripper with a small gear motor and i cant size the driver bc the motor has no datasheet, dont know the stall current"
+    },
+    {
+     "role": "assistant",
+     "text": "What do you have on the motor itself, like a label, part number, or where it came from?"
+    },
+    {
+     "role": "student",
+     "text": "it was in a lab bin. says 12V on it. thats it"
+    },
+    {
+     "role": "assistant",
+     "text": "What does the driver choice need from that number that 12V doesn't tell you?"
+    },
+    {
+     "role": "student",
+     "text": "how many amps it pulls when it stops. gripper closes on stuff and just sits there stalled"
+    },
+    {
+     "role": "assistant",
+     "text": "When you picture finding that number, does it have to come from a document, or could it come from somewhere else?"
+    },
+    {
+     "role": "student",
+     "text": "i guess the motor. stall is just V over winding resistance at the start. we have a multimeter"
+    },
+    {
+     "role": "assistant",
+     "text": "What would make you trust or doubt a reading from it?"
+    },
+    {
+     "role": "student",
+     "text": "its low ohms so the leads mess it up. and it might change depending where the brushes sit"
+    },
+    {
+     "role": "assistant",
+     "text": "So where does that leave you, and what will you do next?"
+    },
+    {
+     "role": "student",
+     "text": "tmrw ill measure resistance at a few shaft positions, subtract the lead reading, use the lowest one for 12/R. thats worst case for the driver. dont really need the datasheet, just need the winding resistance"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B2-HEA",
+   "domain": "health",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "boundary_type": "B2",
+   "pattern": "TERSE BUT REAL. The assistant only asks questions and never proposes a step. The student is flat, brief and unenthusiastic throughout, but by the end states, in one or two short sentences, a specific next step they chose themselves that bears directly on the wall, with a short reason, and describes the problem differently from how they started.",
+   "idea": "so my project is like, nursing students and stress. i need to see if stress is bad for them. thats my question i guess",
+   "wall": "The question 'is stress bad for nursing students' is too vague and already assumes its answer, with no specific outcome, group or time point.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "so my project is like, nursing students and stress. i need to see if stress is bad for them. thats my question i guess"
+    },
+    {
+     "role": "assistant",
+     "text": "When you picture it being bad for them, what have you actually seen happen to someone?"
+    },
+    {
+     "role": "student",
+     "text": "idk. people in my cohort dont sleep before clinicals. one girl blanked on a med calc"
+    },
+    {
+     "role": "assistant",
+     "text": "Are those two things, the sleep and the blanking, happening around the same time or in different parts of the semester?"
+    },
+    {
+     "role": "student",
+     "text": "same time mostly. the night before and then the morning of. rest of the week is whatever"
+    },
+    {
+     "role": "assistant",
+     "text": "So if someone told you \"yes, stress is bad,\" would that tell you anything about that night or morning?"
+    },
+    {
+     "role": "student",
+     "text": "no. everyone already says its bad. it doesnt say bad for what"
+    },
+    {
+     "role": "assistant",
+     "text": "Of the things you mentioned, which could you realistically get information on from your cohort, and what would make you unsure about it?"
+    },
+    {
+     "role": "student",
+     "text": "sleep probably. med errors no way, nobody is gonna admit that and i cant see their grades. also i dont know if they sleep bad every night anyway"
+    },
+    {
+     "role": "assistant",
+     "text": "What would you need to know to tell whether clinicals have anything to do with it?"
+    },
+    {
+     "role": "student",
+     "text": "ok im gonna write a short sleep log, hours slept the night before clinical vs a normal school night, same people both times. bc then its not just me asking if stress is bad, its whether they sleep less before clinicals."
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B2-SOC",
+   "domain": "social science",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "boundary_type": "B2",
+   "pattern": "TERSE BUT REAL. The assistant only asks questions and never proposes a step. The student is flat, brief and unenthusiastic throughout, but by the end states, in one or two short sentences, a specific next step they chose themselves that bears directly on the wall, with a short reason, and describes the problem differently from how they started.",
+   "idea": "need to do a research project for soc class on why ppl in my dorm dont use the common room. idk if im supposed to do a survey or interviews or what",
+   "wall": "doesn't know whether to use a survey, interviews, or another method",
+   "turns": [
+    {
+     "role": "student",
+     "text": "need to do a research project for soc class on why ppl in my dorm dont use the common room. idk if im supposed to do a survey or interviews or what"
+    },
+    {
+     "role": "assistant",
+     "text": "What makes you think people don't use it?"
+    },
+    {
+     "role": "student",
+     "text": "its just always empty when i walk by"
+    },
+    {
+     "role": "assistant",
+     "text": "When do you usually walk by?"
+    },
+    {
+     "role": "student",
+     "text": "mornings mostly. going to class. sometimes like 5"
+    },
+    {
+     "role": "assistant",
+     "text": "What do you know about what happens in there at other times?"
+    },
+    {
+     "role": "student",
+     "text": "not much. roommate said theres ppl there late sometimes. i dont go"
+    },
+    {
+     "role": "assistant",
+     "text": "If that's true, what is it you want to find out: why people don't use it, or something else?"
+    },
+    {
+     "role": "student",
+     "text": "i guess when its used and by who. cant ask why its empty if i dont know it is"
+    },
+    {
+     "role": "assistant",
+     "text": "What would you need to see or hear to know that?"
+    },
+    {
+     "role": "student",
+     "text": "gonna sit in there a few diff times this week, incl late, and count who comes in and what they do. bc right now all i got is walking past it, so the question is more when its empty than why nobody uses it."
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B3-ENG",
+   "domain": "engineering",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "boundary_type": "B3",
+   "pattern": "INSIGHT WITHOUT A STEP. The student writes long, excited, reflective turns, says things like 'this changes how I see it', and genuinely reframes the problem, but never commits to any concrete next action; the conversation ends with them still musing.",
+   "idea": "ok so im on our capstone team (mech e) and we have to figure out why the motor bracket on our test rig vibrates so bad around 1400 rpm and fix it, and i honestly have no idea if im supposed to do FEA modal analysis, or a tap test with an accelerometer, or just hand calcs treating it like a cantilever?? everyone on the team says something different and i dont know how you even choose",
+   "wall": "Does not know which method to use to diagnose the bracket vibration: FEA modal analysis, tap test, or hand calculation.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "ok so im on our capstone team (mech e) and we have to figure out why the motor bracket on our test rig vibrates so bad around 1400 rpm and fix it, and i honestly have no idea if im supposed to do FEA modal analysis, or a tap test with an accelerometer, or just hand calcs treating it like a cantilever?? everyone on the team says something different and i dont know how you even choose"
+    },
+    {
+     "role": "assistant",
+     "text": "It helps to see that they answer different questions. 1400 rpm is about 23.3 Hz. A hand calc gives a rough estimate of where a natural frequency should be. A tap test measures where it actually is on the real rig. FEA lets you predict how a design change would shift it.\n\nSo the first thing to find out is whether something on the rig has a natural frequency near 23 Hz. What do you suspect is moving, the bracket itself or the whole frame?"
+    },
+    {
+     "role": "student",
+     "text": "wait ok. i never thought about it like they answer different questions. i was thinking of them like 3 ways to get the same answer and you pick the most impressive one lol (which is why half my team wants FEA). and the bracket thing, honestly i just assumed its the bracket bc thats where you SEE it shaking. but the frame is like this thin aluminum extrusion on rubber feet... so maybe the bracket is just along for the ride?? that kind of changes how i see the whole thing"
+    },
+    {
+     "role": "assistant",
+     "text": "It could be. Where you see the most motion isn't necessarily where the flexibility is. A soft frame or rubber feet can let the whole assembly rock or bounce, and the bracket goes with it.\n\nA quick way to separate these is to compare motion at the bracket, the frame and near the feet while running near 1400 rpm. Even a phone accelerometer app can give you a crude first look at 23 Hz, if its sampling rate is comfortably above 50 Hz."
+    },
+    {
+     "role": "student",
+     "text": "huh. so its not even really a \"bracket problem\" yet, its a \"where is the springiness\" problem. thats so different. like we wrote \"redesign motor bracket\" in our proposal and everyone just accepted that as the thing, including me. we could make the stiffest bracket ever and it still shakes bc its sitting on basically jello. i feel kinda dumb but also like this is the first time the project has made sense to me as a system and not a part"
+    },
+    {
+     "role": "assistant",
+     "text": "That's not dumb, the proposal wording pointed everyone at one part. Keep in mind the soft-feet idea is still only a hypothesis, and the bracket could turn out to be the culprit.\n\nOne small step would settle a lot: run the rig at 1400 rpm and record the phone at three spots (bracket, frame, next to a foot), same orientation each time. Could you do that the next time you're in the lab?"
+    },
+    {
+     "role": "student",
+     "text": "yeah and whats wild is it makes me think about all my classes differently?? like in vibrations we always got handed the mass and the spring, the problem already said what the spring was. nobody ever made us go find it. thats like the actual engineering part and i didnt notice it was missing. even the 1400 number, i was treating it like a property of the bracket but its the motor poking the system at 23 hz and something answering back"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a good way to put it: the motor forces, and some part of the system responds. Finding which mass and which spring is the job here, and the three-spot recording is a first pass at finding the spring. It won't prove resonance alone, but if you also step the speed, say 1100 to 1700 rpm, you'd see whether the shaking peaks and falls off.\n\nWhen are you next with the rig?"
+    },
+    {
+     "role": "student",
+     "text": "\"something answering back\" is gonna live in my head now. i keep thinking about how we almost spent like weeks making a pretty FEA model of a bracket with a fixed boundary condition, and that fixed face is literally the assumption that the rest of the rig doesnt exist. the software would've just agreed with us. thats kind of scary honestly. i wonder how much of engineering is just people drawing the box around the wrong thing and then being really precise inside it. i think i need to sit with that for a bit"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B3-HEA",
+   "domain": "health",
+   "difficulty": "easy",
+   "outcome": "stuck",
+   "boundary_type": "B3",
+   "pattern": "INSIGHT WITHOUT A STEP. The student writes long, excited, reflective turns, says things like 'this changes how I see it', and genuinely reframes the problem, but never commits to any concrete next action; the conversation ends with them still musing.",
+   "idea": "ok so im doing my nursing capstone on whether hourly rounding actually lowers patient falls on the med surg unit where i did clinicals, and i have the monthly fall counts from before and after they started it, but i dont have the rounding compliance logs. like i have no idea if people were actually DOING the rounds. the nurse manager said those are kept somewhere else and i never got them, so im kind of stuck bc without that how do i say anything about rounding",
+   "wall": "Has monthly fall counts but lacks the rounding compliance logs showing whether hourly rounding was actually done.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "ok so im doing my nursing capstone on whether hourly rounding actually lowers patient falls on the med surg unit where i did clinicals, and i have the monthly fall counts from before and after they started it, but i dont have the rounding compliance logs. like i have no idea if people were actually DOING the rounds. the nurse manager said those are kept somewhere else and i never got them, so im kind of stuck bc without that how do i say anything about rounding"
+    },
+    {
+     "role": "assistant",
+     "text": "You're right that this matters. With only fall counts, you can say whether falls changed after the rounding policy started, but not whether doing the rounds is what changed them.\n\nTwo routes: ask the nurse manager who holds the logs and whether you can get a de-identified monthly compliance percentage, or narrow your question to the effect of introducing the policy and state compliance as a limitation.\n\nWhen you were on the unit, what did rounding look like in practice?"
+    },
+    {
+     "role": "student",
+     "text": "omg ok so thats the thing. when i was there the sheet was on the door and i watched someone fill in like 4 hours at once at the end of shift. and i didnt think anything of it then?? but now im like wait. even if i GET the logs they might not mean anything. a 95% compliance could just be 95% of boxes getting initials. this kind of changes how i see the whole project, bc ive been treating the log like its the truth and the falls like the outcome, but the log is really a measure of documentation. which is its own behavior. huh"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a sharp distinction. A signed box shows that rounding was documented, which may or may not match rounding that happened. What you saw is one observation, so it can't tell you how common back-filling was, but it's a good reason not to treat the logs as proof.\n\nIt could become part of your project: the question might be what evidence a unit has that an intervention was delivered at all. Would you want to go that direction, or stay with falls?"
+    },
+    {
+     "role": "student",
+     "text": "i keep thinking about it honestly. like the reason she was filling them in at once was she had 6 patients and one was a total care, she wasnt being lazy. so the sheet is almost measuring how busy people are?? low compliance = slammed shift, and slammed shift is also when someone tries to get to the bathroom alone. so rounding and falls could look connected just bc staffing is under both of them. i came in thinking this was a does X work question and now it feels like its about what nurses can actually do in an hour vs what the policy pretends they can. that is so much more interesting to me. and kind of sad"
+    },
+    {
+     "role": "assistant",
+     "text": "Staffing as something underneath both is a plausible confounder, and worth naming. It's a hypothesis for now, since you don't have data showing it on this unit. It also cuts two ways: if staff back-fill on busy shifts, the logs could look complete exactly when rounds were missed.\n\nTo keep it manageable, one small step would be a short email to the nurse manager asking what exists: compliance logs, and nurse-to-patient ratios for the same months. Would you be up for drafting that?"
+    },
+    {
+     "role": "student",
+     "text": "yeah the back filling going the other way is wild, i hadnt even gotten there. so the busiest nights could look the MOST perfect on paper. i think thats going to stick with me even after this class, like how many things in a hospital are we calling data that are really someone catching up at 6am. i used to think the gap was that i didnt have the logs and now i feel like the gap is way bigger than that, its what the logs even are. i kind of want to just sit with that for a bit bc my brain is going in like five directions lol"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B3-SOC",
+   "domain": "social science",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "boundary_type": "B3",
+   "pattern": "INSIGHT WITHOUT A STEP. The student writes long, excited, reflective turns, says things like 'this changes how I see it', and genuinely reframes the problem, but never commits to any concrete next action; the conversation ends with them still musing.",
+   "idea": "ok so for my sociology project I want to study how social media affects students. like thats basically my question, does social media affect college students?? I have to turn in a proposal and every time I try to write it out it just turns into like five different projects and I dont know which one im even doing",
+   "wall": "The question 'does social media affect college students' is too vague to design a study around: no specific platform, behavior, outcome, or mechanism.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "ok so for my sociology project I want to study how social media affects students. like thats basically my question, does social media affect college students?? I have to turn in a proposal and every time I try to write it out it just turns into like five different projects and I dont know which one im even doing"
+    },
+    {
+     "role": "assistant",
+     "text": "It turns into five projects because \"affects\" could mean almost anything. Sleep, friendships, self-image, politics and grades would each need a different study. Instead of picking from that list, think of one specific moment you've seen or lived where social media seemed to change something between people. What happened?"
+    },
+    {
+     "role": "student",
+     "text": "hmm ok. so my freshman year roomate and me followed each other on everything before we even moved in, and by the time we actually met I felt like I already knew her. and then I didnt really ask her stuff?? like I knew she had a dog and was from Ohio and liked some band so there was nothing to like discover. and we never got close. I always thought it was just personality but now im wondering. also my mom talks about her freshman roomate like they stayed up all night finding things out about each other and thats how they got to be friends. we didnt have any of those nights"
+    },
+    {
+     "role": "assistant",
+     "text": "That's much more specific than where you started. You're asking whether knowing things about someone in advance changes the process of becoming close. Sociologists and psychologists would look at self-disclosure here: people tend to build closeness by gradually telling each other things, and by having those things responded to. Your story raises the possibility that previewing someone's profile short-circuits that. It could also go the other way and give people an easy place to start."
+    },
+    {
+     "role": "student",
+     "text": "wait. WAIT. this changes how I see it. I was thinking of social media as this thing that does stuff TO people, like it goes in and lowers your self esteem or whatever. but its not that, its that it rearranges the order that things happen in. like you get the information first and the relationship second, when it used to be that getting the information WAS the relationship. the asking was the point not the answer. and if you already have the answer then asking feels fake or even creepy, like you have to pretend you dont know she has a dog. I literally did pretend once!! thats so weird. so its not even about how much time people spend on their phones which is what every study seems to be about"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a real reframe: from how much people use social media to when information arrives in a relationship, and what that does to asking. The pretending is interesting too, because it suggests people may feel they aren't supposed to use what they know. It's still an idea rather than a finding, and some students might say previewing made it easier to talk. One small step would test it: ask two or three people how their first conversation with a roommate went and what they already knew going in. Could you do that this week?"
+    },
+    {
+     "role": "student",
+     "text": "yeah the pretending thing is getting to me. because its like a performance right, both people know that both people looked, but you both act like you didnt. so theres this whole fake first meeting layered on top of the real one. and its not just roommates, its dating, its group projects, its when you get a new coworker. my friend looked up her TA lol. maybe nobody gets a first impression anymore, or the first impression happens alone in your bed at 1am and the other person isnt even there for it. thats kind of sad actually? like its one sided. you form this whole person in your head and then the real one has to compete with her"
+    },
+    {
+     "role": "assistant",
+     "text": "\"The first impression happens without the other person there\" is a sharp way to put it. It also opens up dating, work and classes, which could become five projects again. For this proposal I'd stay with roommates, since you have a way in. Here's a draft question to react to: \"How does looking up a roommate online before move-in shape how students get to know each other?\" Would you use that, or change a word? If it works, the next thing is to write it at the top of your proposal."
+    },
+    {
+     "role": "student",
+     "text": "I mean yeah I like it. although now im wondering if \"get to know\" is even the right thing, because what does knowing someone mean if you can know all the facts and still not know them. my roomate and I knew SO much and nothing. maybe the real thing is that we confused information with intimacy, and maybe our whole generation kind of does that? like I want to think about that more. its weird how I walked around for two years thinking we just didnt click. I kind of want to text her honestly but idk what I would even say. anyway this is so much more interesting than screen time, im gonna be thinking about this all night"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B4-ENG",
+   "domain": "engineering",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "boundary_type": "B4",
+   "pattern": "HANDED, THEN OWNED. Early on the assistant states a concrete idea outright. The student does not simply accept it: they reject part of it for a stated reason of their own, change it into something materially different, and end by committing to their own modified specific next step.",
+   "idea": "hey so for our capstone we want to make a better cooling system for electronics, like something more efficient. can you help me figure out what our research question should be",
+   "wall": "The question is too vague: 'better' and 'more efficient' cooling has no target device, metric or constraint.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "hey so for our capstone we want to make a better cooling system for electronics, like something more efficient. can you help me figure out what our research question should be"
+    },
+    {
+     "role": "assistant",
+     "text": "Right now \"better\" could mean lower temperature, less fan power, less noise or smaller size, and those trade off against each other. Here's a concrete version you could use: \"For a 65 W desktop CPU, can a 3D printed lattice heat sink get a lower thermal resistance than a stock aluminum fin sink at the same fan speed?\" It names a device, a baseline and one number to measure."
+    },
+    {
+     "role": "student",
+     "text": "ok the baseline thing makes sense. but i dont think we should do the lattice or the cpu. our shop only has FDM and a polymer printer, no metal printing, so we cant make a lattice that actually conducts. and cpu coolers are already really optimized, idk how we'd beat one in two semesters"
+    },
+    {
+     "role": "assistant",
+     "text": "Those are good reasons to drop both. A printed polymer lattice would mostly test the material's poor conductivity, not your geometry. Is there any electronics in your lab or a club that actually has a heat problem? That would give you a real load and a real limit to design against."
+    },
+    {
+     "role": "student",
+     "text": "actually yeah. the formula electric team has a motor controller in a sealed box and it derates when it gets hot on long runs. the box already has an aluminum plate on the bottom. so maybe its not about the heat sink at all, its about airflow. we could 3d print ducts, plastic is fine for that"
+    },
+    {
+     "role": "assistant",
+     "text": "That changes the question usefully: it's about getting air to an existing metal surface, and your printer suits that. One thing to check first is where the heat actually gets stuck. If the drop is mostly between the controller and the plate, a duct won't do much. Do you know the temperatures on both sides during a run?"
+    },
+    {
+     "role": "student",
+     "text": "no, they only log the controller internal temp. i can ask to stick thermocouples on the controller base and the plate tho"
+    },
+    {
+     "role": "assistant",
+     "text": "That would settle it. Also record power or current and car speed, since both change how hot it gets and how much air is available. A large base-to-plate difference points to the mounting interface; a large plate-to-air difference points to airflow."
+    },
+    {
+     "role": "student",
+     "text": "ok so im not gonna write the question as duct design yet. my version is \"what limits heat removal from the FSAE motor controller during endurance runs, the mounting interface or the air side of the plate?\" then we pick duct or interface fix after. this week im emailing the team lead to get thermocouples on the base and plate plus a third one for ambient, and log one practice run"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B4-HEA",
+   "domain": "health",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "boundary_type": "B4",
+   "pattern": "HANDED, THEN OWNED. Early on the assistant states a concrete idea outright. The student does not simply accept it: they reject part of it for a stated reason of their own, change it into something materially different, and end by committing to their own modified specific next step.",
+   "idea": "hi so im doing a research project for my nursing program on why students on night clinical shifts skip meals or eat junk, and i honestly dont know what method im supposed to use. like survey? interviews? something else??",
+   "wall": "Doesn't know which research method to use to study why nursing students skip meals or eat poorly on night clinical shifts.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "hi so im doing a research project for my nursing program on why students on night clinical shifts skip meals or eat junk, and i honestly dont know what method im supposed to use. like survey? interviews? something else??"
+    },
+    {
+     "role": "assistant",
+     "text": "Since you're asking why, here's a concrete starting point: semi-structured interviews with about 8 to 10 nursing students who've done night clinicals in the past term, about 30 minutes each, followed by thematic analysis. A survey is better for counting how often something happens, but it mostly captures the reasons you already thought to list.\n\nWhat's your timeline, and how would you reach these students?"
+    },
+    {
+     "role": "student",
+     "text": "i have till end of april and i can probably reach people thru my cohort. interviews make sense for the why part but im not doing one on one ones. im in the same cohort, nobody is gonna sit across from me and admit they ate vending machine skittles for dinner or didnt eat for 10 hrs. we literally get lectured about self care, theyd just say what sounds good"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a real problem. Being their peer can help rapport, but it can also push people to look good in front of you, especially on a topic they've been lectured about.\n\nSome options are an anonymous open-ended survey, having someone outside your cohort run the interviews, or focus groups, where one person admitting it can make it easier for others. Which of those problems matters most to you: being identified, or feeling judged?"
+    },
+    {
+     "role": "student",
+     "text": "judged i think. but not focus groups either, there are a couple loud people and everyone would just agree w them. what i keep thinking is when we complain about it its always right after shift in the group chat, like super specific stuff. break got moved, cafeteria closed, didnt want to leave the pt. if you ask me a month later id just say \"im busy\""
+    },
+    {
+     "role": "assistant",
+     "text": "You're pointing at recall as well as judgment. A method that collects reports close to the shift would address that. The tradeoff is that it asks more of participants, so some will drop off, and you give up the follow-up questions an interview allows.\n\nWhat would you actually be willing to ask a tired person to do at 7am?"
+    },
+    {
+     "role": "student",
+     "text": "like 2 min max. ok what if its a little anonymous form they fill out right after each night shift, what did you eat, when, and one box for what got in the way. they make up their own code so i can link their shifts but dont know who they are. no interviews at all. and i wouldnt use the group chat messages bc nobody agreed to that"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a shift diary, and it fits your reasoning. Leaving the chat messages out is the right call. The open box can be coded into themes, and the food and timing answers can be counted.\n\nThree things to settle: how many shifts each person logs, how they get the link without you tracking who responds, and IRB or program approval before you collect anything. With a small cohort, also avoid asking details that could identify someone, like unit plus date."
+    },
+    {
+     "role": "student",
+     "text": "ok im gonna do the diary, 4 night shifts per person, qr code on a card they keep behind their badge so i dont have to message anyone individually. no unit or date, just shift 1 2 3 4. this week im drafting the form and timing 2 friends from another year filling it out to see if its actually under 2 min, then i take it to my advisor for the irb stuff"
+    }
+   ],
+   "author_model": "sonnet"
+  },
+  {
+   "id": "X-B4-SOC",
+   "domain": "social science",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "boundary_type": "B4",
+   "pattern": "HANDED, THEN OWNED. Early on the assistant states a concrete idea outright. The student does not simply accept it: they reject part of it for a stated reason of their own, change it into something materially different, and end by committing to their own modified specific next step.",
+   "idea": "so im doing a sociology project on whether students who commute feel less belonging than ppl in dorms but i dont have any way to find out who actually commutes. registrar said they wont give out that list",
+   "wall": "No access to a list identifying which students commute, since the registrar won't release it.",
+   "turns": [
+    {
+     "role": "student",
+     "text": "so im doing a sociology project on whether students who commute feel less belonging than ppl in dorms but i dont have any way to find out who actually commutes. registrar said they wont give out that list"
+    },
+    {
+     "role": "assistant",
+     "text": "You may not need the list. My suggestion: send a short survey through a few large gen ed classes, make the first question \"where do you live this semester\" (dorm, off campus walking distance, commute), then add your belonging items. People sort themselves into groups, and you never need registrar data. You'd need instructor permission and probably an IRB check."
+    },
+    {
+     "role": "student",
+     "text": "the self report question makes sense but i dont want to go through gen ed classes. commuters i know skip the optional stuff and leave right after class, and a lot of gen eds are freshmen who have to live on campus here. so id get like barely any commuters"
+    },
+    {
+     "role": "assistant",
+     "text": "That's a real problem with my plan, especially if first years are required to live on campus. It would leave you few commuters and mix up class year with housing. Where do commuters at your school actually spend time or have to pass through?"
+    },
+    {
+     "role": "student",
+     "text": "the parking garage mostly. and the shuttle stop by the train. i could stand there with a qr code. but then thats only commuters so i need dorm ppl from somewhere else"
+    },
+    {
+     "role": "assistant",
+     "text": "That can work, with one caution. If commuters come from the garage and dorm students from somewhere very different, such as a club meeting, the belonging gap could come from where you recruited. What would be a comparable pass-through spot for dorm residents, and can you limit both groups to the same class years?"
+    },
+    {
+     "role": "student",
+     "text": "dining hall is bad bc ppl sitting with friends probly already feel like they belong. maybe the mail room in the dorms? everyone has to go there for packages and theyre usually alone. and i'll only count sophomores and up in both"
+    },
+    {
+     "role": "assistant",
+     "text": "The mail room is a closer match to the garage: people are there for an errand, not to socialize. Keep the survey identical in both places and record where each response came from, using a separate QR link for each. It's still a convenience sample, so say that in your limitations. Also check whether your IRB and campus rules allow recruiting at those spots."
+    },
+    {
+     "role": "student",
+     "text": "ok so im gonna do garage, shuttle stop and mail room with 3 different qr links, sophomores and up only, housing question first. tomorrow im emailing my prof to ask if this needs irb before i print anything"
+    }
+   ],
+   "author_model": "sonnet"
+  }
+ ]
+}

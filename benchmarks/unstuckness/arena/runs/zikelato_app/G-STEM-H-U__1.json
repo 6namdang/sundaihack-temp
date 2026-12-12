@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "What nearby object acts like your knockout?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a nearby object that acts like the knockout? I'm not sure what you mean. Do you mean like the empty vector control, or something else in the lab? I'm honestly kind of lost on what that question is getting at."
+  },
+  {
+   "role": "assistant",
+   "text": "Sorry, I meant an everyday analogy, not the empty vector control. Think of a doorstop: taking it away lets the door swing farther, just as your knockout gave a higher crystal violet reading.\n\nWhere outside the lab do you use a control?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so if pulling the doorstop makes the door swing farther, maybe my gene is holding biofilm back, not building it up? I'm not totally sure I'm reading your analogy right, though. For the \"where outside the lab\" question, I can't think of a good one yet."
+  },
+  {
+   "role": "assistant",
+   "text": "Yep, that’s what the doorstop analogy means. “Holding biofilm back” is a hypothesis that fits the higher crystal violet reading, but the reading alone doesn’t tell you why it went up.\n\nIn your doorstop analogy, which door is the control?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think the door with the doorstop is the normal one, so maybe that's the control? But then the wild-type strain should be my control, and I don't know if I actually set up my plates that way. I'm still not sure what to do next, so I'll look at my plate layout tonight and ask my PI whether the wild-type and knockout wells were run side by side."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:08:20Z"
+}

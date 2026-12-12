@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Think of a good maths teacher, who sets a problem where the old method visibly falls short before the new one appears. In your room, what would a player with only a single jump try, and see happen?\n\nWhich game have you played that taught you a move without words, and what about that moment could carry over to yours?"
+  },
+  {
+   "role": "student",
+   "text": "I think a player with only a single jump would run at a gap, jump, and fall into it. So maybe the room should have a ledge they can't reach, and they fail there a couple times before anything changes? I'm not sure how to get them from failing to the idea that they need to jump in the air, though."
+  },
+  {
+   "role": "assistant",
+   "text": "Animators and stage magicians both steer where people look and what they expect, without a word. Thinking of your player at the top of that first jump, what would have to happen for \"press again\" to cross their mind?\n\nWhen have you tried a button at an odd moment in a game, and what tempted you to?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe at the top of the jump they'd see a coin or something shiny floating just past the edge, so they'd want to reach it and press again? I'm not sure that's enough, though. Would they just think they messed up the first jump?"
+  },
+  {
+   "role": "assistant",
+   "text": "In science, one failed trial can't separate \"I did it badly\" from \"this can't be done this way.\" In your room, what would a player need to see to believe their first jump was as good as it gets?\n\nThink of a game where you failed and knew it wasn't your timing. What told you, and could any of that carry over?"
+  },
+  {
+   "role": "student",
+   "text": "I think the answer is that the first jump has to look like it went perfectly, like they landed right at the edge and the ledge was still just out of reach. Then the shiny coin hangs there past the edge and I'm stuck on whether the room itself is telling me to jump again. I'm still not sure how to make the air part feel like the obvious next move instead of just a bad jump, so I'm going to try a version and see what the player does."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:23:43Z"
+}

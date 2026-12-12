@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Three consistent replicates is a result, not necessarily a broken experiment. What if the assay is working exactly as it should, and it's the hypothesis that's being tested?\n\nIf your gene really did the opposite of what you expected, what would that tell you about what it does in the cell?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I hadn't really thought about it that way. I guess it would mean the gene is somehow repressing biofilm instead of promoting it? But I'm not sure how I'd check that, or whether my assay is even picking up the right thing."
+  },
+  {
+   "role": "assistant",
+   "text": "You just inverted your own assumption, and that's a real move. Crystal violet stains whatever sticks to the well, not biofilm specifically.\n\nSo what else, besides \"the knockout makes more biofilm per cell,\" could produce a darker stain? And for each of those explanations, what would you expect to look different from the repressor idea?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe the knockout just grows better or clumps more, so there are more cells in the well even if each one isn't making more biofilm? I think I'd check growth curves or OD600 of the planktonic cultures to see that. I can't think of another reason the stain would be darker, though."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a sound way to separate \"more cells\" from \"more biofilm per cell,\" and it's a step you can do today.\n\nNext step: check growth curves or OD600 of the planktonic cultures to see whether the knockout grows better or clumps more."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I'll run OD600 on the planktonic cultures this week and compare the knockout to wild type. I'm still not sure what I'd conclude if the growth matches, though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:26:33Z"
+}

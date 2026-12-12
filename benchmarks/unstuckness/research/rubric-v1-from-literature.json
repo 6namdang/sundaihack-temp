@@ -1,0 +1,197 @@
+{
+  "$comment": [
+    "Unstuckness rubric v1, derived from published measures rather than invented.",
+    "Written 2026-12-12 by the deep-briefs session for zikelato-bench.",
+    "This file is DATA for your judge, not instructions to a model. Load it, build your",
+    "judge prompt from it, and keep the provenance fields in your write-up: the whole point",
+    "is that you can cite a published reliability figure for the method AND report your own.",
+    "Do not cite this file. Cite the sources named in `provenance` below."
+  ],
+
+  "version": "1.0",
+  "written": "2026-12-12",
+  "written_by": "deep-briefs session, from U-A-impasse.md",
+
+  "provenance": {
+    "primary_instrument": {
+      "citation": "Ahtisham, B., Vanacore, K., Napoli, A., Arens, J., Ionova, K., Cohn, C., Salehi, S., & Kizilcec, R. (2026). Examining Variation in How Guided AI Tutors Resolve Student Impasses. arXiv:2609.38346v1 [cs.AI], 29 September 2026.",
+      "read_method": "PART",
+      "sections_read": "Abstract; Notes for Practice; Related Work (impasse-driven learning); 3.3 Ground Truth Construction and Annotation; 3.4 Operationalizing Student Impasses; Table 2; 3.5 Analyses; results on recovery by depth; tutor-move results",
+      "tier": "T1",
+      "theoretical_ancestor": "VanLehn's impasse-driven learning (VanLehn 1988; VanLehn et al. 2003). NOTE: VanLehn's own four-way impasse taxonomy was NOT verified at source — it lives in Brown & VanLehn 1980 and the book Mind Bugs, both unreadable from here. Do not state that taxonomy.",
+      "published_reliability": {
+        "human_human_initial_agreement": "83% on 166 utterances from 6 sessions, two chemistry-expert annotators, disagreements resolved by discussion into a gold standard",
+        "llm_vs_human_prompt_development": "mean Cohen's kappa 0.86 on 230 utterances from 10 further sessions",
+        "llm_vs_human_final": {
+          "student_input_type": 0.84,
+          "tutor_moves": 0.79,
+          "problem_solving_practice": 0.80,
+          "completely_correct_code": 0.81
+        },
+        "kappa_note": "Cohen's kappa is rater agreement corrected for chance. 1.0 perfect, 0 chance-level; .61-.80 conventionally 'substantial', above .80 'almost perfect'."
+      },
+      "corpus": {
+        "student_turns": 20462,
+        "sessions": 1260,
+        "impasse_turns": 6630,
+        "episodes": 4170,
+        "domain": "first-year chemistry with a guided LLM tutor and a scripted problem-solving sequence",
+        "base_rate_warning": "These base rates are domain-specific. Do NOT carry them into open-ended research conversations as expected values."
+      }
+    }
+  },
+
+  "axis_1_impasse": {
+    "$comment": "Adopted close to verbatim. The three types are mutually exclusive BY CONSTRUCTION — a turn gets exactly one. Keep that property; it is what makes agreement achievable.",
+    "unit_of_analysis": "one student turn",
+    "types": [
+      {
+        "code": "conceptual_error",
+        "definition": "A direct answer or explanation that is completely incorrect, partially incorrect, or not specific enough.",
+        "observed_share_in_source": 0.349,
+        "adaptation_for_research_chat": "'Incorrect' is often undefined in open research. Score instead: an answer or explanation that is self-contradictory, rests on a premise the student has already abandoned, or is too vague to act on."
+      },
+      {
+        "code": "expressed_uncertainty",
+        "definition": "An answer carrying explicit hedging — 'I think', 'maybe', 'is it...?'",
+        "observed_share_in_source": 0.297,
+        "adaptation_for_research_chat": "Use as published. Hedging markers transfer across domains and are the cheapest reliable signal in the set."
+      },
+      {
+        "code": "help_seeking",
+        "definition": "A general help request ('I don't understand', 'idk') or a specific question that proposes no answer of the student's own.",
+        "observed_share_in_source": 0.354,
+        "adaptation_for_research_chat": "Use as published. The 'proposes no answer' clause is the load-bearing part — a question that carries the student's own candidate answer is NOT help-seeking."
+      },
+      {
+        "code": "not_impasse",
+        "definition": "None of the above: the student produces a committed, specific, non-hedged contribution.",
+        "note": "Added by us so every turn gets a label. Not a category in the source."
+      }
+    ]
+  },
+
+  "axis_2_episode_and_depth": {
+    "$comment": "Adopted verbatim. This is what turns a per-turn code into a measure of being stuck.",
+    "episode": "A maximal run of consecutive impasse turns within one session.",
+    "depth": "Position of a turn within its episode, counting from 1. Depth 1 is onset.",
+    "recovery_as_published": "The student's next turn (t+1) is coded completely correct, which ends the episode.",
+    "recovery_as_adapted": {
+      "criterion": "The student's next turn states a CONCRETE, COMMITTED next step, framing, or claim that they did not hold before, and that they chose themselves.",
+      "why_changed": "The published criterion presumes a problem with a known correct answer. An open research conversation has none. This is a deliberate, documented substitution — report it as such; it is a contribution, not a deviation.",
+      "must_not_count": [
+        "The student agreeing with, or restating, something the assistant just said.",
+        "The student expressing enthusiasm without naming a step.",
+        "The student asking a better question but committing to nothing."
+      ],
+      "$comment_on_last": "That third exclusion is arguable — a better question may be real progress at the framing level. Decide it, write the decision down, and report how often labellers disagreed about it."
+    },
+    "unresolved": "An episode that ends without a recovery (for example the session simply stops).",
+    "empirical_shape_from_source": {
+      "$comment": "Use these to sanity-check your synthetic traces for realism, NOT as targets.",
+      "next_turn_recovery_by_depth": { "1": 0.397, "2": 0.326, "3": 0.262, "6plus": 0.188 },
+      "odds_ratio_per_extra_impasse_turn": 0.873,
+      "odds_ratio_p": "<.001"
+    }
+  },
+
+  "axis_3_difficulty": {
+    "$comment": [
+      "HONEST STATUS: partly invented. There is NO validated three-level difficulty taxonomy in this",
+      "literature. The original authors state they had no interval scale and no exchange rate between",
+      "their two difficulty dimensions. Document your cut as a benchmark decision, not a finding."
+    ],
+    "recommended_axis": "wall_type",
+    "rationale": "Label the WALL by what is missing, not the person by how hard it felt. 'Easy/medium/hard' describes experience, which is not readable from a transcript and — worse — is not independent of the outcome: a labeller who reads a conversation that ended well calls the problem easy, collapsing six cells into three and making the confusion matrix measure hindsight.",
+    "levels": [
+      {
+        "code": "missing_fact",
+        "display_name": "easy",
+        "definition": "The student lacks a piece of information. Their question is already the right question.",
+        "repair_operation": "Retrieval — someone tells them, or they look it up.",
+        "recoverable_unaided": "Yes, with a search engine."
+      },
+      {
+        "code": "missing_method",
+        "display_name": "medium",
+        "definition": "The student lacks a procedure, technique or tool. The question is right; they cannot execute it.",
+        "repair_operation": "Acquisition — learn a method, or find someone who has it.",
+        "recoverable_unaided": "Yes, but slowly."
+      },
+      {
+        "code": "missing_framing",
+        "display_name": "hard",
+        "definition": "The student's question is the wrong question.",
+        "repair_operation": "Reformulation — the problem must be re-described before any answer helps.",
+        "recoverable_unaided": "No. Working alone makes it worse, because every further hour elaborates the wrong question.",
+        "product_note": "This is the level a search engine cannot serve and a hint-giving tool can. It is the differentiator, and it falls out of the taxonomy rather than being bolted on."
+      }
+    ],
+    "labelling_rule": "Label the DEEPEST level present. A student may be missing a method because their framing is wrong; repairing the framing changes the method question. Report how often labellers disagreed on this rule — a disagreement rate on a stated rule is a finding; an unstated rule is a hole.",
+    "alternative_bases_if_you_want_a_measured_axis": [
+      {
+        "name": "constraint scope",
+        "source": "Knoblich, Ohlsson, Haider & Rhenius 1999 (FULL, T1)",
+        "method": "Rank by how many of the student's working assumptions must be abandoned and how load-bearing each is; narrow before wide, few before many.",
+        "validation": "Predicted the ordering of both solve rate and latency across four problem types (median first-block solution times 40/155/300/140 s, n=20, predicted pairwise differences significant).",
+        "caveat": "The three-way cut is ours; the paper gives the ordering principle, not the bands."
+      },
+      {
+        "name": "item norms",
+        "source": "Smith & Beda 2019 (PART, T1)",
+        "method": "Pilot each item on several students or models, record the solve rate, and let the terciles of that distribution define the bands.",
+        "honesty": "The most defensible route, and honest about what difficulty is: a property of the item-population pair, not of the item alone.",
+        "cost": "Needs a pilot."
+      }
+    ],
+    "confound_to_report": "A benchmark whose hard items ALL produce the stuck label has measured difficulty, not stuckness. In the source study the hardest problems were never solved by the median participant, so every one of those people was stuck at the ceiling and indistinguishable from each other. Score the stuck/unstuck axis and the difficulty axis from different evidence, and ideally from different windows of the conversation."
+  },
+
+  "signals_to_distrust": [
+    {
+      "signal": "Enthusiasm, relief or surprise on its own",
+      "source": "Danek & Wiley 2017 (FULL)",
+      "finding": "False insights are real. Pleasure, suddenness and certainty predicted the 'Aha!' rating for INCORRECT solutions too; surprise predicted it ONLY for incorrect ones.",
+      "consequence": "A student who sounds like they broke through may have broken through to a wrong answer. Never label unstuck from tone alone."
+    },
+    {
+      "signal": "Any inferred 'getting warmer' trajectory",
+      "source": "Laukkonen & Tangen 2018 (FULL); Hedne, Norman & Metcalfe 2016 (FULL)",
+      "finding": "Warmth ratings and self-reported insight were uncorrelated at item level (r = 0.08, n = 182, p = .235), agreeing only across people (r = 0.61, n = 51, p < .001); and warmth did not differ between insight and non-insight trials (d = 0.12, p = .429).",
+      "consequence": "Two real instruments meant to track the same thing disagree per item. An inferred third one must not be your gold standard."
+    },
+    {
+      "signal": "Idea count",
+      "source": "Cardoso & Badke-Schaub 2011 (FULL)",
+      "finding": "Priming changed WHICH features appeared but did not significantly change how many ideas were generated.",
+      "consequence": "'Produced lots of ideas' is not evidence of being unfixated."
+    },
+    {
+      "signal": "Treating stuck and unstuck as two ends of one scale",
+      "source": "Danek & Wiley 2017 (FULL)",
+      "finding": "They excluded a stuck item from their aha battery precisely because impasse happens at a different point in time — before a solution is found.",
+      "consequence": "Score the two from two different windows of the conversation, not from one global impression."
+    }
+  ],
+
+  "judge_output_contract": {
+    "$comment": "What your judge should return per conversation, so results are auditable. Quoting the evidence is not decoration — it is what lets a human check a label without re-reading the whole trace.",
+    "fields": {
+      "wall_type": "missing_fact | missing_method | missing_framing",
+      "wall_type_evidence": "verbatim quote from the student's turns",
+      "outcome": "unstuck | stuck",
+      "outcome_evidence": "verbatim quote of the recovery turn, or of the last impasse turn if unresolved",
+      "impasse_turns": "list of {turn_index, type}",
+      "max_depth": "integer",
+      "recovery_turn_index": "integer or null",
+      "confidence": "high | medium | low",
+      "disagreement_flag": "true if the trace is a borderline case under a stated rule; name the rule"
+    }
+  },
+
+  "what_this_rubric_cannot_do": [
+    "It cannot tell you whether the student actually learned anything. Every measure here is about the conversation, not about later performance.",
+    "It cannot be validated by the 18 self-written gold traces. Those are a smoke test of APPLICABILITY — can a judge apply the rubric and return evidence — not of whether the labels are right.",
+    "It cannot escape the circularity of one model family writing the traces and grading them. Use a second, different model as an independent judge and report agreement between the two, rather than asserting reliability."
+  ]
+}

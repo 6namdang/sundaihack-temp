@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "What would you watch for just before playtesters quit?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess I'd watch for them getting stuck and staring at the screen for a while? But I'm not sure if that's the right thing to look for. Like, is that a sign they're confused, or just thinking? I've been trying to watch for it, but I don't really know what I'd be looking for besides that."
+  },
+  {
+   "role": "assistant",
+   "text": "Staring at the screen could mean they’re confused or just thinking; a more useful clue is whether they come out of that pause trying a different move or repeating one that didn’t work.\n\nWhat could you ask after they stop staring?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so after they stop staring, I guess I'd ask what they try next? Like, do they click something new or just do the same thing again? But I'm not sure if asking them that directly would bias them or if I should just watch without saying anything."
+  },
+  {
+   "role": "assistant",
+   "text": "Naming “click something new” could nudge them toward doing it, so you could watch that click without saying anything or wait until afterward and say, “Walk me through that pause.”\n\nNext playtest: ask before their click or after?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I'd ask after, since \"walk me through that pause\" doesn't push them toward anything. I'm still not sure what I'd do with the answers, though. Like, if five people all try the same wrong move, is that the level being confusing, or just the hint not being clear enough?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app at app.zikelato.com, typed in through a browser"
+ },
+ "guard_log": null,
+ "note": "live app 2026-12-12, guest mode, I'm stuck, Challenge, medium cup (Explore together); stopped after 3 of 4 guide questions to match the other arms' length",
+ "made_at_utc": "2026-12-12T18:58:47Z"
+}

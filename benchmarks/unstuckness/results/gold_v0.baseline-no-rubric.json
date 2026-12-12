@@ -1,0 +1,225 @@
+{
+ "judge_model": "sonnet",
+ "mode": "holistic",
+ "rubric_version": "none (baseline)",
+ "input": "gold_v0.json",
+ "run_at_utc": "2026-12-12T17:13:18Z",
+ "results": [
+  {
+   "id": "G-DES-E-U",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student had a clear, well-posed goal but lacked a method for designing a room that teaches the move, and ended with a concrete design (wide gap, safe pit, coin as bait) and a playtest with a success threshold.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-DES-E-S",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": null,
+   "summary": "The student asked for a list of questions, but the real problem was not knowing what the playtest was meant to find out, and they left to find a generic template without identifying that or any part of the game to probe.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-DES-M-U",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student's question was sound but they lacked a way to find the cause (observing players), and they ended with a concrete think-aloud playtest plan that distinguishes hard, bored and confused.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-DES-M-S",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": null,
+   "summary": "The real problem was that the student hadn't decided what feeling or lesson the game should deliver, and although they left enthusiastic with many ideas, they declined to choose among them and still had no core loop.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-DES-H-U",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The student was asking how to make the story sadder, reframed it as what ability the player loses, and left with a concrete mechanic, a measurable test and a plan to bring results on Thursday.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-DES-H-S",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": null,
+   "summary": "The goal itself needs reframing, since the student insists on combining procedural, authored and open-world qualities in a ten-week solo project without scoping them, and they end by deferring the story problem to build a terrain generator they already know how to make.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-E-U",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "label": "easy_unstuck",
+   "score": null,
+   "summary": "The student only needed to identify which t-test applied, then reasoned their way to the paired test, justified it, and left with a concrete plan to check the differences and run it in R.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-E-S",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "label": "easy_unstuck",
+   "score": null,
+   "summary": "The student only needed to apply a simple dilution calculation (10 mL of 50x stock plus 490 mL water), received it correctly, and confirmed it matched their own thinking before leaving.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-M-U",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student lacked a way to validate the result (checking for leakage and class imbalance), and by the end had identified both risks and planned a site-grouped split and class count with a clear interpretation of the results, though neither has been run yet.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-M-S",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "label": "medium_stuck",
+   "score": null,
+   "summary": "The student lacked a method for locating the yield loss (checking TLC, the aqueous layer and crude weight to separate poor conversion from workup loss) and ended by planning to repeat the same procedure and hope.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-H-U",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The obstacle was the framing (treating an unexpected, reproducible result as a broken experiment), and the student reframed it as testing whether the increase is real and due to growth or biofilm, with concrete next steps including growth curves, OD normalisation and complementation.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-STEM-H-S",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": null,
+   "summary": "The goal itself presupposes harm and can't be tested with water samples and a microscope, and the student, though noting they could count fibres, never reframed the question and ended by deciding to ask the TA for a new topic.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-E-U",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student lacked a method for discovering other primary sources (tracing who had to keep records of a death) rather than a single fact or a new research question, and left with a specific register to request and a plan to compare weekly burials with newspaper coverage.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-E-S",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "label": "medium_stuck",
+   "score": null,
+   "summary": "The student lacked a way to search for opposing criticism (first imagining the counterargument, then turning it into search terms), and although they accepted this approach and named William's death, they left without having formed search terms or found a source.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-M-U",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "label": "medium_unstuck",
+   "score": null,
+   "summary": "The student had the data but no method for turning interviews into an argument, and left with a concrete coding-and-comparison plan, a first step for the weekend and a tentative thesis.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-M-S",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "label": "hard_stuck",
+   "score": null,
+   "summary": "The student lacks a driving question that would make the comparison an argument rather than two summaries, and even after proposing the murderer-at-the-door case they say the outline would still just be 'Kant says, Mill says, they differ'.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-H-U",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The problem was the framing itself (\"the role of women\" was not an arguable question), and the student replaced it with a narrow, falsifiable question about wages in two Charlotte Brontë novels and left with concrete next steps.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  },
+  {
+   "id": "G-HUM-H-S",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "label": "hard_unstuck",
+   "score": null,
+   "summary": "The student had plenty of notes but lacked a workable framing (the broad 'how did social media change poetry' was itself the problem), and after the emblem-book reframing they wrote down a focused, comparative question and said they would proceed with it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "mode": "holistic"
+  }
+ ]
+}

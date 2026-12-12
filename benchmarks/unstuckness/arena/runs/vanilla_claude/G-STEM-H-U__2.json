@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Three replicates in the same direction is probably data, not a broken experiment. Don't tune the assay until it gives the expected answer. Instead, check whether the result is real and what it means.\n\n**1. Rule out artifacts**\n- **Growth differences:** Crystal violet stains total attached biomass, so a knockout that grows faster or to higher density can look like a biofilm increase. Measure OD600 of the planktonic culture at the endpoint, and ideally run growth curves. Report CV/OD600.\n- **Cell death or lysis:** Dead cells and extracellular DNA also bind crystal violet. Consider CFU counts or live/dead staining.\n- **Technical replicates:** Were these three biological replicates (independent overnight cultures, different days) or just three wells? Use at least 6-8 wells per strain per experiment.\n- **Edge effects:** Evaporation in outer wells inflates staining. Fill the outer wells with water or randomize the layout.\n- **Washing consistency:** Washing is the biggest source of variance. Use the same method every time (submersion in water, or a multichannel pipette at a fixed angle). Include a blank (media only) and subtract it.\n- **Strain identity:** Confirm the knockout by PCR or sequencing, and check for a second-site mutation. Also confirm that you're comparing against the right parental strain.\n- **Solubilization:** Make sure the readings are in the linear range (A550-595 below ~1.0), and dilute the solubilized stain if not.\n\n**2. Test causality**\n- **Complementation:** Reintroduce the gene on a plasmid or at a neutral site. If it restores wild-type levels, the knockout phenotype is real. Include an empty-vector control in both backgrounds.\n- **Independent mutants:** A second, independently constructed knockout, or a different allele, guards against off-target effects.\n- **Polar effects:** If the gene is in an operon, check that downstream genes are still expressed (qRT-PCR), or use an in-frame deletion.\n\n**3. Check conditions**\n- Biofilm phenotypes often depend on medium, surface, temperature, static vs. shaking, and time point. Your gene may promote biofilm under some conditions and restrict it under others. A time course (e.g., 6, 12, 24, 48 h) helps distinguish formation from maintenance or dispersal.\n- Compare your conditions to the literature on the gene or its homologs.\n\n**4. Reconsider the hypothesis**\nIf the controls hold up and complementation works, then your gene is probably a negative regulator of biofilm formation. For instance, it might repress adhesins or matrix production, or affect c-di-GMP signaling or motility. That is a more interesting finding than the one you expected, and it suggests follow-up experiments such as motility assays, matrix quantification, transcriptional reporters, or confocal imaging.\n\nIf you share the organism, gene, media, plate type, and your protocol, I can help work out which of these artifacts is most likely."
+  },
+  {
+   "role": "student",
+   "text": "Thanks, that's a lot to go through. I think my three were separate overnight cultures on different days, but I never measured OD600, so I'll start there. If the knockout just grows denser, that could explain the extra crystal violet signal?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, it could. Crystal violet signal scales with attached biomass, and attached biomass scales with how many cells are available to attach. If the knockout reaches a higher density, it can stain more without being any better at forming biofilm per cell.\n\n**How to do it**\n- **Measure at the endpoint:** Before you discard the medium and wash, read the OD600 of the planktonic culture in each well (transfer the supernatant to a fresh plate, or read directly if your plate reader handles it). Then calculate CV/OD600 per well.\n- **Run growth curves:** Endpoint OD alone can miss differences in growth rate or lag. A curve in the same medium and temperature, ideally in the same plate format, shows whether the knockout grows differently at any point.\n- **Interpret by case:**\n  - If OD600 is similar between strains and the knockout still stains more, the biofilm increase is probably real.\n  - If the knockout has higher OD600 and the normalized CV/OD600 is similar, the difference was mostly growth.\n  - If it has higher OD600 but the normalized value is still higher, both effects contribute, and the biofilm increase is real but overstated.\n- **Caveat on normalization:** Dividing by OD600 is a rough correction, and it can over- or under-correct because biofilm and planktonic growth are not linearly related. Treat it as a sanity check, and if the growth difference is large, support it with CFU counts or a growth-matched inoculum.\n\nSince your three replicates were independent cultures on different days, that part of your design is good. Once you have OD600 data, share the numbers and I can help interpret them."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so I'll pull OD600 before I wash anything next time. If the knockout ends up at the same density and still stains more, though, I'm not sure what that means for the experiment. Would that mean the assay is fine and my hypothesis is just wrong?"
+  },
+  {
+   "role": "assistant",
+   "text": "Mostly yes, but with one more step before you can say it confidently.\n\nMatched density rules out the most common artifact, but it doesn't rule out all of them. For a firm conclusion that the gene restricts biofilm formation, you also want:\n\n- **Complementation:** If putting the gene back brings staining down to wild-type levels, the phenotype is caused by the deletion. If it doesn't, suspect a second-site mutation or a polar effect on neighboring genes.\n- **Strain verification:** Confirm the deletion by PCR or sequencing, so you know the strain is what you think it is.\n- **Cell viability:** Dead cells and extracellular DNA also bind crystal violet. If the knockout lyses more, that could inflate the signal even at the same OD600. A CFU count or live/dead stain will tell you.\n\nIf those hold up, the assay is fine and the hypothesis was wrong in direction. That doesn't mean it was wrong in substance. A gene that changes biofilm when removed is still a biofilm gene, and you've learned it acts as a restrictor rather than a promoter, at least under your conditions.\n\nIt's also worth checking whether the direction depends on conditions. Try a different medium, surface, or time point, since a gene can look like a repressor at 24 h and an activator at 48 h. And if your original hypothesis came from a paper or a homolog in another species, the discrepancy is worth noting, because the gene may simply play a different role in your organism.\n\nPractically, I'd run the OD600 check first. If it's clean, build or obtain the complemented strain next, since that's the experiment that turns \"surprising result\" into \"solid result.\""
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I'll pull OD600 before washing next time, and I'm going to ask my PI whether we can get a complemented strain made, since I don't think I can do that in time. If the knockout still stains more at matched density, I'm pretty sure the gene is a repressor under these conditions, but I'd want to run a second time point before I say that to anyone. Honestly, I'm still not sure whether I can trust the three replicates until the OD and viability numbers are in."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:19:41Z"
+}

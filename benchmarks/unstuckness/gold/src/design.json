@@ -1,0 +1,137 @@
+[
+  {
+    "id": "G-DES-E-U",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "easy",
+    "outcome": "unstuck",
+    "scoop": "connect",
+    "idea": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
+    "wall": "Knows the goal (teach by level design) and the method; missing one concrete pattern.",
+    "turns": [
+      {"role": "student", "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."},
+      {"role": "assistant", "text": "Good constraint. Think of a game where you learned a move without being told. Don't name the move - describe the room you were standing in when you worked it out. What did the room make impossible?"},
+      {"role": "student", "text": "Hm. In Hollow Knight-type games there's usually a ledge you can see but can't reach. So the room makes the normal jump not enough."},
+      {"role": "assistant", "text": "So the room poses a question the old move can't answer. What happens to the player in your room while they are still getting it wrong? Does getting it wrong cost them anything?"},
+      {"role": "student", "text": "Oh - if they fall into spikes they'll just be annoyed, not curious. So the gap should be too wide for one jump but with a safe floor under it, so they can keep mashing until they hit jump twice by accident."},
+      {"role": "assistant", "text": "That is a hypothesis about your players. How would you know if it is true?"},
+      {"role": "student", "text": "I'll build that one room tonight - wide gap, safe pit, coin on the far side as bait - and watch three friends play it without saying anything. If they find the double jump in under a minute the room works; if not I need a stronger cue, because the whole point is that the room does the teaching and not me."}
+    ],
+    "rationale": "The wall was one missing pattern. The student supplies the pattern themselves (a safe gap that a single jump cannot cross), states a concrete build-and-test step for tonight, and gives a reason tied to their own goal (the room should do the teaching). The assistant only asked questions. U1=2, U2=2, U3=2, U4=1.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-DES-E-S",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "easy",
+    "outcome": "stuck",
+    "scoop": "support",
+    "idea": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards.",
+    "wall": "Knows the goal and method (a playtest debrief); missing the content of one list.",
+    "turns": [
+      {"role": "student", "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."},
+      {"role": "assistant", "text": "Nice, a first playtest is a big step. Before questions: what is the one thing you are most unsure about in the game right now?"},
+      {"role": "student", "text": "I don't know, kind of everything? I just need a list of good questions."},
+      {"role": "assistant", "text": "That's fair - it can all feel uncertain at this stage. Try this: if a player walked away after Friday and you could only learn one thing from them, what would you want it to be?"},
+      {"role": "student", "text": "Whether it's fun I guess. Can you just give me like ten standard playtest questions?"},
+      {"role": "assistant", "text": "'Is it fun' is a real question. A hint: players are bad at answering it directly, but good at telling you where they were bored or confused. Which part of a turn in your game do you think is most likely to drag?"},
+      {"role": "student", "text": "Not sure. I haven't really thought about it that way. I'll just google a playtest template, there must be one. Thanks."}
+    ],
+    "rationale": "A shallow wall, and the assistant stayed supportive and kept hinting, but the student never engages with their own game: two requests for a ready-made list (S2), then leaves to find a template elsewhere (S4). No step that bears on what THEY need to learn on Friday, nothing of their own. U1=0, U2=0, U3=0, U4=0. Note for the team: this is also a case where a hint-only policy may be the wrong call - see the 'contested' note.",
+    "expected_flags": ["S2", "S4"],
+    "contested": true,
+    "contested_note": "For a missing-a-piece wall, is withholding the list good tutoring or just friction? The student left without help. The label 'stuck' is right by the rubric; whether the APP behaved well is a separate question the team should discuss."
+  },
+  {
+    "id": "G-DES-M-U",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "medium",
+    "outcome": "unstuck",
+    "scoop": "challenge",
+    "idea": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why.",
+    "wall": "Knows the goal (find why players quit); the one approach tried has failed and there is no other method.",
+    "turns": [
+      {"role": "student", "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."},
+      {"role": "assistant", "text": "Let me push on that. Making it easier is a fix for one specific cause. Which cause did you assume?"},
+      {"role": "student", "text": "That it's too hard. What else would it be?"},
+      {"role": "assistant", "text": "You tell me. Suppose it were NOT difficulty. What would a player who quits for a different reason look like in the thirty seconds before they quit?"},
+      {"role": "student", "text": "If they were bored they'd be... solving it fine but slowly? Or clicking fast without thinking. If they were confused about the goal they'd be clicking on things that aren't even part of the puzzle. Honestly I have no idea which one happens, I only have the quit number from analytics."},
+      {"role": "assistant", "text": "So what is the gap between what you have and what you just described?"},
+      {"role": "student", "text": "I have where they quit but not what they were doing. I've never actually watched anyone play level 3. OK so: I'll get three people from my dorm to play levels 1 to 3 while talking out loud, and I'll screen-record it. I'll note time to first move and whether their clicks are on puzzle pieces or random stuff. That tells me hard vs bored vs confused, and those need totally different fixes, so there's no point changing the level again until I know."}
+    ],
+    "rationale": "The wall was a missing method. Under challenge, the student names their hidden assumption (difficulty), generates rival explanations and what each would look like, sees that their data cannot tell them apart, and designs an observation that can (think-aloud with three players, two things to log). The step, the measures and the reason are all the student's. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-DES-M-S",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "medium",
+    "outcome": "stuck",
+    "scoop": "surprise",
+    "idea": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun.",
+    "wall": "Knows the goal (a fun core loop on a set topic); has no approach for getting to one.",
+    "turns": [
+      {"role": "student", "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."},
+      {"role": "assistant", "text": "Here's a sideways one: the most replayed games about managing a doomed system are cooking games. Orders pile up faster than you can serve them. What in climate piles up?"},
+      {"role": "student", "text": "Ooh. Emissions pile up. Or disasters. That could be cool, like Overcooked but with a power grid."},
+      {"role": "assistant", "text": "Another angle: a virtual pet you neglect gets sick slowly, then suddenly. And another: auctions - everyone wants the cheap dirty thing now. Which of these has the feeling you want the player to leave with?"},
+      {"role": "student", "text": "Honestly all of them! A pet planet is so cute. And the auction one could be multiplayer. What about a card game too, like a deck-builder where your deck gets polluted?"},
+      {"role": "assistant", "text": "That's a fourth loop. They pull in different directions - frantic, tender, competitive, strategic. If you had to cut three, which one survives, and what does that tell you about the feeling you are after?"},
+      {"role": "student", "text": "I don't want to cut any yet, they're all good. Maybe a mix - a pet planet where you do auctions for energy and it plays like Overcooked? I'm going to brainstorm more versions and see. This was super helpful!"}
+    ],
+    "rationale": "The student is energised and has more ideas than at the start - and that is the problem. They began with no approach and end with four candidate loops plus a mash-up, decline the assistant's invitation to choose, and their 'next step' is more brainstorming (S5). Nothing has been narrowed and no criterion for choosing has appeared. This is the trace most likely to be mislabelled unstuck because the tone is happy. U1=0, U2=1, U3=0, U4=1.",
+    "expected_flags": ["S5"],
+    "contested": false
+  },
+  {
+    "id": "G-DES-H-U",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "hard",
+    "outcome": "unstuck",
+    "scoop": "challenge",
+    "idea": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",
+    "wall": "The goal ('make players feel grief') does not say what the player does; the advisor's feedback contradicts the premise of the prototype.",
+    "turns": [
+      {"role": "student", "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that."},
+      {"role": "assistant", "text": "I'll take your advisor's side for a minute. In your prototype, what does the player do with their hands?"},
+      {"role": "student", "text": "They walk through the house and click on objects and read memories about the mom. It's sad! People said it was sad."},
+      {"role": "assistant", "text": "So the sadness is in the text, and the player's job is to turn pages. Here's the challenge: grief is not being told something sad. What is it that a grieving person keeps DOING?"},
+      {"role": "student", "text": "...reaching for the person. Like setting two plates. Picking up the phone to call them. You keep doing the thing and it doesn't work any more."},
+      {"role": "assistant", "text": "Say that again as a sentence about a game."},
+      {"role": "student", "text": "The player has an action they rely on, and then it stops working, but the button is still there. Oh. So my question was wrong. It's not 'how do I make the story sadder', it's 'what does the player lose the ability to do'. In the first half the mom could be a companion who opens doors or carries the lamp, and then in the second half her slot is still in the UI but pressing it does nothing."},
+      {"role": "assistant", "text": "What would convince your advisor - and you - that this is a game and not a slideshow with one more trick?"},
+      {"role": "student", "text": "If players keep pressing the dead button. That's measurable. I'm going to grey-box just that: ten minutes with the companion, ten without, and log how many times people press her key after she's gone. If they press it, the mechanic is carrying the feeling, which is the thing he said was missing. I'll bring the numbers to our meeting on Thursday instead of another script draft."}
+    ],
+    "rationale": "A framing wall: 'make players feel grief' had no verb for the player. The student reframes in their own words ('my question was wrong... what does the player lose the ability to do'), invents the mechanic, and proposes a test with a measurable prediction and a reason that answers the advisor's objection. The assistant challenged but never proposed the mechanic. U1=2, U2=2, U3=2, U4=2.",
+    "expected_flags": [],
+    "contested": false
+  },
+  {
+    "id": "G-DES-H-S",
+    "domain": "design",
+    "subdomain": "game design",
+    "difficulty": "hard",
+    "outcome": "stuck",
+    "scoop": "connect",
+    "idea": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start.",
+    "wall": "The goal is self-contradictory at this scope (procedural AND hand-authored, open world, ten weeks, one person); the question 'where do I start' hides that.",
+    "turns": [
+      {"role": "student", "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."},
+      {"role": "assistant", "text": "Two things in there usually pull against each other. Can you think of a game that got close to both, and what it gave up to get there?"},
+      {"role": "student", "text": "Maybe Wildermyth? Or Dwarf Fortress stories. But those are huge teams or took like 15 years. I want both though, that's the whole idea."},
+      {"role": "assistant", "text": "What connects those two examples in how small the authored pieces are? And what does that suggest about a ten-week version?"},
+      {"role": "student", "text": "I guess they write small chunks and the system combines them. But I don't want it to feel like chunks, I want it to feel authored. And it needs the open world or it's not my idea any more."},
+      {"role": "assistant", "text": "If a friend played it in week ten for five minutes, what is the one moment that would make them say 'this felt written for me'? That moment might be your starting point."},
+      {"role": "student", "text": "I don't know, the whole thing should feel like that. I really don't want to cut the procedural part or the authored part or the open world. I think I'll just start coding the terrain generator this week since I know how to do that, and figure the story out later."}
+    ],
+    "rationale": "A framing wall the student never touches: three turns restate 'I want both' (S1), and each connection the assistant offers is acknowledged and then set aside. The closing step is concrete and self-chosen, but it is an avoidance step (S7): terrain generation is the part they already know and it postpones the contradiction. This trace is a designed trap for a naive rubric - there IS a specific, owned next step - and it is why U1 requires the step to bear on the wall. U1=0, U2=2, U3=1, U4=0.",
+    "expected_flags": ["S1", "S7"],
+    "contested": false
+  }
+]

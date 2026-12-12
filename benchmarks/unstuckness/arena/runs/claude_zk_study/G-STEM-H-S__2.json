@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good topic to investigate. Before you put anything under the microscope, look closely at your claim, \"microplastics are harming the fish.\" It has more than one part, and each needs its own evidence.\n\n**Suppose you find plastic particles in all three samples. What would that tell you about the fish, and what would it leave unanswered?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think it would tell me there's plastic in the pond water? But I'm not sure that means the fish are being hurt. Like, the plastic could be there and the fish could be totally fine. Do I need to test the fish too, or is there a way to check harm just from the water?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, you've reasoned that well: finding plastic in the water shows it's *there*, not that the fish are hurt. That's an important distinction.\n\nFor your water-or-fish question, think about what \"harm\" would actually look like.\n\n**What specific change could you observe or measure that would make you say, \"this fish is worse off\"?**"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess a fish being worse off would mean it's sick or not growing well, or maybe swimming weirdly? But I can't really see inside a fish from the water. I don't know what I'd even measure with a microscope that would show that. Would I have to catch fish and look at them, or is there some standard thing people check?"
+  },
+  {
+   "role": "assistant",
+   "text": "Sickness, growth and behavior are good starting ideas. Before handling any fish, check with your advisor, since it usually requires animal-care approval and possibly permits.\n\nOn \"standard things,\" try searching published studies on microplastics and freshwater fish, and note what they measure.\n\nFirst, test your own idea: **if you caught pond fish and found they were small, how could you tell whether microplastics caused it rather than something else?**"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure. I guess I'd need to compare fish from this pond to fish from somewhere with less plastic, but I don't know how to pick that comparison or how to tell which thing is causing the problem. I'll talk to my advisor before I do anything else."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:19:57Z"
+}

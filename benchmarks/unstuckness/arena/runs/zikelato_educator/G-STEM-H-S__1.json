@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a real head start: a clear claim you care about, water from the actual pond, and a tool for looking at it.\n\nWhat would you need to see to be convinced that microplastics are harming those fish, rather than something else being true? And what is the smallest thing you could do today with what you have that would tell you something about one part of that?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, honestly I'm not sure what would convince me. I guess if I found a lot of microplastic in the water, that would show the fish are harmed? Or I could count particles in the three samples and see if they're different from each other, but I don't know what I'd compare them to."
+  },
+  {
+   "role": "assistant",
+   "text": "Comparing your samples is a start you came up with yourself, and noticing you lack a comparison matters.\n\nYou guessed that lots of plastic in the water would show harm. What's your reasoning for how an amount in water tells you what's happening to a fish? And if the fish really were being harmed, what would you expect to differ, and compared with what?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think my reasoning was that plastic in the water would get into the fish somehow, so more plastic means more harm? But I honestly haven't thought about whether the fish eat it or just swim past it. I guess if the fish were harmed, I'd expect to see something like sick fish or fewer of them, but I can't check that with a microscope. Is there any way to tell if the fish are actually affected, or do I have to change the whole project?"
+  },
+  {
+   "role": "assistant",
+   "text": "You just spotted a gap between plastic being in the water and fish being harmed, and saw what your microscope can't show you. That's real progress, and whether to change the project is your call.\n\nThinking about everything that would have to happen between \"plastic is in the pond\" and \"fish are harmed,\" which parts could you actually find out about with what you have or can get? And what's one small thing you could do today that would tell you something about one of them?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think the gap is that I can only measure the plastic, not whether it's hurting the fish. I could maybe check whether any fish in the pond have plastic in their guts, but I'd need to catch them and that's not something I can do for this project. So I'm probably going to narrow it down to just counting particles in the three samples and writing up what I found, and I'll drop the harm part unless my advisor says otherwise."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:26:27Z"
+}

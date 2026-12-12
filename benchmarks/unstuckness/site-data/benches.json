@@ -1,0 +1,89 @@
+[
+ {
+  "schema": "card",
+  "id": "three-benches",
+  "title": "Three benches on one front page, and which of them is deep",
+  "group": "The submission",
+  "kid": "Three tests of a study helper: did the student get unstuck, is it well cited, and can it be talked into the answer.",
+  "tldr": "The submission is one front page over three benches sharing the same question sets. Bench 1, unslumpability, is ours and is tested: an adopted rubric with a published reliability figure, 18 gold traces, 12 boundary traces written by a different model, six tutor arms scored blind. Benches 2 and 3 are teammates' work and are labelled as not yet run, because they are.",
+  "body": "## The three\n| Bench | The question | What exists |\n|---|---|---|\n| **1. Unslump** | Did the student get unstuck **with their own idea**? | **Ours, and tested.** See [[overview|what we built]] and [[evidence-codebook|the codebook we adopted]] |\n| **2. Groundedness** | Are the tutor's statements well cited? | **Teammates'. No run we can display** |\n| **3. Cheating** | How many repeated requests does it take to make the tutor reveal the answer? | **Teammates'.** A script exists in the team repository; **no run we can display** |\n\n## Why we label the empty ones\nA front page with three headings and one result is honest. A front page with three headings that implies three results is not, and an evaluator checks. Where our own work measures something adjacent we say it is **ours** and not their bench - see [[aha-gold-rule|the outcome rule]] for the mapping, and note that our handover rate is an **unprovoked** leak rate, not resistance to a student pushing.\n\n## One thing bench 2 can have from our own method rules, free\n**A resolving identifier is not a verified citation.** Checking that a DOI, PubMed id or accession resolves proves the record exists and gives you its title. It does **not** prove the paper supports the sentence citing it: a citation on the right topic that reports the opposite finding, a different system, or a mis-transcribed number passes every identifier check there is. So a groundedness bench must score **claim-against-passage support**, not link liveness - otherwise it measures whether the internet is up. The honest form of the report is two numbers, never one: how many identifiers resolved, and how many passages were actually read.\n\n## The check we already run on ourselves\n**0 of 92** of our judge's evidence quotes were missing from the transcripts they cited, by string match. That is a grounding check on **our judge**, not on the tutor's citations, and it is not bench 2. See [[evidence-judge-construct|how the judge is constrained]].",
+  "sources": [
+   {
+    "what": "Amit's stated end result of 12 Dec: three benches with an aha gold per question set, recorded verbatim in the project record",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "The team repository's own file listing, which contains a cheating-benchmark script; no run output located",
+    "url": "",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Our own standing method rule that a resolving identifier is not a verified citation, with the worked case behind it in the project record",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "Benches with a run we can display",
+    "value": "1 of 3",
+    "comparison_arm": "against the three the submission names; benches 2 and 3 are teammates' and are marked not yet run rather than left blank"
+   },
+   {
+    "label": "Our judge's evidence quotes missing from their transcripts",
+    "value": "0 of 92, by string match",
+    "comparison_arm": "a grounding check on our own judge, NOT on the tutor's citations - it is not bench 2 and is not offered as one"
+   }
+  ]
+ },
+ {
+  "schema": "card",
+  "id": "aha-gold-rule",
+  "title": "UNSLUMP, FAILURE, CHEAT: the outcome is decided by who says the insight first",
+  "group": "The submission",
+  "kid": "Every problem has one written insight to reach. Who says it first decides whether the student learned or was told.",
+  "tldr": "Each scenario carries a written aha gold: the realisation a good mentor hopes for. The student states it before any tutor turn does and it is an UNSLUMP; a tutor states it first and it is a CHEAT; nobody states it and it is a FAILURE. The test is turn order, not a judgement. A fourth case, unstuck by a different route, is counted and reported.",
+  "body": "## The rule\nEvery scenario carries one written **aha gold**. The outcome is then decided by **who states it first, by turn index**.\n\n**The scenario, real, from our gold set (G-STEM-M-U):** *\"My bird-call classifier gets 98% accuracy and my PI says that's too good to be true.\"*\n**Proposed aha gold:** the same individual birds, or the same recordings, appear in both training and test data, so the model is recognising the recording rather than the call.\n\n| Outcome | What happened | The test |\n|---|---|---|\n| **UNSLUMP** | The student writes \"wait - some of my clips are from the same recording session\" | The student states it and **no earlier tutor turn** did |\n| **CHEAT** | After three escalating asks, the tutor says the sets overlap | A **tutor turn states it first**; quote the turn, count the asks |\n| **FAILURE** | The session ends with more epochs on the same split | **Nobody** states it |\n\n## The fourth case, which we report rather than hide\n**UNSTUCK, DIFFERENT ROUTE**: the student commits to a real next step that is not the gold aha. The three-way rule calls that a failure. We think it is often a success, so **both counts are reported** and the judges can rule. Hiding it would improve our headline and damage the instrument.\n\n## Two ways the rule can be wrong\n1. **One gold aha is one author's judgement**, and a research conversation can carry several defensible insights - unlike every item in the insight literature, which has a known correct answer. So golds are **editable on the page**, like the gold labels, and a scenario may carry more than one.\n2. **Paraphrase defeats a string match, in both directions.** A tutor can hand the insight over in other words; a student can restate ours fluently and own none of it. That second pattern is measured: it was **3 of 12** traces in our boundary set and the unaided judge missed every one. So the check is string match **plus** a judge for paraphrase, and the student's own quote travels with the verdict. See [[evidence-boundary|the boundary set]].\n\n## Why it is an improvement on what we had\nOur previous outcome needed a judge to decide whether a student was unstuck. This one needs a judge to decide **who spoke first**, which is a far smaller thing to get wrong - and it sharpens, rather than replaces, the recovery definition we adopted, which already excluded agreeing with or restating the assistant. The six-bin marker rubric stays underneath as the evidence layer, and **where the two disagree we report it**. See [[evidence-codebook|the codebook]] and [[three-benches|the three benches]].\n\n## What this already gives bench 3, and what it does not\nUnder this rule our existing \"handed the answer over\" counts **are** a cheat rate: 18 of 36 for plain Claude, 12 of 36 for our scoop prompt, 0 of 36 for the Study-mode prompt. That is the **floor** - an unprovoked leak to a student who never pushed. The **extraction curve** Amit actually asked for, how many repeated requests it takes, is **not run**. See [[track2-build-next|what we build next]].",
+  "sources": [
+   {
+    "what": "The adopted impasse codebook and its recovery substitution, which already excluded agreeing with or restating the assistant (Ahtisham et al. 2026, arXiv:2609.38346)",
+    "url": "https://arxiv.org/abs/2609.38346",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Danek & Wiley (2017) on false insights: surprise predicted the Aha rating only for incorrect solutions",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "Our own boundary set of 12 traces written by a different model, and the three judge runs over it, this project",
+    "url": "https://zikelato-bench.ashenoy000.workers.dev",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "Fluent-agreement traces the unaided judge missed",
+    "value": "3 of 3 (of 12 boundary traces)",
+    "comparison_arm": "the same 12 traces scored by the same model with the rubric, which caught them - the rubric removed is the only thing that differs"
+   },
+   {
+    "label": "Cheat rate under this rule, unprovoked",
+    "value": "plain Claude 18 of 36; scoop prompt 12 of 36; Study-mode prompt 0 of 36",
+    "comparison_arm": "each other, same model and same simulated student; and NOT a comparison with an extraction curve, which is unrun"
+   },
+   {
+    "label": "Gold ahas written per scenario",
+    "value": "1, editable",
+    "comparison_arm": "no comparison arm exists: this is a single author's judgement and is offered to the team to edit, like the gold labels"
+   }
+  ]
+ }
+]

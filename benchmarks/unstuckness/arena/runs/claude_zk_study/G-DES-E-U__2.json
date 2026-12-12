@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Nice goal: letting the room do the teaching. Before picturing the layout, let's pin down what it has to accomplish. A good wordless lesson starts from what the player already believes.\n\n**When your player enters this room, what can they already do, and what have they learned about how far a single jump gets them?**"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, honestly. The player can jump and move left and right, and I guess they've learned a single jump only gets them so high, so they'd notice a gap is too wide? I haven't really thought about what they expect when they land."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful start: they can move and jump, and you want them to run into a limit. But \"they'd notice\" is something you can test. A player can only tell something is out of reach if they know what *in* reach looks like.\n\nOne thing to watch: what happens to them if they try and miss also shapes whether they'll experiment.\n\n**Before this room, where does your player get to discover exactly how far and high a single jump goes?**"
+  },
+  {
+   "role": "student",
+   "text": "I don't really know where they discover it. Probably a tutorial room or the first level? I haven't designed that part yet, so I'm not sure a single jump ever gets tested before this room."
+  },
+  {
+   "role": "assistant",
+   "text": "It's fine not to have designed it yet, and you've spotted something important: this room depends on what comes before it. If a player has never measured their single jump, failing here might just feel like their own bad timing.\n\nTry sketching just the earlier moment on grid paper or in your editor, using your character's real jump height and distance.\n\n**What obstacle could you build where the player succeeds only by using nearly all of their single jump?**"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think the obstacle should be a gap or ledge that a single jump just barely can't clear, but I don't know how to make the player get there without a sign. Maybe a platform they can see but can only reach with a double jump, with a safe landing spot below so failing feels like a mistake they made, not a bug? I'd still need to figure out what the first jump has to show them before that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:05Z"
+}

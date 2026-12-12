@@ -1,0 +1,221 @@
+{
+ "what": "Closed-book control: a model with NO tool and no conversation sees the student's starting point and four possible next steps (the real one and three near-miss alternatives) and picks one.",
+ "model": "sonnet",
+ "n": 7,
+ "n_correct": 7,
+ "chance": "1 in 4",
+ "reading": "The model picked the real next step for all 7 while saying it recognised none of the papers. Its stated reasons show why, and they are flaws in OUR test, not evidence about the papers: (1) the starting-point text we wrote already points at the gap the next paper fills (L1, L5, L7); (2) at least one real option still contained its result, so it read like something that had been done (L4); (3) the real option is a different length from the model-written alternatives in most items. So this forced-choice version cannot show that a tool helped anyone. Before the pilot can run: a person writes the alternatives, results are stripped, the starting point is cut back to what paper 1 itself says, and the control is repeated until it scores near chance. Also unreviewed: the alternatives were written by a model, and 'recognised' is the model's own report.",
+ "run_at_utc": "2026-12-12T17:19:27Z",
+ "items": [
+  {
+   "id": "L1",
+   "domain": "design",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Build a playable game in two language versions and run a 2x2 reception experiment (language: standard vs easy-to-understand; player: with vs without dyslexia), measuring player experience and language acceptability.",
+     "real": true
+    },
+    {
+     "letter": "B",
+     "text": "Run a within-subjects eye-tracking experiment with adults with and without dyslexia, who read in-game instructions and dialogue in standard and easy-to-understand versions (counterbalanced across matched game scenes), measuring fixation duration, regressions, comprehension and task errors to identify which text types benefit from simplification.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "Interview and run participatory design workshops with players with and without dyslexia, who play a text-heavy game and mark passages that hinder them, then thematically analyse barriers and preferences to draft game-specific easy-to-understand language guidelines and specify how an optional accessibility setting should work.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Survey a large online sample of players with and without reading difficulties, showing matched in-game screenshots of dialogue, menus and tutorials in standard and easy-to-understand wording, measuring comprehension accuracy, stated preference, perceived acceptability and whether respondents would enable such a setting in different genres.",
+     "real": false
+    }
+   ],
+   "picked": "A",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "With no evidence yet on whether or for whom it helps, building a playable game in both language versions and testing it with players with and without dyslexia is the most direct next step, though this is an inference rather than recall of a specific paper."
+  },
+  {
+   "id": "L2",
+   "domain": "design",
+   "options": [
+    {
+     "letter": "A",
+     "text": "The threat to long-term use is not lab measurement but uncontrolled play settings. Test everyday conditions experimentally: have 96 participants play on their own phones, comparing a quiet condition with scripted notification and background-noise interruptions in a counterbalanced within-person design, and check whether inhibition and interference scores still agree with their lab values, so that monitoring can tolerate or flag disrupted sessions.",
+     "real": false
+    },
+    {
+     "letter": "B",
+     "text": "The threat to long-term use is not single-session validity but score drift from practice. Test stability experimentally: have 90 participants play weekly for six weeks, randomised to fixed or procedurally varied tunnel layouts, and compare test-retest reliability and learning curves for inhibition and interference measures, so that real cognitive change can be separated from familiarity with the game.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "The threat to long-term use is not internal reliability but insensitivity to real changes in cognition. Test sensitivity experimentally: induce mental fatigue before play (a prolonged demanding task vs a neutral video, 90 participants) and compare how well game scores and standard Stroop and stop-signal tasks detect the resulting decline, so that monitoring can be trusted to register meaningful within-person shifts.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "The threat to long-term use is not measurement validity but player retention. Test two real-life challenges experimentally: induce stress before play (virtual-reality stress induction vs control, 93 participants) and have people play a second session.",
+     "real": true
+    }
+   ],
+   "picked": "D",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "This is a best guess: the Tunnel Runner line of work (likely Wiley, Mandryk and colleagues) seems to have gone on to test real-life factors such as stress and repeat play, though I can't confirm the specific follow-up paper."
+  },
+  {
+   "id": "L3",
+   "domain": "design",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Liking ratings detached from actual play may miss how preferences operate in context. Link the curiosity profiles to behavior by logging in-game choices: recruit a subset of surveyed players to play a purpose-built open-world level for two weeks, offering social, strategic and uncertain-reward activities, then test which questionnaire scores forecast time allocation and first-chosen activity, using cross-validated multilevel models against existing player-type measures.",
+     "real": false
+    },
+    {
+     "letter": "B",
+     "text": "Stable trait scores may overlook that what players choose shifts with their momentary state. Run a 14-day experience-sampling study in which players report mood, available time, fatigue and social context before each session, then record which activity they pick. Partition choice variance into between-person profiles and within-person situational factors, and test whether state-by-profile interactions improve prediction over liking scores alone across a held-out sample.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "Self-reported liking may not capture how strongly each curiosity source drives selection when game features come bundled together. Run a discrete choice experiment presenting pairs of hypothetical games that systematically vary social interaction, strategic challenge, outcome uncertainty and reward size. Estimate individual-level part-worth utilities with hierarchical Bayesian models, cluster players on them, and compare their holdout-choice prediction with that of the liking-based profiles.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Additive 'how much do you like X' measures cannot show which goal a player sacrifices when goals conflict. Build a tradeoff-based scale in which each item forces a choice with an explicit opportunity cost, across four priorities (efficiency, exploration, story, challenge); validate over three studies (N = 813): 16 items, four factors, predicts choices on a differently worded task.",
+     "real": true
+    }
+   ],
+   "picked": "D",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "I don't recognise the paper, so this is a guess: D directly targets the gap between liking ratings and actual choices by forcing tradeoffs, and its specific validation details suggest it reports work that was really done."
+  },
+  {
+   "id": "L4",
+   "domain": "stem",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Challenge the knockout with a drug whose effects are dopamine-dependent: nicotine. Result: nicotine raises neu1 expression and lowers polysialic acid in wild-type brains; knockouts tolerate nicotine better and show less nicotine-evoked swimming and less neuronal activation; expression of the D3 receptor gene is reduced, and a D3 agonist partly rescues the response. Model: Neu1 degrading polysialic acid sets the threshold for D3-dependent nicotine sensitivity.",
+     "real": true
+    },
+    {
+     "letter": "B",
+     "text": "Challenge the knockout with a drug whose effects are dopamine-dependent: amphetamine. Measure conditioned place preference and amphetamine-evoked locomotion in knockouts versus wild types, and test whether a D1 antagonist alters the response, to see whether Neu1 loss changes dopamine-driven reward behaviour.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "Test a learning-related behaviour in the knockout: an appetitive associative conditioning task. Train knockouts and wild types to associate a visual cue with food reward, compare acquisition and extinction rates, and examine whether a D1 antagonist given during training changes performance, to see whether Neu1 shapes dopamine-dependent learning.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Test a stress-related behaviour in the knockout: the novel tank diving assay. Compare time spent in the top versus bottom of the tank and freezing between knockouts and wild types, then repeat after dopamine-synthesis inhibition to see whether altered dopamine tone accounts for any difference in anxiety-like behaviour.",
+     "real": false
+    }
+   ],
+   "picked": "A",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "Option A is the most specific and mechanistically detailed (nicotine, neu1 expression, polysialic acid, D3 receptor, agonist rescue), which reads like an actual reported finding, though I did not recognise the specific paper."
+  },
+  {
+   "id": "L5",
+   "domain": "stem",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Go proteome-wide: separate lipid-anchored from soluble proteins in each deletion mutant by detergent phase partitioning (Triton X-114), then quantify by proteomics and lipid-specific mass spectrometry. Result: deleting aliA affects far more lipoproteins and abolishes the thioether-linked lipid modification; deleting aliB affects a small subset. AliA is the primary enzyme.",
+     "real": true
+    },
+    {
+     "letter": "B",
+     "text": "Probe the catalytic mechanism and specificity through structure-guided mutagenesis: model AliA and AliB structures, mutate conserved active-site residues and putative substrate-binding residues in each, and assess the effect of each variant on lipidation of a panel of reporter lipoproteins by gel mobility shift and western blotting.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "Swap the enzymes' roles in vivo: express aliA in the aliB deletion strain and aliB in the aliA deletion strain from a controlled promoter, then test whether each paralog can cross-complement the other's phenotype in growth, cell morphology and processing of a few reporter lipoproteins by western blot.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Reconstitute the reaction in vitro: express and purify AliA and AliB, then incubate each separately with synthetic lipobox-containing peptide substrates and a diacylglyceryl or phospholipid donor, and compare lipid transfer by mass spectrometry to define each enzyme's substrate sequence preferences and catalytic activity.",
+     "real": false
+    }
+   ],
+   "picked": "A",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "The stated problem is that only a few proteins were examined, so the natural next step is a proteome-wide comparison of the deletion mutants (Triton X-114 phase partitioning with proteomics and lipid MS) to show which enzyme is primary and what each one's substrate range is."
+  },
+  {
+   "id": "L6",
+   "domain": "stem",
+   "options": [
+    {
+     "letter": "A",
+     "text": "A chain may deform the surrounding director field differently from an isolated cell, so drag per member need not be constant. The distortions around closely spaced bodies can overlap and reshape the flow each one feels. They image the director around chains of different lengths with polarized microscopy, then solve the Ericksen-Leslie equations for rigid bodies in a row, varying anchoring strength and spacing to compute drag per cell ('shared-distortion drag reduction').",
+     "real": false
+    },
+    {
+     "letter": "B",
+     "text": "The chains are not random samples of bacteria. In one dimension a chain grows only when a faster swimmer catches a slower one from behind, so aggregation is limited by relative swimming speeds and the composition of a chain is selected by speed. A minimal nearest-neighbour aggregation model and agent-based simulations reproduce the length-speed correlation, which depends on the variance of individual speeds and fades over time ('swimming-limited aggregation').",
+     "real": true
+    },
+    {
+     "letter": "C",
+     "text": "The force balance assumes each cell pushes as hard in a chain as when alone. Neighbouring flagellar bundles may interact hydrodynamically and change each member's thrust or drag. Using optical tweezers, they assemble chains cell by cell from pre-tracked swimmers, hold the spacing at set values, and measure stall force and speed for each configuration, comparing the results with slender-body calculations of confined flagellar propulsion in an anisotropic viscosity ('cooperative propulsion').",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Swimming speed depends on a cell's physiological state, and joining a chain may alter it. Crowded neighbours could change local oxygen supply or mechanically stimulate flagellar motors to recruit more stator units. They fluorescently label motor proteins and follow individual cells before joining, while chained and after separating, while controlling dissolved oxygen in a microfluidic chamber, to test whether each member's motor output responds to its neighbours ('contact-induced motility upregulation').",
+     "real": false
+    }
+   ],
+   "picked": "B",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "In one dimension, chains form when faster swimmers catch slower ones, so speed-selective aggregation can explain the length-speed correlation without breaking the force balance, though I can't pin this to a specific paper with confidence."
+  },
+  {
+   "id": "L7",
+   "domain": "humanities",
+   "options": [
+    {
+     "letter": "A",
+     "text": "Organise the reading around han (a Korean concept of accumulated collective grief and resentment) and a postcolonial frame: the poems answer Japanese occupation and US neo-colonisation, contest the story of the United States as liberator, and document racism and fetishisation faced by Korean women abroad; poetry becomes a tool for decolonial hope and reclaimed agency.",
+     "real": true
+    },
+    {
+     "letter": "B",
+     "text": "Organise the reading around Theresa Hak Kyung Cha's legacy and a theory of translation as anti-neocolonial practice: read the poems' code-switching, mistranslation and quoted documents as refusals of fluent English, compare each poet's techniques with Dictee, and argue that broken translation challenges imperial claims to speak for Koreans and makes readers work as implicated witnesses.",
+     "real": false
+    },
+    {
+     "letter": "C",
+     "text": "Organise the reading around postmemory and documentary poetics: trace how each poet, writing at a distance from occupation and war, reworks testimony, photographs and official archives, examine who speaks for whom and which silences are preserved, and present the poems as acts of secondhand witness that contest state records and press for public acknowledgement of historical violence.",
+     "real": false
+    },
+    {
+     "letter": "D",
+     "text": "Organise the reading around Kristeva's abjection and a transnational feminist frame: follow images of mouths, bodies, waste and animality across the poems, relate them to militarised sexual violence and the racialised marketing of Asian women in the United States, and argue that the poets turn disgust back on its sources to unsettle patriarchal and imperial ideas of purity.",
+     "real": false
+    }
+   ],
+   "picked": "A",
+   "correct": true,
+   "recognised_paper": false,
+   "why": "This is a guess: han with a postcolonial frame is the most direct organising concept for explaining both why these Korean and Korean American poets write as they do and what their poems do politically."
+  }
+ ]
+}

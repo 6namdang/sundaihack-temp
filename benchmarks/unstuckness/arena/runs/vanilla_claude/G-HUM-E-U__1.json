@@ -1,0 +1,44 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Quite a lot usually survives, much of it unpublished:\n\n**Official records**\n- **Board of health** minutes and annual reports: closure orders, case counts, arguments over lifting restrictions\n- **Town or city council minutes**: emergency spending, temporary hospitals\n- **School committee minutes and school logbooks**: closure dates, absences, sick teachers\n- **Death registers and certificates**: who died, their ages, addresses and occupations. Check pneumonia deaths too, since many flu deaths were recorded that way.\n- **State or county health reports**: useful for comparing your town with others\n\n**Local organisations**\n- **Red Cross chapter** and **visiting nurse association** records, often the best account of what happened inside homes\n- **Hospital** admission books and annual reports\n- **Church** bulletins, vestry minutes and burial registers\n- **Lodges and benevolent societies**: sick pay and death benefit claims\n- **Businesses**, especially mills, railways and telephone companies: staff shortages\n\n**Personal and burial material**\n- Letters and diaries, including ones to or from soldiers\n- Oral histories, sometimes recorded decades later (useful, but say that they are recollections)\n- Undertakers' ledgers, cemetery records and gravestones\n\n**Where to ask**\nTry the historical society, the public library's local history room, the town clerk and the state or county archives. Ask for material from **autumn 1918 to spring 1920** even if it isn't catalogued under \"influenza\", because it often isn't. If you're in the US, also search the University of Michigan's online *Influenza Encyclopedia* and the Library of Congress's *Chronicling America* for neighbouring towns' papers, which may report on yours.\n\nIf time is short, I'd start with the board of health minutes and death registers, which pair well with your newspapers: you can test what the papers said against what officials knew and who actually died.\n\n**Which town is it, and in what country?** With that I can narrow down which archives are likely to hold these, and suggest sources specific to the place, such as a nearby military camp or a foreign-language press."
+  },
+  {
+   "role": "student",
+   "text": "Thanks, that list is a lot more than I expected. I'm in Massachusetts, but I don't know which town I'd be looking at yet, since the papers mostly covered the city. Would the death registers and board of health minutes be easier to find than the church or lodge records? I'm not sure which ones I can actually get to from here."
+  },
+  {
+   "role": "assistant",
+   "text": "**Death records, yes. Board of health minutes, not necessarily.**\n\n- **Death records** are the surest bet. Massachusetts recorded them town by town and also collected them statewide. For 1918, try the Massachusetts Archives in Boston or the town or city clerk. Some are online through genealogy sites, but check that the coverage actually includes 1918.\n- **Board of health minutes** are hit and miss. Some towns kept or deposited them, others lost them. Email the clerk or health department before making a trip.\n- **Annual town or city reports** are the easy substitute. They usually include the board of health's report and often the school committee's, and many are digitized on the Internet Archive or held by public libraries. Search the town name plus \"annual report 1918\".\n- **Church and lodge records** are generally the hardest, since they're privately held, scattered and often uncatalogued.\n\nSo I'd start online with the annual reports for 1918 and 1919. They can also help you choose a town if you have some freedom: compare a few and see which has the most to say.\n\nIf the assignment is tied to your own home town, which is it? And if \"the city\" your newspapers covered is the place you're writing about, tell me its name, as cities often have fuller health department records than small towns."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the papers covered the city, and I'm pretty sure that's the place I want to write about. It's probably Lowell or Lawrence, but I'm not certain. Is there a quick way to check which one had more 1918 material online before I commit?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, and first check your two newspapers, because their names should settle which city they cover. The *Lowell Sun* and *Courier-Citizen* are Lowell papers; the *Eagle*, *Tribune* or *Telegram* would point to Lawrence.\n\nTo compare what's online, give each city the same 15-minute test:\n\n1. **Influenza Encyclopedia:** as I recall, Lowell is one of its 50 cities and Lawrence isn't, which would give Lowell a head start with a narrative and digitized documents.\n2. **Internet Archive:** search \"Lowell Massachusetts annual report 1918\", then the same for Lawrence, and see whether there's a health department report you can open.\n3. **Local history collections:** search \"influenza\" and \"1918\" at the Center for Lowell History (UMass Lowell) and the Lawrence History Center.\n4. **Digital Commonwealth:** this statewide portal is worth searching for both cities.\n\nCount only what you can actually open or request, and note whether it speaks to your question. A thin online catalogue doesn't mean a thin archive, so email whichever centre looks promising and ask what they hold from 1918–1920 that isn't online."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I'll do the 15-minute check on Lowell first, since the Influenza Encyclopedia thing sounds promising. I'm going to email the Center for Lowell History and ask what they have from 1918 to 1920 that isn't online. I still don't feel sure which of these count as primary sources for my professor, though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:56:49Z"
+}

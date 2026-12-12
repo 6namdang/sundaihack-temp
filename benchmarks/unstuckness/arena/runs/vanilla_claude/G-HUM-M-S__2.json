@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-HUM-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I have to write a comparative paper on Kant and Mill on lying. I understand both of them but every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison."
+  },
+  {
+   "role": "assistant",
+   "text": "The \"Kant says, Mill says, they differ\" shape happens when your organizing units are the philosophers. Make the units **problems** instead, and make both of them answer each one. Then you need a question the difference helps you settle, so your thesis is a judgment rather than a report.\n\nOne useful fact: they're closer in their verdicts than people expect. Mill treats truthfulness as a rule of enormous importance, but allows exceptions, such as withholding information from a criminal or bad news from someone dangerously ill. So the interesting issue is *why* lying is wrong, and what that implies about exceptions.\n\nA possible question: **Which account better explains both why lying is seriously wrong and what to do when honesty would lead to disaster?**\n\nA thesis might be: \"Kant better explains the wrong done to the person lied to, but Mill better handles exceptions, and Kant's view cannot simply borrow Mill's solution without giving up what makes it strong.\"\n\nThen each section is one test:\n\n1. **What makes an ordinary, harmless-seeming lie wrong?** For Kant, roughly, the maxim can't be universalized and it treats the hearer as a mere means. For Mill, it erodes trust, which is socially vital. Ask who explains it better. Mill seems to struggle with a lie no one will ever discover.\n2. **The murderer at the door.** Now Kant is in trouble and Mill looks good. Raise the best Kantian escape (e.g. Korsgaard's argument that you may lie to someone who is deceiving you in order to misuse the truth) and say whether it works as a reading of Kant.\n3. **Can Mill's exceptions be contained?** If a rule yields whenever breaking it does more good, is it still a rule? This lets Kant hit back.\n4. **Your verdict**, including what your preferred view has to give up.\n\nNotice that each section can change the score, and each follows from a problem left by the one before. A good check: if you could swap two sections without any damage, you're probably listing rather than arguing.\n\nThe thesis above is only an example. Which case makes *you* most unsure who's right? That's probably where your paper is. Tell me that and the length, and we can shape the outline around it."
+  },
+  {
+   "role": "student",
+   "text": "The murderer at the door is where I'm least sure. Kant seems stuck there and Mill just says to do the most good, but I'm not sure if the paper should be about that case or about why they think lying is wrong in the first place. Maybe the reason for the wrong decides what the exception looks like, so the first section sets up the second? Paper's around 2000 words, I think."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, that's your paper: **the reason lying is wrong determines what could count as an exception.** The murderer is the test of that claim, so you don't have to choose between your two topics.\n\nOne adjustment: don't let Mill \"just say do the most good.\" In chapter 2 of *Utilitarianism* he says a lie weakens general trust, and that the exceptions should be recognized and, if possible, have their limits defined. If your Mill is a case-by-case calculator, the comparison will be too easy.\n\nFor about 2000 words:\n\n1. **Introduction (200).** The question and your answer.\n2. **Why lying is wrong (600).** Only as much as the murderer case needs. For each, ask: *is the wrong something that could be absent in some cases?* Mill's reason is about consequences, so it can be outweighed. Kant's is meant to hold whatever the consequences.\n3. **The murderer (700).** Show each verdict following from section 2. Note that in \"On a Supposed Right to Lie,\" Kant argues the lie wrongs humanity generally by undermining the basis of right, even if it doesn't wrong the murderer unjustly. Then test whether a Kantian who focuses on treating persons as ends could reach a different verdict.\n4. **Verdict and cost (500).** Which reason for the wrong gives the more believable account of the exception? Answer the best objection from the other side.\n\nThe pressure point is section 3. If Kant's own reasons *allow* lying to the murderer, then he isn't stuck; he misapplied his theory. If they don't, you have to decide whether that refutes the reasons or shows that our reaction to the case is missing something. Mill has a parallel problem: can he define the exception without it spreading to every convenient lie?\n\nWhich way do you lean on Kant: bad application, or bad theory? Try answering in two sentences, even tentatively. That will be a first draft of your thesis."
+  },
+  {
+   "role": "student",
+   "text": "I think I lean toward bad theory, maybe? Kant's reason is about the maxim and the hearer as a mere means, but if the murderer is lying to, Kant says he's not wronged, so the reason seems to just not apply there. Mill's exception is easier to state but I worry it would cover every convenient lie too. I'm not sure I can say which one is the real problem yet."
+  },
+  {
+   "role": "assistant",
+   "text": "Not being sure yet is fine, but one step needs fixing. Kant doesn't think his reason stops applying when the murderer isn't wronged. He moves the wrong elsewhere: the lie still wrongs humanity generally, because it undermines the trustworthiness of statements on which rights and contracts depend. So \"bad theory\" has to show why *that* reason fails, or why it doesn't fit with the others.\n\nThat gives you three reasons to keep apart:\n\n- **The maxim test.** Korsgaard argues it permits this lie, since the murderer doesn't think you know his purpose, so lying to him still works even if the maxim is universal.\n- **Mere means.** It's arguable that resisting someone's attempt to use you for murder isn't using him merely as a means.\n- **The 1797 argument about right.** This still forbids the lie.\n\nIf the first two permit what the third forbids, you have to say which is central to Kant. If the third is, \"bad theory\" gets stronger. If the first two are, it looks more like Kant misapplied them.\n\nOn Mill, convenient lies aren't automatically let in. He argues that a lie for one's own convenience damages trust, and that this loss usually outweighs the gain. The harder case is the *undetectable* convenient lie. Does his reason still count against it? His answer would have to appeal to its effect on your own truthfulness, or to the value of holding the rule firmly. See whether you find that enough.\n\nSo to find the real problem, ask one question of each: **does the theory's reason give the wrong verdict, or no clear verdict?** Kant in 1797 is very clear and perhaps wrong. Mill is plausible about the murderer and perhaps unclear about where to stop. Which of those is the worse failure for a moral theory? Your answer can be your thesis, and it's a comparison neither \"Kant says\" nor \"Mill says\" could produce alone."
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the worse failure is Kant's, because a rule that gives a clear wrong verdict is worse than one that's vague at the edges. But I don't know yet if the 1797 argument is really his central reason or just one he gave. Right now my thesis is something like \"Mill's view is vaguer but more believable, and Kant's is clear but goes wrong at the door.\" I still need to check whether Mill's trust reason can actually handle the undetectable lie, and that's the part I'll work on next."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:21:29Z"
+}

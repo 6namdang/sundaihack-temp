@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "In which scene is the creature least sympathetic?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe the scene where he kills little William? He's just a kid, and the creature says it's to get back at Frankenstein, so that seems hard to defend. Would a critic who says he's just a monster be the kind of source I need, or is that too obvious?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, but the useful part isn’t the “just a monster” label—it’s the critic’s argument that killing little William to get back at Frankenstein costs the creature our sympathy.\n\nWhat search term could replace monster in the William scene?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not sure what to search for. Maybe \"creature\" or \"Frankenstein's creature\" plus \"William\"? I don't know if critics even use the word monster in that way though."
+  },
+  {
+   "role": "assistant",
+   "text": "“Frankenstein’s creature” and “William” name the characters, so you don’t need “monster.” Adding “revenge” would focus the search on why the creature kills William, whatever a critic calls him.\n\nCould a critic condemn killing William without disagreeing with you?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think a critic could say killing William is wrong and still argue the creature deserves sympathy because of how Victor and the world treated him first. But I don't know if that counts as disagreeing with my thesis or just a caveat, and I don't know yet if I can find a real source that says it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:19:27Z"
+}

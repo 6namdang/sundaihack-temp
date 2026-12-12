@@ -13,6 +13,13 @@ the app's four flavours). The **guard** is the existing Study-mode check that re
 the student sees it and rewrites it if it gives too much away. A **provider** is the company whose model
 answers (Anthropic for Claude; Lovable's gateway, which was the app's only provider before).
 
+## One branch, both halves
+
+This branch also carries the benchmark: everything under `benchmarks/unstuckness/` (rubric, gold scenarios
+with their "aha" gold, the judge, the arena and its raw model traces, results, the literature notes, the deck
+and the dashboard source). Start at `benchmarks/unstuckness/README.md`. It was merged in from the
+`unstuckness-benchmark` branch with no file in common with the app, so the app runs exactly as described below.
+
 ## Run it locally (5 steps)
 
 1. `git fetch origin && git checkout educator-unstuck`
