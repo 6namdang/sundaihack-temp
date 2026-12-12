@@ -13,6 +13,7 @@ import {
   type StudyLevel,
   type TutorMessage,
 } from "./policy.ts";
+import { SUBJECTS } from "./unstuck-tools.ts";
 
 // ---------------------------------------------------------------------------
 // Walls: what is missing when a student is stuck.
@@ -425,6 +426,8 @@ export const unstuckRequestSchema = z
     messages: z.array(tutorMessageSchema).min(1).max(MAX_TURNS),
     wall: z.enum(WALLS).optional(),
     scoop: z.enum(SCOOPS).optional(),
+    /** "What are you researching?" Chooses the subject moves the coach can reach for. */
+    subject: z.enum(SUBJECTS).optional(),
     /** The student pressed "wrap up". */
     wrap: z.boolean().optional(),
     /** The step already chosen, for the report. */
@@ -448,6 +451,8 @@ export type UnstuckTurnResult = {
   loop: boolean;
   /** True when the coach was steered to ask for a next step. */
   wrap: boolean;
+  /** What the coach reached for this turn, for example "Slump: The pilot showed nothing". */
+  used: string[];
 };
 
 export type StuckReportResult = { report: StuckReport; text: string; source: "model" | "rules" };

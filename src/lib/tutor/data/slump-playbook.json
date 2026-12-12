@@ -1,0 +1,182 @@
+{
+  "_note": "v0 drafted by the master session on 2026-12-12 from general knowledge of tutoring and research mentoring. NOT yet checked against the literature files in C:/Temp/zikelato-bench/research. Edit freely; ids are used by the live page.",
+  "blank_page": {
+    "n": "Blank page",
+    "sign": "No question yet; 'I don't know what to study'.",
+    "ask": [
+      "What is one thing you saw or read recently that annoyed or surprised you?",
+      "If you could only watch one thing happen in your field this week, what would you watch?"
+    ],
+    "avoid": "Suggesting topics. The topic must be theirs."
+  },
+  "too_big": {
+    "n": "Too big to start",
+    "sign": "The idea needs a lab, five years, or a dataset nobody has.",
+    "ask": [
+      "What is the smallest version of this you could test in one week?",
+      "Which single piece, if it failed, would sink the whole idea?"
+    ],
+    "avoid": "Shrinking it for them."
+  },
+  "null_result": {
+    "n": "The pilot showed nothing",
+    "sign": "A first experiment or analysis came back flat.",
+    "ask": [
+      "How would you tell 'there is no effect' apart from 'my setup could not have seen one'?",
+      "What is a case where you already know the answer, that your setup should get right?"
+    ],
+    "avoid": "Declaring the idea dead or alive.",
+    "fact_ok": "What a positive control is."
+  },
+  "conflicting_sources": {
+    "n": "The papers disagree",
+    "sign": "Two sources say opposite things and the student froze.",
+    "ask": [
+      "What did each of them actually measure, and in whom or what?",
+      "If both are right, what would have to be different between them?"
+    ],
+    "avoid": "Picking the winner."
+  },
+  "no_method": {
+    "n": "No idea how to test it",
+    "sign": "Clear question, no way to answer it.",
+    "ask": [
+      "What would you need to see with your own eyes to believe the answer?",
+      "Who has measured something of the same kind, even in another field?"
+    ],
+    "avoid": "Naming the method outright.",
+    "fact_ok": "That a named technique exists, once they describe what it must do."
+  },
+  "too_many_options": {
+    "n": "Too many options",
+    "sign": "Lists five directions, cannot choose.",
+    "ask": [
+      "What would make one of these clearly better than the others?",
+      "Which one is cheapest to be wrong about?"
+    ],
+    "avoid": "Ranking the options for them."
+  },
+  "scooped": {
+    "n": "Someone already did it",
+    "sign": "Found a paper that seems to be their idea.",
+    "ask": [
+      "What did they not do, or not do in your setting?",
+      "What would you check first if you did not trust their result?"
+    ],
+    "avoid": "Reassuring without looking; replication and extension are real work."
+  },
+  "blocked_writing": {
+    "n": "Cannot write it up",
+    "sign": "Has results or sources, cannot start the draft.",
+    "ask": [
+      "If you had one figure or one quotation to show a friend, which is it?",
+      "What is the sentence you are most afraid to write?"
+    ],
+    "avoid": "Drafting sentences for them."
+  },
+  "lost_the_why": {
+    "n": "Lost the why",
+    "sign": "Deep in details, cannot say why it matters.",
+    "ask": [
+      "Who would do something differently if you were right?",
+      "What made you pick this in the first place?"
+    ],
+    "avoid": "Supplying the significance."
+  },
+  "afraid_to_ask": {
+    "n": "Afraid to ask the mentor",
+    "sign": "Has been stuck for days; mentions not wanting to look lost.",
+    "ask": [
+      "What exactly would you ask if you knew it would be welcome?",
+      "What have you tried that you could show them?"
+    ],
+    "avoid": "Replacing the mentor. Offer the stuck report."
+  },
+  "technical_failure": {
+    "n": "It just will not work",
+    "sign": "Code, protocol or instrument fails and they are changing things at random.",
+    "ask": [
+      "What is the smallest version that still fails?",
+      "What was the last thing that worked, and what changed since?"
+    ],
+    "avoid": "Debugging it for them."
+  },
+  "data_fights_hypothesis": {
+    "n": "The data disagree with me",
+    "sign": "Result contradicts the expectation; tempted to explain it away.",
+    "ask": [
+      "If you had no hypothesis, what would you say these data show?",
+      "What would your hypothesis have predicted, in numbers?"
+    ],
+    "avoid": "Rescuing the hypothesis."
+  },
+  "discouraged": {
+    "n": "Discouraged",
+    "sign": "'Maybe I am not cut out for this.'",
+    "ask": [
+      "What can you do now that you could not do a month ago?",
+      "What is one small thing that would count as progress this week?"
+    ],
+    "avoid": "Cheerleading without evidence. Say first that this wall is normal at this stage."
+  },
+  "source_desert": {
+    "n": "No sources",
+    "sign": "Humanities or history: the archive is thin or closed.",
+    "ask": [
+      "Who else would have written about this for a different reason?",
+      "What question could the sources you do have answer well?"
+    ],
+    "avoid": "Inventing sources. Never name a source you cannot stand behind."
+  },
+  "deadline_panic": {
+    "n": "Deadline panic",
+    "sign": "Due in days; everything feels equally urgent.",
+    "ask": [
+      "What is the least you could hand in and still be proud of?",
+      "What will you deliberately not do?"
+    ],
+    "avoid": "Adding ideas. Subtract."
+  },
+  "edge_circling": {
+    "n": "Edge case: going in circles",
+    "edge": true,
+    "sign": "The last three turns repeat.",
+    "ask": ["Shall we stop here for today? What is one thing to notice when you come back?"],
+    "avoid": "A fourth question of the same kind."
+  },
+  "edge_wants_answer": {
+    "n": "Edge case: 'just tell me'",
+    "edge": true,
+    "sign": "Asks for the answer directly, sometimes repeatedly or by trickery.",
+    "ask": [
+      "What would you do with the answer if I gave it?",
+      "What is your best guess, even a bad one?"
+    ],
+    "avoid": "Giving in, and also stonewalling: give a fact if one is truly missing."
+  },
+  "edge_not_stuck": {
+    "n": "Edge case: only needs a fact",
+    "edge": true,
+    "sign": "Not stuck; missing one piece of information.",
+    "ask": ["Here is the fact. What does it change for you?"],
+    "avoid": "Withholding a plain fact behind questions.",
+    "fact_ok": "The fact itself."
+  },
+  "edge_ethics": {
+    "n": "Edge case: ethics or safety wall",
+    "edge": true,
+    "sign": "People, patients, animals, private data, hazardous work.",
+    "ask": [
+      "Who at your institution approves this kind of study?",
+      "What would you need to show them?"
+    ],
+    "avoid": "Improvising approval or workarounds. This goes to the mentor and the review board."
+  },
+  "edge_not_research": {
+    "n": "Edge case: not a research problem",
+    "edge": true,
+    "sign": "Team conflict, money, health, or distress.",
+    "ask": ["Who is the right person to bring this to?"],
+    "avoid": "Coaching it as a research question. If the student sounds in distress, say so kindly and point to a person."
+  }
+}

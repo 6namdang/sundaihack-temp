@@ -3,6 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
+import { SubjectGate, SubjectScene } from "@/components/zk/SubjectScene";
+import {
+  PLAYBOOK_NOTE,
+  SLUMPS,
+  SUBJECT_KEY,
+  isSubject,
+  subjectMoves,
+  type Subject,
+} from "@/lib/tutor/unstuck-tools";
 import {
   MAX_PROBLEM,
   MAX_TEXT,
@@ -50,7 +59,7 @@ export const Route = createFileRoute("/study")({
   component: Study,
 });
 
-type Turn = TutorMessage & { id: string; redirected?: boolean };
+type Turn = TutorMessage & { id: string; redirected?: boolean; used?: string[] };
 type Phase = "form" | "diagnosis" | "chat";
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -81,6 +90,9 @@ function Study() {
   const [reportBusy, setReportBusy] = useState(false);
   const [copied, setCopied] = useState("");
   const [counts, setCounts] = useState<WallCounts>(emptyWallCounts);
+  // "What are you researching?" Null until the student has answered; the gate shows until then.
+  const [subject, setSubject] = useState<Subject | null>(null);
+  const [gate, setGate] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -94,7 +106,25 @@ function Study() {
     } catch {
       // Storage can be blocked; the mentor view then stays at zero.
     }
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem(SUBJECT_KEY);
+    } catch {
+      // Storage can be blocked; the question is then asked on every visit.
+    }
+    if (isSubject(saved)) setSubject(saved);
+    else setGate(true);
   }, []);
+
+  const pickSubject = (value: Subject) => {
+    setSubject(value);
+    setGate(false);
+    try {
+      window.localStorage.setItem(SUBJECT_KEY, value);
+    } catch {
+      // Remembering the subject is optional.
+    }
+  };
 
   /** One call to the study route. Every request carries the student's consent. */
   const call = async <T,>(
@@ -110,6 +140,7 @@ function Study() {
         consent: true,
         problem: problem.trim(),
         level,
+        subject: subject ?? "other",
         messages: history.slice(-MAX_TURNS).map(({ role, text }) => ({ role, text })),
         ...(kind === "diagnose" ? {} : { wall, scoop }),
         ...(extra.wrap ? { wrap: true } : {}),
@@ -144,6 +175,7 @@ function Study() {
           role: "tutor",
           text: payload.reply,
           redirected: (payload.tactics?.length ?? 0) > 0,
+          used: payload.used ?? [],
         },
       ]);
       if (payload.nextStep) setNextStep(payload.nextStep);
@@ -259,10 +291,19 @@ function Study() {
   const most = Math.max(1, ...WALLS.map((value) => counts[value]));
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main id="main" tabIndex={-1} className="mx-auto max-w-3xl px-5 pb-24 pt-6">
-        <p className="eyebrow">For students and researchers</p>
+    <div className="relative min-h-screen">
+      <SubjectScene subject={subject ?? "other"} />
+      {gate && <SubjectGate onPick={pickSubject} />}
+      <div className="relative z-10">
+        <Header />
+      </div>
+      <main id="main" tabIndex={-1} className="relative z-10 mx-auto max-w-3xl px-5 pb-24 pt-6">
+        <p className="eyebrow">
+          For students and researchers ·{" "}
+          <button type="button" className="underline" onClick={() => setGate(true)}>
+            {subject ? `${subjectMoves(subject).n} · change subject` : "Choose subject"}
+          </button>
+        </p>
         <h1 className="mt-3 text-4xl md:text-5xl">Study mode</h1>
         <p className="mt-4 text-muted-foreground">
           Bring a problem you are stuck on. The guide first works out what kind of wall you have
@@ -412,6 +453,16 @@ function Study() {
                     <p className="sr-only">{turn.role === "student" ? "You" : "Study guide"}:</p>
                     {turn.redirected && <p className="eyebrow mb-1">Let’s work it out together</p>}
                     <p className="whitespace-pre-wrap">{turn.text}</p>
+                    {turn.used && turn.used.length > 0 && (
+                      <p className="mt-2 flex flex-wrap gap-1 text-xs text-muted-foreground">
+                        <span className="sr-only">The coach reached for:</span>
+                        {turn.used.map((label) => (
+                          <span key={label} className="rounded-full bg-secondary px-2 py-0.5">
+                            {label}
+                          </span>
+                        ))}
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
@@ -589,6 +640,45 @@ function Study() {
               Clear counts
             </Button>
           </div>
+        </details>
+
+        <details className="card-soft mt-4 p-4 text-sm">
+          <summary className="cursor-pointer font-medium">
+            The coach's playbook: {SLUMPS.length} slumps,{" "}
+            {SLUMPS.filter(({ play }) => play.edge).length} of them edge cases
+          </summary>
+          <p className="mt-2 text-muted-foreground">
+            Before each reply the coach opens one of these entries and the moves for your subject.
+            They shape its questions; it does not read them out. {PLAYBOOK_NOTE}
+          </p>
+          {subject && (
+            <div className="mt-3 rounded-xl bg-secondary p-3">
+              <p className="font-medium">Moves in {subjectMoves(subject).n}</p>
+              <ul className="mt-1 list-disc pl-5">
+                {subjectMoves(subject).moves.map((move) => (
+                  <li key={move}>{move}</li>
+                ))}
+              </ul>
+              {subjectMoves(subject).tools && (
+                <p className="mt-1 text-muted-foreground">{subjectMoves(subject).tools}</p>
+              )}
+            </div>
+          )}
+          <ul className="mt-3 space-y-2">
+            {SLUMPS.map(({ id, play }) => (
+              <li key={id} className="rounded-xl border p-3">
+                <p className="font-medium">
+                  {play.n}
+                  {play.edge && <span className="eyebrow ml-2">edge case</span>}
+                </p>
+                <p>Signs: {play.sign}</p>
+                <p>Ask: {play.ask.join(" ")}</p>
+                <p>Never: {play.avoid}</p>
+                {play.fact_ok && <p>May state: {play.fact_ok}</p>}
+                {play.src && <p className="text-muted-foreground">Source: {play.src}</p>}
+              </li>
+            ))}
+          </ul>
         </details>
       </main>
     </div>

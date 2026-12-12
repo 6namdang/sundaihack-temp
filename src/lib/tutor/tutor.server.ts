@@ -17,6 +17,7 @@ import {
   type TutorMessage,
   type TutorResult,
 } from "./policy.ts";
+import type { CoachTool } from "./unstuck-tools.ts";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -26,6 +27,8 @@ export type ModelCall = (args: {
   system: string;
   messages: ChatMessage[];
   abortSignal?: AbortSignal | undefined;
+  /** Tools the model may call before it answers. Only providers that set `tools: true` honour them. */
+  tools?: CoachTool[] | undefined;
 }) => Promise<string>;
 
 export type TutorModels =
@@ -35,7 +38,11 @@ export type TutorModels =
       /** Provider options passed to every call, e.g. `{ openai: { store: false } }`. */
       providerOptions?: Parameters<typeof generateText>[0]["providerOptions"];
     }
-  | { call: ModelCall };
+  | {
+      call: ModelCall;
+      /** True when `call` runs real tool calls (Claude). Others get the same material by a routing call. */
+      tools?: boolean;
+    };
 
 /** The single place a model is called: every provider goes through here. */
 export async function callModel(
@@ -44,8 +51,10 @@ export async function callModel(
   system: string,
   messages: ChatMessage[],
   abortSignal?: AbortSignal,
+  tools?: CoachTool[],
 ): Promise<string> {
-  if ("call" in models) return (await models.call({ which, system, messages, abortSignal })).trim();
+  if ("call" in models)
+    return (await models.call({ which, system, messages, abortSignal, tools })).trim();
   const { text } = await generateText({
     model: models[which],
     system,
@@ -67,6 +76,8 @@ export type TutorTurnInput = {
   systemOverride?: string;
   /** Replaces the leak-judge prompt. Used by the Unstuck coach, which may state labelled facts. */
   judgePrompt?: string;
+  /** Tools the coach may call while drafting (never given to the judge). */
+  tools?: CoachTool[];
   abortSignal?: AbortSignal;
 };
 
@@ -131,8 +142,9 @@ async function draft(
   system: string,
   messages: ChatMessage[],
   abortSignal?: AbortSignal,
+  tools?: CoachTool[],
 ) {
-  return callModel(models, "tutor", system, messages, abortSignal);
+  return callModel(models, "tutor", system, messages, abortSignal, tools);
 }
 
 export async function runTutorTurn(
@@ -144,7 +156,7 @@ export async function runTutorTurn(
   const system = input.systemOverride ?? tutorInstructions(input.problem, input.level, tactics);
   const history = toModelMessages(input.messages);
 
-  const first = await draft(models, system, history, input.abortSignal);
+  const first = await draft(models, system, history, input.abortSignal, input.tools);
   if (input.guard === false)
     return { reply: first, tactics, guarded: false, drafts: 1, checks: [] };
 
@@ -160,6 +172,7 @@ export async function runTutorTurn(
     `${system}\n\nYour previous draft was rejected because it revealed too much (${why}). Write a new reply that gives no answer, fix, result or submittable work. Ask one guiding question.`,
     history,
     input.abortSignal,
+    input.tools,
   );
   const secondCheck = await checkDraft(models, input, rewrite);
   if (!secondCheck.leaks && rewrite)

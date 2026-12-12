@@ -1,0 +1,72 @@
+{
+  "_note": "v0 drafted by the master session on 2026-12-12 from general knowledge. Not yet checked against sources.",
+  "law": {
+    "n": "Law",
+    "moves": [
+      "Sort it as issue, rule, application, conclusion: which of the four is missing?",
+      "Ask where courts or jurisdictions disagree; a split is a research question.",
+      "Go from statute to case to commentary, and ask which layer is silent.",
+      "Ask who has standing to care about the answer."
+    ],
+    "tools": "Primary law first; a treatise explains, it does not decide."
+  },
+  "health": {
+    "n": "Health",
+    "moves": [
+      "Frame it as population, intervention, comparison, outcome: which is undefined?",
+      "Ask whether the difference would matter to a patient, not only to a statistics test.",
+      "Ask what the usual-care comparison is.",
+      "Anything touching patients or their data goes through the review board first."
+    ],
+    "tools": "Reporting checklists for the study type tell you what a complete study contains."
+  },
+  "science": {
+    "n": "Science",
+    "moves": [
+      "Ask for a positive control (a case that must work) and a negative control (a case that must not).",
+      "Change one thing at a time.",
+      "Ask what result would prove the idea wrong.",
+      "Ask what the instrument can and cannot detect."
+    ],
+    "tools": "A methods section of the nearest paper is a recipe to compare against."
+  },
+  "math": {
+    "n": "Math",
+    "moves": [
+      "Try a special case or the smallest example.",
+      "Work backwards from what you want to show.",
+      "Ask whether a similar problem is already solved.",
+      "Draw it, or drop a condition and see what breaks."
+    ],
+    "tools": "A counterexample search is as useful as a proof attempt."
+  },
+  "english": {
+    "n": "English",
+    "moves": [
+      "Read one short passage very closely before claiming anything about the whole.",
+      "Ask whose voice is missing from the text.",
+      "Ask what a critic who disagrees would point to.",
+      "Turn the topic into a claim someone could argue against."
+    ],
+    "tools": "The text is the evidence; criticism is the conversation."
+  },
+  "history": {
+    "n": "History",
+    "moves": [
+      "Ask who made this source, for whom, and why it survived.",
+      "Separate what the source says from what historians say about it.",
+      "Ask what changed, and what stayed the same, across your period.",
+      "Ask which sources you can actually reach, and shape the question to them."
+    ],
+    "tools": "A finding aid or archive catalogue shows what exists before you ask what it means."
+  },
+  "other": {
+    "n": "Something else",
+    "moves": [
+      "Ask what a good answer would look like.",
+      "Ask for the smallest version of the question.",
+      "Ask who already works on something nearby."
+    ],
+    "tools": ""
+  }
+}

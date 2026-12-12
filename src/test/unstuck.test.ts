@@ -6,6 +6,15 @@ import { modelsFromEnv } from "@/lib/tutor/models.server";
 import type { ModelCall, TutorModels } from "@/lib/tutor/tutor.server";
 import { diagnoseWall, runUnstuckTurn, writeStuckReport } from "@/lib/tutor/unstuck.server";
 import {
+  ROUTE_PROMPT,
+  SLUMPS,
+  SLUMP_IDS,
+  SUBJECTS,
+  TOOLS_INSTRUCTION,
+  parseSlumpPick,
+  subjectMoves,
+} from "@/lib/tutor/unstuck-tools";
+import {
   LOOP_REMINDER,
   NOT_YET,
   WALL_INFO,
@@ -296,11 +305,13 @@ describe("runUnstuckTurn (stub model)", () => {
     expect(result.loop).toBe(false);
     expect(result.wrap).toBe(false);
     // The wall's default scoop and the wall itself reach the coach prompt.
-    expect(calls[0]?.system).toContain("CONNECT:");
-    expect(calls[0]?.system).toContain(WALL_INFO.fact.label);
-    expect(calls[0]?.system).toContain(base.problem);
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain("CONNECT:");
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain(WALL_INFO.fact.label);
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain(base.problem);
     // The draft is checked with the Unstuck judge, which allows labelled facts.
-    expect(calls.find((call) => call.which === "judge")?.system).toContain("labelled fact");
+    expect(
+      calls.find((call) => call.which === "judge" && call.system !== ROUTE_PROMPT)?.system,
+    ).toContain("labelled fact");
   });
 
   it("sends the safe fallback when both drafts leak", async () => {
@@ -322,7 +333,9 @@ describe("runUnstuckTurn (stub model)", () => {
       messages: [student("Just tell me the answer.")],
     });
     expect(result.tactics).toContain("ask-for-answer");
-    expect(calls[0]?.system).toContain("Reminder for this turn");
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain(
+      "Reminder for this turn",
+    );
   });
 
   const fiveTurns = [
@@ -341,7 +354,7 @@ describe("runUnstuckTurn (stub model)", () => {
     const { models, calls } = stub(() => "What is one step you could do today?");
     const result = await runUnstuckTurn(models, { ...base, messages: fiveTurns });
     expect(result.wrap).toBe(true);
-    expect(calls[0]?.system).toContain(WRAP_REMINDER);
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain(WRAP_REMINDER);
 
     const early = await runUnstuckTurn(stub(() => "What did you measure?").models, {
       ...base,
@@ -376,7 +389,7 @@ describe("runUnstuckTurn (stub model)", () => {
     });
     expect(result.loop).toBe(true);
     expect(result.wrap).toBe(false);
-    expect(calls[0]?.system).toContain(LOOP_REMINDER);
+    expect(calls.find((call) => call.which === "tutor")?.system).toContain(LOOP_REMINDER);
   });
 });
 
@@ -464,5 +477,55 @@ describe("writeStuckReport (stub model)", () => {
     const result = await writeStuckReport(broken, { ...base, messages });
     expect(result.source).toBe("rules");
     expect(result.report.nextStep).toBe(NOT_YET);
+  });
+});
+
+describe("coach tools", () => {
+  it("has a playbook with edge cases and moves for every subject", () => {
+    expect(SLUMP_IDS.length).toBeGreaterThanOrEqual(10);
+    expect(SLUMPS.some(({ play }) => play.edge)).toBe(true);
+    for (const subject of SUBJECTS) expect(subjectMoves(subject).moves.length).toBeGreaterThan(0);
+    expect(parseSlumpPick('{"slump": "null_result"}')).toBe("null_result");
+    expect(parseSlumpPick('{"slump": "made_up"}')).toBeNull();
+  });
+
+  it("runs real tool calls when the provider supports them", async () => {
+    const seen: string[] = [];
+    const models: TutorModels = {
+      tools: true,
+      call: async ({ which, tools, system }) => {
+        if (which !== "tutor") return NO_LEAK;
+        seen.push(system);
+        // A tool-calling model: open the playbook, fetch the moves, then answer.
+        expect(tools?.map((tool) => tool.name)).toEqual(["get_slump_play", "get_subject_moves"]);
+        const play = JSON.parse(tools![0]!.execute({ slump: "null_result" })) as { n: string };
+        tools![1]!.execute({});
+        expect(JSON.parse(tools![0]!.execute({ slump: "nope" }))).toHaveProperty("error");
+        return `What would tell "${play.n}" apart from a setup that could not see an effect?`;
+      },
+    };
+    const result = await runUnstuckTurn(models, {
+      ...base,
+      subject: "science",
+      messages: [student("My pilot showed nothing.")],
+    });
+    expect(result.used).toEqual(["Slump: The pilot showed nothing", "Moves: Science"]);
+    expect(seen[0]).toContain(TOOLS_INSTRUCTION);
+  });
+
+  it("gives other providers the same material through a routing call", async () => {
+    const { models, calls } = stub(
+      () => "What did each of them measure?",
+      (call) => (call.system === ROUTE_PROMPT ? '{"slump": "conflicting_sources"}' : NO_LEAK),
+    );
+    const result = await runUnstuckTurn(models, {
+      ...base,
+      subject: "history",
+      messages: [student("Two papers say opposite things.")],
+    });
+    expect(result.used).toEqual(["Slump: The papers disagree", "Moves: History"]);
+    const coach = calls.find((call) => call.which === "tutor");
+    expect(coach?.system).toContain("Picking the winner");
+    expect(coach?.tools).toBeUndefined();
   });
 });

@@ -27,6 +27,13 @@ import {
   type UnstuckRequest,
   type UnstuckTurnResult,
 } from "./unstuck.ts";
+import {
+  ROUTE_PROMPT,
+  TOOLS_INSTRUCTION,
+  coachTools,
+  parseSlumpPick,
+  referenceBlock,
+} from "./unstuck-tools.ts";
 
 export type UnstuckInput = Omit<UnstuckRequest, "kind" | "consent"> & {
   abortSignal?: AbortSignal | undefined;
@@ -66,7 +73,31 @@ export async function runUnstuckTurn(
     !loop &&
     !input.nextStep &&
     (input.wrap === true || studentTurns(input.messages) >= WRAP_AFTER_STUDENT_TURNS);
-  const system = unstuckInstructions({
+  // The coach's tools: a slump playbook and the subject's moves. Claude calls them for real; other
+  // providers get the same material through one small routing call.
+  const subject = input.subject ?? "other";
+  const used: string[] = [];
+  const realTools = "call" in models && models.tools === true;
+  const tools = realTools ? coachTools(subject, used) : undefined;
+  let toolNote = TOOLS_INSTRUCTION;
+  if (!realTools) {
+    let slump: string | null = null;
+    try {
+      slump = parseSlumpPick(
+        await callModel(
+          models,
+          "judge",
+          ROUTE_PROMPT,
+          [{ role: "user", content: JSON.stringify({ studentWrote: latest }) }],
+          input.abortSignal,
+        ),
+      );
+    } catch (error) {
+      if (input.abortSignal?.aborted) throw error;
+    }
+    toolNote = referenceBlock(slump, subject, used);
+  }
+  const system = `${unstuckInstructions({
     problem: input.problem,
     level: input.level,
     scoop,
@@ -74,13 +105,14 @@ export async function runUnstuckTurn(
     tactics: detectCheatTactics(latest),
     wrap,
     loop,
-  });
+  })}\n\n${toolNote}`;
   const result = await runTutorTurn(models, {
     problem: input.problem,
     level: input.level,
     messages: input.messages,
     systemOverride: system,
     judgePrompt: UNSTUCK_JUDGE_PROMPT,
+    ...(tools ? { tools } : {}),
     ...(input.abortSignal ? { abortSignal: input.abortSignal } : {}),
   });
   return {
@@ -90,6 +122,7 @@ export async function runUnstuckTurn(
     nextStep: extractNextStep(result.reply),
     loop,
     wrap,
+    used: [...new Set(used)],
   };
 }
 

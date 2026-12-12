@@ -61,33 +61,63 @@ export function createClaudeModels(settings: {
     tutor: settings.tutorModel || CLAUDE_MODEL,
     judge: settings.judgeModel || CLAUDE_JUDGE_MODEL,
   };
-  const call: ModelCall = async ({ which, system, messages, abortSignal }) => {
+  const call: ModelCall = async ({ which, system, messages, abortSignal, tools }) => {
     const model = ids[which];
-    const response = await client.beta.messages.create(
-      {
-        model,
-        max_tokens: 16000,
-        system,
-        messages,
-        // Short conversational turns: low effort keeps each reply quick. Older models reject the field.
-        ...(/^claude-(opus|sonnet|haiku|fable|mythos)-5/.test(model)
-          ? { output_config: { effort: "low" as const } }
-          : {}),
-        // If a safety classifier declines the request, the API retries it on the model's default
-        // fallback inside the same call. Models without fallbacks simply run alone.
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-      },
-      abortSignal ? { signal: abortSignal } : undefined,
-    );
-    // A declined request has no usable text: return nothing and let the caller fall back.
-    if (response.stop_reason === "refusal") return "";
-    return response.content
-      .map((block) => (block.type === "text" ? block.text : ""))
-      .join("")
-      .trim();
+    const convo: Anthropic.Beta.BetaMessageParam[] = [...messages];
+    // A tool loop: while Claude asks for a tool, run it and send the result back. Capped, so a
+    // model that keeps calling tools cannot hold the request open.
+    for (let step = 0; step < 6; step += 1) {
+      const response = await client.beta.messages.create(
+        {
+          model,
+          max_tokens: 16000,
+          system,
+          messages: convo,
+          ...(tools?.length
+            ? {
+                tools: tools.map((tool) => ({
+                  name: tool.name,
+                  description: tool.description,
+                  input_schema: tool.inputSchema,
+                })),
+              }
+            : {}),
+          // Short conversational turns: low effort keeps each reply quick. Older models reject the field.
+          ...(/^claude-(opus|sonnet|haiku|fable|mythos)-5/.test(model)
+            ? { output_config: { effort: "low" as const } }
+            : {}),
+          // If a safety classifier declines the request, the API retries it on the model's default
+          // fallback inside the same call. Models without fallbacks simply run alone.
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+        },
+        abortSignal ? { signal: abortSignal } : undefined,
+      );
+      // A declined request has no usable text: return nothing and let the caller fall back.
+      if (response.stop_reason === "refusal") return "";
+      if (response.stop_reason !== "tool_use" || !tools?.length)
+        return response.content
+          .map((block) => (block.type === "text" ? block.text : ""))
+          .join("")
+          .trim();
+      // Send Claude's own turn back unchanged, then one result per tool call, all in one message.
+      convo.push({ role: "assistant", content: response.content });
+      const results: Anthropic.Beta.BetaToolResultBlockParam[] = [];
+      for (const block of response.content) {
+        if (block.type !== "tool_use") continue;
+        const tool = tools.find((candidate) => candidate.name === block.name);
+        results.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: tool ? tool.execute(block.input) : "Unknown tool.",
+          ...(tool ? {} : { is_error: true }),
+        });
+      }
+      convo.push({ role: "user", content: results });
+    }
+    return "";
   };
-  return { call };
+  return { call, tools: true };
 }
 
 export type Provider = "anthropic" | "lovable" | "openai";

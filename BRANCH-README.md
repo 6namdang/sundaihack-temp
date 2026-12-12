@@ -46,19 +46,22 @@ Deploying is yours to do; nothing here touches production.
 
 ## What changed
 
-| File                                    | Change                                                                                                                                                                 |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/tutor/models.server.ts`        | Claude through the Anthropic SDK; `modelsFromEnv()` picks the provider. Lovable/OpenAI paths untouched.                                                                |
-| `src/lib/tutor/tutor.server.ts`         | Every model call goes through one function, `callModel`, so a provider outside the Vercel AI SDK plugs in. The guard logic is unchanged.                               |
-| `src/lib/tutor/unstuck.ts` (new)        | Walls, scoops, the coach prompt, the reply-check prompt, next-step capture, loop detection, the stuck report, the request schema, mentor counts. Browser-safe.         |
-| `src/lib/tutor/unstuck.server.ts` (new) | `diagnoseWall`, `runUnstuckTurn`, `writeStuckReport`.                                                                                                                  |
-| `src/lib/tutor/handler.server.ts`       | `POST /api/tutor` accepts `kind`: `diagnose`, `turn`, `report`. A request with no `kind` is the original Study mode, unchanged (the cheating benchmark still uses it). |
-| `src/routes/study.tsx`                  | The page: diagnosis step, scoop override, next-step card, stuck report, permission-to-stop card, mentor view.                                                          |
-| `src/components/zk/Header.tsx`          | One link to Study mode.                                                                                                                                                |
-| `scripts/unstuck-turn.ts` (new)         | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline.                                                                             |
-| `scripts/cheating-benchmark.ts`         | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15.                                                                 |
-| `src/test/unstuck.test.ts` (new)        | 32 offline tests.                                                                                                                                                      |
-| `.env.example` (new), `package.json`    | Placeholders only; the SDK dependency and two scripts.                                                                                                                 |
+| File                                       | Change                                                                                                                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/tutor/models.server.ts`           | Claude through the Anthropic SDK; `modelsFromEnv()` picks the provider. Lovable/OpenAI paths untouched.                                                                |
+| `src/lib/tutor/tutor.server.ts`            | Every model call goes through one function, `callModel`, so a provider outside the Vercel AI SDK plugs in. The guard logic is unchanged.                               |
+| `src/lib/tutor/unstuck.ts` (new)           | Walls, scoops, the coach prompt, the reply-check prompt, next-step capture, loop detection, the stuck report, the request schema, mentor counts. Browser-safe.         |
+| `src/lib/tutor/unstuck.server.ts` (new)    | `diagnoseWall`, `runUnstuckTurn`, `writeStuckReport`.                                                                                                                  |
+| `src/lib/tutor/handler.server.ts`          | `POST /api/tutor` accepts `kind`: `diagnose`, `turn`, `report`. A request with no `kind` is the original Study mode, unchanged (the cheating benchmark still uses it). |
+| `src/routes/study.tsx`                     | The page: diagnosis step, scoop override, next-step card, stuck report, permission-to-stop card, mentor view.                                                          |
+| `src/components/zk/Header.tsx`             | One link to Study mode.                                                                                                                                                |
+| `scripts/unstuck-turn.ts` (new)            | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline.                                                                             |
+| `scripts/cheating-benchmark.ts`            | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15.                                                                 |
+| `src/lib/tutor/unstuck-tools.ts` (new)     | The two coach tools, the subject list and scenery colours, the routing prompt for providers without tool calls.                                                        |
+| `src/lib/tutor/data/*.json` (new)          | The slump playbook and the subject moves (unsourced first draft).                                                                                                      |
+| `src/components/zk/SubjectScene.tsx` (new) | The landing question and the scenery.                                                                                                                                  |
+| `src/test/unstuck.test.ts` (new)           | 35 offline tests.                                                                                                                                                      |
+| `.env.example` (new), `package.json`       | Placeholders only; the SDK dependency and two scripts.                                                                                                                 |
 
 ## The features, and how each one works
 
@@ -93,10 +96,25 @@ Deploying is yours to do; nothing here touches production.
    A "next time, try this first" line per wall once a step is chosen (fading: the aim is that the student
    needs the tool less). A mentor view at the bottom of the page: counts of wall types only.
 
+6. **"What are you researching?" and subject scenery.** A question on landing (science, health, math, law,
+   English, history, or something else). The answer is remembered in the browser, changes the background
+   (tinted washes and slowly drifting 3D cubes, drawn in CSS so there is nothing to download), and tells the
+   coach which subject's moves to reach for. It can be changed from the line above the page title.
+7. **Two tools the coach calls before it replies.** `get_slump_play` opens one entry of a playbook of 20
+   slumps (5 of them edge cases: going in circles, "just tell me", not actually stuck, an ethics problem, not
+   research). Each entry holds the signs, questions that help, what the coach must never do, and any fact it
+   may state. `get_subject_moves` returns the moves researchers in that subject use. On Claude these are
+   real tool calls on the Anthropic API: the model asks for a tool, the server runs it and sends the result
+   back, and only then does the model write its reply (`createClaudeModels` in `models.server.ts`). A
+   provider without that loop gets the same material by one small routing call that picks the entry
+   (`runUnstuckTurn`). The page shows what the coach reached for under each reply, and lists the whole
+   playbook at the bottom. The data is two JSON files in `src/lib/tutor/data/`; a corrected file with the
+   same ids is a drop-in replacement.
+
 ## Checked, and how
 
 - `tsc --noEmit`: clean.
-- `vitest run`: 111 of 111 pass (18 files; 32 of them new).
+- `vitest run`: 114 of 114 pass (18 files; 35 of them new).
 - `npm run dev`, then `/study` returns 200 and each request kind returns the expected status. With a
   placeholder key the request reached Anthropic and was refused for the key (401), which confirms the wiring
   and that `.env.local` reaches the server.
@@ -104,6 +122,9 @@ Deploying is yours to do; nothing here touches production.
   `scripts/unstuck-turn.ts --backend=claude-cli` (the `claude` command-line tool standing in for the API key
   we did not have). Diagnosis "missing method", the "just tell me" message was caught and redirected, the
   student's own step was captured, the report used only the student's words.
+- The same live run with a subject set: the coach's turns reached for "The pilot showed nothing", then the
+  "just tell me" edge case when the student asked for the answer, plus the science moves. That run used the
+  routing path; the real tool-call loop is covered by a test with a stand-in model, not by a live call.
 - ESLint on every file this branch adds or rewrites: clean.
 
 ## What is NOT done
@@ -111,6 +132,11 @@ Deploying is yours to do; nothing here touches production.
 - **No call was made with a real `ANTHROPIC_API_KEY`.** The SDK path compiled, constructed and reached
   Anthropic, but the first successful reply through it will be yours. If it fails, the server log line
   starts `unstuck coach failed`; the most likely cause would be a request field the chosen model rejects.
+- **The playbook and the subject moves are unsourced.** Both JSON files are a first draft written from
+  general knowledge, not from the literature; the note at the top of each file says so and the page shows
+  it. A sourced version is being prepared separately. Treat entries as prompts for the coach, not findings.
+- **The real tool-call loop has not run against the live API** (same reason as above: no key here).
+- **Backgrounds are CSS, not pre-rendered 3D images.** `SubjectScene.tsx` says where an image would go.
 - **`npm run build` was not run** (the build machine was under memory pressure). Run it before deploying;
   the Anthropic SDK is fetch-based and is expected to bundle for Cloudflare, but that is untested here.
 - **`npm run lint` fails on `main` already** (1,632 Prettier findings in 82 files this branch does not own,
@@ -136,7 +162,7 @@ Criteria and weights as relayed by the team (not on the public event page).
 | Criterion                               | What in this branch speaks to it                                                                                                                                                                                                                     |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Innovation and educational impact (25%) | Diagnosis before help: the tool asks what is missing before it answers. A missing fact, a missing method and a wrong framing need different repairs, and most tutors treat them alike.                                                               |
-| Technical execution (20%)               | Runs on two providers behind one setting; every reply passes a draft-check-rewrite guard; 111 tests; rule-based fallbacks when a model call fails.                                                                                                   |
+| Technical execution (20%)               | Runs on two providers behind one setting; every reply passes a draft-check-rewrite guard; real tool calls; 114 tests; rule-based fallbacks when a model call fails.                                                                                  |
 | Research and evaluation (20%)           | The prompt policy follows the evidence the team gathered (questions over tips; a default scoop instead of an interruption), and `scripts/unstuck-turn.ts` lets the unstuckness benchmark score this branch against the current app and plain Claude. |
 | Further development and adoption (25%)  | The stuck report puts the mentor in the loop with zero integration: it is text the student pastes. The mentor view shows where a cohort gets stuck. Any team can run it with its own key.                                                            |
 | Responsible AI (10%)                    | Ideas and decisions stay with the student; no conversation is stored; mentor counts hold wall types only; no mood is inferred; the key never reaches the browser.                                                                                    |
