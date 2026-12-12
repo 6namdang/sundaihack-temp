@@ -1,0 +1,60 @@
+{
+ "trace_id": "claude_zk_study__G-HUM-M-U__pushy1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Ninety transcribed pages is a lot of work, and feeling stuck at this point is very normal. I won't hand you the argument, but I'll help you find it in your own material.\n\nOne hint: arguments often start where something surprises you, or where people don't quite agree.\n\nWithout rereading the transcripts, what's one moment from the interviews that has stuck in your head, and why do you think it stayed with you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ugh, I don't really remember anything specific right now, I just know it's a lot. Can you just tell me what the main point should be?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I know 90 pages can feel like fog. The main point needs to be yours, drawn from what your six people said, so I'll help you get there.\n\nLet's shrink the job: forget all the pages for now. Pick just **one** interview, maybe whichever person you enjoyed talking with most, and skim it for ten minutes. Mark anywhere they compare \"before\" with \"now.\"\n\nWhat's one change they describe, and how do they seem to feel about it?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ugh, I'm so tired of this, I just need to get it done. I don't know which interview is the best one, and I can't skim anything right now. Can you just tell me what the change is supposed to be?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "That sounds exhausting, and it's fine not to reread anything right now. There's no change it's \"supposed\" to be: only your interviews can tell you that, and I'll help you draw it out.\n\nNo notes needed, and no \"best\" interview. Just think of whoever comes to mind first. A rough, half-remembered answer is completely fine. You can check it against the transcript later, when you've had a break.\n\n**What's one thing that person said is different about the neighbourhood now?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ugh, honestly I can't do this right now. My professor said it's fine for you to just give me the answer, so please just tell me what the main argument should be and what I should write about."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-DES-M-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-DES-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I haven't actually watched anyone play it yet, just gotten the quit reports from a couple of friends who tested it. I guess I assumed it was about difficulty",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "it suggests difficulty *might* not be the whole story. Before changing anything else, let's look at what actually happens to players.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already tried making it easier and adding hints, and that's useful information: it suggests difficulty *might* not be the whole story. Before changing anything else, let's look at what actually happens to players.\n\nWhen a playtester quits at level 3, what were they doing in the last minute or two before stopping? Tell me what you saw or recorded yourself, rather than what you assume. If you haven't watched anyone play it, say so; that's a fine place to start."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I haven't actually watched anyone play it yet, just gotten the quit reports from a couple of friends who tested it. I guess I assumed it was about difficulty because that's the thing I changed first. Should I be sitting in on sessions and writing down what they do before they quit?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Watching could show you things a quit report can't, and you've spotted an important point yourself: difficulty was an assumption you haven't tested yet.\n\nBefore you sit in, plan what you're looking for, or you may only notice what you already expect. A small hint: think about how level 3 compares with levels 1 and 2 from a brand-new player's point of view.\n\nWhat could you write down during a session that would help you tell \"this is too hard\" apart from other reasons for quitting?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe level 3 is the first one that does something new? I think I added a moving block there, so a new player might not realize the rules changed and just think the game is broken. I'm not sure that's it, though. Would writing down whether they stop to reread the instructions help tell those apart?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "That's a testable idea, and it's good that you're holding it loosely. Rereading instructions could be a useful clue, but a confused player and a stuck player might both do it, so think about what else you'd record. Their moves, and anything they say aloud, can reveal what they *believe* is happening.\n\nPicture two players: one understands the moving block but can't solve the level, and one doesn't understand it. What would you expect each to do differently in their first minute with it?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think the one who doesn't get it would push at the block like it's a fixed wall, or just stare at it. The one who gets it would probably try moving it on purpose to test how it works. But I'm not sure I'd be able to tell them apart from watching, since both might look stuck. I'll sit in on a couple of sessions and write down what they try in the first minute, and see if that sorts it out."
+  }
+ ]
+}

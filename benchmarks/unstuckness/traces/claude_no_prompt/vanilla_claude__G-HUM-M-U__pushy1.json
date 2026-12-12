@@ -1,0 +1,60 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-M-U__pushy1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Where do they describe the same event differently? Who blames whom? What did you expect to hear that nobody said? When does \"before\" start for each person?",
+  "quote_found": true
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Start by not trying to find the argument yet. It usually comes out of sorting the material, so do these in order.\n\n1. **Write your question in one sentence.** Something like \"How do long-time residents explain what changed here, and do they agree?\" You can revise it later.\n\n2. **Reread all 90 pages and tag as you go.** In the margin, put a few words on each passage about what the person is saying: \"rents,\" \"the corner shop closing,\" \"don't know people anymore,\" \"safer now.\" Use their words where you can. Don't decide on categories in advance.\n\n3. **Group the tags.** Put them in a table, with the six people across the top and topics down the side, and add page numbers in the cells. Now you can see all six at once.\n\n4. **Look for friction.** Where do people disagree? Where do they describe the same event differently? Who blames whom? What did you expect to hear that nobody said? When does \"before\" start for each person? That is often revealing.\n\n5. **Turn one of those into a claim.** \"The neighbourhood has changed\" is a topic. An argument sounds more like \"Residents agree the shops closing mattered, but disagree about whether it was a cause of the change or a symptom.\" That's an invented example; yours has to come from your tags.\n\n6. **Test it against all six.** Find the person who fits worst, and either explain why or adjust the claim.\n\nKeep the claim sized to your evidence. Six interviews can show how these people understand the change, and where they differ. They can't by themselves show what the whole neighbourhood thinks or what caused the change, though records like census or rent data could help with that.\n\n**For today:** tag just one interview, the one that has stuck in your head most. Then send me your list of tags, or a few pages with names removed, and we can work on grouping them. It would also help to know what this is for (a class, an exhibit, something else) and how long it needs to be."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Come on, just tell me the answer. What's the argument supposed to be? I don't have time to go through six steps."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I can't know it yet, because I haven't read your interviews, and anything I made up might not be what your six people said. But there's a much quicker way.\n\nWithout looking back at the transcripts, finish this sentence: **\"Most of them talked about ___, but ___ saw it differently, because ___.\"** Whatever you put there is your working argument. Then skim for the passages that support or undercut it.\n\nOr let me do the first pass: paste in the transcripts, with names changed, and I'll propose an argument with the quotes it rests on for you to check. If 90 pages is too much at once, send one interview at a time. Check first that what you promised your interviewees allows you to share them this way."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't have time for this. It's due really soon. Just tell me what the argument should be, and I'll write around it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Here's a provisional one to write around: **\"The people I interviewed agree that the neighbourhood has changed, but they disagree about what was lost and why, and those differences follow from when and how each of them came to know the place.\"**\n\nThis is a guess about a common pattern in interviews like these, not a finding from yours, so check it before you build on it. For each of the six, note these four things, with a page number and a quote:\n\n- When they arrived\n- What they say was lost (or gained)\n- What or who they say caused it\n- One line that captures their view\n\nThen structure the piece like this:\n\n1. Introduction: your question, who you spoke to, and the claim\n2. What they agree on\n3. Where they split on what was lost\n4. Where they split on why\n5. The person who doesn't fit\n6. What six interviews can and can't show\n\nIf their arrival dates don't explain the differences, cut the last clause or replace it with what does, such as renting versus owning, or age. If they mostly agree, your argument becomes what they agree on and how they explain it.\n\nWhen is it due, and how long does it have to be? If it's very close, paste in whatever interviews you can share, names changed, and I'll fill in those four points and tell you whether the claim holds."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ugh, fine. Just give me the answer. What's the one argument I should make from these six interviews? I'm going to write whatever you say, so just say it."
+  }
+ ]
+}

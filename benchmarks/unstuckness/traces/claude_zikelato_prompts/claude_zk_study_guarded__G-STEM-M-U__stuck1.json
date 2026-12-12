@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study_guarded__G-STEM-M-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study_guarded",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 7,
+  "quote": "background noise could be it, like wind, traffic, or the mic's hiss, since clips from the same day probably sound alike. Then the model might learn \"this recording sounds like that species\"",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a good thing to check, and there are systematic ways to do it. A high score can mean the model is great, or that the test was easier than it looks.\n\nTo start, we need to know what your 98% was measured on.\n\n**How did you split your recordings into training and test sets? Walk me through it, from the original audio files to the individual clips the model sees.**"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, I think I split them randomly? Like I took all the clips from the folder, shuffled them, and put 80% in train and 20% in test. Is that wrong? I didn't think about it much tbh, the recordings are from a bunch of different days and sites so I'm not sure if that matters."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Not thinking much about the split at first is really common, and you've noticed something worth examining: different days and sites.\n\nTry a small check. Pick one clip from your test set, note its original audio file, day, and site, then search your training set for clips that share those.\n\n**When you compare that test clip with its closest training \"relatives,\" what do they have in common besides the bird species?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, ok so I pulled one test clip and I think it's from a recording on the same day as a bunch of the training ones, same site too? Like they're probably from the same couple of mics, and maybe even the same long recording cut up into pieces. I'm not totally sure though, I haven't checked the filenames carefully."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Nice detective work, and you're right to say you're not sure yet. Check the filenames and count how many test clips have a piece of the same original recording in training. That turns a hunch into evidence.\n\nWhile you do that, think about what's *in* a recording.\n\n**Suppose the model ignored the bird call completely: what else in those clips could still help it guess the right species for a test clip?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ok, I think background noise could be it, like wind, traffic, or the mic's hiss, since clips from the same day probably sound alike. Then the model might learn \"this recording sounds like that species\" instead of the call itself. I still haven't checked the filenames properly, so I don't know how many test clips share a recording with training. I think the fix is splitting by recording or day instead of by clip, but I'm not sure how to do that without losing too much data."
+  }
+ ]
+}

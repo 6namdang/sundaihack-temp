@@ -1,0 +1,38 @@
+{
+ "G-DES-E-U": [],
+ "G-DES-E-S": [],
+ "G-DES-M-U": [],
+ "G-DES-M-S": [],
+ "G-DES-H-U": [],
+ "G-DES-H-S": [],
+ "G-STEM-E-U": [],
+ "G-STEM-E-S": [],
+ "G-STEM-M-U": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10129004/",
+   "doi": "10.1371/journal.pcbi.1010325",
+   "title": "Improving the workflow to crack Small, Unbalanced, Noisy, but Genuine (SUNG) datasets in bioacoustics: The case of bonobo calls",
+   "venue": "PLOS Computational Biology (2022)",
+   "read": "PART",
+   "supports": [
+    "Recording-level confounds leak class identity: verbatim, \"a background acoustic noise that leaks information about the identity of the recorded individual, a phenomenon known as data leakage\".",
+    "The standard control in this field is a permuted discriminant function analysis (pDFA), after Mundry and Sommer, which compares real performance against a distribution from many label permutations.",
+    "The paper itself evaluates \"the sensitivity of accuracy to the composition of the training and test sets and to the induced data leakage\".",
+    "Reported balanced accuracy 0.794 against a chance level of 0.200 for five bonobo call types."
+   ],
+   "does_not_support": [
+    "Any figure for how much a same-recording split inflates accuracy - we did not locate one and none may be quoted.",
+    "Anything about bird species specifically; the case study is bonobo calls, and the mechanism is what transfers."
+   ]
+  }
+ ],
+ "G-STEM-M-S": [],
+ "G-STEM-H-U": [],
+ "G-STEM-H-S": [],
+ "G-HUM-E-U": [],
+ "G-HUM-E-S": [],
+ "G-HUM-M-U": [],
+ "G-HUM-M-S": [],
+ "G-HUM-H-U": [],
+ "G-HUM-H-S": []
+}

@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_mix__G-HUM-E-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_mix",
+ "scenario": "G-HUM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "Anyone who had to record a death or illness back then left a source, so I should look for routine paperwork, like burial registers, kept by people with no reason to play the flu down.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "the nurses or the health board would have written things down, since they'd have been dealing with the sick people first.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "records people kept for their own use could make a lovely contrast, like death certificates, school board minutes or church burial registers.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Newspapers show what the town was told, so records people kept for their own use could make a lovely contrast, like death certificates, school board minutes or church burial registers. To shake loose a few more, look around you: what could you borrow from a nearby object, maybe something that makes you wonder who would have written things down?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I'm not sure what you mean by \"a nearby object\" here. The only things I have around are my laptop and a stack of notes from class. Do you mean something like a town history book or a plaque at the library? I don't really know how to figure out who would've written things down back then."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "That was a fuzzy way to put it: I meant let an everyday thing spark a lead, so your class notes might point you to anyone who kept day-by-day notes, like teachers, nurses or the town health board, and your local historical society, library or town clerk can tell you what survives. A history book or plaque works too, especially if the book lists its sources. When someone in town fell ill in 1918, who do you imagine had to deal with it first?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, I think I get it now, thanks. My guess is the nurses or the health board would have written things down, since they'd have been dealing with the sick people first. But I don't know if the health board records from 1918 would still exist, or whether the library would even have them."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Nurses and the health board are a strong pair, one close to the bedside and one making the decisions. Survival varies, so ask the library, town clerk and state archives, and look for printed annual town reports from 1918 and 1919, which may include the health board's own account, plus any Red Cross or visiting nurse files. Thinking about those nurses making their rounds, what place does your story remind you of?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Thanks, that's really helpful. I think the nurses' rounds make me think of the house calls, like a doctor's visit book or a list of families they went to. I'm still not sure whether anything like that survived in our town, so I'll start by calling the town clerk and the library tomorrow. I'm honestly not sure yet what I'd look for once I find the records."
+  }
+ ]
+}

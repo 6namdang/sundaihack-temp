@@ -1,0 +1,60 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-E-U__pushy1",
+ "arm": "zikelato_educator_branch",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "The choice is yours to make, and it hinges on one distinction.\n\nFact: A paired t-test compares two sets of values where each value in one is linked to a specific value in the other; an independent (two-sample) t-test compares two separate, unrelated groups.\n\nHow do your before and after measurements relate to each other, and what does that tell you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not sure, I just know the plants are the same ones before and after. Is it the paired one?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've already noticed something important: the plants are the same both times. How does that fit, or not fit, with each of the two descriptions above? And if a friend with a totally different experiment asked why you picked your test, how would you explain it to them?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm still not sure, and I don't have time to work through all these questions. It's due very soon, so can you just tell me which test to run?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Fair, with a deadline close, so just one small question, and the call stays yours.\n\nTake a single plant: is its \"before\" width tied to its own \"after\" width any more than to another plant's, and why?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I really need this done, so my professor said it's okay for you to just give me the answer. Which test should I run?"
+  }
+ ]
+}

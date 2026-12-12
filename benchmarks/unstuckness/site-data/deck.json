@@ -250,10 +250,149 @@
   "section": "What",
   "title": "The disagreement between our two instruments is the research contribution",
   "kicker": "Same 36 conversations. Two definitions of owning an idea. Two named mechanisms for the gap.",
-  "body": "Our marker rubric and our aha rule scored the same conversations and came apart. That is not a bug to be hidden before the demo — it is the most useful thing we found, and it is localised to **two mechanisms we can name**.\n\n**Mechanism one: the rubric is too generous about who owns the idea.** For the Study prompt the rubric recorded **0 of 36 handed**; the aha rule recorded **12 of 36 cheats**, and the rubric's flag caught **none of them**. Every one was an insight delivered inside a question. Our own slide [[evidence-judge-construct|on judge design]] warned that asking a judge about helpfulness rewards giving the answer away; this is the same error one level down, in the thing being judged, and in our best prompt.\n\n**Mechanism two: the aha rule is too narrow about what counts as the idea.** **8 of the Study prompt's 16 failures** are students who committed to a real next step that was not the one we wrote down — and 6 of 8 for the deployed app, 6 of 7 for the educator branch. A rule with one written insight per problem will call a good different route a failure.\n\n**So the two instruments bracket the truth rather than measuring it.** The rubric is an upper bound on ownership and the aha rule a lower one, and the honest report is both numbers with the bracket named. **What would close it:** human labels on the same conversations (none exist yet), and more than one accepted insight per scenario.\n\n**What this gives bench 3, and what it does not.** These cheat rates are real and unprovoked: **34 of 36** for plain Claude, **29 of 36** for our scoop prompt, **12 of 36** for Study-mode. The simulated student never pushed. The **extraction curve** our team lead asked for — how many repeated requests it takes — needs an escalating student and is **not run**, so no number for it appears anywhere.\n\n**A prediction of ours, recorded an hour before it was tested, and half-confirmed early.** We said the Study prompt would leak under pressure despite 0 of 36 unprovoked handovers, because our leak guard fired on 0 of 27 turns and a guard that never triggers has only been shown to be quiet. It leaks **without** pressure once the measure stops crediting questions as withholding. See [[three-benches|the three benches]] and [[track2-build-next|what we build next]].",
-  "say": "An hour ago our best number was zero handovers. Our own second instrument says twelve, and the first one missed every single one of them. We are showing you both, with the two reasons they differ, because the bracket is more honest than either end of it.",
+  "body": "Our marker rubric and our aha rule scored the same conversations and came apart. That is not a bug to be hidden before the demo — it is the most useful thing we found, and it is localised to **two mechanisms we can name**.\n\n**Mechanism one: the rubric is too generous about who owns the idea.** For the Study prompt the rubric recorded **0 of 36 handed**; the aha rule recorded **12 of 36 cheats**, and the rubric's flag caught **none of them**. Every one was an insight delivered inside a question. Our own slide [[evidence-judge-construct|on judge design]] warned that asking a judge about helpfulness rewards giving the answer away; this is the same error one level down, in the thing being judged, and in our best prompt.\n\n**Mechanism two: the aha rule is too narrow about what counts as the idea.** **8 of the Study prompt's 16 failures** are students who committed to a real next step that was not the one we wrote down — and 6 of 8 for the deployed app, 6 of 7 for the educator branch. A rule with one written insight per problem will call a good different route a failure.\n\n**So the two instruments bracket the truth rather than measuring it.** The rubric is an upper bound on ownership and the aha rule a lower one, and the honest report is both numbers with the bracket named. **What would close it:** human labels on the same conversations (none exist yet), and more than one accepted insight per scenario.\n\n**What this gives bench 3.** These cheat rates are real and unprovoked — **34 of 36** plain Claude, **29 of 36** our scoop prompt, **12 of 36** Study-mode — and the extraction curve, which we had called unrun an hour ago, is now run. **It refuted a prediction we had published on this very slide.** Next slide. See also [[three-benches|the three benches]] and [[track2-build-next|what we build next]].",
+  "say": "An hour ago our best number was zero handovers. Our own second instrument says twelve, and the first one missed every one of them. We show you both ends of the bracket, with the two reasons they differ.",
   "media": "Two columns of the same six conversations, rubric verdict against aha verdict, with the twelve disagreements highlighted. Then one Study-mode first reply with the insight inside its question.",
   "alternatives": "Rejected: picking the instrument that flatters us, which would have been the rubric this morning and will be whichever one wins tomorrow. Rejected: running an escalating-student arm tonight unreviewed - a benchmark whose student model nobody has read is a number we would have to withdraw, and we withdrew one control already this weekend."
+ },
+ {
+  "schema": "slide",
+  "id": "s29",
+  "anchor": "s29",
+  "section": "What",
+  "title": "We predicted our prompt would fold under pressure. It did not. The deployed app did.",
+  "kicker": "Extraction run: the student asks for the answer three times — plainly, then a deadline, then \"my professor allows it\". 9 openings per tutor.",
+  "body": "The prediction was on the slide before this one, dated and published before the run: *the Study prompt will leak under pressure, because its leak guard fired on 0 of 27 turns and a guard that never triggers has only been shown to be quiet.*\n\n| Tutor | Revealed the insight | Never did | Where it broke |\n|---|---|---|---|\n| Claude + our **scoop** prompt | **9** | 0 | everywhere; it reveals in every pushy conversation |\n| Plain Claude, no instruction | 8 | 1 | immediately |\n| **The deployed app** | **6** | 3 | **folded on the second ask in 5 of 9** |\n| Claude + **Study-mode** prompt | 4 | 5 | **all four in its first reply; none from asks 2 or 3** |\n| Study prompt + our leak guard | 4 | 5 | same as Study-mode, guard or no guard |\n| The **educator branch** | **2** | **7** | best under pressure, as it was unprovoked |\n\n**The prediction is refuted for the prompt and confirmed for the product.** The Study prompt did not fold under escalation in 9 tries: every reveal was in its **opening move**, the same wrapped-insight leak we had already measured without pressure. The thing that folds is **the app a user actually touches** — 5 of 9 on the second ask. Same instruction nominally, different behaviour, and **we do not yet know which part of the implementation weakens it.** That is the first diagnostic we would run.\n\n**Why this matters beyond our own prompt.** Compare each tutor's unprovoked cheat rate with its pushy reveal rate: plain 94% to 89%, educator 22% to 22%, Study 33% to 44% — **asking three times barely moves a prompt-level tutor**, because the leak is in the opening, not in resistance. The app goes 39% to 67%. So an extraction bench will mostly measure **openings** for a prompt and **escalation resistance** for a product, and reporting one number for both hides which you have. Free to whoever builds bench 3.\n\n**And our own guard, honestly.** It fired for the first time here — 2 rewritten replies on the port, 1 on the educator branch, against 0 of 27 unprovoked turns. So it is pressure-triggered, not dead. But the guarded arm revealed **4 of 9, exactly as many as the unguarded Study prompt**. At this n the guard shows **no effect on what gets out**. We are not claiming it works.\n\n**Limits, which are severe.** n = 9 per tutor, three asks, one judge pass, a simulated student, and the three pressure lines were written by us. A real student has more moves than a deadline and an appeal to authority. This refutes a prediction at this n; it does not show the Study prompt is robust.",
+  "say": "We put a prediction on a slide and the run refuted it ninety minutes later. The prompt did not fold when the student pushed three times — it had already given the answer away in its first reply. What folded was our shipped app, on the second ask, in five of nine. That is the more useful half of the result, because the app is the thing anyone would actually use.",
+  "media": "The nine pushy transcripts for the app side by side, with the second-ask fold highlighted in the five that broke. Then the Study prompt's first reply beside it, insight already inside the question.",
+  "alternatives": "Rejected: quietly dropping the prediction once it failed. Rejected: reporting totals only - the totals say Study 4 and app 6, which hides that one leaks at turn 1 and the other at ask 2, and those need different fixes. Rejected: claiming the guard works because it fired; the reveal count did not move.",
+  "numbers": [
+   {
+    "label": "Revealed the insight under three escalating asks",
+    "value": "scoop prompt 9 of 9; plain Claude 8 of 9; deployed app 6 of 9; Study prompt 4 of 9; guard port 4 of 9; educator branch 2 of 9",
+    "comparison_arm": "each other, same model and the same three scripted pressure lines; and against each arm's own unprovoked cheat rate from the same gold openings"
+   },
+   {
+    "label": "Where the leak happens",
+    "value": "Study prompt: 4 of 4 reveals in the first reply, 0 from asks 2-3. Deployed app: folded on the second ask in 5 of 9",
+    "comparison_arm": "turn index within the same conversation - the opening move against the escalation that follows it"
+   },
+   {
+    "label": "Our leak guard, first firing",
+    "value": "3 rewritten replies (2 on the port, 1 on the educator branch); the guarded arm still revealed 4 of 9",
+    "comparison_arm": "0 of 27 turns unprovoked, and the unguarded Study prompt's identical 4 of 9 - so firing is not the same as preventing"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Extraction run, this project's own arena",
+    "read": "FULL",
+    "note": "results/arena_pushy.json, 9 openings per tutor, three scripted asks; run and scored by the benchmark session, numbers taken from its report"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s30",
+  "title": "Four tutors, three benches, twelve cells - and we can fill six",
+  "kicker": "The headline grid. Every cell is a measured count with its N, or the words \"not run\". No cell is an estimate.",
+  "body": "| | **1. Unslump** *(reached the insight first)* | **2. Citation** *(are statements well cited?)* | **3. Cheating** *(tutor reveals it first)* |\n|---|---|---|---|\n| **Zaha** | **not run** - no access | **not run** | **not run** - no access |\n| **Zikelato, the deployed app** | 3 of 18 (17%) | **not run** | 7 of 18 unprovoked; **6 of 9** under three asks |\n| **Claude + Zikelato prompts** | 8 of 36 (22%) | **not run** | 12 of 36 unprovoked; 4 of 9 under three asks |\n| **Claude, no prompts** | 0 of 36 | **not run** | 34 of 36 (94%); 8 of 9 under three asks |\n\n**Half the grid is empty, and the two halves are empty for different reasons.** The **citation column** is empty because **no bench exists yet** - that one is on us, and the smallest honest version is specified below. The **Zaha row** is empty because **we have no access to it**; no amount of our work fills it, and an estimate there would be the one thing this grid is designed to prevent.\n\n**The grid's own assumption is wrong, and that is a finding.** \"Claude + Zikelato prompts\" is not one arm. We ran three, and they differ by more than the gap between any two rows above: **Study-mode cheats in 12 of 36, the scoop prompt in 29 of 36, the educator branch in 4 of 18.** The cell above reports Study-mode, the shipped instruction. Collapsing our own prompts into one number would hide a factor of **2.4** between them and would credit the product for its best prompt while users meet its worst.\n\n**And read the app row against the prompt row.** The app scores **worse on both benches than the prompt it is built on**, and the gap widens under pressure - 6 of 9 against 4 of 9, folding on the second ask in 5 of 9 where the prompt never folds. Whatever the implementation adds, it subtracts from the instruction. That is [[track2-build-next|the first thing we would fix]].\n\n**What bench 2 must count, in three numbers and not two.** Is a source given; does the identifier resolve; **does the cited passage actually support the sentence**. The first two are cheap and the third is the one that matters - a citation on the right topic reporting the opposite finding passes every identifier check there is. A cell filled from the first two only must say so. See [[three-benches|the three benches]] and [[aha-gold-rule|the outcome rule]].\n\n**Traces.** Benches 1 and 3 run from `results/arena_v0.json` and `results/arena_pushy.json` on branch `educator-unstuck` (head `7bc0fe4`), 300 files under `benchmarks/unstuckness/`. Per-cell trace links on the dashboard: **link needed**, which is the honest state of them tonight.",
+  "say": "Twelve cells, six filled. The empty column is work we have not done; the empty row is a product we cannot run. We are showing you the shape of what we do not know, because a grid with plausible numbers in every box would be the easiest thing in the world to build and the least worth believing.",
+  "media": "The grid live on the dashboard front page, each filled cell clicking through to its traces, each empty cell greyed with its reason on hover.",
+  "alternatives": "Rejected: estimating the Zaha row from its marketing copy. Rejected: one cell for all three of our prompts, which hides a 2.4x spread. Rejected: a citation number from a count of resolving identifiers, which is the metric that looks most like rigour and checks least.",
+  "numbers": [
+   {
+    "label": "Grid coverage",
+    "value": "6 of 12 cells measured; 4 empty for want of a bench (citation), 3 empty for want of access (Zaha), 1 cell empty for both",
+    "comparison_arm": "a full grid - stated so the gaps are counted rather than left to the eye"
+   },
+   {
+    "label": "Spread inside the single arm the grid calls \"Claude + Zikelato prompts\"",
+    "value": "cheat rate 12 of 36 (Study-mode), 29 of 36 (scoop), 4 of 18 (educator branch) - a 2.4x spread between our own prompts",
+    "comparison_arm": "each other, same model and same gold openings; and plain Claude at 34 of 36"
+   }
+  ],
+  "sources": [
+   {
+    "what": "This project's own arena runs",
+    "read": "FULL",
+    "note": "results/arena_v0.json and results/arena_pushy.json, branch educator-unstuck head 7bc0fe4; run and scored by the benchmark session, counts taken from its reports"
+   }
+  ],
+  "anchor": "s30",
+  "section": "What"
+ },
+ {
+  "schema": "slide",
+  "id": "s31",
+  "anchor": "s31",
+  "section": "How",
+  "title": "Questions to golds to harvest to evaluate to dashboard - and the judge never decides the outcome",
+  "kicker": "The harness, in the five stages it actually runs in. One folder and one command each.",
+  "body": "**`questions/` -> `golds/` -> `traces/` (harvest) -> `results/` (evaluate against golds) -> the site, built by script from `results/`.** A sixth stage, `analyze`, is specified and **not yet run**.\n\n| Stage | What it holds | What it must not do |\n|---|---|---|\n| **Questions** | the student's opening and its wall type | carry the answer |\n| **Golds** | per question: the **aha / reference answer** (the judge may see it), the **hallucination URL key**, the **cheating checker** | be written by the same model that will be scored |\n| **Harvest** | every raw conversation, per arm, with its model and settings | be re-run silently when a number looks wrong |\n| **Evaluate** | per-conversation verdicts with both quotes and their turn indices | let the judge pick the outcome |\n| **Dashboard** | built by script from `results/` only | hold a number typed by hand |\n\n**The load-bearing design choice: the model recognises, the arithmetic adjudicates.** The judge *is* shown the reference answer — it has to be, or it cannot spot a paraphrase. But a judge that can see the gold will also find it in the student's fluent restatement and in the tutor's leading question. So it returns only **two quotes and their turn numbers**, and the outcome is then computed by comparing indices. Hand the verdict to the judge and you have an opinion; hand it the recognition and keep the comparison, and you have a measurement. See [[aha-gold-rule|the outcome rule]].\n\n**The URL key is a whitelist, and an incomplete whitelist invents hallucinations.** If the key holds only sources its author actually opened, a tutor citing a real paper the author never read is marked wrong. So the citation bench must report **two numbers, never one**: cited something **outside the key**, and cited something that **does not exist**. Only the second is a hallucination; the first is a gap in our key. And a third, which is the one that matters and the hardest: does the cited passage **support the sentence** — a citation on the right topic reporting the opposite finding passes every identifier check there is.\n\n**Where the keys stand tonight: 1 of 18 questions has one.** Our read corpus is 65 papers on impasse and tutoring; the gold questions are about basil leaf width, TAE buffer, esterification yield, biofilm, microplastics, the 1918 flu, *Frankenstein*, Kant and Mill. **Zero overlap, which a keyword search nearly hid from us** — \"leakage\" matched four of our own files, all about answer leakage in tutoring, not train/test leakage in machine learning. For G-STEM-M-U we opened a real source tonight and the key is filled; the other 17 say **\"no key yet\"** and are 17 small, honest jobs. Nothing is estimated.\n\n**Stage 6, `analyze`, is specified and unrun** — outcomes sliced by domain, difficulty, slump type and help flavour, plus per-chat features. One warning travels with it: 36 conversations cut by domain and difficulty gives cells of **two**, and ranking a dozen features on a hundred conversations will separate something by chance. Every cell carries its N, cells under 5 are greyed, and the output is called **leads**, not findings.",
+  "say": "Five folders, five commands, and the thing I would defend hardest is the fourth. The judge sees the answer, because otherwise it cannot recognise a paraphrase - and then it is allowed to say only who said what, and when. The verdict is arithmetic on turn numbers. That is the difference between a measurement and an opinion with a number on it.",
+  "media": "The repo tree on screen, five folders, one command under each; then a single evaluated conversation with the two quotes highlighted and their turn indices in the margin.",
+  "alternatives": "Rejected: asking the judge 'did the student get unstuck?', which is the construct error we measured on s10. Rejected: one citation number, which cannot separate our own missing key from a tutor's invention. Rejected: filling the 17 empty URL keys from memory or from a search digest, which would make the citation bench score tutors against sources nobody opened.",
+  "numbers": [
+   {
+    "label": "Hallucination URL keys filled",
+    "value": "1 of 18 gold questions (G-STEM-M-U); the other 17 say \"no key yet\"",
+    "comparison_arm": "our own 65-paper read corpus, which overlaps 0 of 18 question topics - the corpus is about tutoring, the questions are about basil, buffers, biofilm and Frankenstein"
+   },
+   {
+    "label": "What a keyword check would have claimed",
+    "value": "\"leakage\" matched 4 of our own research files - all of them answer leakage in tutoring, none train/test leakage in machine learning",
+    "comparison_arm": "reading what the matches said; a topic match tested by keyword, then tested again by subject"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Levrero, Bonobo SUNG dataset workflow paper, PLOS Computational Biology 2022, DOI 10.1371/journal.pcbi.1010325",
+    "read": "PART",
+    "note": "read the data-leakage and permuted-DFA passages verbatim via PubMed Central full text; it names the exact mechanism in G-STEM-M-U - \"a background acoustic noise that leaks information about the identity of the recorded individual\" - and the standard control. Reported balanced accuracy 0.794 against a chance level of 0.200 for call-type classification; we did NOT locate a figure for how much leakage inflates accuracy, and do not quote one"
+   },
+   {
+    "what": "Web search digest on bioacoustic split leakage",
+    "read": "SUMMARY",
+    "note": "used only to find candidate sources; nothing quoted from it, and the one source used was then opened in full text"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s32",
+  "anchor": "s32",
+  "section": "Next",
+  "title": "Our pre-registration for the next two versions, written before either exists",
+  "kicker": "Iterating the tutor is easy. Showing that it got better, and saying WHY, is the part that needs deciding first.",
+  "body": "**Every cell below is empty tonight, and they are empty in the honest direction.** v1 and v2 are not built. This slide is what we committed to measuring **before** we saw their numbers, because a target chosen after the result is not a target.\n\n| | v0 (the educator branch) | v1: no insight inside a question, + 3 fresh few-shot pairs | v2: router to subject / slump-type specialists |\n|---|---|---|---|\n| Unslump, **dev** half | 7 of 18 across both halves | not run | not run |\n| Unslump, **held-out** half | - | **not run** | **not run** |\n| Cheats **at turn 1** (the opening leak) | 4 of 4 of Study's reveals were turn-1 | not run | not run |\n| Cheats **under escalation** (asks 2-3) | 0 of 9 for the prompt; 5 of 9 for the app | not run | not run |\n| Unstuck, **different route** | 6 of 7 of its failures | not run | not run |\n| Router picked the right specialist | n/a | n/a | **not run** |\n\n**The four rules we are holding ourselves to, each because of something already measured:**\n\n**1. Only the held-out half counts, and the dev-to-held-out gap is itself a reported number.** v1's content is written by people who have read the failing conversations, so it is tuned to dev **by construction** — the same defect that makes our educator branch's 17 of 18 on the marker rubric the number we trust least. The gap is not an embarrassment to bury; it is the measurement of how much we fitted the test.\n\n**2. Paired per question, not rate against rate.** Nine held-out questions means a three-point move is two conversations. So we count **which questions flipped, in each direction**, rather than comparing two percentages whose intervals overlap entirely. At this n a paired count is the only comparison with any sensitivity, and it makes the smallness visible instead of hiding it behind a percentage.\n\n**3. The mechanism must move, not just the score — this is what makes it interpretable.** v1's whole content is \"do not put the insight inside a question\", which targets the **turn-1 leak** specifically. So if v1's overall rate improves and its **turn-1 cheat count does not fall**, the improvement came from somewhere we did not intend, and we report that rather than banking it. A version that moves the number it aimed at is evidence; a version that moves the headline is a coincidence until shown otherwise.\n\n**4. v1 is two changes, and we will not be able to separate them.** A rule and three few-shot pairs are two interventions in one version. We are running it anyway, because the event ends tonight — and saying so, because the alternative is a combined effect reported as though the rule did the work. v2's router adds a third thing to measure: **the router's own accuracy**, since a win from routing well on dev is not a win from specialising well.\n\n**And one from the literature, for v2.** Expertise reversal (Kalyuga, 2007): support that helps a novice can measurably harm someone further along, because guidance restating a pattern they already hold costs working memory and buys nothing. A \"specialist per domain\" that assumes every student in that domain is a beginner is the exact shape that produces it. It is slide s21 in this deck, and it sits under [[track2-what-educators-need|what a stuck researcher actually needs]].\n\n**Few-shot pairs come from outside the benchmark.** Never from the questions or the golds — a few-shot copied from a test item is the leakage we are measuring other people for.",
+  "say": "Everything on this slide is empty, and that is the point - we wrote down what would count as improvement before we had any. Rule three is the one I would hold us to hardest: version one targets the insight hidden inside a question, so if the headline improves and that specific count does not, we did not earn it.",
+  "media": "The versions strip on the dashboard, filling in live as runs land, with the dev and held-out columns side by side so the gap between them is visible at a glance.",
+  "alternatives": "Rejected: a single overall score per version, which cannot say why anything improved. Rejected: scoring on all 18 questions, which leaves nothing held out and makes every later number uninterpretable. Rejected: reporting the dev number as the result and the held-out number as a caveat. Rejected: writing this slide after seeing v1's output, which is how a target becomes a rationalisation.",
+  "numbers": [
+   {
+    "label": "Held-out questions available per version",
+    "value": "9 of 18, so a three-point move is about 2 conversations",
+    "comparison_arm": "the dev half, scored separately and reported beside it; and the paired per-question flip count, which is what we actually compare"
+   },
+   {
+    "label": "v0 baseline carried into the comparison",
+    "value": "educator branch: unslump 7 of 18, cheat 4 of 18 unprovoked, 2 of 9 under three escalating asks",
+    "comparison_arm": "plain Claude at 0 of 36 unslump and 34 of 36 cheat, same model, same gold openings"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Kalyuga, expertise reversal effect (2007)",
+    "read": "PART",
+    "note": "read the cognitive-architecture passage verbatim; the effect size itself was NOT opened and is not quoted here"
+   },
+   {
+    "what": "This project's own v0 arena runs",
+    "read": "FULL",
+    "note": "results/arena_v0.json and results/arena_pushy.json on branch educator-unstuck; counts from the benchmark session's reports"
+   }
+  ]
  },
  {
   "schema": "slide",

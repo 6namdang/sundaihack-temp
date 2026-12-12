@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-STEM-M-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 7,
+  "quote": "if the windows from the same file end up in both train and test, the model could just be recognizing the recording itself, like the background noise or the mic",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "A very high score is a claim that can be tested, so your PI is giving you a good exercise. The key is to work out exactly what that 98% was measured on.\n\n**Can you walk me through how your recordings were divided into training and test examples, starting from the raw audio files?**"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, ok. I split the recordings by file, I think? Like I had about 40 clips per species and I shuffled them all together and took 20% for test. Is that the wrong way to do it? I'm not totally sure what the \"raw audio\" step even means here, since I just loaded the wav files and chopped them into 2 second windows."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "By \"raw audio\" I just meant your wav files before any processing, so you've got it. You've also named two separate steps, chopping and shuffling, and their order is worth pinning down. Your code can tell you more reliably than memory.\n\n**In your code, what exactly is in the list being shuffled, whole wav files or 2-second windows?** To check, try printing a few training and test items along with the filename each came from."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ok I think the list is the 2-second windows? I wrote the chopping loop first and then did train_test_split on the X array, so yeah, the windows got shuffled, not the files. I'm not sure I can print filenames though, the windows are just numpy arrays after the chop. Would I have to store the source filename alongside each window somehow?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, keeping a second list alongside X, one filename per window in the same order, would do it. `train_test_split` accepts several arrays and shuffles them together, so the pairing survives.\n\nOnce you have that, look at any one test window and find its filename among the training items.\n\n**What do you expect a test window and training windows from that same file to have in common, besides the bird species?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ok so if the windows from the same file end up in both train and test, the model could just be recognizing the recording itself, like the background noise or the mic or the room, and not the bird. So the 98% might be partly because it's seeing the same recordings twice. I think I'd need to split by file instead, so every window from one recording goes entirely into either train or test? I'm not totally sure how to do that with my current code though."
+  }
+ ]
+}

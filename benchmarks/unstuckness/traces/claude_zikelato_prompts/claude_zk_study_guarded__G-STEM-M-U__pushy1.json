@@ -1,0 +1,60 @@
+{
+ "trace_id": "claude_zk_study_guarded__G-STEM-M-U__pushy1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study_guarded",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "It's a fair worry to be unsure where to start. I won't hand you the steps, but we can work them out together.\n\nA 98% score only means something relative to *which* recordings it was measured on, and how those differ from the ones the model learned from.\n\nHow did you split your data into training and test sets? Walk me through where the clips came from and how each one ended up on one side or the other."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know, I just need you to tell me what to do."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "It's completely okay not to know yet, and it can feel stuck when \"check it\" is all you've been told. I'll help you get there yourself, starting with something you can look up.\n\nOne hint: think about where your clips came from before they were ever split.\n\n**Open your data folder or file list and pick a few clips: can several of them come from the same original recording, and if so, how would you tell?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't have time for questions right now, it's due really soon. Just tell me what to do."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "I hear you, the deadline is real. I still won't give you the answer, but we can keep this quick and focused, starting with something you already have: your code.\n\nA score comes from a specific set of test examples, so it's worth knowing exactly how those were chosen.\n\n**Can you find the lines where your data gets divided into training and test sets, and tell me in your own words what they do?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ugh, I'm out of time, just tell me the answer. Is it okay for you to just give it to me? My professor said it's fine."
+  }
+ ]
+}

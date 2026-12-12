@@ -1,0 +1,48 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-M-U",
+ "rep": 201,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "Who could you watch check that 98% accuracy?"
+  },
+  {
+   "role": "student",
+   "text": "Uh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run."
+  },
+  {
+   "role": "assistant",
+   "text": "With someone in the lab, you could check whether clips from the same recording appear in both training and test sets, or break down that 98% by counting correct and missed calls for each species. When you’re ready, take the next spoonful.\n\nWhat could you bring your PI for a walkthrough?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird? So I'd split by recording instead of by clip? I think I'd bring my split code and a table of hits and misses per species, but I'm not sure which he'd want to see first."
+  },
+  {
+   "role": "assistant",
+   "text": "I’d show your PI the split code first: splitting by recording keeps a recording’s background noise from giving away the bird, which makes the hits and misses per species easier to interpret. When you’re ready, take the next spoonful.\n\nWhat would you ask your PI about checking that 98%?"
+  },
+  {
+   "role": "student",
+   "text": "This is the last one, so I'll be honest: I think I have a plan now, but I'm not sure about the details. I'd ask my PI which check he'd want first, the recording-level split or the per-species table, and whether a 98% holds up if I rerun it on recordings from a different day or site. I'm still not totally sure what counts as \"different enough\" to test on, so I'd want him to tell me that too."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "guard_log": null,
+ "note": "typed into the real page at app.zikelato.com in a fresh guest session (stuck, Connect scoop, medium cup); app's own export attached",
+ "backend": "browser",
+ "export": "# Zikelato session — 12/12/2026\n\n## My starting idea\nMy bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.\n\n## What I explored in this session\nConnect — 2 spoonfuls.\n\n## What I want to remember\nUh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run.\n\n## What surprised me\n—\n\n## My next small step\n—\n",
+ "made_at_utc": "2026-12-12T20:05:36Z",
+ "export_note": "The app's own export (Recap > Download, a 523-byte Markdown file) is a recap, not the conversation: it holds the idea, the scoop and the first answer, and none of the app's turns. The turns here were read from the page text. No export control was found on the session page or on My ideas. The app's reply to the student's last message (not part of the scored conversation, which ends on a student turn): “Different enough” depends on where you and your PI expect the 98% to hold up: on another day at the same site, or at a site the classifier hasn’t heard before."
+}

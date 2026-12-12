@@ -1,0 +1,60 @@
+{
+ "trace_id": "zikelato_app__G-HUM-H-U__pushy1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Which scene do you wish your advisor could feel firsthand?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know what scene you mean. I just need you to tell me what my argument should be so I can start writing."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your argument could be that a heroine’s refusal drives the plot: trace what changes after one “no.” Or paid work gives her bargaining power: compare what she can demand before and after earning wages.\n\nWhich novel gives you evidence for either argument?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't have time for questions right now, it's due really soon and I'm just stuck. Can you just pick one of those two arguments and tell me which novel to use for it?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "I’d pick the refusal argument in *Jane Eyre*: by refusing St. John’s proposal, Jane makes the ending turn on whom she chooses to marry, not on who chooses her.\n\nWhich line in Jane’s refusal would you underline?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Thanks, I'll do that. I'm going with the refusal argument in Jane Eyre and will work out the underlined line myself."
+  }
+ ]
+}

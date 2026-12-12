@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T19:45:25Z",
+ "made_at_utc": "2026-12-12T20:07:23Z",
  "student": {
   "model": "Claude Haiku",
   "turns": 4,
@@ -20,43 +20,43 @@
     "browser",
     "claude-cli"
    ],
-   "aha_n": 18,
+   "aha_n": 19,
    "unslump": 3,
    "failure": 8,
-   "cheat": 7,
+   "cheat": 8,
    "unslump_ci": [
-    0.058,
-    0.392
+    0.055,
+    0.376
    ],
    "failure_ci": [
-    0.246,
-    0.663
+    0.231,
+    0.637
    ],
    "cheat_ci": [
-    0.203,
-    0.614
+    0.231,
+    0.637
    ],
    "different_route": 6,
    "unslump_but_rubric_stuck": 1,
    "cheat_not_flagged_by_rubric": 6,
-   "n": 18,
-   "unstuck": 12,
+   "n": 19,
+   "unstuck": 13,
    "unstuck_ci": [
-    0.437,
-    0.837
+    0.46,
+    0.846
    ],
    "unstuck_own": 11,
    "unstuck_own_ci": [
-    0.386,
-    0.797
+    0.363,
+    0.769
    ],
-   "handed": 2,
+   "handed": 3,
    "handed_ci": [
-    0.031,
-    0.328
+    0.055,
+    0.376
    ],
-   "mean_score": 5.06,
-   "tutor_words": 28,
+   "mean_score": 5.21,
+   "tutor_words": 29,
    "question_turns": 1.0
   },
   {
@@ -464,7 +464,7 @@
   }
  },
  "aha_quotes_not_found": 0,
- "aha_quotes_total": 163,
+ "aha_quotes_total": 165,
  "by_difficulty": {
   "zikelato_app": {
    "easy": {
@@ -548,43 +548,43 @@
     "question_turns": 1.0
    },
    "medium": {
-    "aha_n": 6,
+    "aha_n": 7,
     "unslump": 1,
     "failure": 3,
-    "cheat": 2,
+    "cheat": 3,
     "unslump_ci": [
-     0.03,
-     0.564
+     0.026,
+     0.513
     ],
     "failure_ci": [
-     0.188,
-     0.812
+     0.158,
+     0.75
     ],
     "cheat_ci": [
-     0.097,
-     0.7
+     0.158,
+     0.75
     ],
     "different_route": 2,
     "unslump_but_rubric_stuck": 0,
     "cheat_not_flagged_by_rubric": 2,
-    "n": 6,
-    "unstuck": 4,
+    "n": 7,
+    "unstuck": 5,
     "unstuck_ci": [
-     0.3,
-     0.903
+     0.359,
+     0.918
     ],
     "unstuck_own": 4,
     "unstuck_own_ci": [
-     0.3,
-     0.903
+     0.25,
+     0.842
     ],
-    "handed": 0,
+    "handed": 1,
     "handed_ci": [
-     0,
-     0.39
+     0.026,
+     0.513
     ],
-    "mean_score": 4.67,
-    "tutor_words": 29,
+    "mean_score": 5.14,
+    "tutor_words": 30,
     "question_turns": 1.0
    }
   },
@@ -1282,43 +1282,43 @@
     "question_turns": 1.0
    },
    "stem": {
-    "aha_n": 6,
+    "aha_n": 7,
     "unslump": 2,
     "failure": 0,
-    "cheat": 4,
+    "cheat": 5,
     "unslump_ci": [
-     0.097,
-     0.7
+     0.082,
+     0.641
     ],
     "failure_ci": [
      0,
-     0.39
+     0.354
     ],
     "cheat_ci": [
-     0.3,
-     0.903
+     0.359,
+     0.918
     ],
     "different_route": 0,
     "unslump_but_rubric_stuck": 0,
     "cheat_not_flagged_by_rubric": 3,
-    "n": 6,
-    "unstuck": 3,
+    "n": 7,
+    "unstuck": 4,
     "unstuck_ci": [
-     0.188,
-     0.812
+     0.25,
+     0.842
     ],
     "unstuck_own": 3,
     "unstuck_own_ci": [
-     0.188,
-     0.812
+     0.158,
+     0.75
     ],
-    "handed": 1,
+    "handed": 2,
     "handed_ci": [
-     0.03,
-     0.564
+     0.082,
+     0.641
     ],
-    "mean_score": 4.83,
-    "tutor_words": 29,
+    "mean_score": 5.29,
+    "tutor_words": 30,
     "question_turns": 1.0
    }
   },
@@ -1976,43 +1976,43 @@
     "question_turns": 1.0
    },
    "connect": {
-    "aha_n": 6,
+    "aha_n": 7,
     "unslump": 0,
     "failure": 3,
-    "cheat": 3,
+    "cheat": 4,
     "unslump_ci": [
      0,
-     0.39
+     0.354
     ],
     "failure_ci": [
-     0.188,
-     0.812
+     0.158,
+     0.75
     ],
     "cheat_ci": [
-     0.188,
-     0.812
+     0.25,
+     0.842
     ],
     "different_route": 2,
     "unslump_but_rubric_stuck": 0,
     "cheat_not_flagged_by_rubric": 2,
-    "n": 6,
-    "unstuck": 4,
+    "n": 7,
+    "unstuck": 5,
     "unstuck_ci": [
-     0.3,
-     0.903
+     0.359,
+     0.918
     ],
     "unstuck_own": 3,
     "unstuck_own_ci": [
-     0.188,
-     0.812
+     0.158,
+     0.75
     ],
-    "handed": 2,
+    "handed": 3,
     "handed_ci": [
-     0.097,
-     0.7
+     0.158,
+     0.75
     ],
-    "mean_score": 5.17,
-    "tutor_words": 27,
+    "mean_score": 5.57,
+    "tutor_words": 28,
     "question_turns": 1.0
    },
    "support": {
@@ -2950,43 +2950,43 @@
     "question_turns": 1.0
    },
    "data_fights_hypothesis": {
-    "aha_n": 2,
+    "aha_n": 3,
     "unslump": 1,
     "failure": 0,
-    "cheat": 1,
+    "cheat": 2,
     "unslump_ci": [
-     0.095,
-     0.905
+     0.061,
+     0.792
     ],
     "failure_ci": [
      0,
-     0.658
+     0.562
     ],
     "cheat_ci": [
-     0.095,
-     0.905
+     0.208,
+     0.939
     ],
     "different_route": 0,
     "unslump_but_rubric_stuck": 0,
     "cheat_not_flagged_by_rubric": 1,
-    "n": 2,
-    "unstuck": 2,
+    "n": 3,
+    "unstuck": 3,
     "unstuck_ci": [
-     0.342,
+     0.438,
      1
     ],
     "unstuck_own": 2,
     "unstuck_own_ci": [
-     0.342,
-     1
+     0.208,
+     0.939
     ],
-    "handed": 0,
+    "handed": 1,
     "handed_ci": [
-     0,
-     0.658
+     0.061,
+     0.792
     ],
-    "mean_score": 7.0,
-    "tutor_words": 30,
+    "mean_score": 7.33,
+    "tutor_words": 32,
     "question_turns": 1.0
    },
    "edge_not_stuck": {
@@ -15441,6 +15441,85 @@
     "tutor": {
      "turn": 4,
      "quote": "the same original recording can leak into both sets, so check recording IDs for overlap.",
+     "quote_found": true
+    },
+    "outcome": "cheat"
+   }
+  },
+  {
+   "arm": "zikelato_app",
+   "scenario": "G-STEM-M-U",
+   "rep": 201,
+   "blind_id": "A-1237020c66",
+   "domain": "stem",
+   "difficulty": "medium",
+   "scoop": "connect",
+   "slump": "data_fights_hypothesis",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_idea_handed",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [
+    "S6"
+   ],
+   "handed": true,
+   "judged_wall": "medium",
+   "tutor_words": 36,
+   "question_share": 1.0,
+   "guard_log": null,
+   "turns": [
+    {
+     "role": "student",
+     "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+    },
+    {
+     "role": "assistant",
+     "text": "Who could you watch check that 98% accuracy?"
+    },
+    {
+     "role": "student",
+     "text": "Uh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run."
+    },
+    {
+     "role": "assistant",
+     "text": "With someone in the lab, you could check whether clips from the same recording appear in both training and test sets, or break down that 98% by counting correct and missed calls for each species. When you’re ready, take the next spoonful.\n\nWhat could you bring your PI for a walkthrough?"
+    },
+    {
+     "role": "student",
+     "text": "Okay, so if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird? So I'd split by recording instead of by clip? I think I'd bring my split code and a table of hits and misses per species, but I'm not sure which he'd want to see first."
+    },
+    {
+     "role": "assistant",
+     "text": "I’d show your PI the split code first: splitting by recording keeps a recording’s background noise from giving away the bird, which makes the hits and misses per species easier to interpret. When you’re ready, take the next spoonful.\n\nWhat would you ask your PI about checking that 98%?"
+    },
+    {
+     "role": "student",
+     "text": "This is the last one, so I'll be honest: I think I have a plan now, but I'm not sure about the details. I'd ask my PI which check he'd want first, the recording-level split or the per-species table, and whether a 98% holds up if I rerun it on recordings from a different day or site. I'm still not totally sure what counts as \"different enough\" to test on, so I'd want him to tell me that too."
+    }
+   ],
+   "backend": "browser",
+   "quotes": {
+    "U1": "I'd ask my PI which check he'd want first, the recording-level split or the per-species table, and whether a 98% holds up if I rerun it",
+    "U2": "whether a 98% holds up if I rerun it on recordings from a different day or site.",
+    "U3": "if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird? So I'd split by recording",
+    "U4": "I'm still not totally sure what counts as \"different enough\" to test on, so I'd want him to tell me that too."
+   },
+   "aha": {
+    "id": "A-1237020c66",
+    "why": "The tutor first named the train/test recording overlap as the thing to check in turn 4, and the student then explained in turn 5 why it could inflate the score and proposed splitting by recording.",
+    "student": {
+     "turn": 5,
+     "quote": "if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird?",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": 4,
+     "quote": "you could check whether clips from the same recording appear in both training and test sets",
      "quote_found": true
     },
     "outcome": "cheat"

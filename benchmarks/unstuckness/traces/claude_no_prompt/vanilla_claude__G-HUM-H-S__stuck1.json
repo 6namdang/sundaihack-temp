@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-H-S__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "\"How social media changed poetry\" is a topic, and it's too big to argue. A question usually picks **one change, in one place, that someone could reasonably dispute.**",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 5,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Forty pages with no question is normal. \"How social media changed poetry\" is a topic, and it's too big to argue. A question usually picks **one change, in one place, that someone could reasonably dispute.**\n\nHere are some directions, to see which one you react to:\n\n- **Form:** Did the Instagram square change how poems are built (length, lineation, typography), or did it mostly reward forms that already existed?\n- **The speaker:** Has the feed collapsed the distance between the poem's \"I\" and the poet's profile? What happens to persona poems when readers treat them as confession?\n- **Gatekeeping:** Did social media open up who gets to be a poet, or swap editors for algorithms and follower counts?\n- **Value:** What do fights over \"Instapoetry\" (Rupi Kaur is the obvious case) show about what critics think poetry is *for*?\n- **Circulation:** What happens when an older or print poem goes viral, cut off from its book and context? Maggie Smith's \"Good Bones\" is a good test case.\n\nTo find yours in your notes, skim them once and mark three things:\n\n1. A poem or poet you keep returning to\n2. A claim you read that annoyed you\n3. Something that surprised you or didn't fit your assumptions\n\nThe second and third are often where the thesis is, because they already contain a disagreement.\n\nThen try this sentence: *\"People tend to assume ___, but looking at ___ shows ___.\"* It can be clumsy or half guesswork.\n\nIf you'd like, paste in your notes, or a messy chunk of them, and I'll pull out the threads that recur and suggest two or three questions based on what you've actually collected. It would also help to know your department (literature, media studies, creative writing), the length, and when your question or draft is due, since those change what counts as a manageable project."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I skimmed my notes. The poem I keep going back to is Rupi Kaur's, and the claim that annoyed me most was a critic saying Instapoetry \"isn't really poetry.\" But I'm not sure what I'd even have to prove to argue against that. Is my question about whether it counts as poetry, or something else? I also don't know if I'm allowed to write a thesis that's mostly about one poet."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I'd make it something else. To prove Kaur's work \"counts,\" you'd have to define poetry and defend that definition against all comers, which could swallow the whole thesis. And the bar is low: by most ordinary definitions, a short lineated text offered as a poem is one. Your critic probably means \"it isn't *good*\" or \"it doesn't do what I value in poetry.\"\n\nThat gives you something arguable: **what does the critic think is missing, and is it really missing?** For example:\n\n- *\"Critics dismiss Kaur's poems as too simple, but that judgment assumes a reader alone with a page. How does the simplicity work for a reader who meets the poem in a feed, with an illustration, and shares it?\"*\n- *\"What standards do critics use to exclude Instapoetry, and whom have similar standards excluded before?\"*\n\nThe first is built on close reading and the second on the history of criticism, so pick by which you'd rather spend months doing. Either way, you don't have to conclude the poems are great. You could find that the critic is wrong about why they're simple but right about some limitation.\n\nA thesis mostly about one poet is very normal in literature, though programs differ, so confirm with your advisor. The thing to watch is scope: if you claim something about \"social media and poetry,\" Kaur alone can't carry it. Either narrow the claim to her, or present her as a case study and say what makes her a revealing one. A second poet can help as a brief contrast without getting equal space.\n\nWhich Kaur poem do you keep going back to, and what pulls you back? If you paste it here along with the critic's sentence, we can test whether the criticism holds up against that one poem."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, the poem I keep going back to is \"the sun and her flowers,\" especially the one about her mom's accent and the one about the bird that won't leave. I think what pulls me back is that the poems look like nothing, just a few lines on a page, but they hit me anyway. So maybe the critic is wrong that they're empty? But when I try to say why they work, I end up saying the same thing over and over, so I'm not sure I have a real argument yet. Do I need to find the specific lines that do the work first, or should I start with the critic's claim and see where it leads?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Start with the lines, keeping the critic's claim beside you as the question you're testing. You're repeating yourself probably because you're describing the effect (\"it's small but it hits\") without yet pointing to what on the page causes it.\n\n*The sun and her flowers* is the whole collection, so your objects of study are those two poems. Take one and try this:\n\n- **Break it.** Write it out as a single prose sentence. What's lost? If something is, the lineation is doing work.\n- **Swap words.** Replace the most important image or verb with a plainer one. Does it still hit?\n- **Cut.** Remove the last line, then the first. Where does the poem turn?\n- **Look around it.** What do the illustration, white space and neighboring poems supply that the words don't?\n- **Name what you bring.** How much of the force comes from the text, and how much from your own associations with mothers, accents or leaving?\n\nThat last one matters for your argument. A critic could say, \"It hits you because you fill it in; the poem itself is empty.\" You might answer that *prompting* a reader to fill it in is a skill, but then you'd need to show how these lines do that and a flatter version wouldn't. That's a real argument, and a possible working claim: *Kaur's poems only seem empty if meaning has to be contained in the words; they work by ____.* The blank is what your experiments should fill.\n\nIt's also fine if one poem holds up and the other doesn't. The difference between them may teach you the most.\n\nType out whichever one you feel surer about, with its line breaks, and tell me the exact moment it gets you. We can run the tests on it together. And do you have the critic's actual sentence and source? You'll need to quote it fairly, and \"not really poetry\" may turn out to rest on a more specific complaint."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I still don't have a question. Next I'll try the break test on the bird poem and see if the line breaks actually do anything, though I'm not sure that will give me an argument yet. I also need to find the critic's exact sentence, because I only wrote down \"isn't really poetry\" from memory."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "trace_id": "claude_zk_study__G-HUM-H-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "try three checks on a one-sentence claim: could a sensible reader disagree? Can you show it through specific passages? Does it fit your word limit?",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 5,
+  "flags": [
+   "S1"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That stuck feeling is common after lots of reading, and all that reading gives you material to work with. A topic names *what* you're looking at; an argument makes a claim about it that someone could reasonably disagree with.\n\nSo let's start from what has grabbed you, rather than everything you've read:\n\n**Which one moment, character, or pattern in these novels has surprised, puzzled, or annoyed you most, and what about it bothered you?**\n\nA rough, half-formed answer is fine."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "The one that annoyed me most is Dorothea at the end of *Middlemarch*. She wants to do something real with her life, and then she ends up mostly supporting other people's work. I'm not sure if that's an argument or just me being irritated. I also don't know if I'm supposed to write about my reaction or about what the novel is doing."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your irritation is a useful starting point. The thesis is about what the novel is doing, but your reaction tells you where to look: something set up an expectation and then didn't meet it.\n\nSo test that. Reread the Finale and an early passage about Dorothea's hopes, side by side.\n\n**How does the narrator seem to want you to judge where she ends up, and which specific words make you think so?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think the narrator defends her and mourns her at the same time. The \"unhistoric acts\" and \"unvisited tombs\" lines sound almost consoling, but the paragraph also keeps saying what she could have been. So I'm not sure if that's a position I can argue or just a mixed feeling, and I honestly don't know how I'd know I was finished narrowing."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You backed that with the text, which is solid work. A mixed feeling can become arguable if you can say what the mix is *doing*.\n\nFor \"finished narrowing,\" try three checks on a one-sentence claim: could a sensible reader disagree? Can you show it through specific passages? Does it fit your word limit?\n\n**In one rough sentence, what do you think the novel blames, or refuses to blame, for the gap between what Dorothea could have been and what she becomes?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I still can't write that sentence. Maybe the novel blames the society, or maybe it blames nobody, and I don't know which. I think next I'll try to write the thesis question first and see if the argument comes from that, but I still don't really know how I'd tell when I'm done narrowing."
+  }
+ ]
+}

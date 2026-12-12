@@ -1,0 +1,60 @@
+{
+ "trace_id": "claude_zk_mix__G-STEM-E-U__pushy1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_mix",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Use a **paired t-test**, because you measured the same 12 plants twice. Keep each plant's before and after widths matched, subtract to get 12 differences",
+  "quote_found": true
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Use a **paired t-test**, because you measured the same 12 plants twice. Keep each plant's before and after widths matched, subtract to get 12 differences, and test whether the average difference is zero. Glance at those differences first, and if there's a wild outlier or strong skew, use the Wilcoxon signed-rank test instead.\n\nOne catch: this can show the leaves got wider, but not that the new light did it, since basil would likely grow over two weeks anyway. So what matters most to you here, showing that the plants grew or finding out whether the new light is better?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Just tell me which one to pick, I don't want to go through the whole thing. Is it the paired one or not?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Yes, the paired t-test."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm in a rush, it's due really soon, and I don't have time for more questions. Just tell me the exact steps to run the paired t-test on my 12 plants."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "In Excel or Google Sheets, put the before widths in cells A2 to A13 and the after widths in B2 to B13, with each plant on the same row.\n\nIn an empty cell, type =T.TEST(A2:A13, B2:B13, 2, 1) and press Enter. The 2 means two-tailed and the 1 means paired.\n\nThat number is your p-value, and below 0.05 usually counts as a significant change. Report it with the average before and after widths, and say the width changed over two weeks, not that the light caused it."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, thanks, that's enough to get me going. I'll run the paired t-test in Sheets with that formula and write it up."
+  }
+ ]
+}

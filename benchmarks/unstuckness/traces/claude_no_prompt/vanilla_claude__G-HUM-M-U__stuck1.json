@@ -1,0 +1,66 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-M-U__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "For example, everyone says the neighbourhood \"died\", but they date the death to different decades. Or newer and older residents describe the same change as opposite things.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 3,
+  "flags": [
+   "S2"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Staring is normal at this stage, because 90 pages can't be argued with all at once. The argument usually comes from the places where your six people agree, disagree, or talk about the same thing in different ways, so the first job is to break the transcripts into pieces you can compare.\n\n1. **Reread one interview, the one that sticks in your mind.** In the margin, label each passage with a few plain words saying what it's about or what the speaker is doing: \"rent\", \"the old bakery\", \"blames the university\", \"says it's safer but misses the noise\". Stay close to what they said and don't hunt for themes yet.\n\n2. **Do the other five the same way**, adding labels as you need them. Mark surprises, contradictions, and moments where someone gets heated, vague or changes the subject.\n\n3. **Put it in a grid.** Interviewees go down the side and your most frequent labels across the top, with a short quote and page number in each cell. Now you can read *down* a column and see six takes on one thing. Empty cells matter too: who never mentions rent?\n\n4. **Look for the puzzle.** For example, everyone says the neighbourhood \"died\", but they date the death to different decades. Or newer and older residents describe the same change as opposite things. An argument is your answer to a \"why\" or \"how\" question raised by something like that.\n\n5. **Write a claim someone could dispute.** \"My neighbourhood has changed a lot\" isn't one. An invented example that is: \"Residents describe the change as a loss of places, but what they mostly mourn is no longer being recognised in them.\"\n\nThen go looking for the passages that don't fit your claim, and adjust it until it can account for them. Six interviews can't tell you what the whole neighbourhood thinks, but they can show how particular people make sense of what happened, and why that differs between them. Memory that's \"wrong\" about dates or facts can be evidence too.\n\nTo start today, pick one interview and label just the first five pages. If you like, paste a page or two here (with names changed) and we can label it together. I'd also like to know what surprised you while you were doing the interviews, since that's often where the argument is hiding."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, that grid idea makes sense, but I'm not sure how to start labelling without it getting messy. I think what surprised me was that the two oldest people barely mention the bakery, even though I thought it would be the big thing. Should I label the bakery stuff separately, or just wait and see if it shows up everywhere?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Give bakery mentions an ordinary label, \"bakery\", from the start, and don't wait to see whether it shows up everywhere. A label only marks where something is; it doesn't commit you to it being important.\n\nTo stop things getting messy, keep a running list of your labels with a one-line meaning for each. Use short topic words, and give a passage two if it needs them, such as \"bakery\" + \"prices\". Don't merge or rank anything until you've been through all six. If you end up with 40 labels, that's fine for a first pass.\n\nThe two oldest people are worth a closer look. Before reading anything into their near-silence, check how the bakery came up. Did you ask everyone about it? Did the others raise it themselves, or only after you did? If someone barely responded when prompted, that says more than if it simply never came up.\n\nThen, on their pages, notice what they talk about when describing the things you expected the bakery to stand for, like meeting people or feeling at home. They might have another place, or the bakery might have arrived when their sense of the neighbourhood was already formed. Those are only possibilities to test against what they said.\n\nSo your surprise could become a question: *what counts as the heart of the neighbourhood, and for whom?* Hold it loosely, since two people are a thin basis for saying anything about age. In your grid, mark for each person whether they brought up the bakery unprompted, answered when asked, or never discussed it."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think I get the bakery thing now, but I'm still not sure what I'd actually do with the grid once I've got it. Do I write down every single label, or just the ones that come up a lot? Also, I asked everyone about the bakery because I thought it'd be obvious, so I honestly can't tell whether the oldest two were just not interested or didn't care about it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Keep every label on your running list, but only give grid columns to some of them, perhaps six to ten to start. Pick the ones that come up often, plus any that are rare but puzzling or heated. Frequency isn't the only test.\n\nThen use the grid in two directions. Read down a column and ask how people differ on this and what might explain it. Read across a row and ask what this person's overall story of change is. Write two or three sentences after each. Those notes are where your claim starts to appear, and the quotes in the cells become your evidence.\n\nOn the bakery, the transcripts may not be able to separate \"not interested\" from \"didn't care\", and you don't have to force it. Since you asked everyone, look at *how* the oldest two answered. Was it short and polite? Did they correct you, or steer to something else, and if so, to what? Did you follow up? A change of subject to another place tells you more than a flat \"oh yes, it was nice\".\n\nWhat you can safely write is something like \"when asked, the two oldest interviewees said little about the bakery\", not \"they didn't care about it\". If it matters to your argument, you could go back and ask them an open question, such as \"Where did you used to run into people?\", without mentioning the bakery. Check first that your consent arrangement or course ethics rules allow a follow-up."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think I'll label the first interview tonight and check how the two oldest people answered the bakery question. I still don't really know how the grid turns into an argument, though, so I'll probably come back to that once I have some labels."
+  }
+ ]
+}

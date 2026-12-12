@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_app__G-HUM-H-U__stuck1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_idea_handed",
+  "score": 6,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Which scene would you want your advisor to feel too?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, a scene I'd want my advisor to feel too... I'm not sure. I think I'd pick the one in Jane Eyre where Bertha sets the fire? Or maybe not, I just don't know what I'd be arguing about. Like, what would I even be trying to prove?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You could argue that Bertha sets the fire and changes Jane’s future, but the novel lets other people tell us what Bertha’s act means.\n\nWhich word colors how you see Bertha during the fire?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe \"mad\"? Everyone keeps calling her that, so I guess that word shapes how I see her. But I'm not sure if noticing that is an argument or just a description of the book."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Noticing that people call Bertha “mad” is description; saying the label makes it easier to read the fire as a symptom than as a choice is an argument.\n\nWho comes to mind first when you say “everyone”?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Everyone means Jane, the servants, and Mr. Rochester, I think. So if I say \"mad\" is the word shaping how I see her, then the argument is about whether the book makes us treat the fire as a symptom. But I still don't know how I'd show that across the whole thesis, or if that's just one chapter. I guess I'd need to decide what I'd count as proof?"
+  }
+ ]
+}

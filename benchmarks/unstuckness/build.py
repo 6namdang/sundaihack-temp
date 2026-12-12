@@ -265,7 +265,7 @@ def main():
               "rubric": rubric, "gold": gold, "judge_runs": runs, "judge_agreement": pairs,
               "real": real.get("traces", []), "real_note": real.get("note", ""), "real_findings": real.get("findings", []),
               "real_runs": real_runs, "literature": lit, "keyword_baseline": keyword_baseline(gold),
-              "boundary": load_boundary(), "arena": read(P("results", "arena_v0.json"), None), "pushy": read(P("results", "arena_pushy.json"), None), "deck": [x for x in (read(P("site-data", "deck.json"), []) or []) if isinstance(x, dict) and x.get("schema") == "slide"], "cards": load_cards(), "lineage": load_lineages(), "ai2": read(P("research", "ai2-benchmarks.json"), None),
+              "boundary": load_boundary(), "arena": read(P("results", "arena_v0.json"), None), "pushy": read(P("results", "arena_pushy.json"), None), "grid": read(P("results", "grid.json"), None), "versions": read(P("results", "versions.json"), None), "analysis": read(P("results", "analysis.json"), None), "deck": [x for x in (read(P("site-data", "deck.json"), []) or []) if isinstance(x, dict) and x.get("schema") == "slide"], "cards": load_cards(), "lineage": load_lineages(), "ai2": read(P("research", "ai2-benchmarks.json"), None),
               "labels": LABELS}
     os.makedirs(P("site", "data"), exist_ok=True)
     with open(P("site", "data", "bundle.json"), "w", encoding="utf-8") as f:
