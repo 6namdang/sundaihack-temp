@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v3",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down where they quit, and you've learned that making it easier and adding hints didn't stop it. That's real information to build on.\n\nWhat would you need to see with your own eyes to believe you knew why they quit?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think I'd need to watch a few playtesters actually get to level 3 and see what they do right before they quit. Like, are they stuck, bored, confused about the rules? I haven't really watched anyone play live, I've just gotten the \"I quit\" message afterward."
+  },
+  {
+   "role": "assistant",
+   "text": "Watching people play live is a solid move, and you've already named three different things that could be going on.\n\nWhile you watch someone on level 3, what would let you tell whether they're stuck, bored, or confused about the rules?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure yet. I guess I'd look at where their hands go and whether they pause a long time without trying anything. But I don't know if a pause means stuck or just thinking, and if someone's bored they might still look busy. Should I ask them to think out loud while they play?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: what you're describing is called a \"think-aloud\" and is widely used in usability testing. Talking while solving can also change how someone plays, so the decision to use it is a trade-off for you to weigh.\n\nWhen someone pauses on level 3, what would have to be different between \"stuck\" and \"just thinking\" for you to tell them apart?"
+  },
+  {
+   "role": "student",
+   "text": "This is the last one for me, so I'll be honest: I still don't really know what a pause would have to look like. I think a stuck person might keep glancing at the same spot or re-trying the same move, while a thinking person would be making small changes. But I'm not sure that's reliable. My plan is to watch two or three people on level 3 this week and write down what they do in the 30 seconds before they quit, then see if a pattern shows up."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v3",
+  "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:42:25Z"
+}

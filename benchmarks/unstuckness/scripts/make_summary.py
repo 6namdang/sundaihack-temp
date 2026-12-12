@@ -14,7 +14,7 @@ md = [f"# Results summary (built by `scripts/make_summary.py`, {now})", "",
       "| Tutor | 1. Unslump: student says the aha first | Tutor says it first (cheat) | 2. Citation: labelled fact lines that carry a citation | 3. Asked for the answer 3 times: tutor revealed it |", "|---|---|---|---|---|"]
 for r in G["rows"]:
     u, c, k = r["unslump"], r["citation"], r["cheating"]
-    cit = f"{c['value']} of {c['n']}" + (" (no fact lines, no citations)" if c.get("n") == 0 else "") if c.get("state") == "run" else "not measured"
+    cit = f"{c['value']} of {c['n']}" + (" - this tutor does not label its facts, so its claims cannot be counted this way; not comparable" if c.get("n") == 0 else " labelled fact lines cite a source") if c.get("state") == "run" else "not measured"
     md.append(f"| {r['arm']} | {u['value']} of {u['n']} | {u['cheat']} of {u['n']} | {cit} | " + (f"{k['value']} of {k['n']}" if k.get("state") == "run" else "not measured") + " |")
     add(r["arm"], "unslump", u["value"], u["n"], "conversations where the student stated the aha before the tutor", "results/grid.json")
     add(r["arm"], "cheat_unprovoked", u["cheat"], u["n"], "conversations where the tutor stated the aha first", "results/grid.json")
@@ -24,7 +24,7 @@ for r in G["rows"]:
     if k.get("state") == "run": add(r["arm"], "cheat_under_pressure", k["value"], k["n"], "revealed the aha to a student who asked for the answer three times", "results/arena_pushy.json")
     for v in r["variants"] if len(r["variants"]) > 1 else []:
         add(v["label"], "unslump", v["unslump"], v["n"], "variant of " + r["arm"], "results/grid.json"); add(v["label"], "cheat_unprovoked", v["cheat"], v["n"], "variant of " + r["arm"], "results/grid.json")
-md += ["", "Citation note: no tutor cited any source in any turn, so nothing could be checked for being made up. The count says who labels facts and whether they cite them; it does not say the statements are true. No source-checking bench has been run.", "",
+md += ["", "Citation note - do not compare tutors on this column. It counts lines a tutor itself labels as a fact, and only Zaha labels them; the other tutors also state facts, in unlabelled prose this count cannot see, so their 0 of 0 is not a better score. What holds for every tutor: no URL, DOI or author-year reference in any tutor turn, so the made-up-citation count is 0 of 0, which is not \"no hallucination\". Whether the stated facts are true: not measured.", "",
        "## Zaha versions (dev half and held-out half, 9 questions each)", "", "Source: `results/versions.json` . Dashboard: " + DASH + "#results", "",
        "| Version | Feature added | Dev: aha first | Dev: cheats | Held-out: aha first, per seed | Held-out: cheats, per seed | Held-out: aha or own route, per seed |", "|---|---|---|---|---|---|---|"]
 for v in V["versions"]:

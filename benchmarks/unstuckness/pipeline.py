@@ -68,7 +68,7 @@ def grid():
             if xs:
                 f = sum(x["fact_lines"] for x in xs); c = sum(x["fact_lines_with_citation"] for x in xs); t = sum(x["tutor_turns"] for x in xs); tot = sum(x["citations_total"] for x in xs)
                 r["citation"] = {"state": "run", "external": True, "value": c, "n": f, "source": "arena/citations.py, script only",
-                                 "what": f"labelled fact lines that carry a citation; {tot} citations of any kind in {t} tutor turns, so there is no citation to check for being made up. This counts citing, not truth."}
+                                 "what": f"labelled fact lines that carry a citation; {tot} citations of any kind in {t} tutor turns, so there is no citation to check for being made up. This counts citing, not truth." + (" This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors." if f == 0 else " Only this tutor labels its facts, which is what makes the missing sources visible.")}
     # collaborators' bench output: results/external/*.json, see results/external/README.md
     KEY = {"zaha": 0, "zikelato": 1, "claude_zikelato_prompts": 2, "claude_no_prompt": 3}
     ext_dir = P("results", "external")
@@ -139,6 +139,14 @@ def versions():
         moved.append({"feature": b["what_changed"], "from": a["version"], "to": b["version"], "held_out_mean_before": a["held_out"]["seed_mean_unslump"], "held_out_mean_after": b["held_out"]["seed_mean_unslump"],
                       "range_before": ra, "range_after": rb, "seeds_compared": ns, "cheat_range_before": a["held_out"]["seed_range_cheat"], "cheat_range_after": b["held_out"]["seed_range_cheat"],
                       "dev_before": a["dev"]["unslump"], "dev_after": b["dev"]["unslump"],
+                      "verdict": "only one seed on one side: not yet comparable" if ns < 2 else ("no measurable effect (the seed ranges overlap)" if overlap else ("raised" if rb[0] > ra[1] else "lowered") + " the held-out aha count beyond the seed range")})
+    base = ran[0] if ran else None
+    for b_ in ran[2:] if base else []:   # also each later version against version 0, which has the most seeds
+        ra, rb = base["held_out"]["seed_range_unslump"], b_["held_out"]["seed_range_unslump"]
+        ns = min(len(base["held_out"]["seeds"]), len(b_["held_out"]["seeds"])); overlap = not (rb[0] > ra[1] or rb[1] < ra[0])
+        moved.append({"feature": "everything added since v0 (cumulative)", "from": "v0", "to": b_["version"], "held_out_mean_before": base["held_out"]["seed_mean_unslump"], "held_out_mean_after": b_["held_out"]["seed_mean_unslump"],
+                      "range_before": ra, "range_after": rb, "seeds_compared": ns, "cheat_range_before": base["held_out"]["seed_range_cheat"], "cheat_range_after": b_["held_out"]["seed_range_cheat"],
+                      "dev_before": base["dev"]["unslump"], "dev_after": b_["dev"]["unslump"],
                       "verdict": "only one seed on one side: not yet comparable" if ns < 2 else ("no measurable effect (the seed ranges overlap)" if overlap else ("raised" if rb[0] > ra[1] else "lowered") + " the held-out aha count beyond the seed range")})
     flips = {}
     for hname in ("dev", "held_out"):

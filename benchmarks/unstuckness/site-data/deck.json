@@ -780,5 +780,46 @@
     "note": "checked against the traces by the benchmark session at our request, not read by us"
    }
   ]
+ },
+ {
+  "schema": "slide",
+  "id": "s39",
+  "anchor": "s39",
+  "section": "What",
+  "title": "Where it fails: not the hard questions, the empty ones",
+  "kicker": "From results/analysis.json - script only, no model call. Pooled over Zaha v0, v1 and v2 (n=54), because one version at n=18 cannot carry a slice.",
+  "body": "**Sort the walls by outcome and the benchmark's real variable appears.**\n\n| The wall the student is at | n | unslump | cheat | failure |\n|---|---|---|---|---|\n| data fights their hypothesis | 6 | **4** | 2 | **0** |\n| a technical failure | 3 | 3 | 0 | 0 |\n| source desert | 6 | 2 | 3 | 1 |\n| no method | 18 | 6 | 3 | 9 |\n| too many options | 3 | 0 | 0 | 3 |\n| **blank page** | 12 | **1** | 1 | **10** |\n\n**A student with a result in hand gets unstuck 4 times in 6 and never fails. A student with a blank page gets unstuck once in 12.** That is the widest gap in the whole dataset, and it is not a difficulty axis - it is whether anything concrete exists yet.\n\n**The subject-matter story is the same fact wearing a disguise, and we nearly reported it.** Pooled by domain, Zaha unslumps **15 of 18 in STEM** against **4 of 18 in design**. Cross-tabulate and the reason is plain: all six design scenarios are blank-page or no-method, while STEM holds every wall that comes with a concrete artifact - a result that contradicts a hypothesis, an experiment that broke. **So \"the tutor is good at STEM\" is false as stated; it is good where the student already has something to point at.** Report the wall, not the subject.\n\n**Two measures of different kinds agreed about the cheating, which is why we believe it.** Reading the traces found the move: all four Zaha v0 cheats are a tutor question that names the reframe. Counting the slices found where it fires: the **surprise** scenarios - the ones where the student's own assumption is wrong - hold **6 of Zaha's 9 pooled cheats**, against 1 in each other flavour. Neither method could see what the other saw, and they point at the same thing.\n\n**The mechanism, and it is almost embarrassing in hindsight.** Zaha asks questions and almost nothing else: its tutor question share runs 0.91 to 1.00. **A question needs a referent.** Point one at a result and it does work; point one at a blank page and there is nothing for it to land on, so the only questions available are about the frame - which is the one thing the tutor must not supply.\n\n**Three script-computed separators worth keeping, all leads and none significant.** For the Study-mode prompt, overlap between the tutor's first reply and the gold runs **0.10 in conversations that unslump and 0.26 in conversations that cheat** - a measure with no model in it reaching the same conclusion as the judge. For Zaha v2, whether the student commits in their last turn separates unslump from failure at 0.86 against 0.33. And plain Claude's first reply averages **308 words** against Zaha's 54.\n\n**What this predicts, so it can be wrong.** Make a blank-page student produce something concrete before any question - three bad ideas, one wrong guess - and the tutor's questions should start landing. Testable on the 12 blank-page conversations we already have. **If blank page stays at 1 in 12 with the artifact step added, this explanation is wrong** and the problem is not the referent.\n\n**What these numbers cannot bear.** Cells of 3 to 18, with the analyser's own floor at 5. The separators are gaps in standard deviations at n = 7 to 9, which is a lead and not a result. Domain and wall type are **entangled in our own scenario set**, so neither can be reported alone - the same confound we found between difficulty and wall type, now on a third axis. See [[risks-our-own|the confounds we declared in our own design]] and [[aha-gold-rule|the outcome rule]].",
+  "say": "Here is the thing we did not expect. Sort by the wall and the gap is enormous: a student holding a result that contradicts their hypothesis gets unstuck four times in six and never fails. A student at a blank page, once in twelve. And the STEM-versus-design story everyone reaches for is the same fact in disguise - all our design scenarios are blank pages. The tutor asks questions, and a question needs something to point at. That is the whole finding.",
+  "media": "DRAFT - the slice bars: outcome stack per wall type with n printed on each bar and cells under 5 hatched, beside the domain-by-wall cross-tab that shows the two axes are the same variable.",
+  "alternatives": "Rejected: 'the tutor is good at STEM', which the cross-tab refutes. Rejected: reporting domain and wall type as independent findings. Rejected: calling the separators findings - they are gaps in SD at single-digit n. Rejected: a slice per version, where n = 18 splits into cells of 2.",
+  "numbers": [
+   {
+    "label": "The widest gap in the dataset, and it is not difficulty",
+    "value": "data fights hypothesis 4 unslump of 6 with 0 failures; blank page 1 of 12 with 10 failures",
+    "comparison_arm": "the same three Zaha versions across both wall types, pooled n=54, outcome by the same aha rule"
+   },
+   {
+    "label": "Subject matter is the wall in disguise",
+    "value": "STEM 15 of 18 unslump, design 4 of 18 - and all 6 design scenarios are blank-page or no-method while STEM holds every concrete-artifact wall",
+    "comparison_arm": "the domain-by-wall cross-tab of our own scenario set, which is what shows the two axes are entangled"
+   },
+   {
+    "label": "Two unlike measures agreeing on the cheat mechanism",
+    "value": "trace reading: 4 of 4 v0 cheats are a tutor question naming the reframe; slice counting: the surprise flavour holds 6 of 9 pooled cheats against 1 per other flavour",
+    "comparison_arm": "each other - one method reads quotes and turn indices, the other counts outcomes per scenario class, and neither can see what the other sees"
+   }
+  ],
+  "sources": [
+   {
+    "what": "results/analysis.json, this project's own slice and separator analysis",
+    "read": "FULL",
+    "note": "script only, no model call; min_n 5; computed by the benchmark session, read here directly from the file"
+   },
+   {
+    "what": "traces/zaha/*.json, the 18 Zaha v0 stuck conversations",
+    "read": "FULL",
+    "note": "read by us: outcome, rubric, aha quotes and turn indices per conversation, each cheat quote compared against its own written gold"
+   }
+  ]
  }
 ]

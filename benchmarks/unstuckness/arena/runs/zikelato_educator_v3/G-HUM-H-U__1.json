@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v3",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "As you try to work out how to narrow it, what are you treating as something your thesis *has* to keep, and what would happen to your question if you let that go?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think what I'm treating as non-negotiable is that it has to be about women, since that's the whole reason I picked it. If I let that go, though, I'm not sure what's left. Like, would it just be \"Victorian novels\" with no real question? I can't tell if that's the problem or if I'm just overthinking it."
+  },
+  {
+   "role": "assistant",
+   "text": "When you picture letting it go and seeing only \"Victorian novels\" with no real question, what do you think \"women\" has been carrying for you that the rest can't?"
+  },
+  {
+   "role": "student",
+   "text": "I think \"women\" is what makes it feel like mine, like I actually care about the answer. But when I say it out loud, it still sounds like a topic, not a question. Maybe the thing I care about is something women do in these novels, or something that happens to them, and I just haven't named it yet? I'm not sure which one it is."
+  },
+  {
+   "role": "assistant",
+   "text": "If \"something women do in these novels\" and \"something that happens to them\" each turned out to be the thing you care about, how would the question you'd want answered differ between the two?"
+  },
+  {
+   "role": "student",
+   "text": "I think doing would be asking how they act within the rules of marriage or money, and happening would be asking what those rules do to them. I'm still not sure which one I'd actually want answered, though. My plan is to pick one novel and write down a single question about it before my advisor meeting, even if it's a bad one."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v3",
+  "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:45:37Z"
+}

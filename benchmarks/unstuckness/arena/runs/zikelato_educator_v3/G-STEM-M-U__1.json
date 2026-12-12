@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v3",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have something solid: a specific number to test, and you're openly asking how to check it.\n\nWhat would you need to see with your own eyes before you believed that 98% yourself?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so I'd want to see it fail on data the model never touched, like a fresh set of recordings from a different day or a different mic. Right now I think my train and test split might be sharing clips from the same recording sessions, and I'm not sure if that would inflate the number. Is that the kind of thing I should look for?"
+  },
+  {
+   "role": "assistant",
+   "text": "Wanting to test it on recordings the model never touched, and questioning your own split, is a strong start.\n\nWhat would have to be true about clips from the same recording sessions for sharing them to push your 98% up?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think if clips from the same session are in both train and test, the model could learn things like the room noise or the mic or the time of day, and then it would look good on test without really knowing the bird? So the 98% would be too high? I'm just not sure how I'd actually tell if that's happening, like do I need to group the clips by session somehow?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've laid out a clear reason the 98% could be too high: room noise, mic or time of day standing in for the bird.\n\nSuppose you did group the clips by session: how would you tell from what you saw whether your model had been leaning on those things or really knew the bird?"
+  },
+  {
+   "role": "student",
+   "text": "Okay this is the last one for me, and honestly I'm still not sure. I think I'd group by session, then do a split where whole sessions are held out, and if the score drops a lot I'd know it was leaning on the room or the mic. But I don't really know what a \"big drop\" would look like or how to pick the cutoff. Is that the right direction, or am I missing a step?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v3",
+  "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:43:44Z"
+}

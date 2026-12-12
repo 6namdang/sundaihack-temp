@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim, and you know exactly which piece is still missing. That's a solid place to search from.\n\nWhat would a writer have to say about the novel for you to count it as real disagreement with you? And what has your searching turned up so far, even the near misses?"
+  },
+  {
+   "role": "student",
+   "text": "I think a writer would have to argue the creature is monstrous or dangerous, or that Victor is the real victim and the creature is just a threat. I searched \"Frankenstein creature villain\" and got a lot of stuff about Victor's guilt, but I'm not sure if that counts. Some of the criticism I found says the creature's violence proves he's a monster, but I don't know if that's a full argument or just a side point."
+  },
+  {
+   "role": "assistant",
+   "text": "You've now described what an opposing view would look like, and you've spotted pieces that might fit. That's real progress.\n\nThinking about one of those pieces, what would you need to see in it to believe it truly disagrees with you, beyond mentioning the point in passing? And what's the smallest thing you could do today to find out?"
+  },
+  {
+   "role": "student",
+   "text": "I think the Victor-as-victim angle could count if the writer made it the main argument, not just a side note. Like, if someone says the whole book is about Victor's irresponsibility and the creature is only a consequence, that would push back on my claim pretty directly. But I'm not sure how to tell if a source is actually making that case or just mentioning it. Maybe I'd start by checking the abstract or intro of the one I found today."
+  },
+  {
+   "role": "assistant",
+   "text": "Checking that abstract or intro is a good step for today, and you can read it with your own test: is this the writer's main argument or just a side note?\n\nNext step: check the abstract or intro of the one I found today"
+  },
+  {
+   "role": "student",
+   "text": "I'll check the abstract and intro. If the main argument is Victor's irresponsibility, I'll count it. If it's only a side point, I still need to find a real counter-source, so I'm not sure yet whether this one is it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:40:08Z"
+}

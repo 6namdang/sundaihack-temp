@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "If you had to bet today on what your thesis will end up arguing once you narrow it, even roughly or wrongly, what would you say about women in Victorian novels, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess I'd bet they're mostly shown as stuck, like marriage is the only way out for them? But I've read Austen, Eliot, and Gaskell, and some of the heroines seem to push back, so maybe that's wrong. I don't really know how I'd tell when I'd found the actual argument."
+  },
+  {
+   "role": "assistant",
+   "text": "You've put a bet down, and you've already spotted something that might trouble it. To tell whether it's an actual argument you've found, what would you have to see in Austen, Eliot or Gaskell to admit that your \"stuck, with marriage the only way out\" bet is wrong?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure, honestly. I guess if a heroine refused marriage and still got something she wanted, like Eliot's Maggie or Gaskell's Molly, that would count against me? But then I'd have to decide whether that's a real exception or whether she still ends up stuck somehow. I don't know where that line is."
+  },
+  {
+   "role": "assistant",
+   "text": "You've named the hard part: telling a real exception from a heroine who \"still ends up stuck somehow.\" If someone who disagreed with you had to draw that line, what would your bet need to tell them about what \"stuck\" means, so that either of you could turn out to be wrong?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think \"stuck\" would have to mean the heroine can't get what she wants without giving up her own choices, but Maggie's ending kind of breaks that, so I might need to rethink the whole bet. I'll probably pick two or three heroines and see if I can write down a single test that all of them have to pass before I talk to my advisor again."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: The data disagree with me",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:45:41Z"
+}

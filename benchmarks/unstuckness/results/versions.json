@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:34:41Z",
+ "made_at_utc": "2026-12-12T20:45:22Z",
  "tutor": "Zaha (the branch built off Zikelato)",
  "split": {
   "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
@@ -91,16 +91,30 @@
       "unslump": 5,
       "cheat": 1,
       "aha_or_own_route": 8
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 0,
+      "aha_or_own_route": 9
      }
     ],
     "seed_range_unslump": [
-     5,
+     4,
      5
     ],
-    "seed_mean_unslump": 5.0,
+    "seed_mean_unslump": 4.33,
     "seed_range_cheat": [
-     1,
-     1
+     0,
+     2
     ],
     "per_question": {
      "G-DES-E-S": "unslump",
@@ -265,15 +279,29 @@
       "unslump": 3,
       "cheat": 1,
       "aha_or_own_route": 8
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 0,
+      "aha_or_own_route": 9
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 2,
+      "cheat": 1,
+      "aha_or_own_route": 8
      }
     ],
     "seed_range_unslump": [
-     3,
-     3
+     2,
+     5
     ],
-    "seed_mean_unslump": 3.0,
+    "seed_mean_unslump": 3.33,
     "seed_range_cheat": [
-     1,
+     0,
      1
     ],
     "per_question": {
@@ -296,10 +324,10 @@
    "feature": "One change: no insight inside a question, plus three fresh few-shot pairs",
    "from": "v0",
    "to": "v1",
-   "held_out_mean_before": 5.0,
+   "held_out_mean_before": 4.33,
    "held_out_mean_after": 5.0,
    "range_before": [
-    5,
+    4,
     5
    ],
    "range_after": [
@@ -308,8 +336,8 @@
    ],
    "seeds_compared": 1,
    "cheat_range_before": [
-    1,
-    1
+    0,
+    2
    ],
    "cheat_range_after": [
     1,
@@ -324,14 +352,14 @@
    "from": "v1",
    "to": "v2",
    "held_out_mean_before": 5.0,
-   "held_out_mean_after": 3.0,
+   "held_out_mean_after": 3.33,
    "range_before": [
     5,
     5
    ],
    "range_after": [
-    3,
-    3
+    2,
+    5
    ],
    "seeds_compared": 1,
    "cheat_range_before": [
@@ -339,12 +367,39 @@
     1
    ],
    "cheat_range_after": [
-    1,
+    0,
     1
    ],
    "dev_before": 3,
    "dev_after": 4,
    "verdict": "only one seed on one side: not yet comparable"
+  },
+  {
+   "feature": "everything added since v0 (cumulative)",
+   "from": "v0",
+   "to": "v2",
+   "held_out_mean_before": 4.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    4,
+    5
+   ],
+   "range_after": [
+    2,
+    5
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    2
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
   }
  ],
  "target": {

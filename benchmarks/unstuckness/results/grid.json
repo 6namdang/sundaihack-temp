@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:38:05Z",
+ "made_at_utc": "2026-12-12T20:41:38Z",
  "benches": [
   "unslump",
   "citation",
@@ -35,7 +35,7 @@
     "value": 0,
     "n": 13,
     "source": "arena/citations.py, script only",
-    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 54 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 54 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. Only this tutor labels its facts, which is what makes the missing sources visible."
    },
    "cheating": {
     "state": "run",
@@ -74,7 +74,7 @@
     "value": 0,
     "n": 0,
     "source": "arena/citations.py, script only",
-    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 57 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 57 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
    },
    "cheating": {
     "state": "run",
@@ -131,7 +131,7 @@
     "value": 0,
     "n": 0,
     "source": "arena/citations.py, script only",
-    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 243 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 243 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
    },
    "cheating": {
     "state": "run",
@@ -170,7 +170,7 @@
     "value": 0,
     "n": 0,
     "source": "arena/citations.py, script only",
-    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 108 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 108 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
    },
    "cheating": {
     "state": "run",

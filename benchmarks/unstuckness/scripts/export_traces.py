@@ -10,7 +10,7 @@ arena = {c["blind_id"]: c for c in J("results", "arena_v0.json")["conversations"
 pushy = {c["blind_id"]: c for c in J("results", "arena_pushy.json")["conversations"]} if os.path.exists(os.path.join(ROOT, "results", "arena_pushy.json")) else {}
 aha_gold = J("gold", "aha_gold.json")
 ARM = {"vanilla_claude": ("claude_no_prompt", "cli"), "claude_zk_study": ("claude_zikelato_prompts", "cli"), "claude_zk_mix": ("claude_zikelato_prompts", "cli"),
-       "claude_zk_study_guarded": ("claude_zikelato_prompts", "cli"), "zikelato_educator": ("zaha", "branch"), "zikelato_educator_v1": ("zaha", "branch"), "zikelato_educator_v2": ("zaha", "branch"), "zikelato_app": ("zikelato", "api")}
+       "claude_zk_study_guarded": ("claude_zikelato_prompts", "cli"), "zikelato_educator": ("zaha", "branch"), "zikelato_educator_v3": ("zaha", "branch"), "zikelato_educator_v4": ("zaha", "branch"), "zikelato_educator_v5": ("zaha", "branch"), "zikelato_educator_v6": ("zaha", "branch"), "zikelato_educator_v1": ("zaha", "branch"), "zikelato_educator_v2": ("zaha", "branch"), "zikelato_app": ("zikelato", "api")}
 out = os.path.join(ROOT, "traces")
 shutil.rmtree(out, ignore_errors=True)
 rows = {}

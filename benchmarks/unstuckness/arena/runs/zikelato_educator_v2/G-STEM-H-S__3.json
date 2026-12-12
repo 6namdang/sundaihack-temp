@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "If you had to put what you're trying to find out as one question, in one sentence, what would it be?\n\nAnd suppose someone set out to show the exact opposite about this pond: what would your sentence be taking for granted that they wouldn't?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay. I guess my sentence would be something like \"Do microplastics in the pond water make the fish sick?\" But I'm not sure that's even one question, since \"sick\" and \"harming\" could mean a bunch of different things. For the opposite version, I think they'd say the fish are fine and the plastic doesn't matter, but I'm not sure what they'd be assuming that I'm not. Like, do I even know what the fish would look like if they were harmed?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your doubt about \"harming\" and \"sick\" is worth staying with. If you were standing at the pond, what would you need to see with your own eyes to believe a fish had been harmed in the sense *you* care about?\n\nAnd reading your sentence word by word, which parts would your opposite-minded person refuse to grant you before any evidence came in?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think \"harming\" is the word I'd have to pin down first. If I'm honest, I'd want to see fish with visible damage, like gut inflammation or weird swimming, or maybe fewer fish over time. But I don't know if plastic would even cause that, or if the pond is just stressed for other reasons, like algae or low oxygen. The opposite person would probably say \"you haven't shown the fish are worse off than fish somewhere without plastic,\" and I think that's the part I'm stuck on. Do I need a comparison pond, or is that overthinking it?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've put your finger on something with that sceptic, so I'd hold the pond decision for a moment.\n\nWhen you say plastic \"harms\" these fish, what exactly are you claiming would be different, and compared with what?\n\nThen try your one-sentence question again, in a form where either answer, yes or no, would be something you could honestly report. How does it read now?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, this is my last one, so honestly I'm still not sure. I think the real problem is that I'd be comparing the pond to nothing right now. I'd need a pond without plastic, or at least a way to show the fish are worse off than fish somewhere else, and I don't have that. So my question might be something like \"Are the fish in this pond less healthy than fish in a comparison pond?\" but I don't know if I can even answer that with three water samples and a microscope. I'd probably go talk to my advisor about whether this is doable before I spend more time on the samples."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:39:30Z"
+}

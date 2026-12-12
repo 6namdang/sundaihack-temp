@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim and know exactly what's missing, which is a solid start. What would a writer have to say about the creature for you to count it as disagreeing with you? And what has your searching turned up so far, even the near misses?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a writer who says the creature is dangerous or monstrous, I guess? Like someone who thinks Victor was right to abandon him? My search has mostly turned up articles about the creature's humanity, and I'm not sure if those count as disagreeing or just agreeing in a different way."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned \"disagrees with me\" into something you can test, and you noticed that some articles might only seem different. When your essay calls the creature \"sympathetic,\" what exactly is it asking a reader to accept? And taking just one of those humanity articles, where, if anywhere, does its view part ways with yours?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay. I think my essay says the creature deserves sympathy, so the reader should feel bad for him and maybe blame Victor more than him. The humanity article I read says he's basically a person with feelings, which... I guess is close to what I'm saying? I'm not sure where they split, maybe on whether he's responsible for the murders?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've pulled your claim into parts (feeling for him, and blaming Victor more) and found a possible split yourself: responsibility for the murders. That's real progress.\n\nIf a writer agreed the creature has feelings but saw the murders differently from you, what would they need to say to challenge your essay? And what's the smallest thing you could do today to learn where your humanity article stands on that?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think a writer would have to say Victor is right to blame the creature for the murders, or that the creature's feelings don't make him less responsible. I'm not sure yet if my humanity article says that. I could reread the conclusion tonight and check whether it says anything about the murders, but I still don't know what I'd be looking for if it doesn't."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: The papers disagree",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: The papers disagree",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:39:53Z"
+}
