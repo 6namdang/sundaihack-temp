@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-DES-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Planning your feedback before Friday is a good move, and the questions will be stronger coming from you.\n\nWhat do you most want to know about your game that you can't tell by playing it yourself? And if a player's answer gave you that, what might it sound like?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I want to know whether people actually understand the rules without me explaining them, and where they get confused or bored. I guess a question could be something like \"what did you think was going on during turn two?\" But honestly I'm not sure that gets at the thing I care about, or if it's too vague to be useful."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already narrowed this to something you can watch for: whether people understand the rules without you, and where they get confused or bored. Noticing your draft might be vague is useful too.\n\nIf someone answered your turn-two question, how would you tell from their answer whether they'd understood? And what's the smallest thing you could do today to find out whether it gets you that?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd tell if they understood if they could explain the next move back to me in their own words, without me prompting. But the turn-two question might just get \"yeah it was fine,\" which tells me nothing. Maybe I should ask them to narrate what they'd do on their next turn instead? I'm not sure that's the right fix though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a clear sign of understanding, explaining the next move unprompted in their own words, and you caught how your first draft could miss it.\n\nWhat makes you unsure your new question fixes that? And what's the smallest thing you could do today that would tell you?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not totally sure. I think asking them to narrate their next turn is better, but I don't know if I should also ask them to say what they think the goal is, or just watch them play and write down where they stop to look at the rules. I'll probably try a bit of both on Friday and see what I actually end up with."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Lost the why",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:37:25Z"
+}

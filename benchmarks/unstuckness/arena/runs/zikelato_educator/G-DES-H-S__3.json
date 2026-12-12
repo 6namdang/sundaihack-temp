@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-DES-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down something useful: the tension you care about is a story that's procedurally generated yet feels tightly hand-authored, and you know your limits are 10 weeks, working solo.\n\nWhen you picture a player noticing that \"hand-authored\" feeling, what is the smallest moment where it happens? And what could you try today, in about 30 minutes, that would tell you something about whether that moment can be generated?"
+  },
+  {
+   "role": "student",
+   "text": "I guess the smallest moment is when a player talks to some NPC and realizes the guy remembers something they did three hours ago. That feels hand-written to me, but I have no idea how you'd generate that. Would a 30-minute test be to just make two random NPCs and see if one of them can reference the other? I'm not sure that tells me much though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've found a concrete moment to test, and you've noticed your two-NPC version might not tell you much, which is a useful doubt.\n\nWhat would a player have to see in that conversation to believe the NPC *remembers* them, and what would your test need to show that could prove you wrong?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think a player would believe the NPC remembers them if the NPC brought up something specific I did, like \"you went back for the key after I told you the cellar was flooded,\" and it changed what they said next. Generic stuff like \"welcome back, traveler\" wouldn't count.\n\nSo the test would need to show that the reference is specific and that it affects the dialogue. If two random NPCs can't produce that, the test is a fail. But honestly I don't know if I can even get the NPC to log the right event and reference it cleanly in 30 minutes. Is that the part I should test first?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've set a clear bar: the reference has to be specific and change what the NPC says next, and generic greetings don't count. That gives your test a real way to fail.\n\nOf everything your \"remembers me\" moment depends on, which piece would sink the whole idea if it failed, and why that one? What's the smallest version of it you could try today that could come out either way?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest: I'm still not sure. I think the piece that would sink it is the event log plus the reference actually changing the dialogue, because if the NPC can't pull a specific past event and branch on it, the \"remembers me\" feeling is just a greeting. But I don't know whether I can even build that in 30 minutes, or whether the procedural part breaks it. I'm going to try a tiny version tomorrow: one hardcoded event, one NPC, and see if the line changes. If that works I'll think about the procedural side, and if it doesn't I'll know the whole idea is in trouble."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:38:06Z"
+}

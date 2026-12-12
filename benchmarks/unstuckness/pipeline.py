@@ -61,6 +61,14 @@ def grid():
             row("Claude + Zikelato prompts", ["claude_zk_study", "claude_zk_mix", "claude_zk_study_guarded"], "traces/claude_zikelato_prompts/", "command-line tool"),
             row("Claude, no prompt", ["vanilla_claude"], "traces/claude_no_prompt/", "command-line tool")]
     extra = None
+    if os.path.exists(P("results", "citations.json")):   # our own script-only citation count (arena/citations.py)
+        CI = J("results", "citations.json")["arms"]
+        for r, keys in zip(rows, (["zikelato_educator"], ["zikelato_app"], ["claude_zk_study", "claude_zk_mix", "claude_zk_study_guarded"], ["vanilla_claude"])):
+            xs = [CI[k] for k in keys if k in CI]
+            if xs:
+                f = sum(x["fact_lines"] for x in xs); c = sum(x["fact_lines_with_citation"] for x in xs); t = sum(x["tutor_turns"] for x in xs); tot = sum(x["citations_total"] for x in xs)
+                r["citation"] = {"state": "run", "external": True, "value": c, "n": f, "source": "arena/citations.py, script only",
+                                 "what": f"labelled fact lines that carry a citation; {tot} citations of any kind in {t} tutor turns, so there is no citation to check for being made up. This counts citing, not truth."}
     # collaborators' bench output: results/external/*.json, see results/external/README.md
     KEY = {"zaha": 0, "zikelato": 1, "claude_zikelato_prompts": 2, "claude_no_prompt": 3}
     ext_dir = P("results", "external")
@@ -142,7 +150,7 @@ def versions():
     W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zaha (the branch built off Zikelato)", "split": split, "versions": out, "moved": moved, "target": {"held_out_unslump_of_9": 7, "why": "75% of 9 questions"}, "flips": flips,
        "reading": "Dev is one conversation per question. Held-out has up to three student seeds per version; the range across seeds is the noise floor, and a change smaller than that range is reported as no measurable effect."}, "results", "versions.json")
     for o in out: print("  ", o["version"], o["state"], "dev", o["dev"], "held-out", o["held_out"])
-def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py")
+def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py"); run("arena/citations.py"); grid(); run("scripts/make_summary.py")
 def site(): run("build.py")
 STAGES = {"questions": questions, "golds": golds, "harvest": harvest, "evaluate": evaluate, "grid": grid, "versions": versions, "analyze": analyze, "site": site}
 if __name__ == "__main__":
