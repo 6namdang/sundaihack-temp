@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-H-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear claim you want to test, plus samples and a tool to start looking with. That's a real starting point.\n\nWhat would you need to see with your own eyes to believe microplastics are harming those fish? And what's the smallest piece of that you could look into today, to learn whether your samples and microscope can show it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, I guess I'd need to see the microplastics actually inside the fish, or see the fish get sick or die when there's more plastic around? But I don't have fish to look at, only the water. So maybe I start with the water samples and count the particles under the microscope? Not sure if counting alone tells me anything about harm though."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've spotted something important: finding particles in water and showing harm to fish may not be the same thing. You noticed that yourself.\n\nIf you counted the particles, what could you honestly say afterward, and what would still be missing? And who might already have had to show that something in water was harming animals, even if it wasn't plastic?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, if I count particles, I could say how many are in each sample, I guess. But that wouldn't say the fish are harmed, right? Maybe I'd need to compare to a pond without plastic, but I don't know how I'd find one on campus. And I'm not sure who would have already shown harm from something in water, maybe scientists testing rivers for pollution?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've separated \"plastic is there\" from \"fish are harmed\", and thought about comparison. Both are real progress, and river pollution is a promising lead.\n\nFact: The field that studies how pollutants affect living things is called ecotoxicology.\n\nIn one example from that kind of work, what did researchers have to show before they could claim harm? Could you spend 30 minutes today finding one, and what would you want to learn from it?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think they had to show the pollutant was in the water at a meaningful level, and that the animals did worse than ones in a clean spot. I still don't know how I'd get fish data from our pond, so I'm stuck there. I'll look for one river study this week and see what they actually measured."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got a clear claim to work toward, plus samples and a microscope in hand, which is a real start.\n\nBefore deciding what to do next, what would you need to see with your own eyes to believe that microplastics are harming the fish in the pond, and why would that convince you?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess I'd need to see the microplastics in the water, and then see the fish doing something worse? Like if the fish that live near more plastic look sick or something. But I honestly don't know if that would prove it, or if fish just get sick for other reasons too."
+  },
+  {
+   "role": "assistant",
+   "text": "You've spotted something important: seeing sick fish near more plastic and knowing the plastic *made* them sick might not be the same thing.\n\nPicture that you did find fish looking sick near more plastic, and someone said, \"fish just get sick for other reasons too.\" What would have to be true for you to convince them, or yourself, that they were wrong?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need a comparison, like fish from a spot with lots of plastic next to fish from a spot with little or none? But then if the high-plastic fish are sick, I don't know if that's the plastic or something else about that part of the pond, like the water temperature or what they eat. Do I need to somehow control for that?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've put your finger on a real difficulty yourself: the two spots might differ in more than plastic.\n\nWhat's your guess: if the high-plastic fish are sick, and \"something else about that part of the pond\" differs too, what could you honestly claim about the plastic, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. I guess I could only say the plastic is linked to the sick fish, not that it's causing it? So I'd probably have to write it up as a correlation and say the pond differences might explain it. That feels like it makes my whole project kind of weak though, and I'm not sure what I'd change about the design to fix that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:52:33Z"
+}

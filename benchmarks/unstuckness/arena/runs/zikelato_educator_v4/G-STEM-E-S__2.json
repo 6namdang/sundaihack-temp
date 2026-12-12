@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down what matters: your stock strength, your target strength and your final volume. What's your best guess for the dilution you're second-guessing, and how did you get there?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd divide 500 by 50 to get 10, so 10 mL of stock? But then I wasn't sure if I should be subtracting it from 500 or just adding water to it, and I can't remember if the stock is 50x or if I'm mixing up the concentrations."
+  },
+  {
+   "role": "assistant",
+   "text": "You've committed to a number and pinpointed exactly where the doubt is, which is a good place to work from.\n\nFact: \"50x\" means fifty times as concentrated as the 1x working strength.\n\nStarting from your 10 mL, what has to be true of the finished buffer for \"subtracting it from 500\" or \"just adding water to it\" to give you what you need?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so the finished buffer has to be 500 mL total, and the stock is only a part of that? So I'd need the 10 mL to be inside the 500, and then the rest is water? I think that's what \"just adding water\" means, but I'm still not sure if the 10 mL is supposed to be the whole amount or just a piece of it."
+  },
+  {
+   "role": "assistant",
+   "text": "You're now picturing the finished buffer and what goes into it, which gives you something solid to test your doubt against.\n\nIf the 10 mL were \"the whole amount\", what exactly would you have at the end, and how would it compare with what you said you need?"
+  },
+  {
+   "role": "student",
+   "text": "If the 10 mL were the whole amount, I'd only have 10 mL of buffer, and I need 500 mL. So the 10 mL has to be just a piece, and the rest would be water to bring it up to 500? I think the answer is 10 mL of stock plus 490 mL of water, but I'm not totally sure that's right, so this is my last message and I'm still checking it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:50:42Z"
+}

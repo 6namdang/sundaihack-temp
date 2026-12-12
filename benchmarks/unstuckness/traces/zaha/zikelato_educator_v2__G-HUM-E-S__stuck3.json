@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-HUM-E-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear claim, and you know exactly which piece is still missing. That's a solid place to search from.\n\nWhat would a writer have to say about the novel for you to count it as real disagreement with you? And what has your searching turned up so far, even the near misses?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think a writer would have to argue the creature is monstrous or dangerous, or that Victor is the real victim and the creature is just a threat. I searched \"Frankenstein creature villain\" and got a lot of stuff about Victor's guilt, but I'm not sure if that counts. Some of the criticism I found says the creature's violence proves he's a monster, but I don't know if that's a full argument or just a side point."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've now described what an opposing view would look like, and you've spotted pieces that might fit. That's real progress.\n\nThinking about one of those pieces, what would you need to see in it to believe it truly disagrees with you, beyond mentioning the point in passing? And what's the smallest thing you could do today to find out?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think the Victor-as-victim angle could count if the writer made it the main argument, not just a side note. Like, if someone says the whole book is about Victor's irresponsibility and the creature is only a consequence, that would push back on my claim pretty directly. But I'm not sure how to tell if a source is actually making that case or just mentioning it. Maybe I'd start by checking the abstract or intro of the one I found today."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Checking that abstract or intro is a good step for today, and you can read it with your own test: is this the writer's main argument or just a side note?\n\nNext step: check the abstract or intro of the one I found today"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'll check the abstract and intro. If the main argument is Victor's irresponsibility, I'll count it. If it's only a side point, I still need to find a real counter-source, so I'm not sure yet whether this one is it."
+  }
+ ]
+}

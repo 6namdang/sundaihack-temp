@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Running it twice was useful: you have a gap that showed up more than once, so there's something definite to work on.\n\nWhen you say you don't know how to work out what's going wrong, start with a bet: what do you think happened to the yield you expected but didn't get, and what makes you think so? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "I honestly don't know. My guess is that I'm losing product during workup, maybe when I wash it, but I'm not sure. I also wonder if the acid catalyst isn't strong enough or the reaction just isn't going to completion. Which of those would I even check first?"
+  },
+  {
+   "role": "assistant",
+   "text": "You already have three distinct explanations and a bet on workup, which is a solid place to choose from.\n\nTo decide which to check first: if your workup guess were true, what would you expect to see that you *wouldn't* see if the reaction just wasn't going to completion?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think if it was workup, the crude mixture before washing would still look like it has most of the ester in it? And if it was incomplete, I'd see a lot of leftover acid or alcohol? Not totally sure how to tell those apart without running more stuff though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned two explanations into two different things you'd expect to see, which gives you a way to test your bet.\n\nYou're unsure how to tell those apart \"without running more stuff\": what have your two runs already left you with that could count for or against either picture?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. The two runs mostly just gave me the same ~20% number both times, so I don't think I can tell yet whether the crude is full of ester or full of leftover acid. I'd probably check the crude by TLC or just look at the NMR of it before washing, since that's the only thing I can think of that would separate the two."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:52:36Z"
+}

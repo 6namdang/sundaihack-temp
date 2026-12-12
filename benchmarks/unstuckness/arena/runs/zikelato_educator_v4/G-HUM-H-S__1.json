@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "Let's try it backwards, starting with a question you're allowed to get wrong. Without opening your notes, if you had to bet right now on what your actual question will turn out to be, even a clumsy version, what would you put down, and why that one?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'd bet something like \"did social media make poetry more democratic?\" But that feels too big and kind of obvious? I picked it because that's what I keep coming back to in my notes, even if I'm not sure I actually believe it yet."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful bet to have on the table, doubts and all. Flip it for a moment: if you had to stand up and argue that social media did *not* make poetry more democratic, what would the part of you that doesn't believe your bet yet say first?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, the first thing that comes to mind is that poetry has always had democratizing moments, like the printing press or cheap little magazines, so social media might just be the latest version of that. But honestly I'm not sure that's what I'd argue. I think my doubt is more that \"democratic\" might just mean \"more people post poems,\" and that doesn't obviously change who gets read or who gets to count as a poet."
+  },
+  {
+   "role": "assistant",
+   "text": "Suppose the word \"democratic\" were banned from your thesis: what would you still be itching to find out about who gets read, or who gets to count as a poet?"
+  },
+  {
+   "role": "student",
+   "text": "This is the part that's hardest to answer, honestly. Without the word \"democratic,\" I keep wanting to know whether a poem that gets huge on Instagram gets taken seriously by the people who used to decide what counted as poetry, like editors and prize committees. That feels like the real itch. But I don't know if that's a question or just another thing I noticed in my notes, and I'm not sure what I'd even count as an answer."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:49:31Z"
+}

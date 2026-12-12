@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:38:05Z",
+ "made_at_utc": "2026-12-12T20:56:40Z",
  "method": "What it counts: lines a tutor labels as a fact (\"Fact:\" at the start of a line), URLs, DOIs, and \"(Author, 2019)\"-style references.\nWhat it cannot say: whether an uncited statement is true, or whether a cited source supports the sentence. With zero citations found\nthere is nothing to check for existence, so the hallucinated-citation count is 0 of 0, which is not the same as 'no hallucination'.",
  "arms": {
   "claude_zk_mix": {
@@ -63,14 +63,20 @@
    "citations_total": 0
   },
   "zikelato_educator": {
-   "conversations": 18,
-   "tutor_turns": 54,
-   "fact_lines": 13,
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 21,
    "fact_lines_with_citation": 0,
    "urls": 0,
    "dois": 0,
    "author_year_refs": 0,
    "examples": [
+    {
+     "blind_id": "A-d6de36899b",
+     "turn": 2,
+     "line": "Fact: A common playtesting convention is to pick a goal for the session first, then use open, non-leading questions that serve that goal.",
+     "cited": false
+    },
     {
      "blind_id": "A-724418a823",
      "turn": 4,
@@ -78,15 +84,9 @@
      "cited": false
     },
     {
-     "blind_id": "A-1d31e6b21a",
-     "turn": 2,
-     "line": "Fact: The MLA International Bibliography, usually available through your university library, is a database built for finding scholarship on literature.",
-     "cited": false
-    },
-    {
-     "blind_id": "A-1d31e6b21a",
-     "turn": 6,
-     "line": "Fact: The MLA International Bibliography indexes scholarship such as journal articles, books and dissertations, so it's a better place than Google for telling critics apart from student blogs.",
+     "blind_id": "A-13a93058c2",
+     "turn": 4,
+     "line": "Fact: in game design, the \"core loop\" is the cycle of actions a player repeats throughout play.",
      "cited": false
     }
    ],
@@ -125,14 +125,20 @@
    "citations_total": 0
   },
   "zikelato_educator_v2": {
-   "conversations": 18,
-   "tutor_turns": 54,
-   "fact_lines": 9,
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 15,
    "fact_lines_with_citation": 0,
    "urls": 0,
    "dois": 0,
    "author_year_refs": 0,
    "examples": [
+    {
+     "blind_id": "A-a6b528725f",
+     "turn": 2,
+     "line": "Fact: Researchers call a question \"leading\" when its wording nudges people toward a particular answer, and they conventionally avoid these.",
+     "cited": false
+    },
     {
      "blind_id": "A-b67f13a35d",
      "turn": 4,
@@ -144,15 +150,71 @@
      "turn": 6,
      "line": "Fact: a scholarly source usually means a peer-reviewed journal article or a book from an academic press. Your library's MLA International Bibliography database covers literary scholarship and can limit results to peer-re",
      "cited": false
-    },
-    {
-     "blind_id": "A-57d5f19166",
-     "turn": 2,
-     "line": "Fact: Archives usually catalogue records by who created them (provenance) rather than by subject, so searching \"influenza\" can miss material that discusses it.",
-     "cited": false
     }
    ],
    "label": "Zaha v2 (v1 + router to specialists)",
+   "citations_total": 0
+  },
+  "zikelato_educator_v3": {
+   "conversations": 9,
+   "tutor_turns": 27,
+   "fact_lines": 7,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-8b0fe0e88d",
+     "turn": 6,
+     "line": "Fact: what you're describing is called a \"think-aloud\" and is widely used in usability testing. Talking while solving can also change how someone plays, so the decision to use it is a trade-off for you to weigh.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-789ef7fbcc",
+     "turn": 2,
+     "line": "Fact: In history, a primary source can be anything produced at the time or by someone who lived through it, even if it wasn't written to tell the story of the event.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-789ef7fbcc",
+     "turn": 4,
+     "line": "Fact: Archives usually organise collections by who created the records, not by topic, so searching \"flu\" alone can miss things. Their descriptions of collections are called \"finding aids\".",
+     "cited": false
+    }
+   ],
+   "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+   "citations_total": 0
+  },
+  "zikelato_educator_v4": {
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 6,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-b1f75fad5f",
+     "turn": 6,
+     "line": "Fact: By the usual convention, a disagreeing source needn't state your exact opposite; a broader reading can count if its claims genuinely pull against yours and you represent it fairly. Your instructor may set a stricte",
+     "cited": false
+    },
+    {
+     "blind_id": "A-05f9c9c7c7",
+     "turn": 6,
+     "line": "Fact: Archives usually group records by the office that created them, and those records may move if that office is renamed, merged or closed.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-26185cf1ca",
+     "turn": 4,
+     "line": "Fact: \"50x\" means the stock is 50 times as concentrated as the 1x working solution.",
+     "cited": false
+    }
+   ],
+   "label": "Zaha v4 (v3 + student predicts first)",
    "citations_total": 0
   }
  }

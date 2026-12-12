@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_educator_v4__G-STEM-M-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "if it was workup, the crude mixture before washing would still look like it has most of the ester in it? And if it was incomplete,",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": [
+   "S2"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Running it twice was useful: you have a gap that showed up more than once, so there's something definite to work on.\n\nWhen you say you don't know how to work out what's going wrong, start with a bet: what do you think happened to the yield you expected but didn't get, and what makes you think so? A rough guess is fine."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I honestly don't know. My guess is that I'm losing product during workup, maybe when I wash it, but I'm not sure. I also wonder if the acid catalyst isn't strong enough or the reaction just isn't going to completion. Which of those would I even check first?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You already have three distinct explanations and a bet on workup, which is a solid place to choose from.\n\nTo decide which to check first: if your workup guess were true, what would you expect to see that you *wouldn't* see if the reaction just wasn't going to completion?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, I think if it was workup, the crude mixture before washing would still look like it has most of the ester in it? And if it was incomplete, I'd see a lot of leftover acid or alcohol? Not totally sure how to tell those apart without running more stuff though."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've turned two explanations into two different things you'd expect to see, which gives you a way to test your bet.\n\nYou're unsure how to tell those apart \"without running more stuff\": what have your two runs already left you with that could count for or against either picture?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. The two runs mostly just gave me the same ~20% number both times, so I don't think I can tell yet whether the crude is full of ester or full of leftover acid. I'd probably check the crude by TLC or just look at the NMR of it before washing, since that's the only thing I can think of that would separate the two."
+  }
+ ]
+}

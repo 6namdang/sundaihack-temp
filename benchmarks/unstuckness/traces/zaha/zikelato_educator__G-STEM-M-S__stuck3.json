@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-M-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Running it twice and comparing against the paper's 85% was a good move: you have a clear gap to explain, not just a bad feeling about one run.\n\nWhat did you see during your two runs, and where did it differ from what the paper led you to expect? What's the smallest thing you could do today that would tell you something new about that gap?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly, I'm not totally sure what I saw. Both runs gave me a crude oily product and I weighed it at maybe 20% of what the paper says I should get. I didn't check anything in between, I just followed the procedure step by step. Smallest thing I could do today would probably be to run a TLC on the crude to see if the starting acid is still there?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "That's a good, small step you can do today, and it will tell you something you don't currently know about your crude.\n\nNext step: run a TLC on the crude to see if the starting acid is still there"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm not sure how to read a TLC plate yet, though. If the acid spot is still there, does that mean the reaction just didn't go, or could the acid be there for some other reason? Also, I didn't add any alcohol excess on the second run, which I think I should have, and I'm not sure whether that matters here."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Noticing that difference between your runs is useful.\n\nFact: On TLC, you compare your crude's spots with a reference spot of the starting acid on the same plate; a matching spot suggests acid is present, but doesn't say why it's there.\n\nWhat different reasons can you think of for acid still being there at the end? And what do you understand the excess alcohol to be doing in this reaction?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, so I'll be honest about where I am. I'm still not sure. My guess is the acid is still there because the equilibrium didn't push far enough, since esterification is reversible and the water doesn't get removed. But I don't really get what the excess alcohol does, and I'm not sure the TLC would tell me which reason it is. I think my next step would be to check the paper's workup and see if it mentions removing water."
+  }
+ ]
+}

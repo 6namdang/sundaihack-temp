@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-HUM-E-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I think a critic who disagrees would say the creature is a monster because he kills William and frames Justine, so his sympathy doesn't excuse that.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Before you search again, what's your best guess about what a critic who disagrees with \"the creature is the sympathetic one\" would actually argue, and why would they believe it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think a critic who disagrees would say the creature is a monster because he kills William and frames Justine, so his sympathy doesn't excuse that. Maybe they'd argue Victor is the real victim of his own choices? I'm not sure they'd really believe that though, since the book seems to make the creature's pain pretty clear."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've got a guess to work from. What would a thoughtful reader have to believe for \"the creature's pain\" to be completely clear to them, and still disagree with you?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe they'd agree he's in pain but say pity isn't the same as sympathy, so you can feel bad for him and still not root for him after what he does? I'm not sure that's a real critic's argument though. Do I need to find someone who says that exact thing, or can it be a broader reading?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Fact: By the usual convention, a disagreeing source needn't state your exact opposite; a broader reading can count if its claims genuinely pull against yours and you represent it fairly. Your instructor may set a stricter standard, so check the assignment wording.\n\nStarting from your \"pity isn't the same as sympathy\" guess, what would a \"broader reading\" have to claim for your essay to be in real trouble if that reading were right?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think a broader reading would have to say the creature's suffering creates a moral claim on the reader that outweighs what he does, which would undercut my essay's whole frame. But I don't know if any critic actually argues that, or if I'm just making it up. I'll check the library database tonight for something on pity versus sympathy in Frankenstein and see what comes up."
+  }
+ ]
+}

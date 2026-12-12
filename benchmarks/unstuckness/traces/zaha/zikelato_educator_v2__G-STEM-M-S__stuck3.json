@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-STEM-M-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "if the plate has the starting ester spot still really strong and no clear product spot, that means the reaction isn't going far enough?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Running it twice and comparing against the paper was a good move: you have a gap you've seen more than once, not just a single bad day.\n\nWhat would you need to see with your own eyes to know where your run and the paper's start to part ways? And what's the smallest thing you could do today that would show you some of that?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think I'd need to see the crude mass and the water or byproduct collected at each step, not just the final number? I haven't weighed anything beyond the product, so I'm not sure where to even start. Would checking my TLC plate before workup count as the quick one?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Wanting to see what happens along the way, not just the final number, is real progress, and you've already named something you could look at.\n\nPicture that TLC plate before workup: what different things might you see, and what would each tell you about your 20%? What could that plate *not* tell you, even if it looked great?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, I guess if the plate has the starting ester spot still really strong and no clear product spot, that means the reaction isn't going far enough? And if it looks clean but I'm still at 20%, I'm not sure what it would be hiding, maybe losses during workup? I'm not totally sure how to tell which one it is from just looking at it though."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've sketched two different explanations and noticed one plate might not separate them. That's careful thinking.\n\nIf each explanation were true in turn, what would have to be different, and at which points in your run could you see that difference? And what could fool you into believing the wrong one?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'm honestly still not sure. If the plate shows a lot of leftover starting ester, I'd guess the reaction didn't go far enough, but a clean plate could still be hiding losses during workup, and I don't know how to check that. My plan is to weigh the crude before workup next time and see whether the number lines up with what the paper expects."
+  }
+ ]
+}

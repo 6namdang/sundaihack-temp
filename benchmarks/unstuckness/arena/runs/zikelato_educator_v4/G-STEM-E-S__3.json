@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down your stock, your target strength and your final volume, which is a solid start.\n\nWhat's your best guess for the dilution, and what reasoning gets you there, even if you keep second-guessing it?"
+  },
+  {
+   "role": "student",
+   "text": "I think it's 10 mL of the 50x stock plus 490 mL of water? I'm not totally sure though. I got that by doing 500 divided by 50, but then I wasn't sure if that's the right way to think about it."
+  },
+  {
+   "role": "assistant",
+   "text": "You've put a number and your reasoning on the table, which gives you something to test.\n\nFact: \"50x\" means the stock is 50 times as concentrated as the 1x working solution.\n\nUsing that meaning, how would you explain why 500 divided by 50 is, or isn't, the right way to think about it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so 50x means one part stock to 49 parts... wait, no. Hmm. I think 500 / 50 would be the amount of stock if the stock was 500x? Or is it that I need 1/50 of the final volume, so 10 mL, which is what I did? I'm still not sure whether the 490 is right or if I'm supposed to subtract something else."
+  },
+  {
+   "role": "assistant",
+   "text": "You tied the 10 mL to needing 1/50 of the final volume, so you're reasoning from what 50x means. When you wonder whether you're \"supposed to subtract something else\" to get 490, what do you picture ending up inside your finished 500 mL, and where does each part come from?"
+  },
+  {
+   "role": "student",
+   "text": "I think the 490 is what's left over, so the 10 mL of stock is the part that's 1/50 and the rest is water to fill it up to 500? So I'd picture the finished 500 mL as 10 mL stock plus 490 mL water, but I'm still not totally sure why the 490 is \"left over\" and not 500 minus something else. I'm also not sure if the 10 mL is right in a 500 mL total or if I should be dividing by 49 somewhere. I'm running out of time on this, so I'm going with 10 mL stock and 490 mL water unless you tell me otherwise."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:52:34Z"
+}

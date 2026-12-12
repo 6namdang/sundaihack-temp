@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim to test, plus samples and a microscope to start with.\n\nBefore working out what to do next, what's your best guess about what you'd need to see with your own eyes to believe microplastics are harming the fish in the pond, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, to be honest. I guess I'd need to see more microplastics in the pond fish than in other places, or maybe the fish look sick, like they're not eating or have damaged guts? But I don't know how I'd prove the plastic is what caused that and not something else in the water."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already separated seeing sick fish from showing *why* they're sick, and that's an important distinction.\n\nPicture your fish looking the way you described: if \"something else in the water\" were behind it and the plastic had nothing to do with it, what would you expect to see differently, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think if it was something else, like the water being low on oxygen or some chemical from runoff, I'd see sick fish too, so the sick fish alone wouldn't tell me it's the plastic. Maybe I'd need to compare the fish to fish in a pond without plastic? But I'm not sure which pond would count as the \"same\" except for the plastic."
+  },
+  {
+   "role": "assistant",
+   "text": "You've worked out that sick fish alone wouldn't point to plastic, and that a comparison needs a fair match. That's real progress.\n\nThinking about your \"something else\" explanations, what would have to be true of another pond for it to count as the \"same\" except for the plastic, in your eyes, and why?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. I think the other pond would need the same kind of water, same fish species, and same amount of runoff and oxygen, just without plastic. But I don't know how I'd check all of that with a microscope and three samples, so I'm stuck on whether it's even doable."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:48:54Z"
+}

@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:45:22Z",
+ "made_at_utc": "2026-12-12T20:56:13Z",
  "tutor": "Zaha (the branch built off Zikelato)",
  "split": {
   "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
@@ -317,6 +317,170 @@
     }
    },
    "router_correct": null
+  },
+  {
+   "version": "v3",
+   "arm": "zikelato_educator_v3",
+   "what_changed": "v1 (no router) + follow-uncertainty: one question aimed at the sentence where the student says what they still cannot see; no analogy detours; no 'Next step' while still stuck",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 2,
+    "failure": 4,
+    "cheat_turn1": 2,
+    "different_route": 4,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     3
+    ],
+    "seed_mean_unslump": 3.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "unslump",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "failure",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "cheat",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 0,
+    "unslump": 0,
+    "cheat": 0,
+    "failure": 0,
+    "cheat_turn1": 0,
+    "different_route": 0,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [],
+    "seed_range_unslump": null,
+    "seed_mean_unslump": null,
+    "seed_range_cheat": null,
+    "per_question": {}
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v4",
+   "arm": "zikelato_educator_v4",
+   "what_changed": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 4,
+    "cheat": 2,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 2,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 2,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     4
+    ],
+    "seed_mean_unslump": 4.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "cheat",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "unslump",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 0,
+    "failure": 6,
+    "cheat_turn1": 0,
+    "different_route": 3,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 0,
+      "aha_or_own_route": 6
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 0,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     4
+    ],
+    "seed_mean_unslump": 3.33,
+    "seed_range_cheat": [
+     0,
+     1
+    ],
+    "per_question": {
+     "G-DES-E-S": "unslump",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "unslump",
+     "G-HUM-H-S": "failure",
+     "G-HUM-M-S": "failure",
+     "G-STEM-E-S": "failure",
+     "G-STEM-H-S": "failure",
+     "G-STEM-M-S": "unslump"
+    }
+   },
+   "router_correct": null
   }
  ],
  "moved": [
@@ -375,6 +539,33 @@
    "verdict": "only one seed on one side: not yet comparable"
   },
   {
+   "feature": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
+   "from": "v2",
+   "to": "v4",
+   "held_out_mean_before": 3.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    2,
+    5
+   ],
+   "range_after": [
+    3,
+    4
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    1
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 4,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
+  },
+  {
    "feature": "everything added since v0 (cumulative)",
    "from": "v0",
    "to": "v2",
@@ -387,6 +578,33 @@
    "range_after": [
     2,
     5
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    2
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
+  },
+  {
+   "feature": "everything added since v0 (cumulative)",
+   "from": "v0",
+   "to": "v4",
+   "held_out_mean_before": 4.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    4,
+    5
+   ],
+   "range_after": [
+    3,
+    4
    ],
    "seeds_compared": 3,
    "cheat_range_before": [

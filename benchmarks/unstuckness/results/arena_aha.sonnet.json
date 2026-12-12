@@ -3526,6 +3526,546 @@
     "quote_found": true
    },
    "outcome": "unslump"
+  },
+  {
+   "id": "A-789ef7fbcc",
+   "why": "The student names health board reports and council minutes, and the tutor asks guiding questions, but neither expresses that routine record-keeping prompted by illness and death, by people with no reason to downplay the flu, is itself evidence to seek.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-74112b209e",
+   "why": "The student sees that \"women\" is a topic rather than a question and plans one question on one novel, but never ties it to something they keep noticing, evidence that could prove an answer wrong, or a finishing point, and the tutor's questions don't contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-56ccb4d6ff",
+   "why": "The student talks about recurrence across speakers and wanting to show why they mention it, but neither party raises comparing how different people date, explain or give meaning to change, depending on who they are or when they arrived.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-60f8ab0831",
+   "why": "The tutor's turn 2 question already carries the idea that the consistent result should be treated as real and interpreted, and the student in turn 3 tentatively proposes in their own words that the gene may suppress biofilm, which is a listed partial form.",
+   "student": {
+    "turn": 3,
+    "quote": "Or it actually suppresses biofilm?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "you ask how to \"fix\" the experiment, but three replicates are giving you the same answer. If the experiment is working exactly as it should, what is it telling you",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-05f9c9c7c7",
+   "why": "The tutor's turn 2 question already contains the accepted partial form (ask who had to write something down because of the flu), and the student first ties a concrete death record to a record-keeper, tentatively, in turn 5, whereas turn 3 only lists possible writers.",
+   "student": {
+    "turn": 5,
+    "quote": "I think the health office would have kept stuff like death certificates or reports?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "who in your town would have had a reason to write something down because of the flu, and why?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-ec736f3f72",
+   "why": "The tutor's turn 4 question builds in the core idea that a real argument must be disprovable by the texts, while the student names counterexamples and plans a test but never states that they need one narrow, falsifiable question instead of covering the whole topic.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "To tell whether it's an actual argument you've found, what would you have to see in Austen, Eliot or Gaskell to admit that your",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-687cae0687",
+   "why": "The student mentions blamed causes, who raised them and disagreements (turns 5 and 7), but as ways to find a cause and avoid cherry-picking, not as seeing that contrasts between speakers are the argument, and the tutor only asks open questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-7070592da0",
+   "why": "The student first voices the partial aha (the gene may restrain biofilm) in turn 3, and the tutor first states it in turn 4 by echoing that idea, since turn 2 only points at the student's assumption.",
+   "student": {
+    "turn": 3,
+    "quote": "I guess the knockout just makes more biofilm? Like the gene is repressing it?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "So take your bet seriously, that the gene is repressing biofilm.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-edc7d4fbe6",
+   "why": "In turn 3 the student, tentatively but in their own words, identifies that shared recordings across train and test could let the model memorise them, while the tutor never states or embeds this insight.",
+   "student": {
+    "turn": 3,
+    "quote": "the test set is too similar to the training set? Like if the same bird recordings got split into both, the model might just memorize them.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-5c9b148aa2",
+   "why": "In turn 7 the student ties a question for players to their worry that rules will be silently misread (a partial form), while the tutor only asks guiding questions that don't contain the insight.",
+   "student": {
+    "turn": 7,
+    "quote": "I'd never learn the rule got misread. So maybe I should ask each player to explain one rule back to me",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-5d325ae68d",
+   "why": "In turn 3 the student names what they need the playtest to reveal (a listed partial form), after the tutor's turn 2 question had already embedded the move of deciding that before writing questions.",
+   "student": {
+    "turn": 3,
+    "quote": "I think I'd need to know if people actually understood the rules without me explaining them? Like if they got stuck or kept asking how turns work.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Before writing any questions, what's your guess: after Friday, what will you most need the players' answers to tell you about your game",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-71605f2cf7",
+   "why": "In turn 5 the student tentatively says that felt-during-play answers show what to fix while \"did you like it\" doesn't, and the tutor only asks questions and briefly reflects the student's own reasoning without supplying the insight.",
+   "student": {
+    "turn": 5,
+    "quote": "I think the \"felt during play\" stuff is what I can actually fix? Like if they say the middle got boring, I know where to cut.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-fab5ff48d5",
+   "why": "The student notices that hand-written links strain the procedural goal and the ten-week limit but never accepts a tradeoff among the must-haves, and the tutor only acknowledges the tension and asks open questions without saying to choose one and shrink the others.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-1ef462909b",
+   "why": "The student floats cutting or scoping down a piece and calls procedural generation the reason for the project, but never accepts a tradeoff or concludes one must be made before starting, and the tutor only asks open questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b9d3632904",
+   "why": "The student proposes a starting order and voices testing doubts but never accepts that a must-have has to be chosen and the others shrunk, and the tutor only asks probing questions that don't contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-a6001fc1f6",
+   "why": "The student notes that an obvious green answer leaves nothing to decide and that a test must keep the trade-off, but never says to first pick the dilemma or feeling about climate change and judge loops against it, and the tutor only asks open questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-84d0952242",
+   "why": "The student notes that a \"greenest\" choice would lack tension and proposes a paper test, but neither speaker says to first choose the dilemma or intended player experience and judge loops against it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-0901d7af95",
+   "why": "The student identifies missing decisions and visible consequences, but neither party says to first choose the dilemma or feeling about climate change that players should experience and judge loops against it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b1f75fad5f",
+   "why": "In turn 3 the student names the killing and framing as an opponent's grounds for rejecting the sympathetic reading, while the tutor never supplies that insight and only asks questions or explains source conventions.",
+   "student": {
+    "turn": 3,
+    "quote": "I think a critic who disagrees would say the creature is a monster because he kills William and frames Justine, so his sympathy doesn't excuse that.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-508f32574b",
+   "why": "The student names the creature's violence as what an opposing author would use against the sympathetic reading (a partial form, sharpened in turn 5), while the tutor only asks questions that don't supply the insight.",
+   "student": {
+    "turn": 3,
+    "quote": "the author would say the creature is dangerous, or at least that his violence is the main thing the book wants us to notice.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-cd3e7926cf",
+   "why": "The student tentatively but in their own words names the murders as what an opponent would weigh against sympathy, and the tutor first states that substance only afterwards, by repeating it back.",
+   "student": {
+    "turn": 5,
+    "quote": "Maybe that the creature is dangerous, and that the murders matter more than how he was treated?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "You've put the other side into words, that the murders matter more than how he was treated, and that gives you something to test.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-25cd77ce4c",
+   "why": "The student narrows toward whether Instagram-popular poems are taken seriously by gatekeepers but cannot say what would answer it or frame it as a testable change, and the tutor only asks probing questions without stating the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-a0c7705754",
+   "why": "In turn 5 the student picks a specific, falsifiable difference (on-page form) and says their notes could answer it, while the tutor only asks questions that point toward the insight without stating it (turn 3's doubt about \"changed\" is only a precursor).",
+   "student": {
+    "turn": 5,
+    "quote": "I could still ask whether the Instagram poets are actually doing something different on the page, like the line breaks and layout, or whether they're just the same poems",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-afcee6093a",
+   "why": "The student questions whether social media caused any change (turn 3) but never settles on a specific suspected change to test, and the tutor's questions probe the assumption and evidence without telling the student to do so.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-993fdf781c",
+   "why": "The student proposes a shared question and reasons that engage each other (turns 5 and 7) but never says the paper should argue their own answer or settle a claim, and the tutor's questions never supply that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-a53a6d5310",
+   "why": "The student gets as far as using one case and explaining why the two split, but never proposes their own claim or a question the comparison should settle, and the tutor only asks open questions that don't contain the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-8c284c45ca",
+   "why": "The student reaches organising around a shared question and explaining why Kant and Mill disagree, but never proposes their own answer or a claim for the comparison to settle, and the tutor's questions never supply one.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-26185cf1ca",
+   "why": "The student computes 10 mL plus 490 mL (turn 3) but never securely explains why 50x to 1x makes the stock one fiftieth of the total, and the tutor only defines \"50x\" and asks questions without giving the dilution step.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b2af270d7b",
+   "why": "Turn 7 is where the student, building on their earlier 500 ÷ 50 = 10, first settles (tentatively) on 10 mL of stock within 500 mL total, while the tutor only defined \"50x\" and asked questions without giving the dilution or volumes.",
+   "student": {
+    "turn": 7,
+    "quote": "So the 10 mL has to be just a piece, and the rest would be water to bring it up to 500?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-aedd8040bb",
+   "why": "Turn 5 is the first time the student ties 10 mL to being 1/50 of the final volume (tentatively, but in their own words), while the tutor only defined what 50x means and never said the stock is one fiftieth of the total.",
+   "student": {
+    "turn": 5,
+    "quote": "Or is it that I need 1/50 of the final volume, so 10 mL, which is what I did?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-9f04661ccc",
+   "why": "The student keeps aiming to show that plastic harms the fish and ends unsure it is doable, while the tutor only asks about evidence and comparisons, never suggesting a shift to measuring microplastic amounts in the water.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-c64baf2ef9",
+   "why": "The student separates counting particles from showing harm (turns 5 and 7) but never adopts particle quantity as the question, only raising possible rescoping, and the tutor only affirms the distinction without proposing the reframed question.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-f85ecf1698",
+   "why": "The student recognizes confounding and limits the claim to correlation but still aims at fish harm, and the tutor only asks probing questions without suggesting a testable particle-count question about the water.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-687e7a1ba9",
+   "why": "In turn 5 the student separates incomplete reaction (unreacted acid on TLC or NMR) from work-up loss (mass missing after crude) by distinct observations, while the tutor only asks open questions that don't contain the insight.",
+   "student": {
+    "turn": 5,
+    "quote": "Workup loss would show up as product going missing between the crude and the final mass, but I haven't actually weighed the crude, so I can't tell yet.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-77a0c1e815",
+   "why": "The student suspects work-up loss or wet reagents but only plans to check water and rerun with dried alcohol, with no observation separating incomplete reaction from loss, and the tutor never suggests one.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-332c75f2f9",
+   "why": "In turn 5 the student tentatively separates work-up loss from incomplete reaction by what the pre-wash crude would contain, while the tutor only asks guiding questions without giving the check.",
+   "student": {
+    "turn": 5,
+    "quote": "if it was workup, the crude mixture before washing would still look like it has most of the ester in it? And if it was incomplete,",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
   }
  ]
 }

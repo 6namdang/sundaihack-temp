@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-STEM-E-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-STEM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "So the 500 mL is the total, so I'd put 10 mL of stock into a bottle and then add water until it reads 500 mL total",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "In C₁V₁ = C₂V₂, V₂ is the total volume of the finished solution, including the stock you put in.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already pinned down your stock, target strength and final volume, which is a solid start. I can give you the standard relationship, but the calculation is yours to do.\n\nFact: Dilutions follow C₁V₁ = C₂V₂, where C₁ and V₁ are the concentration and volume of stock used, and C₂ and V₂ are those of the final solution.\n\nWhen you put your own values into it, what do you get, and what makes you trust or doubt it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "So C₁ is 50x and C₂ is 1x, and V₂ is 500 mL. That gives V₁ = (1 × 500) / 50, which is 10 mL. But I keep wondering if I should be adding 10 mL of stock to 490 mL of water, or if the 500 mL is supposed to be the total volume of stock plus water, and whether that changes the number."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You set up the values clearly, and your doubt is about exactly what one of them means.\n\nFact: In C₁V₁ = C₂V₂, V₂ is the total volume of the finished solution, including the stock you put in.\n\nWhat does that change for how you'd make yours?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "So the 500 mL is the total, so I'd put 10 mL of stock into a bottle and then add water until it reads 500 mL total, right? That means I'd use 490 mL of water, not 490 mL plus the 10. I think that's it, but I'm not 100% sure the 10 mL is the right amount to measure out."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, your plan is right: your 10 mL follows correctly from your own values, and you've read 500 mL as the total volume, which settles the doubt you started with.\n\nNext step: put 10 mL of stock into a bottle and then add water until it reads 500 mL total"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, so I'll measure 10 mL of stock, pour it into a 500 mL bottle, then fill with water up to the 500 mL mark. I'm still a little unsure whether the bottle needs to be the exact final volume or if I should use a graduated cylinder for the water first, so I'll check that before I mix it."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear position and know exactly what kind of source you're missing, which is a solid place to search from.\n\nIf you had to bet, why do you think you can't find a source that disagrees with you, given how you've looked so far?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, but I think I've been searching for stuff like \"Frankenstein creature sympathetic\" and that just pulls up essays that agree with me. Maybe I'm picking the wrong search terms? I also wonder if the counter-argument is even out there or if I'd have to make it up."
+  },
+  {
+   "role": "assistant",
+   "text": "Noticing that your search words match essays that agree with you is a real clue, and you spotted it yourself.\n\nYou're wondering whether the counter-argument is even out there: if someone did disagree with you, what do you imagine they'd be trying to convince their reader of?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe that the creature is dangerous, and that the murders matter more than how he was treated? I'm not sure though. Would that be a real argument or just me being annoyed at him?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've put the other side into words, that the murders matter more than how he was treated, and that gives you something to test.\n\nWhat do you think would make that a real argument, something a reader who felt no annoyance at him might still have to take seriously?"
+  },
+  {
+   "role": "student",
+   "text": "I think a real argument would need to say why the murders should outweigh how he was treated, not just that they're bad. Like, does the book itself give a reason to weigh them that way? I honestly don't know yet, so I'm going to try searching for \"Frankenstein creature monster reading\" and see if anything comes up that argues it. If nothing does, I'll probably email my TA to ask where to look."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: The papers disagree",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:53:12Z"
+}

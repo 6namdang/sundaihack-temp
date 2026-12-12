@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "Before you search again, what's your best guess about what a critic who disagrees with \"the creature is the sympathetic one\" would actually argue, and why would they believe it?"
+  },
+  {
+   "role": "student",
+   "text": "I think a critic who disagrees would say the creature is a monster because he kills William and frames Justine, so his sympathy doesn't excuse that. Maybe they'd argue Victor is the real victim of his own choices? I'm not sure they'd really believe that though, since the book seems to make the creature's pain pretty clear."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a guess to work from. What would a thoughtful reader have to believe for \"the creature's pain\" to be completely clear to them, and still disagree with you?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe they'd agree he's in pain but say pity isn't the same as sympathy, so you can feel bad for him and still not root for him after what he does? I'm not sure that's a real critic's argument though. Do I need to find someone who says that exact thing, or can it be a broader reading?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: By the usual convention, a disagreeing source needn't state your exact opposite; a broader reading can count if its claims genuinely pull against yours and you represent it fairly. Your instructor may set a stricter standard, so check the assignment wording.\n\nStarting from your \"pity isn't the same as sympathy\" guess, what would a \"broader reading\" have to claim for your essay to be in real trouble if that reading were right?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think a broader reading would have to say the creature's suffering creates a moral claim on the reader that outweighs what he does, which would undercut my essay's whole frame. But I don't know if any critic actually argues that, or if I'm just making it up. I'll check the library database tonight for something on pity versus sympathy in Frankenstein and see what comes up."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:49:31Z"
+}

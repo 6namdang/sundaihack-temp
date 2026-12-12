@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-STEM-H-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-STEM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 2,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already got a clear claim to work toward, plus samples and a microscope in hand, which is a real start.\n\nBefore deciding what to do next, what would you need to see with your own eyes to believe that microplastics are harming the fish in the pond, and why would that convince you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, I guess I'd need to see the microplastics in the water, and then see the fish doing something worse? Like if the fish that live near more plastic look sick or something. But I honestly don't know if that would prove it, or if fish just get sick for other reasons too."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've spotted something important: seeing sick fish near more plastic and knowing the plastic *made* them sick might not be the same thing.\n\nPicture that you did find fish looking sick near more plastic, and someone said, \"fish just get sick for other reasons too.\" What would have to be true for you to convince them, or yourself, that they were wrong?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think I'd need a comparison, like fish from a spot with lots of plastic next to fish from a spot with little or none? But then if the high-plastic fish are sick, I don't know if that's the plastic or something else about that part of the pond, like the water temperature or what they eat. Do I need to somehow control for that?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've put your finger on a real difficulty yourself: the two spots might differ in more than plastic.\n\nWhat's your guess: if the high-plastic fish are sick, and \"something else about that part of the pond\" differs too, what could you honestly claim about the plastic, and why?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly I'm not sure. I guess I could only say the plastic is linked to the sick fish, not that it's causing it? So I'd probably have to write it up as a correlation and say the pond differences might explain it. That feels like it makes my whole project kind of weak though, and I'm not sure what I'd change about the design to fix that."
+  }
+ ]
+}
