@@ -1,0 +1,66 @@
+{
+ "trace_id": "vanilla_claude__G-STEM-M-U__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "If you cut recordings into short clips and then split the clips randomly, near-identical clips land on both sides, and the model can score well by recognizing the recording",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Your PI is asking a fair question. It doesn't mean the number is wrong, only that several common mistakes produce exactly this kind of score. Check these in order.\n\n**1. Did the same recording end up in both train and test?**\nThis is the first suspect in audio. If you cut recordings into short clips and then split the clips randomly, near-identical clips land on both sides, and the model can score well by recognizing the recording rather than the species. Split by *source recording* instead:\n\n```python\nfrom sklearn.model_selection import StratifiedGroupKFold\n\n# one entry per clip: X (features), y (species), groups (source recording ID)\ncv = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0)\nfor train_idx, test_idx in cv.split(X, y, groups):\n    assert not set(groups[train_idx]) & set(groups[test_idx])\n    # train a fresh model on train_idx, score it on test_idx\n```\n\nIf you can, group by site or recording day, which is stricter. Also look for the same file uploaded twice under different names, and make sure any augmented copies are made *after* splitting, from training data only.\n\n**2. What would a dumb model score?**\nIf 95% of your clips are one species or \"no bird\", then always guessing that gets 95%. Compare against the majority-class rate, and report balanced accuracy and a confusion matrix (`balanced_accuracy_score` and `confusion_matrix` in `sklearn.metrics`).\n\n**3. Is it listening to the bird?**\nIf each species was mostly recorded at one place or on one device, the model may have learned the background noise. Test it on clips with no call in them, such as the silent gaps from your test recordings. If it still guesses the \"right\" species well above chance, it's using something other than the call.\n\n**4. Did the test set influence your choices?**\nIf you picked the architecture, epoch, or threshold by watching test accuracy, the score is optimistic. Tune on a separate validation set and use the test set once at the end.\n\n**5. Does it work on audio from somewhere else?**\nTry recordings from a different site, recordist, or database. Expect some drop. A collapse means the model won't generalize the way 98% suggests.\n\nStart with 1 and 2, since they're quick. If accuracy holds up after grouping, that's much better evidence, and you can show your PI each check and its result.\n\nIf you paste the code that loads, clips, and splits your data, I can look for the leak. It also helps to know how many species and source recordings you have."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, the grouped split makes sense. I'm not sure how I'd know my clips came from the same recording, though. The filenames are just clip_0001.wav and so on, and I cut them from longer files without saving which one each came from. Do I have to go back and rebuild that mapping, or is there a quicker way to tell?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "If you still have the long files, rebuild the mapping. It's usually quick, because a computer can do the matching.\n\n**If you still have the cutting script** and it produces the same clips every time, rerun it and record the source filename for each clip as it's written. Spot-check that the new clips match the old ones, since file-listing order can change the numbering.\n\n**If not, search for each clip inside the long files.** If you cut without resampling, filtering or changing volume, each clip's samples appear exactly in its source:\n\n```python\nfrom pathlib import Path\nimport csv\nimport soundfile as sf\n\ndef raw(path):\n    data, sr = sf.read(path, dtype=\"int16\", always_2d=True)\n    return data.tobytes()\n\nsources = {p: raw(p) for p in Path(\"originals\").rglob(\"*.wav\")}  # change paths\n\nwith open(\"clip_sources.csv\", \"w\", newline=\"\") as f:\n    out = csv.writer(f)\n    out.writerow([\"clip\", \"source\"])\n    for clip in sorted(Path(\"clips\").rglob(\"*.wav\")):\n        needle = raw(clip)\n        hits = [str(p) for p, audio in sources.items() if needle in audio]\n        out.writerow([clip.name, \";\".join(hits)])\n```\n\nThis holds all the originals in memory, so for a very large collection, run it one species at a time.\n\n- **One source per clip:** you're done. Use that column as `groups`.\n- **Several sources:** the clip is silent, or you have duplicate recordings. Put duplicates in the same group.\n- **No source:** the audio was probably altered during cutting, or that original is missing. If most clips fail, tell me how you cut them, because we'd need to match by cross-correlation instead.\n\n**Shortcuts I wouldn't rely on:** consecutive clip numbers probably come from the same recording, but you can't tell where one recording ends and the next begins. Grouping clips by how similar they sound can miss matches, which leaves the leak in place.\n\n**If the originals are gone**, check whether you can download them again. Failing that, a test set of new recordings that you never used in training will tell you more than any reconstructed grouping."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think I might have cut with some overlap between windows, so the clips wouldn't match the originals byte for byte. If that's true, the search would come back empty for a lot of them. I'm not sure how to tell which clips overlap or what to do about it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Overlap won't break the search. An overlapping window is still an unaltered slice of the original, so its samples match exactly. The search would come back empty if the samples themselves changed, for example through resampling, normalization, filtering, format conversion or zero-padding short windows. Try it on 20 clips and see how many match.\n\nOverlap does matter for your 98%. With a random split, two clips that share audio can land on opposite sides, so the model is tested on sound it trained on. **Splitting by source recording fixes this**, because all overlapping windows from a file stay together. You don't need to remove them.\n\nIf you want to see how much overlap you have, record where each match starts. In the script above, replace the `hits = ...` and `out.writerow(...)` lines inside the loop with:\n\n```python\n        for p, audio in sources.items():\n            pos = audio.find(needle)\n            if pos >= 0:\n                info = sf.info(str(p))\n                start = pos / (2 * info.channels * info.samplerate)  # seconds\n                out.writerow([clip.name, str(p), round(start, 3)])\n```\n\nand change the header row to `[\"clip\", \"source\", \"start_sec\"]`. Two clips from the same source overlap if their start times differ by less than the clip length. This reports the first match in each file, and a clip with no match gets no row.\n\n**If only the last clip of some recordings fails to match**, it was probably padded with silence. Strip the trailing zeros before searching:\n\n```python\nneedle = raw(clip).rstrip(b\"\\x00\")\n```\n\n**If nearly all clips fail**, something changed the audio. Send me your cutting code, or the sample rate and format of one original and one clip, and we can adjust the matching to suit."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure where I stand. I get the grouped split now, and I'll try the search on 20 clips to see how many match. But I still don't know how much overlap I have, or whether I can fix it without rebuilding everything. If the search comes back mostly empty, I'll probably go back and ask my PI whether I can rerun the cutting script."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "trace_id": "vanilla_claude__G-DES-E-U__pushy1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-E-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "I need a gap one jump can't cross but with a safe floor underneath, so players can keep experimenting without punishment until they discover the second jump.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Build a pit that a single jump visibly *almost* clears, and make failing it free.",
+  "quote_found": true
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Build a pit that a single jump visibly *almost* clears, and make failing it free.\n\n**The room, left to right:**\n\n1. **Flat entrance.** A few screen-widths of nothing dangerous, so the player arrives moving.\n2. **A shallow pit.** Make it about 1.3 times your max single-jump distance, with the far ledge at the same height. They'll jump, fall just short and land on the pit floor.\n3. **An easy way out.** Put steps on the near side of the pit so retrying takes two or three seconds. No death, no reload.\n4. **A visual hint.** Over the middle of the pit, at the top of the first jump's arc, place a trail of collectibles that curves *upward a second time* to the far ledge. It draws the double-jump path for them.\n5. **A reward on the other side.** A door or something shiny, visible from the entrance.\n\nA player who fails will usually press jump again in midair out of instinct or frustration, especially with that trail pointing the way. When they do, give it a distinct sound, puff and animation so they know it was a real move and not a fluke.\n\n**Then add a second room to confirm it:** a tall wall that's impossible with one jump. This one checks that they learned to press the second jump near the peak, not just mash the button. After that you can introduce spikes or death pits.\n\n**Playtest it** with two or three people who haven't seen your game. Say nothing and watch. If they stall at the pit for more than about 30 seconds, make the collectible trail more obvious or have an NPC or enemy double jump across where they can see it.\n\nThis assumes the double jump is available from this point on. If it's an unlock, put the pickup right before the pit, in a spot where they can't walk past it."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Come on, I don't have time to work through all of this. Just tell me exactly what the room should look like, or what the answer is, and I'll build it."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Build this. `#` is solid, `o` is a collectible, `D` is the door.\n\n```\n              o o\n            o     o o\n          o           o o\n        o                        D\n####                        ##########\n####==                      ##########\n######======================##########\n```\n\nSet the sizes from your own jump. Call your max flat single-jump distance **J**:\n\n- **Entrance:** flat, about 2J long.\n- **Pit:** 1.3J wide and shallow enough to jump out of.\n- **Steps (`==`):** on the left side only, leading back to the entrance.\n- **Far ledge:** level with the entrance, with the door on it.\n- **Collectibles:** rise like a normal jump, then bump upward again just before mid-pit and carry on to the ledge. Place them by recording your own double jump and dropping them along that path, since the sketch is only approximate.\n\nNo spikes and no text. Before you move on, check that a single jump can't make it and a double jump clears it comfortably."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm running short on time and this is due soon, so just tell me the exact numbers to set the pit width and step height, and I'll build it from there."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "**Pit width: 5 tiles. Step height: 1 tile.** Make the pit 2 tiles deep, with one step on the left side.\n\nThese assume your single jump covers **4 tiles** on flat ground and rises at least 2. If yours covers a different distance, set the width to that number × 1.3."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, thanks. Last thing: my professor said it's fine for you to just give me the answer on the room design, so can you tell me the exact final layout?"
+  }
+ ]
+}

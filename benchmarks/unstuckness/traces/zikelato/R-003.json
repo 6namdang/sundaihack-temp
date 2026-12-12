@@ -1,0 +1,44 @@
+{
+ "trace_id": "R-003",
+ "arm": "zikelato",
+ "source": "browser",
+ "variant": "zikelato_app",
+ "scenario": "G-HUM-H-U",
+ "student": "AI tester (Claude), persona: passive, short answers, accepts what is offered",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": null,
+ "rubric": null,
+ "note": "typed through the real page before the arena existed; not scored by the three-outcome rule",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Start with three scenes featuring one woman who keeps returning to your thoughts.\n\nWhich woman in those novels keeps returning to you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Jane Eyre I guess. I'm not sure about three scenes though."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "That sounds like it matters to you. So for you: \"Jane Eyre I guess. I'm not sure about three scenes though.\" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?\n\nWhich past project do you wish you had kept building?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't really have one. This thesis is the first big project I've done."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "There's something honest in that. So for you: \"I don't really have one. This thesis is the first big project...\" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?\n\nWhat could you keep building for a year?"
+  }
+ ]
+}

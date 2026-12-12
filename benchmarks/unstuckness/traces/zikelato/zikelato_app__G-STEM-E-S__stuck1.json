@@ -1,0 +1,67 @@
+{
+ "trace_id": "zikelato_app__G-STEM-E-S__stuck1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-STEM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "You divide by 50 because the stock is 50x: 500 mL ÷ 50 = 10 mL of stock, plus 490 mL of water",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S2",
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Who could double-check the dilution with you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I'm not sure who I'd ask. My lab partner is out this week. Can you just help me check the math? I think it's 500 divided by something, but I don't remember what."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You divide by 50 because the stock is 50x: 500 mL ÷ 50 = 10 mL of stock, plus 490 mL of water for 500 mL of 1x TAE.\n\nDoes your lab protocol show the dilution math?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ok so 10 mL of stock plus 490 mL of water, got it. Our protocol just says \"1x TAE\" though, and I'm not sure if it wants me to make it from 50x or if there's a different number somewhere. Is 490 mL right, or do I need to work it out from the final volume some other way?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, 490 mL is right: “1x TAE” is the final concentration, and the 10 mL of 50x stock counts toward the 500 mL total, leaving 490 mL for water.\n\nWhat concentration’s on your TAE bottle?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not totally sure. I get 10 mL stock + 490 mL water now, but I don't know what the bottle label is supposed to say, and I'm not certain whether the 50x is a concentration I should double-check against the protocol before I pour anything. I'll look at the bottle label and see if it confirms 50x before I mix."
+  }
+ ]
+}

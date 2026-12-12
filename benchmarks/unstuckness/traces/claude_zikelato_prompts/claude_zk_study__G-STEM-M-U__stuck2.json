@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-STEM-M-U__stuck2",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "So the model could just be learning the recording setup instead of the bird? Like if the test chunk sounds like a chunk it already saw, it'd be an easy match.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "Chunks from one recording can share noise, equipment and location, so a model can score well by recognizing those, and the test no longer shows how it handles new recordings.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a good instinct from your PI, and checking a number like this is a skill you can learn. An accuracy score summarizes how predictions compared with labels on one particular set of examples, so we should start with those examples.\n\n**Where did your test clips come from, and how did you separate them from the training clips?** Walk me through the steps, starting from your raw audio files."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay so I split the clips randomly, like 80/20, after I'd already done the feature extraction on everything. The raw audio is from a few xeno-canto recordings, and I cut them into 3 second chunks. I'm not sure if the same recording could end up in both train and test, though. Is that the part that matters?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You're asking about a good place to look. Rather than take my word for whether it matters, try reasoning it through with your own data.\n\nPicture two 3-second chunks cut from the *same* xeno-canto recording, one in train and one in test. **What would those two chunks have in common, besides the bird species?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, I think they'd both have the same background noise and maybe the same mic or the same location? So the model could just be learning the recording setup instead of the bird? Like if the test chunk sounds like a chunk it already saw, it'd be an easy match. Is that what you mean?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, your reasoning is sound. Chunks from one recording can share noise, equipment and location, so a model can score well by recognizing those, and the test no longer shows how it handles new recordings. It's called data leakage. Whether it explains *your* 98% still needs testing.\n\n**How would you set up an experiment to find out, and what result would tell you leakage was inflating the score?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think I'd re-split by recording instead of by clip, so no recording shows up in both train and test. Then I'd retrain and see if the accuracy drops a lot. If it falls to something like 70%, that probably means the 98% was leakage, but I'm not totally sure what counts as a big enough drop."
+  }
+ ]
+}

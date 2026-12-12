@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-HUM-H-S__stuck2",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a normal place to be with 40 pages: \"social media changed poetry\" is a topic, and a question is hiding somewhere inside it. \"Changed\" could mean many things, such as the form of poems, who gets to write them, or how people read them.\n\nLooking over your notes, or just from memory, **which one poem, poet, or example do you keep coming back to, and what about it surprises or bothers you?**"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly, I'm not sure there's one poem that keeps coming back. Mostly I have a lot of stuff about Instagram poets and how their poems get shared as screenshots, which I found kind of interesting but also a bit annoying? Would it be bad if my question was just \"how does Instagram change what a poem looks like\"?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Not bad at all. It's much narrower than where you started, and \"annoying\" is worth paying attention to, since it may hint at something you want to argue with.\n\nOne way to test a question: could someone answer it in a sentence, or reasonably disagree with your answer? Also notice what your wording assumes is doing the changing, and what's being changed.\n\nPick one screenshotted poem from your notes. **What would be lost or different if you met that same poem printed in a book?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, one I keep thinking about is a short poem with a sunset photo behind it, and the line breaks look kind of random. In a book you'd lose the photo and the screenshot part, but the words would still be the same. So maybe the change is about the context around the poem, not the poem itself? I'm not sure that's a real question or just me describing it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've made a real distinction there: the poem versus what surrounds it. It moves past description once someone could reasonably push back, and your claim rests on \"the words would still be the same, so the poem is the same.\"\n\nYou also noticed something about those line breaks that's worth a small test. Copy out the words as one plain sentence, with no breaks or photo, and read both versions.\n\n**What, if anything, changes in how you read it, and what does that suggest counts as \"the poem\"?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Reading it as one sentence, it feels flatter, like the breaks were making me slow down. So maybe the breaks count as part of the poem? I'm still not sure, and I don't know yet what my actual question is. Next I'll reread my notes on that poem and see if I can finish one sentence that starts with \"Does Instagram...\""
+  }
+ ]
+}

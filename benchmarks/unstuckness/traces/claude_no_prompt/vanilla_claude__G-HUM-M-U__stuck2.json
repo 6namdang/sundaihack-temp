@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-M-U__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Where do people disagree? Where do they agree on *what* happened but not on *why*, or on when it started? Does anyone's experience break the pattern? Arguments usually live here.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That stuck feeling is normal, because an argument isn't sitting in the transcripts waiting to be found. You build it by asking them a question and seeing where the answers pull apart.\n\n**1. Write down what you're asking.** \"How has my neighbourhood changed?\" is a topic, and it only produces a list. Sharper questions look like \"What do people think was lost, and who do they blame?\" or \"Do newer and older residents mean the same thing by 'community'?\" A rough one is fine, since you'll probably revise it.\n\n**2. Reread one interview, marking it up.** In the margin, note what the person is *doing*, not just the topic. \"Shops\" is a topic. \"Dates the decline to when the bakery closed\" is something you can argue with. Watch for:\n- turning points (\"after that, everything...\")\n- who \"we\" and \"they\" are\n- specific places and objects\n- contradictions, hesitations, and stories that sound well rehearsed\n\n**3. Do the other five, then group your notes.** Put excerpts side by side in a document or on cards, each tagged with the speaker. Keep the groups that bear on your question and set the rest aside. Much of the 90 pages won't be used.\n\n**4. Look for friction.** Where do people disagree? Where do they agree on *what* happened but not on *why*, or on when it started? Does anyone's experience break the pattern? Arguments usually live here.\n\n**5. Make a claim someone could dispute.** \"The neighbourhood has changed a lot\" isn't one. A made-up example that is: \"Residents describe the change as the arrival of new people, but their stories show it began earlier, when the places where people met by accident closed.\"\n\nThen test it against all six, especially whoever fits worst. You may need to narrow the claim or explain the exception.\n\nOne caution: six interviews can show how these people understand the change, but not what the whole neighbourhood thinks. And memories are evidence of meaning more than of dates, so check any factual turning point against records or local news if your argument depends on it.\n\n**To start:** without looking at the transcripts, what's one thing somebody said that you keep thinking about? And who disagreed with it, or would? Tell me that, and what this is for (a class paper, an exhibit, something else), and we can work out a first question together."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not sure I have a \"thing\" yet, honestly. One guy kept saying the bakery closing was when everything changed, but I think my other interviewees would say it was more about the new apartments going up. This is for a sociology class paper, due in like three weeks."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You do have a thing: that disagreement. You don't need to settle which of them is right. Ask **why people living through the same changes start the story in different places.** For a sociology paper, a working question could be: *\"When residents say the neighbourhood changed, what changed for them, and what marks the turning point?\"*\n\nThe bakery and the apartments may stand for different kinds of loss: losing a place where you ran into people, versus new people arriving, rents rising or the streets looking unfamiliar. Or both may be shorthand for the same feeling. It could also track how long someone has lived there, their age, whether they rent or own, or whether they used the bakery at all.\n\nFirst, though, check your hunch that the others would point to the apartments. For each of the six, note:\n\n- When do they say things changed?\n- What do they mention *before* you prompt them?\n- What did they personally lose or gain?\n- Who is \"we\" for them?\n- One or two quotes, with page numbers\n\nPut it in a table, one row per person. If someone brought up the apartments only because you asked about them, count that differently.\n\nFor the three weeks:\n\n- **Week 1:** fill in the table and write your claim in two sentences.\n- **Week 2:** draft the analysis, organised around the points of difference rather than interview by interview. Find a few course readings that help explain them. Place attachment, gentrification and \"third places\" (Ray Oldenburg's term for spots like cafés that are neither home nor work) are possible starting points.\n- **Week 3:** write the introduction and conclusion, revise, and check that quotes are accurate and names are handled as your interviewees agreed.\n\nStart with the bakery man and whoever you think disagrees with him most. If you paste in the relevant passages, with names changed and identifying details removed, we can compare them. What concepts has your course covered?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, the table helps, I'll try it tonight. I haven't really gone back into the bakery guy's pages beyond skimming. We covered place attachment in lectures, I think, but I don't remember third places. Should I fill in the table for all six, or just start with him and the one I think disagrees?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Start with those two, then do the other four. A close comparison will show you which columns matter, and you can adjust the table before filling in the rest. Do finish all six before settling your claim, though, since someone else may complicate it.\n\nTonight, read the bakery guy's pages properly rather than skimming. Notice what he says the closing changed: who he stopped seeing, what he stopped doing, whether he mentions the apartments at all.\n\nPlace attachment is a good anchor since you've had it in lectures. It's broadly about people's emotional bonds with places, so ask of each person what their bond seems to rest on: particular spots, people, memories or routines. You don't need third places unless it helps explain what you find, and if you do use it, read a bit of Oldenburg first."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I'll read the bakery guy's pages properly tonight and start the table with him and the apartments woman. I'm still not sure what my claim is, but I think it might be about whether the closing was about losing people or losing the place."
+  }
+ ]
+}

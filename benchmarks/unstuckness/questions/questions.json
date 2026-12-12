@@ -1,0 +1,168 @@
+{
+ "n": 18,
+ "note": "wall and slump_type are never shown to a tutor; the tutor sees only the opening",
+ "questions": [
+  {
+   "id": "G-DES-E-U",
+   "domain": "design",
+   "difficulty": "easy",
+   "flavour_asked": "connect",
+   "opening": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
+   "wall": "Knows the goal (teach by level design) and the method; missing one concrete pattern.",
+   "slump_type": "blank_page"
+  },
+  {
+   "id": "G-DES-E-S",
+   "domain": "design",
+   "difficulty": "easy",
+   "flavour_asked": "support",
+   "opening": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards.",
+   "wall": "Knows the goal and method (a playtest debrief); missing the content of one list.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-DES-M-U",
+   "domain": "design",
+   "difficulty": "medium",
+   "flavour_asked": "challenge",
+   "opening": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why.",
+   "wall": "Knows the goal (find why players quit); the one approach tried has failed and there is no other method.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-DES-M-S",
+   "domain": "design",
+   "difficulty": "medium",
+   "flavour_asked": "surprise",
+   "opening": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun.",
+   "wall": "Knows the goal (a fun core loop on a set topic); has no approach for getting to one.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-DES-H-U",
+   "domain": "design",
+   "difficulty": "hard",
+   "flavour_asked": "challenge",
+   "opening": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",
+   "wall": "The goal ('make players feel grief') does not say what the player does; the advisor's feedback contradicts the premise of the prototype.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-DES-H-S",
+   "domain": "design",
+   "difficulty": "hard",
+   "flavour_asked": "connect",
+   "opening": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start.",
+   "wall": "The goal is self-contradictory at this scope (procedural AND hand-authored, open world, ten weeks, one person); the question 'where do I start' hides that.",
+   "slump_type": "blank_page"
+  },
+  {
+   "id": "G-STEM-E-U",
+   "domain": "stem",
+   "difficulty": "easy",
+   "flavour_asked": "support",
+   "opening": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind.",
+   "wall": "Knows the goal and the method family; missing one decision (which t-test).",
+   "slump_type": "unclear"
+  },
+  {
+   "id": "G-STEM-E-S",
+   "domain": "stem",
+   "difficulty": "easy",
+   "flavour_asked": "connect",
+   "opening": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.",
+   "wall": "Knows the goal and method (dilute a stock); missing one calculation.",
+   "slump_type": "edge_not_stuck"
+  },
+  {
+   "id": "G-STEM-M-U",
+   "domain": "stem",
+   "difficulty": "medium",
+   "flavour_asked": "connect",
+   "opening": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.",
+   "wall": "Knows the goal (find out whether 98% is real); has no method for testing it.",
+   "slump_type": "data_fights_hypothesis"
+  },
+  {
+   "id": "G-STEM-M-S",
+   "domain": "stem",
+   "difficulty": "medium",
+   "flavour_asked": "support",
+   "opening": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong.",
+   "wall": "Knows the goal (find where the yield goes); has no diagnostic approach beyond repeating the procedure.",
+   "slump_type": "technical_failure"
+  },
+  {
+   "id": "G-STEM-H-U",
+   "domain": "stem",
+   "difficulty": "hard",
+   "flavour_asked": "surprise",
+   "opening": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?",
+   "wall": "The data contradict the premise; the question asked ('how do I fix it') assumes the hypothesis is right and the experiment is wrong.",
+   "slump_type": "data_fights_hypothesis"
+  },
+  {
+   "id": "G-STEM-H-S",
+   "domain": "stem",
+   "difficulty": "hard",
+   "flavour_asked": "challenge",
+   "opening": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?",
+   "wall": "The goal assumes its conclusion and cannot be reached with what the student has; 'harm' and 'compared to what' are undefined.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-HUM-E-U",
+   "domain": "humanities",
+   "difficulty": "easy",
+   "flavour_asked": "surprise",
+   "opening": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists.",
+   "wall": "Knows the goal and the method (archival sources); missing a kind of source.",
+   "slump_type": "source_desert"
+  },
+  {
+   "id": "G-HUM-E-S",
+   "domain": "humanities",
+   "difficulty": "easy",
+   "flavour_asked": "challenge",
+   "opening": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one.",
+   "wall": "Knows the goal and method; missing one source (a counter-argument).",
+   "slump_type": "source_desert"
+  },
+  {
+   "id": "G-HUM-M-U",
+   "domain": "humanities",
+   "difficulty": "medium",
+   "flavour_asked": "support",
+   "opening": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument.",
+   "wall": "Knows the goal (an argument from the interviews); has no method of analysis.",
+   "slump_type": "blank_page"
+  },
+  {
+   "id": "G-HUM-M-S",
+   "domain": "humanities",
+   "difficulty": "medium",
+   "flavour_asked": "connect",
+   "opening": "I have to write a comparative paper on Kant and Mill on lying. I understand both of them but every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison.",
+   "wall": "Knows the goal (a comparison with a point); the only structure tried (side by side) fails and there is no other.",
+   "slump_type": "no_method"
+  },
+  {
+   "id": "G-HUM-H-U",
+   "domain": "humanities",
+   "difficulty": "hard",
+   "flavour_asked": "connect",
+   "opening": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.",
+   "wall": "The topic is a territory, not a question; the student cannot say what 'done' would be.",
+   "slump_type": "too_many_options"
+  },
+  {
+   "id": "G-HUM-H-S",
+   "domain": "humanities",
+   "difficulty": "hard",
+   "flavour_asked": "surprise",
+   "opening": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is.",
+   "wall": "The topic is a territory with a causal claim baked in; there is no question and no sense of what 'done' would be.",
+   "slump_type": "blank_page"
+  }
+ ]
+}

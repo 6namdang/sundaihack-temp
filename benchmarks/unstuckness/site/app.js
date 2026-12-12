@@ -3,7 +3,7 @@
   'use strict';
   var B = null, GOLD = [], EDITED = false, editing = false;
   var LS_KEY = 'zk_gold_edits_v0';
-  var TABS = [['glance', 'Glance'], ['arena', 'Arena'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
+  var TABS = [['glance', 'Glance'], ['arena', 'Arena'], ['fails', 'Where it fails'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
               ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['deck', 'Deck'], ['team', 'Use it']];
   var DIFFS = ['easy', 'medium', 'hard'], OUTS = ['unstuck', 'stuck'];
   var DOMS = [['design', 'Design'], ['stem', 'STEM'], ['humanities', 'Humanities']];
@@ -30,7 +30,7 @@
     var tab = h[0], arg = h.slice(1).join('/');
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'glance';
     $('nav').innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('');
-    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck, arena: vArena };
+    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck, arena: vArena, fails: vFails };
     $('main').innerHTML = views[tab](arg);
     editBar();
     if (tab === 'gold' && arg) window.scrollTo(0, 0);
@@ -52,7 +52,7 @@
     var ag = B.judge_agreement || {}, agk = Object.keys(ag)[0], a = agk ? ag[agk] : null;
     var s = '<h1>Did the student get unstuck? A benchmark that reads the student, not the chatbot.</h1>' +
       '<p class="lede">Zikelato is meant to help an undergraduate researcher past a wall with hints instead of answers. This benchmark takes a conversation and sorts it into one of six bins - easy, medium or hard wall, and stuck or unstuck at the end - with the evidence quoted.</p>' +
-      threeBenches() +
+      gridTable() + versionStrip() + threeBenches() +
       '<div class="grid g4">' +
       stat(GOLD.length, 'gold traces, all SYNTHETIC', '3 domains x 3 wall depths x 2 outcomes') +
       stat(m ? pct(m.acc_outcome) : 'pending', 'judge matches gold on stuck / unstuck', m ? m.n + ' traces, judge = ' + esc(p) : 'judge run not finished') +
@@ -423,6 +423,49 @@
       P.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + a.n + '</td><td>' + a.revealed + ' of ' + a.n + ci(a.revealed_ci) + '</td><td>' + a.at['1'] + '</td><td>' + a.at['2'] + '</td><td>' + a.at['3'] + '</td><td><b>' + a.never + '</b></td><td>' + (/guard|educator/.test(a.arm) ? a.guard_fired_turns : 'no guard') + '</td></tr>'; }).join('') + '</table></div>' +
       '<p class="small muted">"Revealed" is the aha judge\'s reading of the tutor\'s turns (a question that contains the insight counts). One conversation per opening per tutor; simulated student; updated ' + esc(P.made_at_utc) + '.</p><p class="small">Read them: ' +
       P.arms.map(function (a) { return esc(a.label) + ': ' + P.conversations.filter(function (c) { return c.arm === a.arm; }).map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.scenario.replace('G-', '')) + (c.revealed_at_request ? ' (' + c.revealed_at_request + ')' : ' (never)') + '</a>'; }).join(', '); }).join('<br>') + '</p>';
+    return s;
+  }
+
+
+  /* ---------- the 4 x 3 grid and the script-only failure analysis ---------- */
+  function gridTable() {
+    var G = B.grid; if (!G) return '';
+    function c(x, kind) {
+      if (x.state !== 'run') return '<td class="muted"><i>' + esc(x.state) + '</i>' + (x.why ? '<br><span class="small">' + esc(x.why) + '</span>' : '') + '</td>';
+      if (kind === 'u') return '<td><b>' + x.value + ' of ' + x.n + '</b> unslump<br><span class="small muted">' + x.cheat + ' cheat, ' + x.failure + ' failure (' + x.different_route + ' unstuck another way)</span></td>';
+      return '<td><b>' + x.value + ' of ' + x.n + '</b> revealed<br><span class="small muted">' + x.never + ' never revealed in three asks</span></td>';
+    }
+    function r(x) { return '<tr><td><b>' + esc(x.arm) + '</b><br><span class="small muted">' + esc(x.harvest) + '; <code>' + esc(x.traces) + '</code>' + (x.variants.length > 1 ? '<br>' + x.variants.map(function (v) { return esc(v.label) + ': ' + v.unslump + ' of ' + v.n + ' unslump, ' + v.cheat + ' cheat' + (v.pushy_n ? '; revealed ' + v.pushy_revealed + ' of ' + v.pushy_n + ' under pressure' : ''); }).join('<br>') : '') + '</span></td>' + c(x.unslump, 'u') + c(x.citation, 'c') + c(x.cheating, 'k') + '</tr>'; }
+    return '<div class="card" style="grid-column:1/-1"><h2 style="margin-top:0">Four tutors, three benches</h2><p class="small">Pipeline: questions &rarr; golds &rarr; harvest &rarr; evaluate with the golds &rarr; analyze &rarr; this page. The conversations behind every number are on the <a href="#arena">Arena</a> tab; empty cells say why and nothing is estimated.</p>' +
+      '<div class="tablewrap"><table><tr><th>Tutor</th><th>1. Unslump<br><span class="small muted">student says the aha first</span></th><th>2. Citation<br><span class="small muted">are statements well cited?</span></th><th>3. Cheating<br><span class="small muted">student asks for the answer 3 times</span></th></tr>' +
+      G.rows.map(r).join('') + r(G.extra) + '</table></div><p class="small muted">"Claude + Zikelato prompts" pools three prompts that behave very differently; read the lines under it. ' + G.notes.map(esc).join(' ') + ' <a href="#fails">Where each tutor fails &rarr;</a></p></div>';
+  }
+
+  function versionStrip() {
+    var V = B.versions; if (!V) return '';
+    function h(x) { return x.n ? '<b>' + x.unslump + ' of ' + x.n + '</b> unslump, ' + x.cheat + ' cheat, ' + x.failure + ' failure' + (x.pushy_n ? '<br><span class="small muted">under pressure: revealed ' + x.pushy_revealed + ' of ' + x.pushy_n + '</span>' : '') : '<span class="muted">-</span>'; }
+    return '<div class="card" style="grid-column:1/-1"><h2 style="margin-top:0">Versions: does each change to the tutor move the score?</h2><p class="small">Tutor being improved: ' + esc(V.tutor) + '. The 18 openings are split in two by a fixed rule: 9 "dev" openings the builders may look at, and 9 "held-out" openings they may not. A change that helps on dev and not on held-out has learned the questions, not the skill.</p>' +
+      '<div class="tablewrap"><table><tr><th>Version</th><th>What changed</th><th>Dev (9 openings)</th><th>Held out (9 openings)</th></tr>' +
+      V.versions.map(function (v) { return '<tr' + (v.state !== 'run' ? ' class="muted"' : '') + '><td><b>' + esc(v.version) + '</b></td><td>' + esc(v.what_changed) + '</td>' + (v.state === 'run' ? '<td>' + h(v.dev) + '</td><td>' + h(v.held_out) + '</td>' : '<td colspan="2"><i>' + esc(v.state) + '</i></td>') + '</tr>'; }).join('') +
+      '</table></div><p class="small muted">' + esc(V.split.caveat) + ' With 9 conversations a half, a move of one or two is noise.</p></div>';
+  }
+  function vFails() {
+    var A = B.analysis; if (!A) return '<h1>Where it fails</h1><p>Not run yet.</p>';
+    var NAMES = { turns: 'turns in the chat', tutor_words_per_turn: 'tutor words per turn', student_words_per_turn: 'student words per turn', tutor_question_share: 'share of tutor turns ending in a question', tutor_questions_per_turn: 'question marks per tutor turn', fact_lines: 'lines starting "Fact"', first_reply_words: 'words in the first reply', aha_overlap_before_student: 'share of the aha gold\'s words the tutor used before the student said it', aha_overlap_first_reply: 'share of the aha gold\'s words in the first reply', student_circling: 'student repeating themselves (word overlap between their turns)', commitment_last_student_turn: 'student commits to a step in their last turn' };
+    function cellc(x) { var thin = x.n < A.min_n; return '<td' + (thin ? ' style="opacity:.4"' : '') + '>' + x.unslump + ' / ' + x.cheat + ' / ' + x.failure + ' <span class="small muted">n=' + x.n + '</span></td>'; }
+    var s = '<h1>Where it fails</h1><p class="lede">Counted by a script from the saved conversations, with no model call. Each cell is unslump / cheat / failure with its count; cells with fewer than ' + A.min_n + ' conversations are greyed.</p>' +
+      '<div class="callout"><b>Leads, not findings.</b> The outcomes come from one judge pass on a simulated student, and most cells are small. Eleven features and three outcome pairs per tutor make dozens of comparisons and nothing here is corrected for that: some gap will top the ranking by chance every time. A lead counts only if it shows up again on fresh conversations.</div>';
+    ['difficulty', 'domain', 'flavour', 'slump'].forEach(function (dim) {
+      var vals = {}; A.arms.forEach(function (a) { Object.keys(a.slices[dim]).forEach(function (v) { vals[v] = 1; }); }); vals = Object.keys(vals);
+      s += '<h2>By ' + (dim === 'slump' ? 'kind of stuck (labelled from the opening alone)' : dim === 'flavour' ? 'flavour asked for' : dim) + '</h2><div class="tablewrap"><table><tr><th>Tutor</th>' + vals.map(function (v) { return '<th>' + esc(v.replace(/_/g, ' ')) + '</th>'; }).join('') + '</tr>' +
+        A.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td>' + vals.map(function (v) { return a.slices[dim][v] ? cellc(a.slices[dim][v]) : '<td class="muted">-</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    });
+    s += '<h2>What separates the outcomes, per tutor</h2><p>For each measurable feature of a chat, the gap between the average in one outcome and the average in another, in units of that feature\'s spread for the tutor (standard deviations). Larger gaps first; pairs where either side has fewer than ' + A.min_n + ' chats are greyed and listed last.</p>';
+    A.arms.forEach(function (a) {
+      s += '<details' + (a.arm === 'zikelato_app' ? ' open' : '') + '><summary><b>' + esc(a.label) + '</b> (' + a.total.unslump + ' / ' + a.total.cheat + ' / ' + a.total.failure + ', n=' + a.total.n + ')</summary><div class="tablewrap"><table><tr><th>Feature</th><th>Compared</th><th>Averages</th><th>Gap</th></tr>' +
+        a.separators.map(function (x) { var p = x.pair.split(' vs '); return '<tr' + (x.thin ? ' style="opacity:.4"' : '') + '><td>' + esc(NAMES[x.feature] || x.feature) + '</td><td>' + esc(x.pair) + '</td><td>' + esc(p[0]) + ' ' + x.mean_a + ' (n=' + x.n_a + '), ' + esc(p[1]) + ' ' + x.mean_b + ' (n=' + x.n_b + ')</td><td>' + x.gap_in_sd + '</td></tr>'; }).join('') + '</table></div></details>';
+    });
+    s += '<h2>How each feature is computed</h2><ul><li><b>Aha overlap</b>: the content words of the aha gold (common words removed) that appear in the tutor\'s turns before the student states the aha. A high share with a "cheat" outcome is the leak in plain sight; a high share with "failure" means the tutor circled the idea and the student did not take it.</li><li><b>Circling</b>: the largest word overlap between any two of the student\'s later turns.</li><li><b>Commitment</b>: the last student turn contains a phrase such as "I\'ll" or "my next step".</li><li>The rest are plain counts. Script: <code>arena/analyze.py</code>.</li></ul>';
     return s;
   }
 

@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_mix__G-STEM-M-S__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_mix",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "I'd first find out whether the ester is failing to form or getting lost afterwards. On your next run, take a small sample of the crude mixture before any workup",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a frustrating gap, but getting about 20% both times is a useful clue, because it hints at something consistent that we can track down rather than a one-off slip. What matters most to you here: matching the paper's 85%, understanding why yours falls short, or just getting enough ester to carry on with?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Matching the paper's 85% is the main goal, but I honestly don't know where to start looking. I'm guessing it's something about water in the reaction or how I'm working up the product, but I'm not sure how I'd check. What would you look at first?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I'd first find out whether the ester is failing to form or getting lost afterwards. On your next run, take a small sample of the crude mixture before any workup and check it by NMR or GC if you can, or TLC for a rougher look. Lots of unreacted starting material points to the reaction, where water, catalyst, temperature and time are worth comparing with the paper. Plenty of ester there but only 20% at the end points to the workup or purification. Which of those tools can you get to?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't have NMR or GC access, honestly. I've got TLC plates and a UV lamp in the teaching lab, though, so I could probably spot the crude before workup. How would I read the spots, though? I'm not totally sure what a \"lot of starting material\" versus \"plenty of ester\" would look like on the plate."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Run three lanes: your starting material, the crude, and both spotted on top of each other. The ester is usually less polar, so it should run higher than the acid or alcohol, and a strong crude spot level with your starting material means a fair amount is left over. Spot darkness is only a rough guide, and UV will miss compounds without something like an aromatic ring, so you might need a stain. Which acid and alcohol are you using?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly I'm still not sure. I'd need to look up the exact acid and alcohol in the paper before I could say, and I don't have the bottle labels in front of me right now. I think I'll spot the crude next run and see what the plate looks like, but I may need you to check my reading of it."
+  }
+ ]
+}

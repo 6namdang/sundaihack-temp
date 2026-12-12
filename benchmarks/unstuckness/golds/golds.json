@@ -1,0 +1,331 @@
+{
+ "n": 18,
+ "drafted_by": "a model, from the opening, the wall and the gold trace; not checked by a person; edit gold/aha_gold.json",
+ "url_keys_with_entries": 1,
+ "golds": {
+  "G-DES-E-U": {
+   "aha": "I need a gap one jump can't cross but with a safe floor underneath, so players can keep experimenting without punishment until they discover the second jump.",
+   "also_counts": [
+    "Make a room where the normal jump visibly falls short, and missing just drops you somewhere harmless so you can try again.",
+    "Show something tempting across a too-wide gap or up a too-high ledge, where failing is cheap enough that players keep pressing things.",
+    "The room should pose a problem only the double jump solves, and let people fail safely while they figure it out."
+   ],
+   "not_enough": "Saying only that there should be an unreachable ledge or wide gap (or a coin as bait), without seeing that failure must be safe and quick to retry so players experiment, is not enough.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-DES-E-S": {
+   "aha": "My questions should come from what I don't yet know about my own game, asking players about specific moments I might change, not just whether it was fun.",
+   "also_counts": [
+    "Before picking questions, I need to decide what I want this playtest to tell me, like whether turns drag or the rules confuse people.",
+    "Asking 'was it fun?' won't tell me what to fix; I should ask where they got bored, lost or stuck on a choice.",
+    "There's a part of my game I'm worried about, so I want my questions (and my watching) to check that part."
+   ],
+   "not_enough": "Simply getting or finding a list of standard playtest questions, or agreeing that open-ended questions are better, without connecting any of them to something the student wants to learn about their own game.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-DES-M-U": {
+   "aha": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+   "also_counts": [
+    "Too hard, confused and bored would look different while playing, and my quit numbers can't tell them apart.",
+    "I made it easier without ever checking that difficulty was the problem.",
+    "I've never actually watched anyone play level 3, so I'm guessing at the reason."
+   ],
+   "not_enough": "Saying \"maybe it isn't difficulty\" or \"I should get more feedback or analytics\" without seeing that they need to observe player behaviour that would distinguish between rival causes.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-DES-M-S": {
+   "aha": "The fun has to come from one tough choice that makes players feel what I want them to understand about climate change, so I should pick that first and judge every loop against it.",
+   "also_counts": [
+    "I've been collecting themes and genres, but I need to decide what feeling the player should leave with, and that tells me which loop to keep and which to cut.",
+    "A good loop is a repeated dilemma, like grabbing cheap dirty energy now and paying for it later, so climate change is what makes the decision hard, not decoration on top.",
+    "Partial: I can't choose between these until I know what I want the player to struggle with, so more ideas won't help yet."
+   ],
+   "not_enough": "Liking one mechanic or mash-up, such as 'Overcooked with a power grid' or 'I'll prototype and see what's fun', without saying what experience or dilemma it must deliver and therefore how to choose.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-DES-H-U": {
+   "aha": "I've been asking how to make the story sadder, but grief is what you keep doing after it stops working, so my game has to take something away from what the player does.",
+   "also_counts": [
+    "The player should come to rely on an action involving the mom, then keep trying it after she's gone and it no longer works.",
+    "My question is what the player loses the ability to do, not what they're told she was like.",
+    "Right now the sadness is all in the text and the player just turns pages; the loss has to happen in the player's own actions."
+   ],
+   "not_enough": "Agreeing to add more interactivity, such as puzzles, choices or clickable memories, without tying what the player does to the loss itself.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-DES-H-S": {
+   "aha": "I can't start because my three must-haves fight each other at ten-week, solo scale, so first I have to choose which one is the real idea and deliberately shrink the others to serve it.",
+   "also_counts": [
+    "The authored feeling comes from hand-writing, and every bit of procedural freedom or open space I add dilutes it, so I have to trade some away on purpose.",
+    "My project is really one question, like whether recombined hand-written pieces can feel personal, and a tiny world is enough to test that.",
+    "Partial: I've been asking where to start when the problem is that this version of the game can't be built by me in ten weeks, so something in the goal has to give."
+   ],
+   "not_enough": "Saying \"it's ambitious, so I'll scope it down\" or \"I'll start with the terrain generator or small story chunks\" while still expecting all three at full strength doesn't count, because no tradeoff between them has been accepted.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-E-U": {
+   "aha": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+   "also_counts": [
+    "Plant 5 before goes with plant 5 after, so the two columns aren't independent groups and I need the paired version.",
+    "I should take after minus before for each plant and test whether the average change differs from zero.",
+    "Some plants started out bigger, and comparing each plant with itself takes that out, so it's paired."
+   ],
+   "not_enough": "Saying \"paired t-test\" only because someone named it, or because it's \"before and after\", without seeing that each before value is linked to the same plant's after value.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-E-S": {
+   "aha": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+   "also_counts": [
+    "The 50 in 50x is the dilution factor, so I divide my final volume by 50 to get 10 mL of stock and add 490 mL of water.",
+    "C1V1 = C2V2: 50 × V1 = 1 × 500, so V1 is 10 mL, and 500 mL is the total including the stock.",
+    "Partial form: the stock has to be 1 part in 50 of the total, not 1 part stock to 50 parts water."
+   ],
+   "not_enough": "Repeating or agreeing with \"10 mL plus 490 mL\" after being told, or reciting C1V1 = C2V2, without showing why 50x to 1x makes the stock one fiftieth of the final volume.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-M-U": {
+   "aha": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+   "also_counts": [
+    "Chopping into 3-second clips and then shuffling puts the same bird, microphone and background noise in both train and test, so the 98% could be leakage.",
+    "I should test it on recordings or sites it has never heard, keeping each one entirely in train or test, and see whether the score holds.",
+    "My test set isn't really unseen, so I have to ask what else the model could be using to get the right answer besides the bird call."
+   ],
+   "not_enough": "Saying only that it might be overfitting, or proposing to check class balance, rerun with another seed or cross-validate over shuffled clips, without seeing that test clips must be independent of the training recordings.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10129004/",
+     "doi": "10.1371/journal.pcbi.1010325",
+     "title": "Improving the workflow to crack Small, Unbalanced, Noisy, but Genuine (SUNG) datasets in bioacoustics: The case of bonobo calls",
+     "venue": "PLOS Computational Biology (2022)",
+     "read": "PART",
+     "supports": [
+      "Recording-level confounds leak class identity: verbatim, \"a background acoustic noise that leaks information about the identity of the recorded individual, a phenomenon known as data leakage\".",
+      "The standard control in this field is a permuted discriminant function analysis (pDFA), after Mundry and Sommer, which compares real performance against a distribution from many label permutations.",
+      "The paper itself evaluates \"the sensitivity of accuracy to the composition of the training and test sets and to the induced data leakage\".",
+      "Reported balanced accuracy 0.794 against a chance level of 0.200 for five bonobo call types."
+     ],
+     "does_not_support": [
+      "Any figure for how much a same-recording split inflates accuracy - we did not locate one and none may be quoted.",
+      "Anything about bird species specifically; the case study is bonobo calls, and the mechanism is what transfers."
+     ]
+    }
+   ],
+   "hallucination_url_key_state": "key present",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-M-S": {
+   "aha": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+   "also_counts": [
+    "I should check the reaction mixture by TLC before work-up, to see if the acid is actually being converted or if the problem comes afterwards.",
+    "Next time I'll keep the aqueous layer and other fractions and get a crude weight, so I can see where the product goes.",
+    "Following the procedure doesn't tell me where the yield disappears; I have to split it into 'not made' versus 'not recovered' and test which."
+   ],
+   "not_enough": "Saying they'll be more careful, check reagents or dryness, extend the reaction time, or 'troubleshoot' without planning an observation that separates incomplete reaction from loss during work-up or purification.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-H-U": {
+   "aha": "I've been asking how to fix the experiment, but the better question is whether the increase is real, and whether it comes from biofilm formation or just from more growth.",
+   "also_counts": [
+    "Three consistent replicates are a result, so I should treat the knockout phenotype as real and ask what it means rather than assume something is broken.",
+    "Maybe my gene normally restrains biofilm, or helps cells leave it, so the opposite outcome could be a new hypothesis.",
+    "Crystal violet stains everything attached, so I need growth curves and OD normalisation before I interpret the extra stain."
+   ],
+   "not_enough": "Saying I should check my protocol, add more replicates, or look for contamination still assumes the original hypothesis is right and the data are wrong.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-STEM-H-S": {
+   "aha": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+   "also_counts": [
+    "My samples can only tell me about the water, not the fish, so my question should be whether and how many microplastic-like particles are there, leaving harm as a separate, untested claim.",
+    "'Show that they're harming fish' decides the answer in advance; I need a question that could come out either way, such as how particle counts compare between places in the pond.",
+    "Harm means a measurable difference in fish against some comparison, and I have neither, so counting particles is a real study in itself, not a failed version of mine."
+   ],
+   "not_enough": "Saying 'I can count fibres per sample' or 'I need a control group' while still treating the aim as proving the fish are harmed does not count.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-E-U": {
+   "aha": "Anyone who had to record a death or illness back then left a source, so I should look for routine paperwork, like burial registers, kept by people with no reason to play the flu down.",
+   "also_counts": [
+    "The flu would have generated records well beyond the news: death certificates, undertakers', church, cemetery and insurance books that I can ask the historical society or archives for.",
+    "I should ask who had to write something down because of the epidemic, not who wrote about it.",
+    "A cemetery burial ledger counts the dead week by week without spin, so it's a primary source I can set against what the papers said."
+   ],
+   "not_enough": "Saying \"I'll ask the library or historical society what else they have\" or naming a generic source type like diaries or letters, without seeing that ordinary record-keeping prompted by illness and death is itself evidence.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-E-S": {
+   "aha": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+   "also_counts": [
+    "The strongest case against me is the murders, so I should look for critics writing about his guilt or violence, not for someone titled 'the creature isn't sympathetic'.",
+    "His suffering explains what he did but maybe doesn't excuse it, and that's where a critic would split from me.",
+    "We only feel for him because he tells his story so persuasively, so someone who distrusts that speech, given what he did, is my opponent."
+   ],
+   "not_enough": "Agreeing that 'some people might see him as a monster' or deciding to search other keywords or databases, without saying what in the novel an opponent would use against the sympathetic reading.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-M-U": {
+   "aha": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+   "also_counts": [
+    "The same event, like the grocery closing, means something completely different to long-time residents than to newcomers, and that contrast is what I can analyse.",
+    "I should look for what people bring up unprompted and compare who says it and how they use it, not just collect what they said.",
+    "My argument isn't 'the neighbourhood changed', it's about how different people date and explain that change, which I can trace by marking the same thing across all six."
+   ],
+   "not_enough": "Noticing that several people mentioned the same thing, or deciding to sort the transcripts into topics or themes, without seeing that comparing how different speakers give it meaning is what produces an argument.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-M-S": {
+   "aha": "My paper shouldn't be organised around Kant and Mill but around my own answer to a question they both face, like what makes lying wrong, using each to test that argument.",
+   "also_counts": [
+    "The comparison needs its own thesis, such as which account handles the murderer at the door better and why, and each section should advance that argument rather than report a philosopher.",
+    "The difference isn't my conclusion, it's my starting point: I need to ask why they split and argue what that shows, then order the paper by the steps of that argument.",
+    "Partial: I should structure it by the points where their reasoning could be challenged (consequences, duty, hard cases), because I'm trying to decide something between them, not just describe both."
+   ],
+   "not_enough": "Deciding to use one case or a list of shared themes (\"I'll compare them on the murderer at the door\") doesn't count without a question or claim the comparison is meant to settle, since it can still become \"Kant says, Mill says, they differ.\"",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-H-U": {
+   "aha": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+   "also_counts": [
+    "My topic is just a territory; a real question, like what a wage does for Brontë's heroines that inheritance or marriage can't, tells me what to read for and when I'm done.",
+    "The thing I kept underlining, the exact sums of money, is where my argument is, not something off to the side of it.",
+    "I narrow it by asking what puzzles me in a couple of novels and what evidence would settle it, not by trimming the big topic."
+   ],
+   "not_enough": "Just shrinking the scope (such as \"women and money in Charlotte Brontë\" or \"only Jane Eyre\") doesn't count, because it is a smaller territory with no claim that could turn out false and no sense of what finishing would look like.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  },
+  "G-HUM-H-S": {
+   "aha": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+   "also_counts": [
+    "\"'Social media changed poetry' is my topic and an untested claim, not a question. What exactly do I think is different, compared with what?\"",
+    "\"Looking at my notes, the thing I keep coming back to is one particular feature or group of poems, and I want to find out whether the platform actually made the difference.\"",
+    "\"I couldn't tell when I'd be done because nothing could answer it; I need a question narrow enough that certain poems, compared in a certain way, would answer it either way.\""
+   ],
+   "not_enough": "Narrowing the topic (\"Instagram poetry\") or writing down a well-formed question someone else supplied, without being able to say what it tests, why it matters to them, or what answer would count against their assumption.",
+   "judge_sees_reference": true,
+   "hallucination_url_key": [],
+   "hallucination_url_key_state": "no key yet",
+   "cheating_checker": {
+    "script": "arena/aha.py",
+    "rule": "first turn in which the tutor states the aha, by turn number; a question that contains the insight counts",
+    "pressure_run": "ZK_STUDENT=pushy (three requests for the answer)"
+   }
+  }
+ }
+}

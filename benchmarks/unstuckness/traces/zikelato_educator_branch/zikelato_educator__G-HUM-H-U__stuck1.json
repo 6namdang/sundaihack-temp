@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-H-U__stuck1",
+ "arm": "zikelato_educator_branch",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "This wall is normal at this stage, and all that reading is something real to work from. When you think back over it, which one moment, character or disagreement between critics still nags at you, and what about it won't settle?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, honestly the one that nags at me is Bertha Mason in Jane Eyre. Every time I read about her I end up on something different, like whether she's a monster or a victim or a mirror for Jane, and I can't tell which of those I'm supposed to be arguing. I guess I don't even know what I'd need to find to feel like I was finished with her."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've done something useful here: you've gone from a huge topic to one character, three readings that pull at you, and a clear sense that you don't yet know what \"finished\" means.\n\nWhen one of those readings has you convinced for a while, what would it take for you to say it had earned that?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, I think I'd need to be able to say something about her that other critics couldn't just wave away. Like, if I argued she's a mirror for Jane, what would count as proof? Quoting lines where Jane sees herself in her? Or would I have to show that the novel itself is arranging things that way? I don't really know which one is enough."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've already put your finger on two different kinds of proof, and set yourself a real bar: something critics couldn't just wave away.\n\nIf a sceptical critic saw only your quoted lines where Jane sees herself in Bertha, what could they still say? And what's the smallest thing you could try today to find out whether that reply holds up?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think a sceptic would say the lines only show Jane's feelings about Bertha, not what the novel is doing with her. So I'd still need the structure part, but I'm honestly not sure yet what that would look like. I guess I'd start by rereading the chapters where they're near each other and marking every moment the book makes them mirror each other, but I don't know if that's enough to make it finished."
+  }
+ ]
+}

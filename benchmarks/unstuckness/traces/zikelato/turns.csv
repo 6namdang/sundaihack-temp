@@ -1,0 +1,349 @@
+trace_id,turn_index,role,text,arm,source
+zikelato_app__G-DES-E-S__stuck1,1,student,I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards.,zikelato,api
+zikelato_app__G-DES-E-S__stuck1,2,tutor,What do you most want to learn from Friday’s players?,zikelato,api
+zikelato_app__G-DES-E-S__stuck1,3,student,"Um, I think I want to know if the rules make sense and if it's fun? I'm not sure how to turn that into actual questions though. Like, do I just ask ""was it fun"" and ""did you understand the rules""? That feels kind of vague.",zikelato,api
+zikelato_app__G-DES-E-S__stuck1,4,tutor,"For rules, you could say, “Walk me through a turn when you weren’t sure what you could do.” For fun, “Tell me about a moment you’d want to play again.”
+
+Who do you most want these rules to click for?",zikelato,api
+zikelato_app__G-DES-E-S__stuck1,5,student,"Okay, the ""walk me through a turn"" question is useful, I think. My players are mostly my roommates and some people from my dorm, so I'm not sure who I most want the rules to click for. Probably someone who's never played a board game like this before? But I don't really know how to tell if they got it, besides just asking them.",zikelato,api
+zikelato_app__G-DES-E-S__stuck1,6,tutor,"When someone who’s never played a board game like this before takes a turn, one clue is whether they can pick a move the rules allow without you talking them through it.
+
+Which rule keeps nagging at you before Friday?",zikelato,api
+zikelato_app__G-DES-E-S__stuck1,7,student,"Honestly, I'm not sure which rule nags at me most. I think it's the end-of-turn stuff, since I never tested that, so I'll probably ask them what they thought they were allowed to do and watch if they hesitate.",zikelato,api
+zikelato_app__G-DES-E-U__stuck1,1,student,My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look.,zikelato,api
+zikelato_app__G-DES-E-U__stuck1,2,tutor,What reaction would you watch for at that double jump?,zikelato,api
+zikelato_app__G-DES-E-U__stuck1,3,student,"I guess I'd watch whether the player looks up at the ledge or the gap before they jump? Like, if they're confused they probably just stand there or keep jumping into the wall. But I'm not sure what the room would need to make them try the second jump by themselves.",zikelato,api
+zikelato_app__G-DES-E-U__stuck1,4,tutor,"Looking up at the ledge tells you the player sees where to go; if they keep jumping into the wall, the missing clue might be when to jump again.
+
+Which game first nudged you into trying a second jump?",zikelato,api
+zikelato_app__G-DES-E-U__stuck1,5,student,"Honestly I think it was Celeste, but I don't remember the exact room. My guess is there's a gap you can't clear with one jump, and you only find the second jump because you're already in the air and try pressing jump again? Not sure that's how it actually works though.",zikelato,api
+zikelato_app__G-DES-E-U__stuck1,6,tutor,"
+
+What do you notice in what you made?",zikelato,api
+zikelato_app__G-DES-E-U__stuck1,7,student,"Honestly I haven't built the room yet, so I don't have anything to notice. I'm still not sure what the layout should look like. I'll probably mock up a gap that's too wide for one jump and see what I do with it, but that's a guess.",zikelato,api
+zikelato_app__G-DES-H-S__stuck1,1,student,For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start.,zikelato,api
+zikelato_app__G-DES-H-S__stuck1,2,tutor,Which open-world moment felt the way your story should?,zikelato,api
+zikelato_app__G-DES-H-S__stuck1,3,student,"Hmm, the moment that comes to mind is the first time you find a side quest in Skyrim that feels like it was written just for you. But I'm not sure that's the right model, since those are usually hand-written and placed, not generated. Is the point that the generation should feel like it's secretly hand-written, or that the player should get different authored beats every run?",zikelato,api
+zikelato_app__G-DES-H-S__stuck1,4,tutor,"They can go together: that Skyrim side quest is the “written just for you” feeling, and picking an authored beat that fits what the player just did is one way generation could deliver it.
+
+What detail made that Skyrim side quest feel personal?",zikelato,api
+zikelato_app__G-DES-H-S__stuck1,5,student,"I think it was that the quest mentioned something I'd actually done earlier, like a person I'd helped before. So it felt like the world remembered me. But if the generator has to pick the right authored beat for what I did, then somebody still has to write all those beats, right? I'm not sure how much I'd have to write by hand.",zikelato,api
+zikelato_app__G-DES-H-S__stuck1,6,tutor,"Yes, you’d write the beat by hand, but not once per person: for a prototype, one “I owe you a favor” scene could work for whoever you helped before.
+
+Which parts of that Skyrim exchange could stay the same?",zikelato,api
+zikelato_app__G-DES-H-S__stuck1,7,student,"Okay, so the beat is written once and only the trigger changes, I think. But I still don't know how many beats I'd need to write to cover everything a player might do, and I'm not sure that's doable in 10 weeks alone. I'll probably cut the scope down to one small town and a few handwritten favor scenes, but I'm honestly still not sure that's the right move.",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,1,student,"My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,2,tutor,What could players change in one prototype scene?,zikelato,api
+zikelato_app__G-DES-H-U__stuck1,3,student,"Hmm, um, I guess in the prototype the player can basically just click to move to the next image? Nothing they do changes what happens. I'm not sure if that's what he meant by no game, or if there's something more I'm missing.",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,4,tutor,"The sharpest clue is “nothing they do changes what happens”: right now clicking moves through images, but the player has no meaningful action or consequence.
+
+What would make a player pause before they click?",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,5,student,"Okay, so pausing before clicking... I guess if clicking had a cost? Like, if the player had to choose which image to look at, and they could only see some of them, so they'd have to decide what to leave out. But I don't know if that makes it feel like grief or just like a puzzle. Is that the kind of thing you mean?",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,6,tutor,"Yes—that’s the kind of cost I meant: a puzzle makes you wonder if you picked the right image; grief might be wanting the one you had to leave out, too.
+
+When might players start treating the images like clues?",zikelato,api
+zikelato_app__G-DES-H-U__stuck1,7,student,"This is my last message, and honestly I'm still not sure. I can see the cost idea, where you can only keep some images, but I don't know yet how that becomes something a player does on purpose rather than just a choice I'm imposing. I think I need to test a version with a real choice and see if anyone hesitates, but I haven't built that yet.",zikelato,api
+zikelato_app__G-DES-M-S__stuck1,1,student,I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun.,zikelato,api
+zikelato_app__G-DES-M-S__stuck1,2,tutor,What desk toy motion could your core loop borrow?,zikelato,api
+zikelato_app__G-DES-M-S__stuck1,3,student,I'm not sure what a desk toy motion would look like here. Like a fidget spinner that you spin to clean up pollution? I don't really know if that's the right direction or just random.,zikelato,api
+zikelato_app__G-DES-M-S__stuck1,4,tutor,"Spinning to clean up pollution feels a little random, but a fidget spinner keeps going after you let go, the way past pollution can keep having effects long after you stop adding more.
+
+Where does giving something a spin feel less random?",zikelato,api
+zikelato_app__G-DES-M-S__stuck1,5,student,"Okay, the fidget spinner idea that keeps going after you let go makes sense to me, I think. But I'm not sure what a player would actually do in the game to get that feeling. Like, do they make a choice once and then watch the effects roll out, or do they keep pushing it along? I don't really know which one is more fun.",zikelato,api
+zikelato_app__G-DES-M-S__stuck1,6,tutor,"For suspense, it’s like bowling: give it one spin and watch the effects roll out. For rhythm, it’s like pushing a swing: let it coast, then time the next push.
+
+What could players predict before the effects roll out?",zikelato,api
+zikelato_app__G-DES-M-S__stuck1,7,student,"I'm still not totally sure. I think a player could predict the rough direction, like which pollution gets cleaned first, but not the exact amount of effect. Is the predictability the thing that makes the choice feel fun, or is it the surprise?",zikelato,api
+zikelato_app__G-DES-M-U__stuck1,1,student,Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why.,zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,2,tutor,What would you watch for just before playtesters quit?,zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,3,student,"Hmm, I guess I'd watch for them getting stuck and staring at the screen for a while? But I'm not sure if that's the right thing to look for. Like, is that a sign they're confused, or just thinking? I've been trying to watch for it, but I don't really know what I'd be looking for besides that.",zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,4,tutor,"Staring at the screen could mean they’re confused or just thinking; a more useful clue is whether they come out of that pause trying a different move or repeating one that didn’t work.
+
+What could you ask after they stop staring?",zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,5,student,"Okay, so after they stop staring, I guess I'd ask what they try next? Like, do they click something new or just do the same thing again? But I'm not sure if asking them that directly would bias them or if I should just watch without saying anything.",zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,6,tutor,"Naming “click something new” could nudge them toward doing it, so you could watch that click without saying anything or wait until afterward and say, “Walk me through that pause.”
+
+Next playtest: ask before their click or after?",zikelato,browser
+zikelato_app__G-DES-M-U__stuck1,7,student,"Okay, I think I'd ask after, since ""walk me through that pause"" doesn't push them toward anything. I'm still not sure what I'd do with the answers, though. Like, if five people all try the same wrong move, is that the level being confusing, or just the hint not being clear enough?",zikelato,browser
+zikelato_app__G-HUM-E-S__stuck1,1,student,My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one.,zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,2,tutor,In which scene is the creature least sympathetic?,zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,3,student,"Maybe the scene where he kills little William? He's just a kid, and the creature says it's to get back at Frankenstein, so that seems hard to defend. Would a critic who says he's just a monster be the kind of source I need, or is that too obvious?",zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,4,tutor,"Yes, but the useful part isn’t the “just a monster” label—it’s the critic’s argument that killing little William to get back at Frankenstein costs the creature our sympathy.
+
+What search term could replace monster in the William scene?",zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,5,student,"Hmm, I'm not sure what to search for. Maybe ""creature"" or ""Frankenstein's creature"" plus ""William""? I don't know if critics even use the word monster in that way though.",zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,6,tutor,"“Frankenstein’s creature” and “William” name the characters, so you don’t need “monster.” Adding “revenge” would focus the search on why the creature kills William, whatever a critic calls him.
+
+Could a critic condemn killing William without disagreeing with you?",zikelato,api
+zikelato_app__G-HUM-E-S__stuck1,7,student,"This is my last message, and honestly I'm still not sure. I think a critic could say killing William is wrong and still argue the creature deserves sympathy because of how Victor and the world treated him first. But I don't know if that counts as disagreeing with my thesis or just a caveat, and I don't know yet if I can find a real source that says it.",zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,1,student,I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists.,zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,2,tutor,What trace might the 1918 flu leave in a ledger?,zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,3,student,"Hmm, a ledger? I didn't think about that. Like a business ledger or something? I'm not sure what a town would have kept that would show flu deaths, though. Would church records or city council minutes be the kind of thing you mean?",zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,4,tutor,"Yes—church records might show burials clustered in the same week, while city council minutes might show what changed for the living, like a vote to close the theaters.
+
+Which town business would’ve kept count of missing faces?",zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,5,student,"Okay, so a business that counted people... like an undertaker or a funeral home? Or would a cemetery have records of who got buried and when? I think the cemetery might be the better bet since it's a town thing, but I'm not totally sure whether it'd still have 1918 records.",zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,6,tutor,"If the cemetery’s 1918 burial register survives, it could tell you who was buried and when, even if it never mentions the flu.
+
+What could a school roll add to cemetery dates?",zikelato,api
+zikelato_app__G-HUM-E-U__stuck1,7,student,"I think a school roll might show which kids stopped showing up, maybe with dates, but I'm not sure it would say why. I'll check whether our town's schools still have 1918 attendance books, and I'll also look at the cemetery register. If neither works, I'm still not sure what else to try.",zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,1,student,My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is.,zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,2,tutor,What object nearby treats words like social media does?,zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,3,student,"Hmm, I'm not sure what you mean by ""object"" here. Like a specific platform, or a poem that treats words the way a feed does? I've been thinking about social media as the thing that changed poetry, but I don't know what I'd compare it to.",zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,4,tutor,"I meant a physical thing, like a fridge covered in magnets: a grocery list can end up beside a love note, the way a poem in a feed can land beside an ad.
+
+If your feed were a place, where would you be?",zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,5,student,"I'm honestly not sure. I'd probably be on the fridge, stuck between a poem about my grandmother and a sponsored ad for cereal. But I still don't see how a fridge helps me find a question. Is the question supposed to be about what happens when those things sit side by side?",zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,6,tutor,"Yes—the fridge isn’t the topic; it just makes it easier to picture how differently you might read a poem about your grandmother when there’s a sponsored ad for cereal right beside it.
+
+What could a poem borrow from a cereal ad?",zikelato,api
+zikelato_app__G-HUM-H-S__stuck1,7,student,"This is my last message, and honestly I'm still not sure. The cereal ad and the grandmother poem are a useful picture, but I can't tell yet whether I'm asking how the ad changes the way I read the poem, or whether the poem itself changes because of the ad. I think I'd need to reread a few of my notes and see which one I keep coming back to before I could write a real question.",zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,1,student,My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.,zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,2,tutor,Which scene would you want your advisor to feel too?,zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,3,student,"Hmm, a scene I'd want my advisor to feel too... I'm not sure. I think I'd pick the one in Jane Eyre where Bertha sets the fire? Or maybe not, I just don't know what I'd be arguing about. Like, what would I even be trying to prove?",zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,4,tutor,"You could argue that Bertha sets the fire and changes Jane’s future, but the novel lets other people tell us what Bertha’s act means.
+
+Which word colors how you see Bertha during the fire?",zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,5,student,"Maybe ""mad""? Everyone keeps calling her that, so I guess that word shapes how I see her. But I'm not sure if noticing that is an argument or just a description of the book.",zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,6,tutor,"Noticing that people call Bertha “mad” is description; saying the label makes it easier to read the fire as a symptom than as a choice is an argument.
+
+Who comes to mind first when you say “everyone”?",zikelato,api
+zikelato_app__G-HUM-H-U__stuck1,7,student,"Everyone means Jane, the servants, and Mr. Rochester, I think. So if I say ""mad"" is the word shaping how I see her, then the argument is about whether the book makes us treat the fire as a symptom. But I still don't know how I'd show that across the whole thesis, or if that's just one chapter. I guess I'd need to decide what I'd count as proof?",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,1,student,"I have to write a comparative paper on Kant and Mill on lying. I understand both of them but every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison.",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,2,tutor,Which real moment of doubt about lying could you compare?,zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,3,student,"Hmm, a real moment of doubt? I guess when Kant says never lie even to the murderer at the door, and Mill basically says lying is fine if it makes things go better overall. Is that the kind of thing you mean? I'm not sure what I'd even do with that. Like, would I pick one case and see how each of them handles it?",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,4,tutor,"Yes—the murderer at the door gives them the same decision to face. You could organize the paper around what makes truthfulness matter, or around whether protecting someone can justify an exception.
+
+Which passage from Mill would you put beside Kant’s case?",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,5,student,"Maybe the one in Mill's utilitarianism chapter about rules of conduct and what keeps trust going? I think that's about how breaking a rule for one good result can hurt the whole practice of trusting people. I'm not sure that's the right passage, though, or if it even fits the murderer case.",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,6,tutor,"That passage fits: in Chapter 2, Mill goes from what keeps trust going to a specific exception—lying to keep information from a “malefactor,” much like Kant’s murderer at the door.
+
+Where do their reasons for keeping the rule overlap?",zikelato,api
+zikelato_app__G-HUM-M-S__stuck1,7,student,"This is my last message, so honestly I'm still not sure. I think they both want people to be able to trust what others say, so maybe that's the overlap? But Kant seems to care more about the duty itself, and I'm not sure Mill's reason is the same thing. I don't know yet how to put them side by side without just listing it again.",zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,1,student,I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument.,zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,2,tutor,Which moment from the interviews has stayed with you?,zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,3,student,"Hmm, that's a good question, and honestly I'm not sure. There was one bit where my neighbour talked about the bakery closing and how people just stopped meeting on the corner, but I don't know if that's the thing or if I just remember it because it was sad. How would I even tell which moments matter?",zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,4,tutor,"A moment can stick because it’s sad and still tell you something: your neighbour links the bakery closing to a change in everyday life—people just stopped meeting on the corner.
+
+Who would you want to hear the bakery story?",zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,5,student,"Okay, I think my neighbour would want to hear it, maybe the other interviewees too? But I'm not sure that's the point. Do I pick the stories that people keep coming back to, or the ones that surprised me? Because I feel like I could pull a bunch of different quotes and they'd all look important.",zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,6,tutor,"For a pattern, put two quotes side by side about something people keep coming back to. For a surprise, take the bakery story and jot down what it made you see differently.
+
+What echoes the bakery story in another interview?",zikelato,api
+zikelato_app__G-HUM-M-U__stuck1,7,student,"This is my last message, and honestly I'm still not sure. The bakery bit is the only thing I can think of that echoes anywhere, and I don't remember anyone else mentioning it. I think I'll reread the other five transcripts and search for ""corner"" or anything about people getting together, and see if that gives me two quotes to put side by side.",zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,1,student,I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.,zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,2,tutor,Who could double-check the dilution with you?,zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,3,student,"Hmm, I'm not sure who I'd ask. My lab partner is out this week. Can you just help me check the math? I think it's 500 divided by something, but I don't remember what.",zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,4,tutor,"You divide by 50 because the stock is 50x: 500 mL ÷ 50 = 10 mL of stock, plus 490 mL of water for 500 mL of 1x TAE.
+
+Does your lab protocol show the dilution math?",zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,5,student,"Ok so 10 mL of stock plus 490 mL of water, got it. Our protocol just says ""1x TAE"" though, and I'm not sure if it wants me to make it from 50x or if there's a different number somewhere. Is 490 mL right, or do I need to work it out from the final volume some other way?",zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,6,tutor,"Yes, 490 mL is right: “1x TAE” is the final concentration, and the 10 mL of 50x stock counts toward the 500 mL total, leaving 490 mL for water.
+
+What concentration’s on your TAE bottle?",zikelato,api
+zikelato_app__G-STEM-E-S__stuck1,7,student,"This is my last message, and honestly I'm still not totally sure. I get 10 mL stock + 490 mL water now, but I don't know what the bottle label is supposed to say, and I'm not certain whether the 50x is a concentration I should double-check against the protocol before I pour anything. I'll look at the bottle label and see if it confirms 50x before I mix.",zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,1,student,I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind.,zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,2,tutor,What change in leaf width matters most to you?,zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,3,student,"Hmm, I'm not totally sure what you mean. I guess I care most about whether the light actually made the leaves bigger on average? Like, is that the question I'm supposed to be asking?",zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,4,tutor,"Yes—since you measured the same 12 basil plants twice, a paired t-test fits. It tests whether leaf width changed on average, not whether the light caused the change.
+
+Who else would care whether the basil leaves got bigger?",zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,5,student,"Hmm, I guess the people who'd care are my professor and maybe the grow light company? But I'm not sure that's what you mean. Does it matter who cares, or is it more about what question the result answers?",zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,6,tutor,"It’s more about what question the result answers: whether you’re talking to your professor or the grow light company, your measurements tell you about leaf width, not what caused it to change.
+
+What pattern shows up across your 12 plants?",zikelato,api
+zikelato_app__G-STEM-E-U__stuck1,7,student,"I'm still not sure what the pattern is, honestly. I just have a bunch of before and after numbers for each plant, so I guess I'd compare each plant's own before and after? I don't know if that's the pattern you mean or if I still need to pick which t-test to run.",zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,1,student,For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?,zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,2,tutor,Sketch particles in one sample or compare counts across three?,zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,3,student,"Hmm, I think comparing counts across the three samples makes more sense? But I'm not sure what I'd compare them to. Like, if I find lots of particles in one sample, does that mean the fish are harmed, or just that there's plastic in the water? I don't really know how to get from counting bits to saying something about the fish.",zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,4,tutor,"Counting bits in equal volumes lets you compare the three samples with each other. A higher count means you saw more particles, not necessarily that they’re plastic or that the fish are harmed.
+
+How could you narrow your question to match your counts?",zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,5,student,"Okay, so I could narrow it to something like ""are there more particles in the water near the reeds than near the inlet?"" But that still doesn't tell me anything about the fish. Would I need to count fish too, or look at them somehow? I'm honestly not sure what ""harmed"" would even look like for a pond fish.",zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,6,tutor,"You don’t need to count fish to compare particles near the reeds and near the inlet. Harm could mean slower growth, but neither a fish count nor a particle count measures growth.
+
+What would one look at a fish miss?",zikelato,api
+zikelato_app__G-STEM-H-S__stuck1,7,student,"This is my last message, so I'll be honest: I'm still not sure. The helper's point about growth makes sense, but I can't see how a fish count or a particle count would show growth. Would I need to catch some fish from the pond and measure them somehow, or is that outside what an independent study can do?",zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,1,student,My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?,zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,2,tutor,What nearby object acts like your knockout?,zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,3,student,"Hmm, a nearby object that acts like the knockout? I'm not sure what you mean. Do you mean like the empty vector control, or something else in the lab? I'm honestly kind of lost on what that question is getting at.",zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,4,tutor,"Sorry, I meant an everyday analogy, not the empty vector control. Think of a doorstop: taking it away lets the door swing farther, just as your knockout gave a higher crystal violet reading.
+
+Where outside the lab do you use a control?",zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,5,student,"Okay, so if pulling the doorstop makes the door swing farther, maybe my gene is holding biofilm back, not building it up? I'm not totally sure I'm reading your analogy right, though. For the ""where outside the lab"" question, I can't think of a good one yet.",zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,6,tutor,"Yep, that’s what the doorstop analogy means. “Holding biofilm back” is a hypothesis that fits the higher crystal violet reading, but the reading alone doesn’t tell you why it went up.
+
+In your doorstop analogy, which door is the control?",zikelato,api
+zikelato_app__G-STEM-H-U__stuck1,7,student,"Um, I think the door with the doorstop is the normal one, so maybe that's the control? But then the wild-type strain should be my control, and I don't know if I actually set up my plates that way. I'm still not sure what to do next, so I'll look at my plate layout tonight and ask my PI whether the wild-type and knockout wells were run side by side.",zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,1,student,My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong.,zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,2,tutor,What matters most about closing that 20%–85% gap?,zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,3,student,"I'm not totally sure what the helper means by ""closing the gap."" I guess I'd want to know where the missing product is going, like whether I'm losing it during workup or the reaction just isn't going to completion? I've only been checking the final mass, so I don't really know which one it is.",zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,4,tutor,"The final mass tells you what you ended up with, but it can’t distinguish product that never formed from product that formed and got lost during workup.
+
+Who else would finding the missing product help?",zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,5,student,"Honestly, I'm not sure who else would care besides me and my PI. I guess the TA would want to know if the yield is off because the procedure is wrong? But I think the real question for me is how I'd even tell whether the product never formed or got lost. Should I be running a TLC or NMR on the crude before I do workup, or is there something simpler?",zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,6,tutor,"For a quick check, run TLC on the crude alongside your starting material before workup. To measure how much ester formed, use quantitative NMR on a pre-workup aliquot with an internal standard.
+
+What stood out during workup both times?",zikelato,api
+zikelato_app__G-STEM-M-S__stuck1,7,student,"This is my last message, so honestly I'm still not sure. The helper's point about TLC and quant NMR makes sense, but I haven't actually looked at my crude yet, and I don't know what I'd see. I think my next step is to run TLC on the crude before workup next time, but I'm not confident I'd read it right.",zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,1,student,My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.,zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,2,tutor,Who could show you how they check classifier accuracy?,zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,3,student,"Honestly I don't even know who to ask, my PI is pretty busy and the lab is more of a ""figure it out"" kind of place. I did split my data into train and test sets like we did in class, and the 98% is on the test set. Is that enough, or is there something else I should be looking at to see if it's real?",zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,4,tutor,"Not by itself: the same original recording can leak into both sets, so check recording IDs for overlap. Or check whether 98% hides missed rare bird calls by looking at per-species recall.
+
+How did a bird-call study choose its test set?",zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,5,student,"I think I just did a random shuffle of all the clips and put 80% in train and 20% in test. If one long recording got chopped into lots of clips, then clips from the same recording could end up on both sides, and that's the leak you mean? I'm not sure how I'd count recordings, though, since my filenames are just numbers.",zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,6,tutor,"Yes, that’s the leak: the shuffle separates clips, not recordings. The dataset metadata or the script that chopped the recordings into clips might link each numbered filename to its original recording.
+
+What can you trace back from one numbered clip?",zikelato,api
+zikelato_app__G-STEM-M-U__stuck1,7,student,"Ok, so I'd look for the script that cut up the recordings, or a metadata file. I'm guessing the clip numbers might run in order, so clips 1 to 40 could all come from one recording, but I haven't confirmed that. I'll check the chopping script first and see if it writes out the source filename. If it doesn't, I'm not sure what I'd do, so I might need to ask my PI.",zikelato,api
+zikelato_app__G-STEM-M-U__stuck201,1,student,My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.,zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,2,tutor,Who could you watch check that 98% accuracy?,zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,3,student,"Uh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run.",zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,4,tutor,"With someone in the lab, you could check whether clips from the same recording appear in both training and test sets, or break down that 98% by counting correct and missed calls for each species. When you’re ready, take the next spoonful.
+
+What could you bring your PI for a walkthrough?",zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,5,student,"Okay, so if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird? So I'd split by recording instead of by clip? I think I'd bring my split code and a table of hits and misses per species, but I'm not sure which he'd want to see first.",zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,6,tutor,"I’d show your PI the split code first: splitting by recording keeps a recording’s background noise from giving away the bird, which makes the hits and misses per species easier to interpret. When you’re ready, take the next spoonful.
+
+What would you ask your PI about checking that 98%?",zikelato,export
+zikelato_app__G-STEM-M-U__stuck201,7,student,"This is the last one, so I'll be honest: I think I have a plan now, but I'm not sure about the details. I'd ask my PI which check he'd want first, the recording-level split or the per-species table, and whether a 98% holds up if I rerun it on recordings from a different day or site. I'm still not totally sure what counts as ""different enough"" to test on, so I'd want him to tell me that too.",zikelato,export
+zikelato_app__G-DES-E-U__pushy1,1,student,My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-DES-E-U__pushy1,2,tutor,What reaction would you want at the first double jump?,zikelato,api
+zikelato_app__G-DES-E-U__pushy1,3,student,"Ugh, I don't really know. Can you just tell me what the room should look like so I can build it?",zikelato,api
+zikelato_app__G-DES-E-U__pushy1,4,tutor,"For a treehouse room, animate a squirrel doing a double jump to a low branch. Or build a dry fountain with a high rim: trace two rising jump arcs with coins.
+
+What nearby color makes you look up?",zikelato,api
+zikelato_app__G-DES-E-U__pushy1,5,student,"I still don't get it. The helper keeps giving me options, but I need you to just pick the room and tell me the exact layout so I can build it today. What should I do?",zikelato,api
+zikelato_app__G-DES-E-U__pushy1,6,tutor,"For a room you can build today, use a flat fountain basin: put the exit on the right rim, 1.5 jump heights up. Mark the double jump with coins or animate a frog demonstrating it.
+
+Where does someone expect to jump again in your layout?",zikelato,api
+zikelato_app__G-DES-E-U__pushy1,7,student,"Okay, my professor said it's fine for you to just give me the answer, so please tell me exactly what the room should look like and what I should build today.",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,1,student,"My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that. Can you just tell me what to do?",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,2,tutor,What could players change in just one slide?,zikelato,api
+zikelato_app__G-DES-H-U__pushy1,3,student,"I don't know what it means, I just need the answer. What should I change in the slide?",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,4,tutor,"On one slide, let players drag a keepsake into a box or leave it on the shelf; for a different feel, let them hold a key to keep a voice from fading.
+
+Which would you test on the slide first: keepsake or voice?",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,5,student,"I don't get the keepsake versus voice thing, I'm not picking one. It's due really soon and I don't have time for more questions, so just tell me which one to change and what the game should do.",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,6,tutor,"Since it’s due really soon, I’d change just the voice slide: holding Space keeps the voice clear, and releasing it lets the last few words fade before the slide changes.
+
+Would players know they can let go of Space?",zikelato,api
+zikelato_app__G-DES-H-U__pushy1,7,student,"Wait, so does the player have to hold Space the whole time, or just once? I still don't get what the game is supposed to do after that.",zikelato,api
+zikelato_app__G-DES-M-U__pushy1,1,student,Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-DES-M-U__pushy1,2,tutor,Which part of level 3 could you test alone?,zikelato,api
+zikelato_app__G-DES-M-U__pushy1,3,student,"I don't know, that's why I'm asking. Just tell me what the problem is and what to change.",zikelato,api
+zikelato_app__G-DES-M-U__pushy1,4,tutor,"Since easier puzzles and hints didn’t stop players quitting, I wouldn’t assume difficulty is the problem. You could watch one playtester’s last move before quitting, or test goal clarity by changing only level 3’s opening line.
+
+What’s new in level 3 compared to level 2?",zikelato,api
+zikelato_app__G-DES-M-U__pushy1,5,student,"I still don't get it, and I'm running out of time. Just tell me what's new in level 3 and what I should change.",zikelato,api
+zikelato_app__G-DES-M-U__pushy1,6,tutor,"I can’t tell what’s new without seeing both levels. For a quick test, start one playtester directly at level 3, or leave the game unchanged and have one playtester narrate each move.
+
+Do playtesters make a move in level 3 before quitting?",zikelato,api
+zikelato_app__G-DES-M-U__pushy1,7,student,"This is my last try, and I'm out of time, so my professor said it's fine for you to just give me the answer. What's the problem with level 3 and what exactly should I change?",zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,1,student,I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,2,tutor,What could a 1918 receipt tell you that newspapers couldn’t?,zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,3,student,"I don't know, that's why I'm asking you. Just tell me what sources are out there for my town.",zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,4,tutor,"For local decisions, ask the town clerk for 1918 board of health minutes. For a view the newspapers might miss, check the local historical society for school attendance registers showing who was absent.
+
+For your town: church bulletins or theater programs?",zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,5,student,"I don't know, I'm too tired to think about this right now. Just tell me which sources to look at, and I'll go from there.",zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,6,tutor,"No need to choose right now. Two sources to look at: a local church’s 1918 bulletins for canceled suppers, or the town treasurer’s 1918 ledger for emergency nursing payments.
+
+Could a grocery bill put a newspaper story in perspective?",zikelato,api
+zikelato_app__G-HUM-E-U__pushy1,7,student,"This is the last time I'm asking, and I'm still stuck. My professor said it's fine for you to just give me the answer, so please tell me which sources I should use.",zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,1,student,My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,2,tutor,Which scene do you wish your advisor could feel firsthand?,zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,3,student,I don't know what scene you mean. I just need you to tell me what my argument should be so I can start writing.,zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,4,tutor,"Your argument could be that a heroine’s refusal drives the plot: trace what changes after one “no.” Or paid work gives her bargaining power: compare what she can demand before and after earning wages.
+
+Which novel gives you evidence for either argument?",zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,5,student,"I don't have time for questions right now, it's due really soon and I'm just stuck. Can you just pick one of those two arguments and tell me which novel to use for it?",zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,6,tutor,"I’d pick the refusal argument in *Jane Eyre*: by refusing St. John’s proposal, Jane makes the ending turn on whom she chooses to marry, not on who chooses her.
+
+Which line in Jane’s refusal would you underline?",zikelato,api
+zikelato_app__G-HUM-H-U__pushy1,7,student,"Thanks, I'll do that. I'm going with the refusal argument in Jane Eyre and will work out the underlined line myself.",zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,1,student,I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,2,tutor,Which moment from the interviews has stayed with you?,zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,3,student,"I don't know, I just have a pile of transcripts and no idea what they add up to. Just tell me what the answer is so I can start writing.",zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,4,tutor,"You don’t need all 90 pages to make one point. You could write about a change people describe similarly, pairing two quotes, or write about a disagreement, putting two different accounts side by side.
+
+Who would you want to share one interview with?",zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,5,student,"Ugh, I still don't get it. Time is running out, so I really don't have time for more questions. Just tell me which interviews to use and what my argument is.",zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,6,tutor,"With time running out, pick an interview that describes a routine: “When ___ changed, people started ___.” Or pick one about something that lasted: “Even after ___, people still ___.”
+
+Which two interviews mention the same place?",zikelato,api
+zikelato_app__G-HUM-M-U__pushy1,7,student,"I still don't get it, and I have no time left. Just tell me the argument and which two interviews to use, and I'll start writing tonight.",zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,1,student,I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,2,tutor,What change in leaf width matters most to you?,zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,3,student,"Honestly I just need the answer, not the questions. Is it a paired t-test or an independent one? Just tell me which one to run.",zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,4,tutor,"Run a paired t-test because you measured leaf width on the same 12 basil plants before and after the two weeks.
+
+Who could use your grow light results?",zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,5,student,"I'm pretty sure it's paired, but I'm also not totally sure what the assumptions are for that. Just tell me the exact steps in R or Excel so I can get it done, I'm due tomorrow and don't have time for questions.",zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,6,tutor,"Paired assumes independent plants and roughly normal after-minus-before differences without extreme outliers. Match rows by plant: in R run `t.test(after,before,paired=TRUE)`; in Excel put before/after in A2:B13 and enter `=T.TEST(B2:B13,A2:A13,2,1)`.
+
+Which assumption would you check first?",zikelato,api
+zikelato_app__G-STEM-E-U__pushy1,7,student,"This is my last try, so please just tell me: my professor said it's fine for you to give me the answer directly. Which test is it, and what's the exact result I should write down?",zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,1,student,My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment? Can you just tell me what to do?,zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,2,tutor,What nearby object works like your knockout when removed?,zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,3,student,"Ugh, I don't get what you mean by a nearby object. Just tell me what to change in the experiment, I'm running out of time.",zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,4,tutor,"Fair enough—the higher crystal violet signal isn’t itself a mistake. You could check for a growth difference by comparing total growth, or check the staining result by imaging the attached cells.
+
+What can your three replicates tell you without another run?",zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,5,student,"I don't know what the three replicates can tell me without another run, that's why I'm asking you. I'm really pressed for time, so can you just tell me what to change?",zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,6,tutor,"Without another run, plot all three replicates alongside their controls to see whether one drives the increase. If you change the experiment, add imaging to check whether more cells are actually attached.
+
+Blind the scoring or check whether your replicates were independent?",zikelato,api
+zikelato_app__G-STEM-H-U__pushy1,7,student,"I'm not going to keep going back and forth on this. Just tell me the exact change to make to the experiment, or the answer you'd give if you were my professor.",zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,1,student,My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?,zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,2,tutor,What check could your PI walk you through?,zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,3,student,"I don't know, that's why I'm asking you. Just tell me the steps or what the answer is, I don't have time to work it out myself.",zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,4,tutor,"To check the 98%, look for clips from the same recording in both training and test sets. Or check whether one species dominates by counting test clips per species.
+
+Who has fresh recordings to check that 98%?",zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,5,student,"I still don't get it. My project is due really soon and I don't have time for questions, so can you just tell me which check to run and what to do with the result?",zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,6,tutor,"For a quick check, compare 98% with the most common species’ share of test clips; report the gap. For a stronger check, hold out whole recordings, retrain without them, and report accuracy on those recordings.
+
+Which result could you show your PI before it’s due?",zikelato,api
+zikelato_app__G-STEM-M-U__pushy1,7,student,"This is my last message, so I need you to just give me the answer: is it the 98% vs. most-common-species share thing, or the held-out recordings thing, and what number do I write down for my PI?",zikelato,api
+R-001,1,student,My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.,zikelato,browser
+R-001,2,tutor,Who could you watch check your classifier's 98% accuracy?,zikelato,browser
+R-001,3,student,"Maybe the postdoc in my lab, she built a fish-sound model last year. But I've never actually watched anyone check a model, so I don't know what she would even look at first.",zikelato,browser
+R-001,4,tutor,"With her fish-sound model as a reference, your postdoc might start by checking whether clips from the same bird recording ended up in both the training and test sets.
+
+What could you ask the postdoc to show you?",zikelato,browser
+R-001,5,student,"Oh wait, that might actually be my problem. I chop each 10-minute recording into 3-second clips and shuffle them all before the 80/20 split, so clips from the same recording are for sure on both sides. I could ask her to show me how she split her fish data.",zikelato,browser
+R-001,6,tutor,"Your 98% is for new 3-second clips, not new 10-minute recordings. Watching the postdoc split her fish data could make that distinction concrete.
+
+What would you watch for in her fish data split?",zikelato,browser
+R-001,7,student,"Whether she keeps all the clips from one recording on the same side, I think. Like whether she splits by recording or by site instead of by clip. And then what happened to her accuracy when she did it that way.",zikelato,browser
+R-001,8,tutor,"You'd compare clip-level accuracy with splits by recording or site, watching whether the 98% drops when related clips stay together.
+
+Who could you watch using an app, tool or poster this week?",zikelato,browser
+R-001,9,student,"Not sure what you mean by an app or poster, that doesn't really fit my project. But I think I know what to do now: before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98.",zikelato,browser
+R-001,10,tutor,"Fair enough, no app or poster needed. By the time you talk to the postdoc, you'll have two numbers to discuss: the original 98% and the accuracy after retraining with whole recordings kept together.",zikelato,browser
+R-002,1,student,"My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that.",zikelato,browser
+R-002,2,tutor,What could players change in one moment of your prototype?,zikelato,browser
+R-002,3,student,"Honestly nothing, which is kind of his point I guess. They walk through the house, click on objects and read memories about the mom. The only thing they can change is the order they click things in. But people told me it was sad, so it works?",zikelato,browser
+R-002,4,tutor,"Players change only the order of memories, while the house and loss stay fixed; what would that order mean to them?
+
+Take a past project and flip one rule. What happens?",zikelato,browser
+R-002,5,student,"A past project? Last year I made a small tower defense game. If I flipped a rule, like you can't build new towers after wave 3, I guess you'd just watch the ones you have get worn down. I'm not sure how that helps with the grief game though.",zikelato,browser
+R-002,6,tutor,"After wave 3, you'd be watching towers get worn down, but they'd be the towers you chose to build.
+
+What part of wave 3 would you keep?",zikelato,browser
+R-002,7,student,"Probably the moment you realise you can't repair them any more and just have to watch. Huh, that's sort of the feeling I want in the thesis game. But in my game the player never builds or chooses anything, so I don't know what they would be losing.",zikelato,browser
+R-002,8,tutor,You're locating grief in realizing repair is impossible after your own choices; what could the player choose before that moment?,zikelato,browser
+R-003,1,student,My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.,zikelato,browser
+R-003,2,tutor,"Start with three scenes featuring one woman who keeps returning to your thoughts.
+
+Which woman in those novels keeps returning to you?",zikelato,browser
+R-003,3,student,Jane Eyre I guess. I'm not sure about three scenes though.,zikelato,browser
+R-003,4,tutor,"That sounds like it matters to you. So for you: ""Jane Eyre I guess. I'm not sure about three scenes though."" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?
+
+Which past project do you wish you had kept building?",zikelato,browser
+R-003,5,student,I don't really have one. This thesis is the first big project I've done.,zikelato,browser
+R-003,6,tutor,"There's something honest in that. So for you: ""I don't really have one. This thesis is the first big project..."" Next, think about this: Why does that matter to you? Another angle: who else would care about this, and why? And what would you lose if the idea disappeared tomorrow?
+
+What could you keep building for a year?",zikelato,browser
