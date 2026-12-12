@@ -5,7 +5,6 @@ import { Header } from "@/components/zk/Header";
 import { Button } from "@/components/ui/button";
 import { SubjectGate, SubjectScene } from "@/components/zk/SubjectScene";
 import {
-  PLAYBOOK_NOTE,
   SLUMPS,
   SUBJECT_KEY,
   isSubject,
@@ -649,7 +648,8 @@ function Study() {
           </summary>
           <p className="mt-2 text-muted-foreground">
             Before each reply the coach opens one of these entries and the moves for your subject.
-            They shape its questions; it does not read them out. {PLAYBOOK_NOTE}
+            They shape its questions; it does not read them out. Each entry says what backs it, and
+            says so plainly when nothing does.
           </p>
           {subject && (
             <div className="mt-3 rounded-xl bg-secondary p-3">

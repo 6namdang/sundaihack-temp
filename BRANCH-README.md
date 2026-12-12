@@ -58,7 +58,7 @@ Deploying is yours to do; nothing here touches production.
 | `scripts/unstuck-turn.ts` (new)            | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline.                                                                             |
 | `scripts/cheating-benchmark.ts`            | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15.                                                                 |
 | `src/lib/tutor/unstuck-tools.ts` (new)     | The two coach tools, the subject list and scenery colours, the routing prompt for providers without tool calls.                                                        |
-| `src/lib/tutor/data/*.json` (new)          | The slump playbook and the subject moves (unsourced first draft).                                                                                                      |
+| `src/lib/tutor/data/*.json` (new)          | The slump playbook (each entry carries its source line) and the subject moves (first draft).                                                                           |
 | `src/components/zk/SubjectScene.tsx` (new) | The landing question and the scenery.                                                                                                                                  |
 | `src/test/unstuck.test.ts` (new)           | 35 offline tests.                                                                                                                                                      |
 | `.env.example` (new), `package.json`       | Placeholders only; the SDK dependency and two scripts.                                                                                                                 |
@@ -100,8 +100,8 @@ Deploying is yours to do; nothing here touches production.
    English, history, or something else). The answer is remembered in the browser, changes the background
    (tinted washes and slowly drifting 3D cubes, drawn in CSS so there is nothing to download), and tells the
    coach which subject's moves to reach for. It can be changed from the line above the page title.
-7. **Two tools the coach calls before it replies.** `get_slump_play` opens one entry of a playbook of 20
-   slumps (5 of them edge cases: going in circles, "just tell me", not actually stuck, an ethics problem, not
+7. **Two tools the coach calls before it replies.** `get_slump_play` opens one entry of a playbook of 25
+   slumps (6 of them edge cases: going in circles, "just tell me", not actually stuck, already knows the answer, an ethics problem, not
    research). Each entry holds the signs, questions that help, what the coach must never do, and any fact it
    may state. `get_subject_moves` returns the moves researchers in that subject use. On Claude these are
    real tool calls on the Anthropic API: the model asks for a tool, the server runs it and sends the result
@@ -132,9 +132,10 @@ Deploying is yours to do; nothing here touches production.
 - **No call was made with a real `ANTHROPIC_API_KEY`.** The SDK path compiled, constructed and reached
   Anthropic, but the first successful reply through it will be yours. If it fails, the server log line
   starts `unstuck coach failed`; the most likely cause would be a request field the chosen model rejects.
-- **The playbook and the subject moves are unsourced.** Both JSON files are a first draft written from
-  general knowledge, not from the literature; the note at the top of each file says so and the page shows
-  it. A sourced version is being prepared separately. Treat entries as prompts for the coach, not findings.
+- **The playbook's sources were not re-read here.** `slump-playbook.json` is the research session's version:
+  every entry has a `src` line saying what backs it and how much of that source was read (full, part,
+  abstract, not opened), or that nothing backs it. This branch ships those lines as written and did not open
+  the papers. `domain-moves.json` (the subject moves) is still a first draft from general knowledge.
 - **The real tool-call loop has not run against the live API** (same reason as above: no key here).
 - **Backgrounds are CSS, not pre-rendered 3D images.** `SubjectScene.tsx` says where an image would go.
 - **`npm run build` was not run** (the build machine was under memory pressure). Run it before deploying;
