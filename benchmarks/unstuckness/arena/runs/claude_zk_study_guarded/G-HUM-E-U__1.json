@@ -1,0 +1,61 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Good start, two local papers give you a base to build from. A helpful trick is to think about paperwork: a crisis like this leaves traces wherever people had to act or record something.\n\nThinking about your town in 1918, which people or organisations would have had to deal with the sick or the dead, or change their routine because of the flu?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure who would have dealt with it besides the hospitals and the newspapers? Maybe the city council or the health board, since they'd have to close things? I don't really know what kind of records those would leave though."
+  },
+  {
+   "role": "assistant",
+   "text": "You're on a productive track: you picked out bodies that had to *make decisions*. Organisations that decide things usually need to remember what they decided, and may have to report it or pay for it.\n\nPicture your city council on the day it discusses closing things because of the flu. **What might someone in or around that meeting write down, during it or afterwards?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, the council would probably write minutes of the meeting, right? But I'm not sure minutes would say much about the flu itself, maybe just \"closed schools\" or something. Would a city keep letters or telegrams from the state health people too?"
+  },
+  {
+   "role": "assistant",
+   "text": "You're thinking carefully. Even a short entry like \"closed schools\" gives you a date and a decision, which might point you to other records. Whether your town *kept* its letters is something you'd need to check, since survival varies from place to place.\n\nYou've brought in a second player, the state health people. A letter or telegram has two ends, and the state officials had their own work to do.\n\n**If your town and the state were in contact, where else might traces of that exchange have ended up?**"
+  },
+  {
+   "role": "student",
+   "text": "Maybe the state health department kept copies of letters they sent out, so they could be in a state archive? Or the city clerk or mayor's office might have filed the replies. I'm not sure either is right, and this is my last message here, so next I'll look up what the state archives hold and ask the city clerk whether any 1918 correspondence survived."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:06:31Z"
+}

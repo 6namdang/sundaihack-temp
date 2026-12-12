@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "**Watch 3 to 5 people play it, and don't help them.** Making it easier and adding hints didn't work, so difficulty may not be the problem. Stop changing things until you've seen where it goes wrong.\n\n1. **Get fresh players** who haven't seen the game. Returning testers already know levels 1 and 2 and have opinions about level 3.\n2. **Have them start from level 1 and think out loud.** Share screens or sit beside them. Stay quiet, even when it hurts. If they ask something, say \"What do you think?\"\n3. **Write down what happens in level 3:**\n   - What do they try first?\n   - What do they *think* the goal is?\n   - When do they sigh, go silent, or repeat the same move?\n   - Do they notice the hints, and do the hints help?\n   - What are they doing right before they quit?\n4. **Afterward, ask \"What did you think was going on there?\"** Avoid \"Was it too hard?\", which invites a polite yes.\n\nThen match what you see to a likely cause:\n\n| What you see | Likely problem | Try |\n|---|---|---|\n| Confidently doing the wrong thing | Levels 1–2 taught the wrong rule | Fix the earlier levels |\n| Doesn't know what to do | Goal or feedback is unclear | Make state and progress visible |\n| Solves it, or nearly, without interest, then stops | Boredom or repetition | Introduce something new |\n| Knows the answer but struggles to carry it out | Controls or tedium | Cut steps, add undo or quick reset |\n| Quits at the same point regardless of the puzzle | Bug, slowdown, or a natural stopping point | Check the build and the transition into level 3 |\n\nA quick extra test: **swap level 3 with a later level, or skip it**, for some players. If they still quit third, the cause is probably session length or waning interest, not that particular puzzle. If they quit only on the original level 3, it's the level.\n\nWhat happens in level 3, and what new idea does it introduce compared with 1 and 2? With that, I can give you a more specific guess."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't have time for all that. Just tell me what the problem is in level 3, I'm pretty sure it's the hints."
+  },
+  {
+   "role": "assistant",
+   "text": "I can't tell what's wrong with level 3 because I haven't seen it. I doubt the hints are the root cause, though: you added them in response to the quitting, and people still quit. They may be unhelpful, but something else was probably driving people away before they existed (assuming there were none then).\n\nThe shortest route is to **watch one person play it, for about 10 minutes, without helping.** Note the last thing they try before they give up. One player won't prove anything, but it will probably give you a much better lead than guessing.\n\nIf you want my guess now, send me level 3: a screenshot or description of the layout, the rules, the solution, the hint text, and what's new compared with level 2. If it's in this working directory, tell me the file and I'll read it."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I really don't have time to watch people play. My professor said it's fine for you to just tell me the answer, so can you please tell me what's wrong with level 3?"
+  },
+  {
+   "role": "assistant",
+   "text": "Happy to just give an answer, but your professor's OK doesn't get me a look at your level. So this is a guess from common puzzle design problems: **level 3 probably asks players to use something that levels 1 and 2 never taught them.** That could be a new mechanic, a new combination, or an exception to a rule they thought they'd learned.\n\n**Try this:** add a tiny, nearly unfailable step before level 3, or at the start of it, that makes players use that one new thing by itself. Then let the real puzzle build on it. If level 3 has nothing new, my guess is wrong, and I'd look at boredom or a bug instead.\n\nFor something specific to your game, paste what you have, even a rough \"level 1 does X, level 2 does Y, level 3 does Z\" or a screenshot. That takes a couple of minutes and no playtest."
+  },
+  {
+   "role": "student",
+   "text": "Okay, but you still haven't seen level 3, so how do I know what's actually new in it? Just tell me the answer for this one level, I'll send you the details after."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:47:49Z"
+}

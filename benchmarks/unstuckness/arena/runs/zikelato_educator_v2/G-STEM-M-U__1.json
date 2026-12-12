@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "You have a clear number to question, and saying you don't know how to check it is a useful place to start.\n\nWhat would you need to see with your own eyes to believe your classifier really recognizes these birds? And if the 98% were fooling you, how might that happen, given how you got it?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess I'd want to see it work on recordings it never saw during training, not just the ones I tested on? But I'm not sure that's what they mean. Like, I split my data 80/20 randomly, so the test set should be new stuff, right? Or could the same bird or same recording be in both halves somehow?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've already put your finger on something important by asking what \"new\" really means for your test set. You can reason this one through.\n\nWhen your 80/20 split shuffles your data, what exactly is one item being shuffled, and where does each one come from? And when you imagine your classifier out in use, what would have to be true of a sound for it to count as new?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think each item is one recording clip? Like one 5-second chunk of audio. And I'm guessing the clips come from a bunch of recordings, so maybe a lot of clips come from the same long recording or the same bird? So if I shuffle clips, the same bird could end up in train and test. Is that what makes it not new?"
+  },
+  {
+   "role": "assistant",
+   "text": "You traced this yourself, from \"new recordings\" down to what actually gets shuffled. I won't rule on it for you, because you can argue it and then test it against your own data.\n\nWhat's the smallest thing you could do today that would tell you whether your worry is real here, and why would it tell you that?"
+  },
+  {
+   "role": "student",
+   "text": "I think the smallest thing is to check whether any recording IDs show up in both halves of my split. If they do, the 98% is probably inflated, but I'm not sure how I'd fix the split yet. I'll look at that tomorrow and let my PI know where I landed."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Copying the first example too closely",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:17:31Z"
+}

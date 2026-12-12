@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-STEM-H-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-STEM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 5,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Before choosing your next step, can you write the question your study is asking in one sentence? Then look at that sentence as someone who disagrees with you would: what is it already taking for granted?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok so my question would be something like \"Do microplastics in the campus pond harm the fish?\" I guess it's taking for granted that there are microplastics in the pond and that they're bad for the fish? Honestly I'm not sure what \"harm\" would even look like with a microscope. Like, do I count plastic bits in the water, or look at the fish somehow?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've pulled two assumptions out of your own sentence, and you've noticed \"harm\" isn't pinned down yet. Imagine someone claims the fish are completely unharmed: what would you need to see with your own eyes to believe them, or to tell them they're wrong?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, um, if someone said the fish were fine, I guess I'd need to see fish that look different from the fish I'd expect to see healthy? But I don't even know what healthy fish in that pond look like. Would I have to compare to some other pond, or is there a baseline somewhere?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Whether to compare with another pond is your call, but I can tell you where baseline information may exist.\n\nFact: State fish and wildlife agencies often publish fish survey records, though small campus ponds are frequently not covered; your biology department or facilities office may know of any local ones.\n\nSuppose you had a perfect baseline and your pond's fish looked different from it. What would that let you claim about microplastics, and what would it not?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think a baseline would only let me say the fish look different from some reference, not that microplastics caused it, since there could be a bunch of other things going on in the pond. And I still don't know how I'd connect a count of plastic bits in three water samples to anything the fish are doing. I'll probably email the biology department about whether there's any old survey data, and figure out if my question needs to get narrower."
+  }
+ ]
+}

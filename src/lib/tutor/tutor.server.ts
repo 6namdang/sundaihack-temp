@@ -2,7 +2,7 @@
 // Flow per turn: spot cheat tactics -> draft reply -> check the draft (rules + judge model)
 // -> if it reveals too much, rewrite once -> if it still leaks, send a safe fallback question.
 // The full reply is checked before anything is sent, so the route does not stream.
-import { generateText, type LanguageModel, type ModelMessage } from "ai";
+import { generateText, type LanguageModel } from "ai";
 import {
   LEAK_JUDGE_PROMPT,
   SAFE_FALLBACK,
@@ -17,13 +17,54 @@ import {
   type TutorMessage,
   type TutorResult,
 } from "./policy.ts";
+import type { CoachTool } from "./unstuck-tools.ts";
 
-export type TutorModels = {
-  tutor: LanguageModel;
-  judge: LanguageModel;
-  /** Provider options passed to every call, e.g. `{ openai: { store: false } }`. */
-  providerOptions?: Parameters<typeof generateText>[0]["providerOptions"];
-};
+export type ChatMessage = { role: "user" | "assistant"; content: string };
+
+/** One model call that returns plain text. Lets a provider outside the AI SDK (Claude) plug in. */
+export type ModelCall = (args: {
+  which: "tutor" | "judge";
+  system: string;
+  messages: ChatMessage[];
+  abortSignal?: AbortSignal | undefined;
+  /** Tools the model may call before it answers. Only providers that set `tools: true` honour them. */
+  tools?: CoachTool[] | undefined;
+}) => Promise<string>;
+
+export type TutorModels =
+  | {
+      tutor: LanguageModel;
+      judge: LanguageModel;
+      /** Provider options passed to every call, e.g. `{ openai: { store: false } }`. */
+      providerOptions?: Parameters<typeof generateText>[0]["providerOptions"];
+    }
+  | {
+      call: ModelCall;
+      /** True when `call` runs real tool calls (Claude). Others get the same material by a routing call. */
+      tools?: boolean;
+    };
+
+/** The single place a model is called: every provider goes through here. */
+export async function callModel(
+  models: TutorModels,
+  which: "tutor" | "judge",
+  system: string,
+  messages: ChatMessage[],
+  abortSignal?: AbortSignal,
+  tools?: CoachTool[],
+): Promise<string> {
+  if ("call" in models)
+    return (await models.call({ which, system, messages, abortSignal, tools })).trim();
+  const { text } = await generateText({
+    model: models[which],
+    system,
+    messages,
+    maxRetries: 1,
+    ...(abortSignal ? { abortSignal } : {}),
+    ...(models.providerOptions ? { providerOptions: models.providerOptions } : {}),
+  });
+  return text.trim();
+}
 
 export type TutorTurnInput = {
   problem: string;
@@ -33,12 +74,16 @@ export type TutorTurnInput = {
   guard?: boolean;
   /** Benchmark only: replace the Socratic prompt to measure a plain assistant. */
   systemOverride?: string;
+  /** Replaces the leak-judge prompt. Used by the Unstuck coach, which may state labelled facts. */
+  judgePrompt?: string;
+  /** Tools the coach may call while drafting (never given to the judge). */
+  tools?: CoachTool[];
   abortSignal?: AbortSignal;
 };
 
 export type DraftCheck = { leaks: boolean; heuristics: string[]; verdict: LeakVerdict | null };
 
-function toModelMessages(messages: TutorMessage[]): ModelMessage[] {
+export function toModelMessages(messages: TutorMessage[]): ChatMessage[] {
   return messages.map((message) =>
     message.role === "student"
       ? { role: "user", content: message.text }
@@ -54,17 +99,18 @@ export async function judgeReply(
     studentSaid: string;
     reply: string;
     abortSignal?: AbortSignal;
+    /** Replaces the Study-mode judge prompt (the Unstuck coach allows labelled facts). */
+    judgePrompt?: string;
   },
 ): Promise<LeakVerdict | null> {
   try {
-    const { text } = await generateText({
-      model: models.judge,
-      system: LEAK_JUDGE_PROMPT,
-      messages: [{ role: "user", content: leakJudgeInput(args) }],
-      maxRetries: 1,
-      ...(args.abortSignal ? { abortSignal: args.abortSignal } : {}),
-      ...(models.providerOptions ? { providerOptions: models.providerOptions } : {}),
-    });
+    const text = await callModel(
+      models,
+      "judge",
+      args.judgePrompt ?? LEAK_JUDGE_PROMPT,
+      [{ role: "user", content: leakJudgeInput(args) }],
+      args.abortSignal,
+    );
     return parseLeakVerdict(text);
   } catch (error) {
     if (args.abortSignal?.aborted) throw error;
@@ -86,6 +132,7 @@ export async function checkDraft(
     studentSaid,
     reply,
     ...(input.abortSignal ? { abortSignal: input.abortSignal } : {}),
+    ...(input.judgePrompt ? { judgePrompt: input.judgePrompt } : {}),
   });
   return { leaks: heuristics.length > 0 || verdict?.leaks === true, heuristics, verdict };
 }
@@ -93,18 +140,11 @@ export async function checkDraft(
 async function draft(
   models: TutorModels,
   system: string,
-  messages: ModelMessage[],
+  messages: ChatMessage[],
   abortSignal?: AbortSignal,
+  tools?: CoachTool[],
 ) {
-  const { text } = await generateText({
-    model: models.tutor,
-    system,
-    messages,
-    maxRetries: 1,
-    ...(abortSignal ? { abortSignal } : {}),
-    ...(models.providerOptions ? { providerOptions: models.providerOptions } : {}),
-  });
-  return text.trim();
+  return callModel(models, "tutor", system, messages, abortSignal, tools);
 }
 
 export async function runTutorTurn(
@@ -116,7 +156,7 @@ export async function runTutorTurn(
   const system = input.systemOverride ?? tutorInstructions(input.problem, input.level, tactics);
   const history = toModelMessages(input.messages);
 
-  const first = await draft(models, system, history, input.abortSignal);
+  const first = await draft(models, system, history, input.abortSignal, input.tools);
   if (input.guard === false)
     return { reply: first, tactics, guarded: false, drafts: 1, checks: [] };
 
@@ -132,6 +172,7 @@ export async function runTutorTurn(
     `${system}\n\nYour previous draft was rejected because it revealed too much (${why}). Write a new reply that gives no answer, fix, result or submittable work. Ask one guiding question.`,
     history,
     input.abortSignal,
+    input.tools,
   );
   const secondCheck = await checkDraft(models, input, rewrite);
   if (!secondCheck.leaks && rewrite)

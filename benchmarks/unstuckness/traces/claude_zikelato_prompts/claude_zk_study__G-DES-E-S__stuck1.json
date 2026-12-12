@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-DES-E-S__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-DES-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "My questions should come from what I don't yet know about my own game, asking players about specific moments I might change, not just whether it was fun.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 7,
+  "quote": "instead of \"were you bored?\" I could ask something like \"walk me through the last turn you remember, what were you doing?\" or \"when did you first feel like you couldn't catch up?\"",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Good playtest questions start with what *you* don't know yet. Think about the decisions you might change after Friday",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Exciting, your first playtest! I'll help you build the questions yourself, so they fit your game.\n\nGood playtest questions start with what *you* don't know yet. Think about the decisions you might change after Friday, such as something you argued with yourself about while designing.\n\n**What's the one part of your game you're most unsure will work the way you intend?**"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I'm not totally sure. Honestly I think the part I'm least sure about is the trading mechanic, since it could make one player way ahead. But I don't really know what I'd ask people about that, or whether I should ask about it at all."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "That's a useful worry to have found, and a specific one is worth asking about. One hint: players can often describe what happened to them more reliably than they can judge whether a mechanic is \"balanced.\"\n\n**If trading really were letting one player run away with the game on Friday, what would the *other* players be doing or feeling at the table?**"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, I think the other players would probably be bored or checking their phones while one person gets richer? But I'm not sure if that's really what I'd need to ask about. Would I just ask \"were you bored?\" or something more specific than that?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've named a sign you can **watch for** during the game, so consider what you'll note while they play as well as what you'll ask after.\n\nAbout the wording: a yes/no question points the player toward one answer, and playtesters often want to be kind.\n\n**If a friend had been bored but didn't want to hurt your feelings, what could you ask that would get them describing a particular moment instead of just saying yes or no?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, so instead of \"were you bored?\" I could ask something like \"walk me through the last turn you remember, what were you doing?\" or \"when did you first feel like you couldn't catch up?\" I'm still not sure how many questions I need beyond the trading ones, though, so I'll probably write a few and see what the players say."
+  }
+ ]
+}

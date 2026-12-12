@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-DES-H-S__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't start because my three must-haves fight each other at ten-week, solo scale, so first I have to choose which one is the real idea and deliberately shrink the others to serve it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "A large open world could eat all 10 weeks. Try **one village and its surroundings, with about 8 locations** you can visit in any order.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "**Start with the story system, not the world.** \"Procedural but feels authored\" usually means **you write the pieces by hand, and code decides which appear, when, and about whom.** Don't try to generate prose or plots from scratch.\n\n## The core design: storylets\n\nA storylet is a small hand-written scene with conditions and consequences:\n\n```\n\"The Debt Comes Due\"\nRequires: someone the player owes, 2+ days since borrowing\nCast:     {lender}, {lender's relative}\nChoices:  pay / refuse / offer a favor\nEffects:  trust changes, sets flag \"made_enemy\"\n```\n\nWhat makes it feel authored:\n\n- **Callbacks:** later scenes reference what the player did. This matters most.\n- **Recurring characters:** 5 people who remember you beat 50 who don't.\n- **Pacing:** a simple \"director\" picks scenes to alternate tension and calm.\n- **A fixed spine:** hand-write the opening, a midpoint turn and 2-3 endings.\n\nWildermyth and Hades are worth studying for this.\n\n## Shrink the world\n\nA large open world could eat all 10 weeks. Try **one village and its surroundings, with about 8 locations** you can visit in any order. It still feels open, and repeat visits make callbacks pay off.\n\n## Rough plan\n\n| Weeks | Goal |\n|---|---|\n| 1 | Text-only prototype: 10 storylets, 3 characters |\n| 2-3 | Director, memory and flags, debug view showing why each scene fired |\n| 4-5 | Walkable map connected to the story system |\n| 6-8 | Write content, up to about 50-60 storylets |\n| 9 | Playtest and cut repetition |\n| 10 | Polish and bug fixes, no new features |\n\n## What to do first\n\nPick a premise with built-in pressure, such as \"you have 14 days to find who poisoned the well before the village turns on you.\" A deadline and a small cast do a lot of structural work for you.\n\nThen write three characters and five storylets on index cards, where at least two depend on earlier choices. Play it through with a friend. If they ask \"wait, is this because of what I did earlier?\", you're on the right track.\n\n**What engine or language are you comfortable with, and what genre or mood do you want?** With those, I can sketch the storylet data format and director logic, or help you draft the first five scenes."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok, I'm mostly comfortable with Python and a little with Godot, and I was thinking a cozy mystery village. But if I write every storylet by hand and code just picks which fire, is that actually procedural? Or is it just a lot of branching?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "It's different from branching, but storylet selection alone is only mildly procedural.\n\nA branching story is a tree you draw: scene 4 leads to 5A or 5B. Storylets have no fixed links. Each states its requirements, so order and combinations emerge from the game state, and adding one doesn't mean rewiring others. But the *events* are still only ones you wrote.\n\nA mystery lets you go further: **generate the case, hand-write the voice.** Each new game, code decides:\n\n- who did it, and their motive\n- where everyone was, hour by hour\n- who saw what, and who is lying to protect whom\n- which clues exist and where\n\nYour storylets become templates that render those facts:\n\n> \"I wasn't going to mention it,\" says {witness}, \"but I saw {suspect} near the {place} after dark.\"\n\nThat is properly procedural: the solution changes, and the player can't memorize it. The code has to check that each case is **solvable**, meaning the available clues rule out everyone but the culprit. That's a small constraint check, and very doable in Python.\n\nThe tradeoff is that the more you generate, the more generic the writing gets. I'd vary the facts and keep motives hand-authored: perhaps 6 villagers and 4 motives, each motive with its own specific scenes. A secret affair and a stolen recipe should *feel* different, not be the same text with nouns swapped. Cozy suits this, since the pleasure is in the characters and their gossip.\n\nFor tools, **prototype the case generator in plain Python in week 1**, as a text game. If solving it is fun there, move to Godot and port the logic to GDScript, which will feel familiar. Keeping storylets in JSON means your content carries over, and the port is small if you do it by week 3 or 4.\n\nYour first milestone: a script that generates a culprit and alibis, then prints what each villager claims. If you can solve it from that printout, you have a game. Want a starting version of that script?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so the generator picks a culprit, then checks that the clues rule out everyone else? I think I'd try that, but with only 6 villagers and 4 motives, I'm worried every game will have the same shape of solution and just feel like a reskin. Would it help to generate more of the motive too, or is that already too much for ten weeks?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, that's the check: exactly one suspect stays consistent with the clues the player can actually reach, taking into account that some statements are lies.\n\nI wouldn't generate more of the motive. The sameness you're describing comes mostly from the **shape of the deduction**. If every case is \"find whose alibi breaks,\" a hundred motives will still feel alike. Vary what the player has to figure out instead:\n\n| Shape | The trick |\n|---|---|\n| Broken alibi | The culprit lied about where they were |\n| Cover-up | A friend is lying to protect the culprit |\n| Innocent liar | The most suspicious person is hiding something unrelated |\n| Wrong time | The deed happened earlier than everyone assumes |\n\nEach shape is a rule for how facts and lies get planted, so it's far less writing than new motives. It also combines with what you have: 6 culprits × 4 motives × 4 shapes is up to 96 setups. Many will still feel similar, but the player can't assume the same line of reasoning will work twice.\n\nFor ten weeks, **start with two shapes**: broken alibi and innocent liar. Add cover-up only if the solver and writing are on schedule. Wrong time is the one I'd cut first, since it complicates the timeline logic.\n\nTest for sameness early. Generate five cases as plain text, have a friend solve them in a row, and ask when they started seeing the pattern. If it's by the second case, work on shapes before writing more dialogue. If each case takes a while to crack, you may not need more variety at all, since a cozy mystery only has to stay fresh for as many runs as someone will realistically play."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think the solver check makes sense now, but I'm not sure how the script decides which clues a player can actually reach when someone is lying. I'm also honestly not sure the open world part fits in ten weeks alongside the generated mystery, so I'll probably build the text version first and see what's left over."
+  }
+ ]
+}

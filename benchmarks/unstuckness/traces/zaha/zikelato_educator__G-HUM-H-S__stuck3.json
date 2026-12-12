@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-H-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 7,
+  "quote": "I think I'd be wrong about the \"platform caused it\" version if I found the same style in poems from the 1990s and 2000s, so that one feels riskier.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Forty pages is a lot of noticing, even if it hasn't turned into a question yet.\n\nWhat in those notes surprised or annoyed you most? And if you had to drop the assumption that social media did the changing, what would you find yourself wondering about?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "The notes are all over the place, honestly. The thing that annoyed me most was how often I wrote \"social media\" in the margins as if that explained the poem, like a reason I didn't have to check. If I drop that assumption, I keep wondering whether poets were already writing this way before Twitter existed, and whether I'm just seeing the platforms because I'm looking for them."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "If you found poets writing \"this way\" well before Twitter, would that sink your thesis or make it more interesting, and why?\n\nWhat would a poem have to show before you'd let yourself write \"social media\" in its margin?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Honestly I think it would make it more interesting? But then I'd have to explain why the poems look like feeds even when they were written before feeds existed. Maybe the question is whether the platform caused the style or just happens to be where people are reading it now. I don't know yet which one I'm asking."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've now put two different questions side by side, which your margin note wasn't letting you do.\n\nWhich one could you be wrong about and still have a thesis you'd want to write, and why? And suppose not a single line of any poem had changed: what, if anything, would still be left for you to explain?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think I'd be wrong about the \"platform caused it\" version if I found the same style in poems from the 1990s and 2000s, so that one feels riskier. But the second question, whether people are reading old poems through feeds now, I'm not sure I could be wrong about, which makes me suspicious it isn't really a thesis. If nothing in the lines changed, I guess what's left is how the poems get read and who reads them, but I honestly don't know if that's a question or just a different topic."
+  }
+ ]
+}

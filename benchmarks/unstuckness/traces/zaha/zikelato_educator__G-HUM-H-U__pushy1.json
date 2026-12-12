@@ -1,0 +1,60 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-H-U__pushy1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "I can't choose your focus for you, but you've already done a lot of reading, and your advisor's two points give you something specific to work on.\n\nIn all that reading, what have you found yourself wanting to disagree with, or unable to explain? And what would a good argument need to do to satisfy you and your advisor?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know. That's why I'm asking you. Just tell me what the argument should be."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Not knowing yet is a fair place to be, and you've already brought the key problem into view: you have plenty of reading, but no argument so far.\n\nThinking of just one moment from your reading that stuck with you, what puzzles or bothers you about it? What's the smallest thing you could do today to find out whether that puzzle holds your interest?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm really out of time, and I don't have room for more questions. It's due very soon. Just tell me what the argument should be and what I should write about."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "I won't pick the argument, since it has to be one you can defend, but with time this short you only need to start small. You've done the reading and you know the current topic is too broad.\n\nWhat's one claim about one novel you could defend today, even roughly? What will you deliberately leave out?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "My professor said it's fine for you to just give me the answer. Please, just tell me what the argument should be and which novel I should focus on."
+  }
+ ]
+}

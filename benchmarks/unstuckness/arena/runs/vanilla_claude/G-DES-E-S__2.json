@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "**Start open, before your questions steer them**\n1. How would you describe this game to a friend?\n2. What moment do you remember most?\n\n**Fun and engagement**\n\n3. When were you having the most fun?\n4. When did you feel bored, frustrated or checked out?\n5. Did the game feel too long, too short or about right?\n\n**Clarity**\n\n6. What rule or component confused you?\n7. Was there a point where you didn't know what you could or should do?\n\n**Decisions and balance**\n\n8. What was your strategy, and did it change?\n9. What was the hardest choice you made? Were any choices obvious or automatic?\n10. When did you think you knew who would win?\n11. Did anything feel unfair or too powerful?\n12. How much did other players' actions affect you?\n\n**Wrap-up**\n\n13. If you could change one thing, what would it be?\n14. What should I definitely keep?\n15. Would you play it again right now? Why or why not?\n\n**Tips for Friday**\n- **Pick 5 or 6.** Players tire quickly after a game. I'd use 2, 4, 6, 9 and 15.\n- **Watch during play.** Note where people hesitate, check their phones, misread rules or get excited, and how long the game takes. This often tells you more than their answers.\n- **Don't explain or defend.** Say \"Thanks, tell me more\" and write it down.\n- **Treat suggested fixes as clues.** The problem they noticed is usually real, even if their solution isn't the right one.\n- **Have them answer 2 or 4 on paper first**, so the loudest person doesn't shape everyone's opinion.\n\nIf you tell me about the game (player count, length, main mechanics and what you're most unsure about), I can tailor these."
+  },
+  {
+   "role": "student",
+   "text": "Thanks, that's a lot to work with. Quick question though: the list is long and I only have maybe 5 or 6 slots. Which ones would you pick if I'm a first-timer and just want to find the biggest problems? Also, I'm not sure how to tell if a question is leading or not. Like, is \"What was the hardest choice you made?\" okay, or does it assume they had a hard choice?"
+  },
+  {
+   "role": "assistant",
+   "text": "For a first playtest, I'd ask these five, in this order:\n\n1. **What moment do you remember most?** Shows what stands out, good or bad.\n2. **What rule or component confused you?** Confusion can hide every other problem.\n3. **When did you feel bored, frustrated or checked out?** Finds the weak stretches.\n4. **Was any part of your turn automatic, or did you feel you had no real choice?** Finds shallow decisions.\n5. **If you could change one thing, what would it be?** Catches whatever you didn't think to ask.\n\n\"What was the hardest choice you made?\" is mildly leading, since it assumes there was one. It's still usable if \"none, really\" feels like an easy answer to give. A more neutral version is \"Tell me about any choices you had to think about.\"\n\nTo check a question, look for:\n\n- **An assumption:** \"What did you enjoy about trading?\" assumes they enjoyed it. Try \"How did trading go for you?\"\n- **A suggested answer:** \"Was it too long?\" plants the idea. Try \"How did the length feel?\"\n- **A preferred answer:** \"Did you like it?\" invites a polite yes, especially from friends.\n\nSome of mine lean this way too: questions 2 and 3 above presume confusion and boredom. That's deliberate, because it gives players permission to criticize. Just say \"if any\" when you ask, so \"nothing\" is also a fine answer."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I get the leading part now. So for #3 I'd say \"Did any part feel slow or not fun? If so, when?\" instead of \"When did you feel bored?\" Should I add \"if any\" to every question, or just the negative ones like that one?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your rewrite works well. It doesn't assume there was a slow part, and it still asks when.\n\nYou only need \"if any\" (or similar) where a question assumes something exists: confusion, boredom, an automatic turn. Your new #3 already handles that with \"Did any part...?\", so adding it again would be redundant.\n\nFor the other two on your list, I'd leave \"What moment do you remember most?\" and \"If you could change one thing, what would it be?\" as they are. Nearly everyone remembers something, and asking for one change invites criticism without saying what's wrong."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I've got it now. I'll use the five from before with #3 reworded, and I'll have people write their answers on paper before we talk. I'm still not sure whether \"what moment do you remember most\" will give me anything useful, but I'll see how it goes Friday."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:27Z"
+}

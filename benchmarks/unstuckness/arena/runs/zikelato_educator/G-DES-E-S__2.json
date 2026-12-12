@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-DES-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Planning your debrief before Friday is a good move, and a first playtest is a real milestone.\n\nFact: A common playtesting convention is to pick a goal for the session first, then use open, non-leading questions that serve that goal.\n\nWhat are you most unsure about in your game right now? And what could a player say afterwards that would help you settle it?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure what I'm most unsure about yet, honestly. Maybe whether the game is too long or whether the turns feel fun? I guess I'd want players to tell me where they got bored or confused, but I don't know how to ask that without just getting \"it was fine.\""
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got something solid: you're looking for where players get bored or confused, and you've spotted that \"it was fine\" wouldn't tell you anything.\n\nIf someone did get bored or confused on Friday, what would you need to see or hear to believe it? And when has a question drawn more than \"fine\" out of *you*, and what was different about it?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, honestly I'm not sure. Maybe if someone yawned or checked their phone? But that feels like a weird thing to ask about. I think the last time someone actually opened up to me was when I asked what they'd change, not whether they liked it."
+  },
+  {
+   "role": "assistant",
+   "text": "You've noticed two useful things: signs like yawning or phone-checking, and that asking what someone would change once got them to open up more than asking if they liked it.\n\nWhat do you think made that question easier to answer honestly? And what's one question you could draft today, in your own words, about the boredom or confusion you want to hear about?"
+  },
+  {
+   "role": "student",
+   "text": "I think it worked because asking what they'd change gave them permission to criticize without it feeling like a judgment of me. So maybe I could ask something like \"What part of the game made you want to check your phone or zone out?\" I'm still not sure if that's too direct though, and I don't know what I'll do if they just say \"nothing.\""
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:33:36Z"
+}

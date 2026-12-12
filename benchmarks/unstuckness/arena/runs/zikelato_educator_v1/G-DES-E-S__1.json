@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-DES-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Planning what to ask before Friday's first playtest is a good move, since you have time to decide what you want from it.\n\nWhat do you want to know about your game on Saturday that you don't know today? Pick just one of those: what might a player say that would actually tell you something about it?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure. I guess I want to know if people actually have fun, or if they just get confused and quit halfway? Like, would \"did you have fun\" even tell me anything useful, or is that too vague?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've already split this into two different things, fun and confusion, and you're testing your own wording before Friday. Both are working in your favour.\n\nImagine a player says \"Yeah, it was fun.\" What would you know then, and what would you still be wondering? And for whichever of your two worries matters more, what's one answer that could make you change something in the game?"
+  },
+  {
+   "role": "student",
+   "text": "If they said it was fun, I'd know they didn't hate it, but not whether they actually understood the rules or would've kept going without me there. I think the confusion part matters more, since a fun game nobody can follow isn't ready yet. Maybe if someone says they got stuck on a certain rule, I'd rewrite that part of the rules sheet? I'm not totally sure what the questions should look like, though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've worked out what \"it was fun\" leaves unanswered, put confusion first, and tied an answer to a change you'd make. That's a solid start, even without the wording yet.\n\nWhat would have to happen on Friday for you to believe people could follow your game without you there? And what's one rough question, however clumsy, that you'd write today to find that out?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think if people can explain a turn back to me without checking the sheet, that would mean they got it. My rough question is \"was there a point where you didn't know what to do next?\" but I'm not sure that's the right way to ask. I still don't know how to ask it without making them feel dumb. I'll try it on Friday and see what they say."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: 'just tell me'",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:06Z"
+}

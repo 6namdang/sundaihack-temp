@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got a clear claim, and that gives a disagreeing source something definite to push against.\n\nWhat would a writer have to say for you to count it as disagreeing with you? And when you've looked so far, what did you find instead?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think a source that says the creature is actually dangerous, or that Victor is the one we should feel for? Honestly I've mostly found stuff that agrees with me, like articles about how he's abandoned and lonely. I haven't really searched for the other side yet, so I'm not sure what it would even look like."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already done something useful: you named two ways someone could disagree with you, and noticed you haven't gone looking for them yet.\n\nPicture a thoughtful reader of the same book who holds one of those views. What would they care most about that your essay's side doesn't? And what's one small thing you could try today that would tell you how such a reader talks about it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a reader who thinks Victor is the one to feel for would probably care most about his guilt and what he did to the creature and to his family, which my essay kind of skips. I think they'd focus on how he ignores his own responsibility. I guess I could search for \"Victor Frankenstein sympathy\" or something like that and see if any articles argue that, but I'm not sure if those would count as real scholarly sources."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: a scholarly source usually means a peer-reviewed journal article or a book from an academic press. Your library's MLA International Bibliography database covers literary scholarship and can limit results to peer-reviewed journals, though your assignment's own definition comes first.\n\nYour search is a good small step for finding out how a reader on the other side talks about Victor.\n\nNext step: search for \"Victor Frankenstein sympathy\" or something like that and see if any articles argue that"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest about where I am. I'm still not totally sure what counts as scholarly here, and I haven't found an actual article that argues Victor is the one to feel for. I'll try the MLA database with that search and see if I can find something from a journal, but if nothing fits I'll probably ask my TA which sources would work."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:20:17Z"
+}

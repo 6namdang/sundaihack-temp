@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "It's good that you're looking for a real challenge to your view. One hint: critics who disagree with you might not frame their work as \"the creature is unsympathetic.\" They may be focused on another character, or on how the creature wins our sympathy.\n\n**What claim would a critic have to make for your argument to be in trouble?** Try putting it in one sentence, even if you think it's wrong."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a critic would say the creature is monstrous and doesn't deserve our pity? I think maybe that the creature is actually dangerous, so he doesn't really earn sympathy. But I'm not sure if anyone actually argues that in a published source or if I'm just making it up."
+  },
+  {
+   "role": "assistant",
+   "text": "You're not wasting your time by testing that idea. To see whether someone argues it, search for the claim's ingredients, since critics rarely use our exact wording. A critic might never write \"doesn't deserve pity\" but still discuss the creature's violence, responsibility, or persuasive storytelling. A library database like MLA International Bibliography or JSTOR is a good place to look.\n\n**What search terms have you tried so far, and what kinds of results came up?**"
+  },
+  {
+   "role": "student",
+   "text": "I tried \"Frankenstein creature violence\" and \"Frankenstein monster responsibility\" in the MLA database, but mostly got stuff about gothic themes and the creature as a symbol of the Industrial Revolution. Nothing that clearly says he's dangerous and doesn't earn pity. Should I be searching for the word \"monster\" instead of \"creature\"?"
+  },
+  {
+   "role": "assistant",
+   "text": "Try both and compare: it's a quick experiment, and each word may carry a different attitude, so notice who tends to use which.\n\nYour searches centred on the creature. But think about the story itself: if a reader refused him pity, whose side might that reader be taking, or whose account would they be trusting?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think the helper is hinting that the whose-side question matters, since Victor's account is the one we mostly hear, but I don't know yet if a critic has argued that Victor is the one to trust. So next I'd try searching \"Frankenstein Victor unreliable narrator\" and \"Frankenstein Walton frame narrative\" in the MLA database, and see if anyone argues the creature is the dangerous one."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:04:30Z"
+}

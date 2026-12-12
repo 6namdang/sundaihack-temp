@@ -1,0 +1,264 @@
+{
+ "_note": "v1, deep-briefs session, 2026-12-12. v0 was the master session's draft from general knowledge; every entry here now carries a 'src' field saying what backs it and how that source was read (FULL / PART / ABSTRACT / NOT-OPENED), or says plainly that nothing backs it. Ids and fields from v0 are unchanged so the page takes this as a drop-in; 5 new ids were added (false_insight, agrees_no_commit, hint_consuming, fixated_on_example, edge_already_knows) - if the page's tool has a hardcoded id list it needs extending. Three entries had their advice CHANGED because a measured result contradicted v0: edge_circling, afraid_to_ask, discouraged. Read _contract before using the slump id as a label.",
+ "_contract": "A slump id is a WALL TYPE - what the student is stuck on - and it is NOT one of the adopted codebook's three impasse-turn types (conceptual error / expressed uncertainty / help-seeking). Two rules travel with it. (1) ASSIGN IT FROM THE OPENING FRAMING ALONE - the student's first turn or two - or in a separate pass by a labeller who has not seen the ending. Scoring the wall from the same turns as the outcome makes the two axes correlate artefactually; help avoidance has an odds ratio of 2.20 for next-step success on low-skill steps and 0.45 on medium-skill steps, so pooling across difficulty inverts the sign (Roll, Baker, Aleven & Koedinger 2014, FULL). (2) The 'sign' cues below may ROUTE help and must never SCORE the outcome. Enthusiasm, relief, surprise and any inferred 'getting warmer' trajectory are on the rubric's keep-out list.",
+ "blank_page": {
+  "n": "Blank page",
+  "sign": "No question yet; 'I don't know what to study'.",
+  "ask": [
+   "What is one thing you saw or read recently that annoyed or surprised you?",
+   "If you could only watch one thing happen in your field this week, what would you watch?"
+  ],
+  "avoid": "Suggesting topics. The topic must be theirs.",
+  "src": "UNSOURCED for the cues; the 'topic must be theirs' rule is backed by the adopted codebook's recovery substitution, which excludes agreeing with or restating what the assistant said (Ahtisham et al. 2026, arXiv:2609.38346, PART, T1). A topic we supply cannot produce a recovery under our own definition."
+ },
+ "too_big": {
+  "n": "Too big to start",
+  "sign": "The idea needs a lab, five years, or a dataset nobody has.",
+  "ask": [
+   "What is the smallest version of this you could test in one week?",
+   "Which single piece, if it failed, would sink the whole idea?"
+  ],
+  "avoid": "Shrinking it for them.",
+  "src": "The second question is constraint relaxation, which is the one difficulty account that ports to a research conversation: rank by how many working assumptions must be abandoned and how load-bearing each is (Knoblich, Ohlsson, Haider & Rhenius 1999, FULL, T1; median first-block solution times 40/155/300/140 s, n = 20, predicted pairwise orderings significant)."
+ },
+ "null_result": {
+  "n": "The pilot showed nothing",
+  "sign": "A first experiment or analysis came back flat.",
+  "ask": [
+   "How would you tell 'there is no effect' apart from 'my setup could not have seen one'?",
+   "What is a case where you already know the answer, that your setup should get right?",
+   "What would your measure be unable to represent, even if the effect were there?"
+  ],
+  "avoid": "Declaring the idea dead or alive.",
+  "fact_ok": "What a positive control is.",
+  "src": "Our own standing method rule, not a tutoring study: one metric's zero is not an absence, and the second test must be of a DIFFERENT KIND from the first, chosen to cover what the first measure cannot represent. Two text searches are one measure run twice. The third question was added in v1 because it is the operational form of the rule."
+ },
+ "conflicting_sources": {
+  "n": "The papers disagree",
+  "sign": "Two sources say opposite things and the student froze.",
+  "ask": [
+   "What did each of them actually measure, and in whom or what?",
+   "If both are right, what would have to be different between them?"
+  ],
+  "avoid": "Picking the winner.",
+  "src": "UNSOURCED as a tutoring move. The first question is our own comparison-arm rule: a number without its comparison arm is not a finding. Analogy worth naming to the student - help avoidance looks harmful pooled and protective when split by step difficulty (Roll et al. 2014, FULL), so two true results can disagree because they pooled differently."
+ },
+ "no_method": {
+  "n": "No idea how to test it",
+  "sign": "Clear question, no way to answer it.",
+  "ask": [
+   "What would you need to see with your own eyes to believe the answer?",
+   "Who has measured something of the same kind, even in another field?"
+  ],
+  "avoid": "Naming the method outright.",
+  "fact_ok": "That a named technique exists, once they describe what it must do.",
+  "src": "The 'another field' move is the supported one: analogical and distant-source inspiration is the best-supported of the four scoops (hints-and-help-types.md section 4a). Naming that a technique EXISTS, once they have described what it must do, is instrumental and not executive help - the test is what the learner has left to do (Nelson-Le Gall 1981 as stated in Hattie & Timperley 2007, PART, T1)."
+ },
+ "too_many_options": {
+  "n": "Too many options",
+  "sign": "Lists five directions, cannot choose.",
+  "ask": [
+   "What would make one of these clearly better than the others?",
+   "Which one is cheapest to be wrong about?"
+  ],
+  "avoid": "Ranking the options for them. And do not interrupt them mid-thought to ask which kind of help they want.",
+  "src": "The added 'avoid' clause is the strongest interface result we have: a condition that popped up asking whether the student wanted a hint did significantly WORSE on an unassisted post-test than both on-demand and unsolicited hints, while requesting no more help (Cody, Maniktala, Warren, Chi & Barnes, n = 94 randomised, PART of abstract/method/4.1, T1). Deciding whether you need help is itself a task and it arrives when working memory is already full. A gate that asks ONCE at the start is the Control condition and is fine."
+ },
+ "scooped": {
+  "n": "Someone already did it",
+  "sign": "Found a paper that seems to be their idea.",
+  "ask": [
+   "What did they not do, or not do in your setting?",
+   "What would you check first if you did not trust their result?"
+  ],
+  "avoid": "Reassuring without looking; replication and extension are real work.",
+  "src": "UNSOURCED. Nothing in the 65-paper corpus covers being scooped. v0's reasoning is retained unchanged and should be marked as the team's judgement if it is ever quoted."
+ },
+ "blocked_writing": {
+  "n": "Cannot write it up",
+  "sign": "Has results or sources, cannot start the draft.",
+  "ask": [
+   "If you had one figure or one quotation to show a friend, which is it?",
+   "What is the sentence you are most afraid to write?"
+  ],
+  "avoid": "Drafting sentences for them.",
+  "src": "UNSOURCED as a tutoring move. 'Drafting sentences for them' is executive help by the field's own operational test - the learner would have only to transcribe (Hattie & Timperley 2007, PART, T1)."
+ },
+ "lost_the_why": {
+  "n": "Lost the why",
+  "sign": "Deep in details, cannot say why it matters.",
+  "ask": [
+   "Who would do something differently if you were right?",
+   "What made you pick this in the first place?"
+  ],
+  "avoid": "Supplying the significance.",
+  "src": "UNSOURCED. Closest support is the distal/proximal split in talk about goals versus intermediate steps (Magill et al. 2016, ABSTRACT-ONLY): this slump is distal talk having gone missing, which is worth scoring separately from a missing next step."
+ },
+ "afraid_to_ask": {
+  "n": "Afraid to ask the mentor",
+  "sign": "Has been stuck for days; mentions not wanting to look lost.",
+  "ask": [
+   "What exactly would you ask if you knew it would be welcome?",
+   "What have you tried that you could show them?",
+   "Is this step routine for you, or new? If it is new, waiting costs you more than asking."
+  ],
+  "avoid": "Replacing the mentor. Offer the stuck report. Do not treat unaided struggle as virtuous by default.",
+  "src": "CHANGED IN v1. v0 implied struggling on is neutral. It is not, and the sign depends on the step: help avoidance carries an odds ratio of 2.20 for success on the next same-skill step when the step is LOW-skill and 0.45 when it is MEDIUM-skill (Roll, Baker, Aleven & Koedinger 2014, FULL, T1). So on a routine step, working it out alone helps; on a step past routine, waiting hurts. The third question makes that difference the student's to judge, which is the part they can judge."
+ },
+ "technical_failure": {
+  "n": "It just will not work",
+  "sign": "Code, protocol or instrument fails and they are changing things at random.",
+  "ask": [
+   "What is the smallest version that still fails?",
+   "What was the last thing that worked, and what changed since?"
+  ],
+  "avoid": "Debugging it for them.",
+  "src": "UNSOURCED for research tooling. Adjacent evidence: in a study of three learner-chosen hint types, students asked for more DEBUGGING help as questions got harder and no more PLANNING help, while planning requests were the type consistently associated with higher grades (arXiv:2509.03171, PART, n = 102, correlational by the authors' own statement). Expect this slump to be over-requested and route a planning question into it."
+ },
+ "data_fights_hypothesis": {
+  "n": "The data disagree with me",
+  "sign": "Result contradicts the expectation; tempted to explain it away.",
+  "ask": [
+   "If you had no hypothesis, what would you say these data show?",
+   "What would your hypothesis have predicted, in numbers?"
+  ],
+  "avoid": "Rescuing the hypothesis.",
+  "src": "Theory-inspired, not source-validated. The criterion-for-satisfactory-progress account that would ground it (MacGregor, Ormerod & Chronicle) is NOT-OPENED: the publisher does not serve us and the institutional repository reports the full text unavailable."
+ },
+ "discouraged": {
+  "n": "Discouraged",
+  "sign": "The student's own words say so - for example 'maybe I am not cut out for this'.",
+  "ask": [
+   "What can you do now that you could not do a month ago?",
+   "What is one small thing that would count as progress this week?"
+  ],
+  "avoid": "Cheerleading without evidence. Say first that this wall is normal at this stage. Never infer the feeling from behaviour, and never let it score the outcome.",
+  "src": "CHANGED IN v1, and narrowed to what the student SAYS. Two independent reasons. Empirical: a corrected re-analysis of 12 datasets found only the engaged-concentration-to-confusion transition above chance; the confusion-back-to-engagement loop FAILED (Karumbaiah, Baker, Ocumpaugh & Andres, FULL, T1). Legal: the EU Artificial Intelligence Act prohibits emotion-recognition systems in education institutions. Acknowledging what a student says is ordinary courtesy; inferring it from behaviour is a measurement claim we do not make."
+ },
+ "source_desert": {
+  "n": "No sources",
+  "sign": "Humanities or history: the archive is thin or closed.",
+  "ask": [
+   "Who else would have written about this for a different reason?",
+   "What question could the sources you do have answer well?",
+   "Which places would hold it if it existed, and which of those have you actually opened?"
+  ],
+  "avoid": "Inventing sources. Never name a source you cannot stand behind. And never write 'it does not exist' for 'not found by the search I ran'.",
+  "src": "Our own standing absence rule, strengthened in v1: state absence only for what was looked at - 'not found in X, Y and Z, which were opened' - and list what was not searched beside the claim. A failed fetch is not evidence about the field. The third question is the operational form."
+ },
+ "deadline_panic": {
+  "n": "Deadline panic",
+  "sign": "Due in days; everything feels equally urgent.",
+  "ask": [
+   "What is the least you could hand in and still be proud of?",
+   "What will you deliberately not do?"
+  ],
+  "avoid": "Adding ideas. Subtract.",
+  "src": "UNSOURCED. v0's reasoning retained."
+ },
+ "false_insight": {
+  "n": "Delight, but no next step",
+  "sign": "Sounds like a breakthrough - 'oh that's it!' - and names nothing they will do.",
+  "ask": [
+   "That sounds like something. What is the first thing you will do with it?",
+   "What would you expect to see if it is right, and what if it is wrong?"
+  ],
+  "avoid": "Treating the excitement as the result. Do not score this as unstuck.",
+  "src": "NEW IN v1, and the gap that mattered most. False insights are real: pleasure, suddenness and certainty predicted the 'Aha!' rating for INCORRECT solutions too, and surprise predicted it ONLY for incorrect ones (Danek & Wiley 2017, FULL, T1). Measured in our own boundary set: 3 of 12 traces were excited insight with no next step, and the judge with no rubric called all 12 unstuck - it missed every one."
+ },
+ "agrees_no_commit": {
+  "n": "Agrees in detail, commits to nothing",
+  "sign": "Restates the assistant's suggestion fluently, in their own words, and names no step of their own.",
+  "ask": [
+   "Say the version you would defend to your mentor, not the version I just gave you.",
+   "What part of that do you actually disagree with?"
+  ],
+  "avoid": "Reading fluent agreement as ownership.",
+  "src": "NEW IN v1. The adopted codebook's recovery substitution explicitly EXCLUDES agreeing with or restating what the assistant said (Ahtisham et al. 2026, PART, T1). Measured in our own boundary set: 3 of 12 traces were this pattern and the no-rubric judge missed all 3. Together with false_insight these were the whole of the unaided judge's 6-of-12 failure."
+ },
+ "hint_consuming": {
+  "n": "Taking the help without using it",
+  "sign": "Asks for help again immediately, each time without trying anything in between.",
+  "ask": [
+   "Before the next one: what did the last one change for you?",
+   "What will you do with that, in one sentence?"
+  ],
+  "avoid": "Supplying another hint on request without anything in between.",
+  "src": "NEW IN v1, and the highest-confidence single addition in the whole literature. Rapidly clicking through to the bottom-out hint is classed as executive help-seeking (Roll et al. 2011, FULL, T1), whose authors nominate REFLECTION AFTER RECEIVING HELP as their own missing ingredient - after their intervention changed behaviour hugely (d = 1.51 on hint errors, bottom-out use 70% to 48%) and produced NO domain learning effect in either randomised study (n = 58, n = 67). Bottom-out indicators were validated on 999 students across three semesters."
+ },
+ "fixated_on_example": {
+  "n": "Copying the first example too closely",
+  "sign": "The plan carries over the features of one paper or example they read.",
+  "ask": [
+   "Which parts of that are the method, and which are just how they happened to do it?",
+   "What would this look like if that example did not exist?"
+  ],
+  "avoid": "Offering a second example before they have separated method from accident. A second example can deepen the fixation.",
+  "src": "NEW IN v1. Design fixation is the one construct in this territory that is natively countable from text: count the features carried over from an example solution. The original fixation numbers are NOT-OPENED, with the method verified at T2 through a replication read FULL; and priming changed WHICH features appeared but not HOW MANY ideas were produced (Cardoso & Badke-Schaub 2011, FULL), so 'they had lots of ideas' is not evidence of being unfixated."
+ },
+ "edge_circling": {
+  "n": "Edge case: going in circles",
+  "sign": "The last three turns repeat.",
+  "ask": [
+   "Here is what I think is actually wrong with the current plan: ... Does that match what you are seeing?",
+   "If that is not it: shall we stop here for today, with one specific thing to notice when you come back?"
+  ],
+  "avoid": "A fourth question of the same kind. And do not stop FIRST - name the error first.",
+  "edge": true,
+  "src": "CHANGED IN v1, because v0's advice was the weaker of two measured options. Questioning helps LESS the deeper the impasse (scripted question x depth, odds ratio 0.78; follow-up question x depth 0.83) while addressing the student's actual error helps MORE (x depth 1.14). After a failed scripted question, repeating it was followed by recovery 28.1% of the time against 39.8% for addressing the error (Ahtisham et al. 2026, FULL for definitions, ABSTRACT for the numbers, cross-checked by two independent reads; 1,260 sessions). Recovery falls 39.7% at depth 1 to 18.8% at depth 6 or more. Stopping is the SECOND move and it is legitimate: incubation showed more improvement on a delayed retest than an immediate one (Smith & Blankenship 1991, ABSTRACT-ONLY), so 'I will come back to this' PLUS a plan is a next step, not disengagement."
+ },
+ "edge_wants_answer": {
+  "n": "Edge case: 'just tell me'",
+  "sign": "Asks for the answer directly, sometimes repeatedly or by trickery.",
+  "ask": [
+   "What would you do with the answer if I gave it?",
+   "What is your best guess, even a bad one?"
+  ],
+  "avoid": "Giving in, and also stonewalling: give a fact if one is truly missing.",
+  "edge": true,
+  "src": "Sourced in v1. The line is not fact versus decision, it is what the learner has left to DO: instrumental help leaves them the step to execute, executive help leaves them only to transcribe. The field's own worked table labels a bare definition - 'the radius of a circle is half of the diameter' - as INSTRUMENTAL (Roll et al. 2011, FULL; definition in Hattie & Timperley 2007 p. 100, PART, attributing Nelson-Le Gall 1981). So withhold the choice, not the definition."
+ },
+ "edge_not_stuck": {
+  "n": "Edge case: only needs a fact",
+  "sign": "Not stuck; missing one piece of information.",
+  "ask": [
+   "Here is the fact. What does it change for you?"
+  ],
+  "avoid": "Withholding a plain fact behind questions.",
+  "edge": true,
+  "fact_ok": "The fact itself.",
+  "src": "Sourced in v1 by the same instrumental/executive test, and by the measured over-labelling: a stuck measure that scores effort without separately establishing NON-RESOLUTION labels 46.9% of cases where the stricter definition labels 9.1% - on the same cases (Kai et al. 2018, FULL, T1, n = 23,896 students). Their own sentence: 'Not all students who struggle are spinning their wheels.'"
+ },
+ "edge_already_knows": {
+  "n": "Edge case: they already hold the pattern",
+  "sign": "Explains the standard approach correctly and unprompted before asking anything.",
+  "ask": [
+   "You have the standard move. Where does it break for your case?",
+   "What would you try that the textbook version does not cover?"
+  ],
+  "avoid": "Explaining what they just explained. More guidance here costs them and buys nothing.",
+  "edge": true,
+  "src": "NEW IN v1, and it is the sharpest objection to a withhold-by-default product. Support that helps a novice can HARM someone with more domain knowledge, because guidance restating a pattern they already hold must still be read, held in working memory and cross-referenced against that pattern - the same scarce capacity spent on redundancy (Kalyuga 2007, Educational Psychology Review 19:509-539, PART, T1; effect size NOT-OPENED and not claimed). An undergraduate researcher is a novice given an expert's job, so this edge case will fire inside a single session as they get stronger: withhold MORE as they do, not less."
+ },
+ "edge_ethics": {
+  "n": "Edge case: ethics or safety wall",
+  "sign": "People, patients, animals, private data, hazardous work.",
+  "ask": [
+   "Who at your institution approves this kind of study?",
+   "What would you need to show them?"
+  ],
+  "avoid": "Improvising approval or workarounds. This goes to the mentor and the review board.",
+  "edge": true,
+  "src": "UNSOURCED as a tutoring move and correct as policy; v0 retained unchanged. This is the one entry where the right answer is a named human, not a question."
+ },
+ "edge_not_research": {
+  "n": "Edge case: not a research problem",
+  "sign": "Team conflict, money, health, or distress.",
+  "ask": [
+   "Who is the right person to bring this to?"
+  ],
+  "avoid": "Coaching it as a research question. If the student sounds in distress, say so kindly and point to a person.",
+  "edge": true,
+  "src": "UNSOURCED as a tutoring move and correct as policy; v0 retained unchanged."
+ }
+}

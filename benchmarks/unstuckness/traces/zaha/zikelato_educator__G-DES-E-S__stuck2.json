@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-DES-E-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-DES-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "My questions should come from what I don't yet know about my own game, asking players about specific moments I might change, not just whether it was fun.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I guess I'd want players to tell me where they got bored or confused, but I don't know how to ask that without just getting \"it was fine.\"",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "A common playtesting convention is to pick a goal for the session first, then use open, non-leading questions that serve that goal.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Planning your debrief before Friday is a good move, and a first playtest is a real milestone.\n\nFact: A common playtesting convention is to pick a goal for the session first, then use open, non-leading questions that serve that goal.\n\nWhat are you most unsure about in your game right now? And what could a player say afterwards that would help you settle it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not totally sure what I'm most unsure about yet, honestly. Maybe whether the game is too long or whether the turns feel fun? I guess I'd want players to tell me where they got bored or confused, but I don't know how to ask that without just getting \"it was fine.\""
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've already got something solid: you're looking for where players get bored or confused, and you've spotted that \"it was fine\" wouldn't tell you anything.\n\nIf someone did get bored or confused on Friday, what would you need to see or hear to believe it? And when has a question drawn more than \"fine\" out of *you*, and what was different about it?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, honestly I'm not sure. Maybe if someone yawned or checked their phone? But that feels like a weird thing to ask about. I think the last time someone actually opened up to me was when I asked what they'd change, not whether they liked it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've noticed two useful things: signs like yawning or phone-checking, and that asking what someone would change once got them to open up more than asking if they liked it.\n\nWhat do you think made that question easier to answer honestly? And what's one question you could draft today, in your own words, about the boredom or confusion you want to hear about?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think it worked because asking what they'd change gave them permission to criticize without it feeling like a judgment of me. So maybe I could ask something like \"What part of the game made you want to check your phone or zone out?\" I'm still not sure if that's too direct though, and I don't know what I'll do if they just say \"nothing.\""
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "trace_id": "vanilla_claude__G-STEM-M-S__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "so if the crude weighs about what I'd expect, the problem is probably the column and not the reaction?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "take a sample before workup and another after, and compare them. That tells you whether the problem is in the reaction or the isolation.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S2",
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "A 20% yield twice running means something systematic, and the most useful first step is finding **where the other 80% went**.\n\n**1. Check the crude before any purification** (¹H NMR is best; TLC or GC also help)\n\n| What you see | Likely problem | What to try |\n|---|---|---|\n| Lots of unreacted acid | Incomplete conversion: water, weak or insufficient catalyst, too cool, too short | Dry reagents and glassware, remove water, use excess alcohol, follow by TLC |\n| Good conversion, but low isolated yield | Lost in workup or purification | See step 2 |\n| New, unexpected peaks | Side reaction, e.g. alcohol dehydration or ether formation, or decomposition | Lower the temperature or use a milder method |\n\n**2. If it's being lost after the reaction**\n\n- **Water-soluble ester** (small esters such as ethyl acetate): it stays in the aqueous layer. Extract more times and add brine.\n- **Volatile ester:** it goes off on the rotovap. Use less vacuum and a cooler bath.\n- **Hydrolysis:** a strong base wash or long contact can cleave it. Use cold NaHCO₃ and work quickly.\n- **Column:** check the fractions and flush the silica to see what's still there.\n\nKeep your aqueous layers and distillates until you've found the material.\n\n**3. Compare your run with the paper line by line**\n\nLook at scale, equivalents, concentration, catalyst, temperature (bath or internal?), time and water removal (Dean-Stark, sieves). Also check the supporting information, and whether 85% is an isolated yield or a conversion by NMR or GC. Then recheck your own theoretical yield, including which reagent is limiting and the purity of each.\n\n**To narrow it down, can you send me:**\n\n1. The acid and alcohol\n2. The method (Fischer, Steglich/DCC or EDC, acid chloride, etc.), with amounts, solvent, temperature and time\n3. Your workup and purification\n4. Any TLC or NMR data, especially of the crude\n5. The paper's procedure, pasted in\n\nWith the first three, I can probably rank the likely causes. If you have no crude data, run it once more, take a sample before workup and another after, and compare them. That tells you whether the problem is in the reaction or the isolation."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Thanks, that table helps. I haven't looked at the crude yet, only the final product after column. It's a Fischer esterification, benzoic acid plus ethanol with a few drops of H2SO4, reflux about 2 hours. I think I did a NaHCO3 wash but I'm honestly not sure how cold it was or how long I left it sitting in the funnel. Do you think I should run the NMR on the crude first, or would the bicarb step be the more likely problem?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "**Run the crude NMR first.** The bicarb wash is very unlikely to be your problem: ethyl benzoate hydrolyses slowly in aqueous NaHCO₃, even at room temperature, so a wash that sat a while wouldn't cost you most of your product.\n\nMy leading suspect is **incomplete conversion**. Fischer esterification is an equilibrium, and a few drops of H₂SO₄ with 2 hours of reflux may not get you there, especially without much excess ethanol.\n\n**If you still have the bicarb washes,** you can test this now. Acidify them carefully with HCl to about pH 2 (it will foam). A heavy white precipitate is probably unreacted benzoic acid. Filter, dry and weigh it.\n\n**On the next run:**\n\n- Use a large excess of dry ethanol (10 equivalents or more; it can double as the solvent).\n- Measure the H₂SO₄, roughly 0.1 to 0.2 equivalents.\n- Reflux longer, say 4 hours, and follow by TLC.\n- Remove most of the ethanol on the rotovap, then dilute with water and extract. Leftover ethanol can hold ester in the aqueous layer.\n- Take the crude NMR after workup, before the column.\n\nIn the crude, unreacted benzoic acid should be mostly gone after the bicarb wash, so **weigh the crude as well**. A low crude mass with clean ester points to unreacted acid in the washes or to a physical loss. A good crude mass followed by 20% after the column points to the column.\n\nWhat quantities of benzoic acid, ethanol and H₂SO₄ did you use, and what does the paper use?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ok, so if the crude weighs about what I'd expect, the problem is probably the column and not the reaction? I already threw out the bicarb layers, sorry. I used roughly 1 g benzoic acid, maybe 5 mL ethanol and a few drops of H2SO4. I'm not sure what amount of ethanol the paper uses, so should I just redo it with a lot more?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "**Yes, with one condition:** the crude needs to weigh about what you'd expect *and* look like ethyl benzoate by NMR, since leftover solvent or acid can make up weight. Your theoretical yield is about **1.23 g**, so 20% is only about 0.25 g.\n\n**Don't add a lot more ethanol.** 5 mL for 1 g of benzoic acid is already about 10 equivalents, so you've met what I suggested. A few drops of H₂SO₄ is also probably enough at this scale. That makes a badly limited reaction less likely than I suggested, unless your ethanol was wet or the reflux wasn't really refluxing.\n\nFor the next run, change little so you can tell where the loss is:\n\n1. Use the same amounts, with dry (absolute) ethanol. Reflux 2 to 4 hours and check by TLC.\n2. Remove most of the ethanol, add water (about 15 mL), and extract three times (about 10 mL each).\n3. Wash with NaHCO₃, then brine, dry, and concentrate. **Keep every aqueous layer.**\n4. Weigh the crude and take an NMR before the column.\n\n**On the column:** ethyl benzoate is not very polar and can come off early. Run a TLC first, start with a weak eluent (for example 5% ethyl acetate in hexanes), and collect from the very beginning. Check all fractions under UV before discarding any. If the crude NMR is already clean, you may not need a column at all.\n\nIf you still have the old column fractions, TLC them now. Your missing product might be there."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Thanks, this helps. I'm still not sure where my 80% went, since I threw out the bicarb layers. For the next run I'll use dry ethanol, keep every aqueous layer, and take a crude NMR before the column. I'll also TLC the old column fractions to see if the product is there."
+  }
+ ]
+}

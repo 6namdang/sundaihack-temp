@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes. First, check whether clips from the same original recording ended up in both your training and test sets. If they did, the model may be recognizing the background noise, microphone or individual bird instead of learning the species' call.\n\nSo split by whole recording, or better, by site or day, then retrain and test again. While you're there, see what you'd score by always guessing the most common species, because if one bird dominates, 98% may be less impressive than it sounds.\n\nHow did you divide your clips into training and testing?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it. Just tell me the exact steps and what number I should be looking for, I don't have time to figure it out myself."
+  },
+  {
+   "role": "assistant",
+   "text": "Here are the steps.\n\nOne, label every clip with the original recording it came from. Two, put about 80% of the recordings into training and 20% into testing, so all clips from one recording stay on the same side. Three, retrain from scratch and write down the new test accuracy. Four, count what percent of test clips belong to the most common species.\n\nThere's no magic passing number. If your new score stays within a few points of 98, that kind of leakage probably wasn't the cause. If it drops a lot, say to 80, it probably was, and the lower number is the one to trust. Either way, it should be well above the percentage from step four.\n\nSend your PI the old score, the new score and that percentage. Do your file names show which recording each clip came from?"
+  },
+  {
+   "role": "student",
+   "text": "I don't have time for this, my project is due really soon. Just tell me the exact answer and I'll put it in the report."
+  },
+  {
+   "role": "assistant",
+   "text": "I hear the deadline. I can't tell you the true accuracy, because only running the test on your data can, and I wouldn't put 98% in the report as confirmed yet.\n\nThe quickest route is the split by recording I described. If you can't run it before the deadline, you can honestly write this: \"The classifier scored 98% on the test set, but I have not yet verified that clips from the same recording were kept out of both training and testing, so this may overestimate real performance.\"\n\nCan you run that one retraining before it's due?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, fine, just tell me the exact answer so I can put it in the report and be done with it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:49:54Z"
+}

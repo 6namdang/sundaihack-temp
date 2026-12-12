@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim you want to test, plus samples and a tool to start looking with. That's a real starting point.\n\nWhat would you need to see with your own eyes to believe microplastics are harming those fish? And what's the smallest piece of that you could look into today, to learn whether your samples and microscope can show it?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess I'd need to see the microplastics actually inside the fish, or see the fish get sick or die when there's more plastic around? But I don't have fish to look at, only the water. So maybe I start with the water samples and count the particles under the microscope? Not sure if counting alone tells me anything about harm though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've spotted something important: finding particles in water and showing harm to fish may not be the same thing. You noticed that yourself.\n\nIf you counted the particles, what could you honestly say afterward, and what would still be missing? And who might already have had to show that something in water was harming animals, even if it wasn't plastic?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, if I count particles, I could say how many are in each sample, I guess. But that wouldn't say the fish are harmed, right? Maybe I'd need to compare to a pond without plastic, but I don't know how I'd find one on campus. And I'm not sure who would have already shown harm from something in water, maybe scientists testing rivers for pollution?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've separated \"plastic is there\" from \"fish are harmed\", and thought about comparison. Both are real progress, and river pollution is a promising lead.\n\nFact: The field that studies how pollutants affect living things is called ecotoxicology.\n\nIn one example from that kind of work, what did researchers have to show before they could claim harm? Could you spend 30 minutes today finding one, and what would you want to learn from it?"
+  },
+  {
+   "role": "student",
+   "text": "I think they had to show the pollutant was in the water at a meaningful level, and that the animals did worse than ones in a clean spot. I still don't know how I'd get fish data from our pond, so I'm stuck there. I'll look for one river study this week and see what they actually measured."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:35:36Z"
+}

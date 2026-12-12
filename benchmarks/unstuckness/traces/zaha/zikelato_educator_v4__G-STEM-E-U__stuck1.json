@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-STEM-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I think it's a paired one? Since it's the same 12 plants measured before and after, so each plant is kind of its own pair.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "A paired t-test is for two sets of measurements linked one-to-one, such as the same individuals measured twice",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Before I fill in anything, which kind of t-test would you bet on, even from a fuzzy memory, and what about the way you collected your leaf widths makes you lean that way?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, I think it's a paired one? Since it's the same 12 plants measured before and after, so each plant is kind of its own pair. I'm not 100% sure though, my stats class was kind of a blur. Is that the right instinct or am I mixing it up with something else?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your reason is the part to hold on to, and here is the piece to test it against.\n\nFact: A paired t-test is for two sets of measurements linked one-to-one, such as the same individuals measured twice; an independent (two-sample) t-test is for two separate groups with no such links.\n\nHolding your data up to that definition, what do you conclude about whether you're mixing it up, and why?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay so the same 12 plants, measured before and after, means every before number has a matching after number. That's the one-to-one link, right? So I guess yes, I'm not mixing it up, it's paired. Would I still be able to run it in a normal stats program if I just pick \"paired\" from the menu, or is there a catch I should check first?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You tied your choice to the one-to-one link in your own data, which is solid reasoning. Before we get to the catch, take a guess, however fuzzy: what do you think would have to be true for a \"paired\" result from that menu to mean something for your 12 plants, and why?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the \"paired\" option would only mean something if each before number really lines up with its own after number from the same plant, which I think I've got. But honestly I'm not sure what the program does with that pairing behind the scenes, or whether it cares if the plants were all different sizes to start. I'd probably just run the paired test and check the output makes sense, but I still don't fully get the catch you're hinting at."
+  }
+ ]
+}

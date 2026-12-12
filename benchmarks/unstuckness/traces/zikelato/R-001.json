@@ -1,0 +1,64 @@
+{
+ "trace_id": "R-001",
+ "arm": "zikelato",
+ "source": "browser",
+ "variant": "zikelato_app",
+ "scenario": "G-STEM-M-U",
+ "student": "AI tester (Claude), persona: engaged, answers literally, knows own pipeline but not the concept of data leakage",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": null,
+ "rubric": null,
+ "note": "typed through the real page before the arena existed; not scored by the three-outcome rule",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Who could you watch check your classifier's 98% accuracy?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Maybe the postdoc in my lab, she built a fish-sound model last year. But I've never actually watched anyone check a model, so I don't know what she would even look at first."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "With her fish-sound model as a reference, your postdoc might start by checking whether clips from the same bird recording ended up in both the training and test sets.\n\nWhat could you ask the postdoc to show you?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Oh wait, that might actually be my problem. I chop each 10-minute recording into 3-second clips and shuffle them all before the 80/20 split, so clips from the same recording are for sure on both sides. I could ask her to show me how she split her fish data."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Your 98% is for new 3-second clips, not new 10-minute recordings. Watching the postdoc split her fish data could make that distinction concrete.\n\nWhat would you watch for in her fish data split?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Whether she keeps all the clips from one recording on the same side, I think. Like whether she splits by recording or by site instead of by clip. And then what happened to her accuracy when she did it that way."
+  },
+  {
+   "turn_index": 8,
+   "role": "tutor",
+   "text": "You'd compare clip-level accuracy with splits by recording or site, watching whether the 98% drops when related clips stay together.\n\nWho could you watch using an app, tool or poster this week?"
+  },
+  {
+   "turn_index": 9,
+   "role": "student",
+   "text": "Not sure what you mean by an app or poster, that doesn't really fit my project. But I think I know what to do now: before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98."
+  },
+  {
+   "turn_index": 10,
+   "role": "tutor",
+   "text": "Fair enough, no app or poster needed. By the time you talk to the postdoc, you'll have two numbers to discuss: the original 98% and the accuracy after retraining with whole recordings kept together."
+  }
+ ]
+}

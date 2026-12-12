@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Getting a playtest on the calendar, and planning to hear from players afterwards, is a solid start. The questions will be yours to write, so first make a bet: what do you expect players to say about your game on Friday, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure what they'll say. Probably that some rules are confusing, and maybe that one part drags? I guess I'd bet on the rules being the thing they trip on most, since I wrote them and I've read them way too many times to notice the gaps."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful bet, and you've already named why you might miss something: you've read the rules too many times. If there's a gap you can't notice, what would have to happen on Friday for you to know a player had tripped on it?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd notice it if a player stopped and asked me something, or if they got a rule wrong and I had to correct them mid-game. But I'm not sure that catches everything, because some people might just quietly guess and keep going. Would I need to watch for that too, or is that overthinking it?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've already spotted something your plan might miss, which is a useful catch this early. Say someone does \"quietly guess and keep going\" on Friday: what would that do to what you're hoping to find out about your rules?"
+  },
+  {
+   "role": "student",
+   "text": "I guess it would mean the game looks fine when it isn't, since nobody complains and I'd never learn the rule got misread. So maybe I should ask each player to explain one rule back to me, but I still don't know what the actual questions should be."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:48:18Z"
+}

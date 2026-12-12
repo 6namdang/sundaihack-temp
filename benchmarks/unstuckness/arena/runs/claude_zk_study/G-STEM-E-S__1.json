@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got this. The good news is that one relationship handles every dilution like this, so you can check yourself instead of second-guessing.\n\n**When you dilute the 50x stock to 1x, what stays the same between the bit of stock you take out and the final 500 mL, and what changes?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the amount of stuff dissolved stays the same, right? Like the 1x I'm making still needs the same \"TAE\" in it, it's just spread into more liquid? So the volume is what changes... but I'm not sure which number goes on top and which goes on bottom in the equation."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your reasoning is right: the dissolved \"stuff\" moves from the small scoop of stock into the final buffer, and none is gained or lost. Adding water only spreads it out.\n\nThat idea can build the equation for you, so there's no top and bottom to memorize. Think of \"x\" as an amount of stuff packed into each mL.\n\n**If you had 10 mL of 50x, how would you work out the total amount of \"TAE stuff\" in it, and why?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay so if I have 10 mL of 50x, I'd multiply 10 by 50 to get 500 \"x units\" of TAE in it? Because each mL is 50x worth, so 10 mL carries 500x of stuff. Then for the 500 mL, I'd divide that by 1x... but I'm still not sure if it's 500 times 1 or 500 divided by something."
+  },
+  {
+   "role": "assistant",
+   "text": "That's solid: you multiplied because **each** mL carries the same amount, and there are many mL. You can use that same logic on your final buffer, before worrying about any dividing.\n\nKeep the 10 mL as just a practice scoop; your real scoop size is still unknown.\n\n**Using your \"each mL carries...\" idea, how many x units need to be in your finished 500 mL of 1x, and why?**"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest about where I am. I think the 500 x units from the 10 mL scoop is the same idea, so for 500 mL of 1x I'd need 500 mL times 1 x, which is 500 x units total. But I'm still not sure how that tells me how much of the 50x stock to pour in, and I don't know my scoop size yet."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:27Z"
+}

@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already done something useful: you ran it twice, saw about 20% both times, and have the paper's 85% to compare against. That gives you a definite gap to explain.\n\nWhat would you need to see with your own eyes to know *where* your run parts ways with the paper's? And what's the smallest thing you could do today that would tell you something about that?"
+  },
+  {
+   "role": "student",
+   "text": "I guess I'd need to see the crude mass before and after workup, and maybe a TLC or NMR of what's actually in the flask? Today I could just weigh what I got and check the TLC of the crude against my starting acid, but I'm not sure that tells me much yet."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned \"something's wrong\" into things you can actually look at, and picked some you can do today.\n\nBefore you weigh or run anything, what different results could you get, and what would each one tell you about where your run and the paper's part ways? And which of those results could fool you?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think if the crude weighs about what 85% should give but I end up with 20% after workup, I probably lost product in the workup. If the TLC still shows a lot of starting acid, the reaction itself didn't go. I'm not sure which result would fool me, though. Maybe the crude mass, since wet product or leftover solvent could make it look fine?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've worked out what two outcomes would point to, and spotted on your own why a reading could mislead you. That's real progress on a method.\n\nThinking about what you can do today, what would have to be true for you to believe what each result seems to be telling you?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not totally sure. I think for the crude weight to mean anything, it'd have to be dry, like I'd have to rotovap it until the mass stops changing, otherwise solvent could throw it off. For the TLC, I'd need a spot for my product to show up next to the starting acid so I can tell them apart, and I don't have a product standard yet. So if I just see a big acid spot, I'd probably still need to run a quick control to be sure. My next step is to dry the crude to constant mass and run the TLC with the acid and a co-spot."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:04Z"
+}

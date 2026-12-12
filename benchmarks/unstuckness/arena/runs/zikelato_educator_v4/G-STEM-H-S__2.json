@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim to test, plus water samples and a microscope to start with. Before deciding what to do next, make a guess: if microplastics really are harming the fish in the pond, what would you expect to see with your own eyes that would convince you, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I guess if microplastics were hurting the fish, I'd see fish that look sick or die off, or maybe bits of plastic in their guts? But honestly I'm not sure that's something I could see in a pond sample with a microscope. Also, what would I even compare the pond to? Do I need a second pond?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've already spotted a real gap yourself, and that's good progress. We can come back to your second-pond question.\n\nYou guessed you'd see sick or dying fish, or plastic in their guts. When you say you're \"not sure that's something I could see in a pond sample with a microscope,\" what do you think a pond sample *could* show you about your claim that microplastics are harming the fish, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think a pond sample could show me whether there are microplastics in the water at all, like counting little bits of plastic per liter. But that wouldn't tell me if the fish are actually hurt by them, right? I'm not sure how I'd connect the two."
+  },
+  {
+   "role": "assistant",
+   "text": "You've drawn an important line yourself: counting plastic in the water and showing fish are hurt are different things. When you say you're not sure how you'd \"connect the two,\" what would have to happen between a piece of plastic floating in the pond and a fish being hurt for you to believe one led to the other?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm still not sure. I guess plastic could get into a fish's gut and block it or something, but then I'd need to find fish with plastic in them, not just plastic in the water. I don't think I can do that with a microscope and three water samples, so I'm going to ask my advisor tomorrow whether the project needs to be scoped differently."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:50:43Z"
+}

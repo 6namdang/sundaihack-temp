@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "What reaction would you watch for at that double jump?"
+  },
+  {
+   "role": "student",
+   "text": "I guess I'd watch whether the player looks up at the ledge or the gap before they jump? Like, if they're confused they probably just stand there or keep jumping into the wall. But I'm not sure what the room would need to make them try the second jump by themselves."
+  },
+  {
+   "role": "assistant",
+   "text": "Looking up at the ledge tells you the player sees where to go; if they keep jumping into the wall, the missing clue might be when to jump again.\n\nWhich game first nudged you into trying a second jump?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I think it was Celeste, but I don't remember the exact room. My guess is there's a gap you can't clear with one jump, and you only find the second jump because you're already in the air and try pressing jump again? Not sure that's how it actually works though."
+  },
+  {
+   "role": "assistant",
+   "text": "\n\nWhat do you notice in what you made?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I haven't built the room yet, so I don't have anything to notice. I'm still not sure what the layout should look like. I'll probably mock up a gap that's too wide for one jump and see what I do with it, but that's a guess."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:05:07Z"
+}

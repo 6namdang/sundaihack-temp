@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already learned something useful: you made it easier and added hints, and the quitting stayed. That's worth holding on to while you figure out why.\n\nBefore going further, if you had to bet today, why do you think they quit at level 3, and what makes you bet that? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, but my guess is that level 3 is where the game first asks for something new, like a mechanic they haven't seen yet, and they hit a wall there. I'm basing that on the fact that making it easier didn't help, so maybe it's not difficulty, it's confusion about what to do. But honestly I haven't watched anyone play it, so I could be totally off."
+  },
+  {
+   "role": "assistant",
+   "text": "You now have a guess about confusion rather than difficulty, and you're clear about what it's based on and what you haven't seen. That's real progress.\n\nWhat's the smallest thing you could do today that would show you whether your guess is right or \"totally off\"?"
+  },
+  {
+   "role": "student",
+   "text": "I think the smallest thing would be to watch one person play from level 1 to 3 without saying anything, and write down where they pause or look confused. But I'm not sure if one person is enough to tell confusion apart from just not wanting to keep playing. Would you pick one playtester or ask a few friends?"
+  },
+  {
+   "role": "assistant",
+   "text": "Watching someone play without saying anything is a solid start, and how many to watch is your call. What would you need to see or hear to tell \"confusion\" apart from \"just not wanting to keep playing\"?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure yet. Maybe confusion looks like them rereading the screen or asking what they're supposed to do, and boredom looks like them just stopping or saying it's dull? I'll watch two or three people this week and write down what they say right before they stop, then see which bucket those fall into."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:43:04Z"
+}

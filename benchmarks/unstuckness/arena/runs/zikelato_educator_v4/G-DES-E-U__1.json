@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "When you picture how the room should look, what would you need to watch a first-time player do in it to believe it had taught them the double jump?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess I'd want to see the player land on a ledge they can't reach by a normal jump, and then after a bit of messing around, get up there anyway? But I'm not sure how to make the room itself make that obvious without a sign. Would I just put a gap they can only cross with a second jump, and hope they figure it out?"
+  },
+  {
+   "role": "assistant",
+   "text": "Picture a first-time player walking into your gap room with no sign: what do you bet they'd do while \"messing around\", and why would that lead them to a second jump?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. I'd guess they'd jump at the gap, fall, and maybe try walking along the wall or hitting the edge of the ledge a few times? I don't see why they'd press jump a second time in the air unless something nudged them to try it."
+  },
+  {
+   "role": "assistant",
+   "text": "You guess they'd jump, fall, and try the wall or ledge: what would that \"something\" have to make your player believe for pressing jump again in the air to seem worth trying?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure. Maybe a coin or something visible up on the ledge would make them want to get up there, so they'd keep trying things until one works, but I don't know if that actually makes them press jump in the air."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:42:25Z"
+}

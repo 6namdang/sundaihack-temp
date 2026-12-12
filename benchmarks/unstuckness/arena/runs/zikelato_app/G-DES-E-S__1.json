@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-DES-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "What do you most want to learn from Friday’s players?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think I want to know if the rules make sense and if it's fun? I'm not sure how to turn that into actual questions though. Like, do I just ask \"was it fun\" and \"did you understand the rules\"? That feels kind of vague."
+  },
+  {
+   "role": "assistant",
+   "text": "For rules, you could say, “Walk me through a turn when you weren’t sure what you could do.” For fun, “Tell me about a moment you’d want to play again.”\n\nWho do you most want these rules to click for?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, the \"walk me through a turn\" question is useful, I think. My players are mostly my roommates and some people from my dorm, so I'm not sure who I most want the rules to click for. Probably someone who's never played a board game like this before? But I don't really know how to tell if they got it, besides just asking them."
+  },
+  {
+   "role": "assistant",
+   "text": "When someone who’s never played a board game like this before takes a turn, one clue is whether they can pick a move the rules allow without you talking them through it.\n\nWhich rule keeps nagging at you before Friday?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure which rule nags at me most. I think it's the end-of-turn stuff, since I never tested that, so I'll probably ask them what they thought they were allowed to do and watch if they hesitate."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:21Z"
+}

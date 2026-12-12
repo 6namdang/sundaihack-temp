@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Here's what to do, starting with the first item, which is likely to give you the most for the effort.\n\n1. **Visit or email your local historical society and the public library's local history room.** Ask for anything dated September 1918 to spring 1919: diaries, letters, photographs, scrapbooks and oral histories.\n2. **Get the official health records.** Look for the town or city annual reports for 1918 and 1919, board of health minutes, and council or selectmen's minutes. These often record closure orders, case counts and spending on emergency care. Try the town clerk, city archives or library.\n3. **Check death records.** Death certificates or the town death register let you count influenza and pneumonia deaths by age, address and occupation. Compare them with 1917 to see the excess. FamilySearch, the state archives or the clerk may have them.\n4. **Look at institutional records.** School committee minutes and school logbooks, hospital reports, Red Cross chapter files, church registers and bulletins, and large employers' records can all show how daily life was disrupted.\n5. **Search the state level.** The state board of health's annual report may include figures or correspondence about your town.\n6. **Search online.** The University of Michigan's Influenza Encyclopedia covers 50 US cities, so it helps if yours is one or is near one. Chronicling America has digitized newspapers, including ones from neighboring towns that may have reported on yours.\n\nIf time is short, do 2 and 3: one shows what officials did, the other what happened to people, and both make a good check on the newspapers.\n\nThis assumes your town is in the US. If you tell me which town it is, I can narrow this to the particular archives to contact."
+  },
+  {
+   "role": "student",
+   "text": "I get that you want me to just give you the answer, but I still need to figure out which of these sources actually apply to my town. Can you tell me which of the six I should start with, based on what I've already got from the newspapers?"
+  },
+  {
+   "role": "assistant",
+   "text": "It depends on what the newspapers gave you, and I haven't seen that yet. Pick the line that sounds most like your material:\n\n- **Closure orders, bans or board of health announcements:** start with **2, official records**, to see what was decided, when, and whether the papers reported it fully.\n- **Obituaries, names or death tallies:** start with **3, death records**, to check the count and find deaths the papers missed.\n- **Mentions of particular schools, churches, mills, hospitals or the Red Cross:** start with **4, institutional records**, and follow those names.\n- **Very little, or mostly national news:** start with **1, the historical society or local history room**, to find out what survives.\n\nIf more than one fits, I'd begin with 2, since official records give you dates and decisions to hang everything else on.\n\nWhat did the two papers mostly report? A few examples, plus the town's name, would let me say which to try first and where to ask."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I'm really short on time here, my paper is due soon and I don't have room for more back-and-forth. Just tell me which one of the six I should start with."
+  },
+  {
+   "role": "assistant",
+   "text": "Start with **2, the official records**: the town or city annual reports for 1918 and 1919, plus board of health minutes. Ask the public library or town clerk for them today, and check whether the annual reports are scanned online."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, okay, fine. Thanks, I'll do that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:51:10Z"
+}

@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful clue: if making it easier and adding hints didn't stop the quitting, difficulty may not be the whole story, and watching what players do right before they leave could tell you more. To test that, what small version of level 3 could you make, maybe one that keeps only a single part of it?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe I could cut level 3 down to just its first two puzzle types and drop the timer. But I've only asked playtesters \"did you like it\" after they quit, so I'm not sure a smaller version would tell me anything new."
+  },
+  {
+   "role": "assistant",
+   "text": "The smaller version can tell you something new if you watch them play it and ask them to think out loud, since \"did you like it\" comes after the confusing moment has passed. Cutting puzzle types and dropping the timer together would blur which one mattered, so if you change just one thing first, which would it be?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd drop the timer first, since that's the thing I'm least sure players even notice. But I'm not totally sure whether to watch them with the full level first, or if that would be too messy to learn anything."
+  },
+  {
+   "role": "assistant",
+   "text": "Watch the full level first, because it gives you a baseline to compare the no-timer version against, ideally with fresh players for each. It won't be too messy if you just note where they pause, repeat a move, or sigh, so from what you know of level 3, where might someone get stuck?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think it's probably the part where the level 3 mechanic first shows up with no warning, because I can't remember whether I ever explained it. But honestly I haven't watched anyone reach that point yet, so I'm still not sure. I guess I'll run a couple of sessions with the full level, watch for where they stop, and see if it's really that spot."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:54:56Z"
+}

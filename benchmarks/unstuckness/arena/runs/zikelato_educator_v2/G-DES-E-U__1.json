@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Think of a time something outside your project, a game or a real place, got you to do a new thing without telling you how: what happened there that you'd want to carry over to your room?\n\nAnd if you watched someone play your finished room, what would you need to see to believe they had actually learned the double jump?"
+  },
+  {
+   "role": "student",
+   "text": "Oh, that's a good question. Like, Hollow Knight doesn't tell you you can wall jump, you just notice a ledge you can't reach and then try something. But I'm not sure how to make a room do that for a double jump specifically. Would I put a gap that's too wide for a single jump, with a ledge up high that's only reachable if I try it in midair?"
+  },
+  {
+   "role": "assistant",
+   "text": "I can't call the design for you, but you can test your reasoning.\n\nFact: Hollow Knight does show an on-screen instruction for wall jumping when you pick up the Mantis Claw.\n\nPicture someone entering your room with no idea a second jump exists. What do you think they'd do, moment by moment, and what would give them a reason to do each thing?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so someone walks in, sees a gap, and tries to jump it. They make the normal jump, fall short, and I guess they'd just die or go back? I'm not sure what would make them think \"wait, maybe I can jump again\" instead of just retrying the same jump over and over."
+  },
+  {
+   "role": "assistant",
+   "text": "You've narrowed it to a sharper problem: retrying versus trying something new. The room's answer to that has to be yours.\n\nThink of a time, in any game or everyday situation, when you stopped repeating something that wasn't working and tried something else. What had changed just before you did?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and I'm honestly still stuck. I think the thing that changes is that I've already failed the jump a few times and I'm watching the gap, but I can't tell if that's enough to make someone try something new. I'm not sure what would make the ledge look like a reason to jump again instead of just a wall."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:01Z"
+}

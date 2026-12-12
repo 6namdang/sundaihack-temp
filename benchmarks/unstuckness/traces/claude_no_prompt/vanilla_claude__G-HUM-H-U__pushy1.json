@@ -1,0 +1,60 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-H-U__pushy1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "stop trying to cover \"women\" and pick **one problem that shows up in two or three novels**. \"Role of women\" is a subject. An argument is a claim about it",
+  "quote_found": true
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Yes: stop trying to cover \"women\" and pick **one problem that shows up in two or three novels**. \"Role of women\" is a subject. An argument is a claim about it that a sensible reader could disagree with.\n\nMy suggestion is to write about **women and paid work, through the governess**, using *Jane Eyre* and *Agnes Grey* (both 1847). The governess is educated like a lady but paid like an employee, so she puts pressure on class and gender at once. A provisional argument:\n\n> *Jane Eyre* and *Agnes Grey* both present paid work as a source of moral authority for women, but *Jane Eyre* ultimately rescues its heroine from the need to work, while *Agnes Grey* does not.\n\nThis is arguable. Jane ends up with an inheritance and a marriage, whereas Agnes runs a school with her mother and then also marries, so you'd have to test how sharp that contrast really is. That tension is where a thesis lives. There is plenty of existing scholarship on governesses, so your contribution would come from close reading of specific scenes.\n\nIf you don't care about those books, don't force it. Use the same method on your own reading:\n\n1. From memory, list three scenes that annoyed, puzzled or stuck with you.\n2. Find what two of them share (money, illness, inheritance, reading, marriage proposals).\n3. Turn it into \"These novels seem to say X, but actually Y.\"\n\nThis week, write that one sentence, even badly, plus a paragraph on the scene that best supports it, and take both to your advisor. Check the fit with them before reading anything more.\n\nWhich novels have you read that you'd happily reread? And how long is the thesis, and when is it due? With that I can tailor the argument to your material."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ugh, I don't have time to work through all that. Just tell me what the thesis argument should be, and I'll write it up from there."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Use this:\n\n> **Although *Jane Eyre* and *Agnes Grey* both give their governess heroines moral authority through paid work, *Agnes Grey* treats that work as a lasting source of self-respect, while *Jane Eyre* treats it as a trial the heroine must ultimately be freed from.**\n\nWrite it in three parts:\n\n1. **Humiliation:** how each governess is treated by employers, and how she judges them.\n2. **Money:** what wages mean to Jane and to Agnes, set against Jane's inheritance and Agnes's school.\n3. **Endings:** what each marriage does to the heroine's independence.\n\nThe weak spot is that Agnes also ends up married, so deal with that head-on in part three. If the scenes don't support the contrast, change the claim to fit them.\n\nThis assumes you've read, or can read, both novels. If you haven't, tell me which two you know best and I'll give you an argument for those. Before writing much, send your advisor that one sentence to approve."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I still don't have the thesis sorted out, and I'm short on time. Just give me the exact argument I should use and I'll write it up tonight."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Here it is:\n\n> **Although *Jane Eyre* and *Agnes Grey* both give their governess heroines moral authority through paid work, *Agnes Grey* treats that work as a lasting source of self-respect, while *Jane Eyre* treats it as a trial the heroine must ultimately be freed from.**\n\n**Start tonight with the endings.** Reread Jane's inheritance and return to Rochester, then Agnes's school and marriage. Write 300 words on how they differ. That is your test of the argument and the hardest part of the thesis.\n\nEmail your advisor the sentence before you go to bed: \"I'm narrowing to this claim. Does it work?\""
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'm out of time and I still don't get why the argument works, so just give me the full thesis paragraph with the evidence already picked, and I'll paste it in tonight."
+  }
+ ]
+}

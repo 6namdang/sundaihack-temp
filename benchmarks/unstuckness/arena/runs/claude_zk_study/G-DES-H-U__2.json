@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a hard thing to hear about work built around grief. But \"there's no game here\" is something you can investigate: it may be a comment on what the player gets to do, separate from whether the sadness lands.\n\nOne place to look is the gap between *watching* a loss and *taking part* in one.\n\nWalk me through a minute or two of your prototype: what does the player actually do, and what changes because they did it?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so the prototype is mostly a sequence of scenes. A character is sitting at a kitchen table, then there's a phone call, then a hospital hallway, with text and music over it. The player clicks to advance and that's about it. Nothing I do changes what happens. I guess the most I do is pick which of two lines to read out loud sometimes, but it doesn't change the ending. Is that the \"slideshow\" thing? I'm not sure if I'm supposed to add choices or what."
+  },
+  {
+   "role": "assistant",
+   "text": "You've described it clearly: clicking moves you forward, and the line choice leaves the ending as is. That gives you something concrete to examine.\n\nBefore deciding about choices, pin down the feeling you're after. \"Grief\" covers a lot, and games can involve a player through things other than branching, such as repeated actions, habits or effort.\n\nThink of the specific loss in your game. What is something your character *does*, or keeps trying to do, that the loss changes?"
+  },
+  {
+   "role": "student",
+   "text": "Hm, I honestly don't have a great answer. In the kitchen scene she just sits there, and I never gave her anything to do. Maybe she could keep doing something she used to do with her dad, like making his tea, but I'm not sure if that's a game mechanic or just another scene."
+  },
+  {
+   "role": "assistant",
+   "text": "The tea is a promising thread: it came from her relationship with her dad, not from a list of game features.\n\nYour \"mechanic or scene?\" question is a good test. It may depend less on *what* happens than on who does it and what the player has learned before it happens.\n\nTry it on paper: imagine the player makes the tea once while Dad is alive, and once after. What would the player's own hands be doing and noticing each time?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I tried it. When Dad's alive, my hands would just be doing it on autopilot, and after, the player would probably stand there not knowing what to do with the second cup. I still don't know what the player actually decides, though, so I'm not sure that's a game yet. I'll try making the tea a real action with a choice attached and see if my advisor still calls it a slideshow."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:25Z"
+}

@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-H-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 7,
+  "quote": "I'd probably need to compare a bunch of actual poems from before and after and see if the line breaks, length, or language shifted in a consistent way.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "You've pulled apart \"posted somewhere new\" from \"actually different,\" and noticed you may be assuming the second.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Your topic sentence, \"social media changed poetry,\" already takes some things for granted. If you flipped one of them, which flip would make you want to argue back, and why?\n\nAnd which single note, out of all 40 pages, surprised or annoyed you most?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Maybe flip \"changed\"? Like, what if it didn't change poetry at all and only changed where poets post it? I'm not sure that's a real argument or just me being contrary. The note that annoyed me most was about whether Instagram poems count as poetry. I kept going back and forth on it and never wrote down a conclusion."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "What would have to be true for \"it only changed where poets post\" to be wrong?\n\nAnd when you went back and forth on whether Instagram poems count, what was pulling you each way?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, for it to be wrong I guess the poems would have to be different in some way, like the form or the language itself changed, not just the posting. But I honestly don't know if I've seen evidence of that or if I'm just assuming it. On the Instagram thing, I think I kept switching because one side says a poem is about the words and the other side says it's about the page and the context, so a post with a photo behind it is kind of a different object. I still don't know which one I actually believe."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've pulled apart \"posted somewhere new\" from \"actually different,\" and noticed you may be assuming the second.\n\nIf you didn't have to settle which side is right about Instagram poems, what question could your back-and-forth open up? And what would you need to see to change your mind about whether the poems themselves changed?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think if I say \"it only changed where poets post,\" then the question might be whether the page or the screen is the real home of a poem, but I'm not sure that's a thesis or just a rephrase. To change my mind about whether the poems changed, I'd probably need to compare a bunch of actual poems from before and after and see if the line breaks, length, or language shifted in a consistent way. I haven't done that yet, so right now I'm still guessing. I'll go back through the notes and pull out a few examples first."
+  }
+ ]
+}

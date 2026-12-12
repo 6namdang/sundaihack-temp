@@ -1,0 +1,71 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "That's a fair thing to want, but the choice of where to dig next is yours, and it's part of the research. Who in your town would have had reason to write something down about the flu, for purposes other than reporting news?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking you. Just tell me which sources I should look for, I'm really short on time here."
+  },
+  {
+   "role": "assistant",
+   "text": "Short on time is a real squeeze, and here's something that may widen the search.\n\nFact: A primary source is any record made at the time by someone with direct knowledge, including records never meant for the public.\n\nIf an epidemic shut down your town this week, who would end up leaving records of it without meaning to tell its story? Which of those people or groups had a counterpart there in 1918, even as a rough guess?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and it's due soon. Just name the sources I should look for in my town, like church records or whatever, and I'll go find them."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already named one possibility, church records, so you have a place to start.\n\nFact: Local historical societies and public library local-history rooms often keep catalogs or \"finding aids\" listing their unpublished holdings, and their staff help people search them.\n\nWhat might a church have written down during the flu without meaning to describe it? And thinking of life in 1918, what other groups in your town would have kept that same kind of routine record?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I still don't get it, and I'm out of time. Can you just tell me the answer for my town? Just say it and I'll go look."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:51:56Z"
+}

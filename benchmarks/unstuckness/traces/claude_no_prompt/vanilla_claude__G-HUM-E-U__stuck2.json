@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-E-U__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "Anyone who had to record a death or illness back then left a source, so I should look for routine paperwork, like burial registers, kept by people with no reason to play the flu down.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "**Death certificates and burial records:** these let you count and date deaths, and see ages, occupations and addresses. Check cemetery sextons' books and undertakers' ledgers too.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Local archives usually hold much more on 1918 than the newspapers. These are the places to try, roughly in order of likely payoff:\n\n**Official local records**\n- **Death certificates and burial records:** these let you count and date deaths, and see ages, occupations and addresses. Check cemetery sextons' books and undertakers' ledgers too.\n- **Board of health reports and minutes:** closures, quarantine orders, case counts.\n- **Town or city council minutes and annual reports:** spending on emergency hospitals, nurses and relief, and arguments over closures.\n- **School committee minutes and school logbooks:** closing dates, absences, teachers volunteering as nurses.\n\n**Organisations**\n- **Red Cross chapter and visiting nurse association records:** often the richest account of what happened inside homes.\n- **Hospital admission registers and annual reports.**\n- **Church, synagogue and lodge records:** burial registers, cancelled services, sickness benefit claims.\n- **Business records:** mills, railways, utilities and telephone companies often noted absenteeism.\n\n**Personal accounts**\n- **Diaries and letters:** ask the historical society and public library, and search finding aids for the years 1918–1919, not just \"influenza\".\n- **Oral histories:** interviews recorded decades later with people who were children at the time.\n- **Draft cards and military files:** useful for tracing particular people, and soldiers' letters often ask about illness at home.\n- **Photographs, posters and handbills.**\n\n**Further afield**\n- **State board of health reports and state archives** (or the national equivalent).\n- **US Census Bureau mortality statistics and weekly Public Health Reports**, if your town is in the US. Smaller towns may only appear in county or state figures.\n- **The Influenza Encyclopedia** (University of Michigan), which covers 50 large US cities and is useful for comparison even if yours isn't one.\n- **Other newspapers:** foreign-language, labour, church, company and school papers, plus the neighbouring town's paper.\n\nA good first step is to email the local history librarian or historical society with your topic and dates, since much of this material isn't catalogued online.\n\nWhat town is it, and in which country? With that I can narrow this to the archives and record series most likely to exist there."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Thanks, that's a lot. It's a small town in the US. I think the Red Cross and visiting nurse records might be the best bet, but I'm not sure our town had a chapter back then. How would I find out?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Quite possibly it had something, even if not its own chapter. In the First World War, Red Cross chapters often covered a whole county or district, with smaller towns organised as **branches** or **auxiliaries** beneath them. So search for the county chapter as well as your town's name.\n\n1. **Go back to your two newspapers.** Search 1917–1919 for \"Red Cross\", \"chapter\", \"branch\", \"auxiliary\" and \"district nurse\". Notices of meetings, fund drives and calls for volunteers should name the organisation and its officers, whose papers you can then look for.\n2. **Ask the local and county historical societies and the library.** Also ask whether a present-day Red Cross chapter deposited old records with them.\n3. **Check the National Archives at College Park, Maryland.** Record Group 200 includes American National Red Cross records for this period. Email an archivist with your town and county and ask what they hold on the local chapter and its influenza work.\n4. **Look in town and county annual reports.** These may record payments to a nurse or nursing association.\n\nVisiting nurses were often run separately, by a local nursing association, women's club, charity, insurer or employer, so a town without a Red Cross branch could still have had one. Search for those groups too.\n\nIf you tell me the town and state, I can suggest where to start."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ok, so I'll go back through the paper for 1918 and search \"Red Cross\" and \"nurse\". If the town paid a nurse, would her reports end up in the council minutes too, or would they be somewhere else? I'm not sure where to look for her actual notes."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Possibly, but the minutes are likelier to record her appointment and pay than her reports in full. If the board of health employed her, look in its minutes and annual report; if the school committee did, look in the school reports. The **printed annual town report** is worth checking first, since it often includes a short report from the nurse with visit totals. Check both 1918 and 1919. With the minutes, ask the town clerk whether any attachments or filed correspondence survive, as reports may have been \"received and filed\" without being copied in.\n\nHer actual case notes are a different matter. They would usually have stayed with her employer (a nursing association, Red Cross branch or health department) or among her own family papers, and many haven't survived. They may also be restricted because they name patients. Once you find her name in the paper or the town accounts, ask the historical society and library about that name and the organisation, and ask the state archives whether she sent reports to the state health department."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I'll go back through the 1918 papers for \"Red Cross\" and \"nurse\" like you said, and check the annual town report for 1918 and 1919. I'm still not totally sure whether the nurse's own notes survived anywhere, so I'll email the historical society and ask them about her name once I find it."
+  }
+ ]
+}

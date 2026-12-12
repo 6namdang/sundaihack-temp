@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "Think of a time a game, a building or an everyday object got you to do something new without any words. What was it doing that might carry over to your room?\n\nAnd what would you need to see a first-time player do to believe the room had taught them?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, the first thing that comes to mind is Super Mario's first stomp on a Goomba, or the way Celeste shows you wall jumps with a little ledge you can hit. But I'm not sure what the room has to show before someone believes they learned it. Would it be a jump over a gap that's too wide for a single jump, or something else?"
+  },
+  {
+   "role": "assistant",
+   "text": "What makes you think a gap too wide for one jump would, or wouldn't, show that a player had learned it?\n\nIn the Goomba or Celeste moment you remember, what was going on for the player just before they understood, and how much of that still holds for a double jump?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. With the Goomba, I think the moment clicked because I stomped it and it died, so I knew I'd done something. With Celeste the ledge made me try a jump off the wall and it worked. For a double jump, I guess the player would need to get to a spot where the first jump isn't enough, and then the second jump gets them there. But I don't know if that's really \"learning\" or just getting lucky."
+  },
+  {
+   "role": "assistant",
+   "text": "Outside games, think of a time you were sure someone had really picked up a new skill and hadn't just fluked it. What convinced you, and what might carry over to your player?\n\nIf a lucky player and a player who understood both reached your spot, where would you expect them to start looking different?"
+  },
+  {
+   "role": "student",
+   "text": "Like my little brother on a bike, I knew he'd got it when he did it again without me holding the seat, not just once by accident. So maybe the room needs a second spot where they have to use the double jump again, and a lucky player would struggle to repeat it. I still don't know what that room actually looks like, so I'm stuck on the layout."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:02Z"
+}

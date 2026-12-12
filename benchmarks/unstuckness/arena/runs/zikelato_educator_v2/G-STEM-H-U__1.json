@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Before we talk about fixing anything: in one sentence, what question is your experiment actually asking? And what does that question take for granted about what your gene does?"
+  },
+  {
+   "role": "student",
+   "text": "I think it's asking whether the gene helps make biofilm, so deleting it should lower biofilm. Maybe the gene actually works against biofilm, though? I'm not sure how I'd tell those apart yet."
+  },
+  {
+   "role": "assistant",
+   "text": "You've just put two competing claims about your gene side by side, which is a real shift from where you started. What in your three replicates leads you to the second one? And what would you need to see with your own eyes to believe one claim over the other?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly the only thing I have is that the knockout consistently made more biofilm, so maybe the gene is suppressing it. I'm not sure what would convince me, though. Would putting the gene back in and seeing biofilm drop be enough, or do I also need to check that the knockout strain grows the same as wild type? I don't want the crystal violet numbers to just reflect growth."
+  },
+  {
+   "role": "assistant",
+   "text": "I can't say whether those checks are enough. That call is yours, but you've already named two. Take each one separately: if it came out one way, what would you conclude about your gene, and if it came out the other way? Where would you still be unsure?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest about where I am. If the complement puts the biofilm back down, I'd say the gene does something to biofilm, but I'm not sure it proves suppression rather than some side effect. If it doesn't change anything, the knockout result could be a fluke or a growth problem. I'm still not sure which of those I'd believe, and I don't think I can settle it on my own yet."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: The data disagree with me",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:46Z"
+}

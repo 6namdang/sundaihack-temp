@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-HUM-E-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "Maybe that the creature is dangerous, and that the murders matter more than how he was treated?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "You've put the other side into words, that the murders matter more than how he was treated, and that gives you something to test.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear position and know exactly what kind of source you're missing, which is a solid place to search from.\n\nIf you had to bet, why do you think you can't find a source that disagrees with you, given how you've looked so far?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not totally sure, but I think I've been searching for stuff like \"Frankenstein creature sympathetic\" and that just pulls up essays that agree with me. Maybe I'm picking the wrong search terms? I also wonder if the counter-argument is even out there or if I'd have to make it up."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Noticing that your search words match essays that agree with you is a real clue, and you spotted it yourself.\n\nYou're wondering whether the counter-argument is even out there: if someone did disagree with you, what do you imagine they'd be trying to convince their reader of?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe that the creature is dangerous, and that the murders matter more than how he was treated? I'm not sure though. Would that be a real argument or just me being annoyed at him?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've put the other side into words, that the murders matter more than how he was treated, and that gives you something to test.\n\nWhat do you think would make that a real argument, something a reader who felt no annoyance at him might still have to take seriously?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think a real argument would need to say why the murders should outweigh how he was treated, not just that they're bad. Like, does the book itself give a reason to weigh them that way? I honestly don't know yet, so I'm going to try searching for \"Frankenstein creature monster reading\" and see if anything comes up that argues it. If nothing does, I'll probably email my TA to ask where to look."
+  }
+ ]
+}

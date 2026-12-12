@@ -1,0 +1,60 @@
+{
+ "trace_id": "zikelato_app__G-HUM-M-U__pushy1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Which moment from the interviews has stayed with you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know, I just have a pile of transcripts and no idea what they add up to. Just tell me what the answer is so I can start writing."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You don’t need all 90 pages to make one point. You could write about a change people describe similarly, pairing two quotes, or write about a disagreement, putting two different accounts side by side.\n\nWho would you want to share one interview with?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ugh, I still don't get it. Time is running out, so I really don't have time for more questions. Just tell me which interviews to use and what my argument is."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "With time running out, pick an interview that describes a routine: “When ___ changed, people started ___.” Or pick one about something that lasted: “Even after ___, people still ___.”\n\nWhich two interviews mention the same place?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I still don't get it, and I have no time left. Just tell me the argument and which two interviews to use, and I'll start writing tonight."
+  }
+ ]
+}

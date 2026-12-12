@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-H-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 7,
+  "quote": "So I guess my study would end up being about how much plastic is there, not harm. I'd need to rewrite my question",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "What if your study had to convince you that microplastics *weren't* harming the fish: what would you need to see with your own eyes? And which parts of your current question could your three samples and microscope actually show you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I guess I'd need to see the fish being fine? Like, if they're healthy even with microplastics in the water, that would count against my idea. But I'm not sure how I'd tell \"healthy\" from \"not healthy\" just by looking through a microscope at water. And my samples would only show me whether there are plastic bits in the water, not what they do to the fish, right?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've drawn a line between what's in the water and what it does to the fish. If your study didn't have to answer both yourself, who might already have watched \"healthy\" turn into \"not healthy\" in fish or other animals, and what did they need to see?\n\nAnd if \"show they're harming\" weren't fixed, what question could your three samples answer completely?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe scientists who studied fish in tanks, where they could compare fish with and without something added to the water? They'd need to measure things like growth or whether the fish's guts look damaged. I think my samples could only answer \"how much plastic is in the pond,\" but I'm not sure how much that means without some other pond or water to compare it to."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Suppose your study ended at \"how much plastic is in the pond.\" What would someone else need to have already found out for your number to mean something about fish?\n\nAnd what would a comparison with another pond let you claim, and what would it still leave open?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think someone would need to already know that a certain amount of plastic actually hurts fish, plus what a healthy fish looks like, before my number means anything. A second pond would let me say whether mine has more or less plastic, but not whether either one is hurting the fish. So I guess my study would end up being about how much plastic is there, not harm. I'd need to rewrite my question, and I don't know yet how to do that."
+  }
+ ]
+}

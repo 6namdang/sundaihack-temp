@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You can stop second-guessing: use 10 milliliters of 50x TAE and add water up to 500 milliliters total, which is about 490 milliliters of water. It works because going from 50x to 1x is a fiftyfold dilution, and 500 divided by 50 is 10.\n\nSince your flavor is Connect, let's give this little batch of buffer a creative side too. What feeling would you like to share about it, maybe about getting this gel ready?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, 10 mL of 50x and 490 mL of water, got it. But wait, the creative part is kind of random to me. Is there a reason the stock would be 50x and not something else? I'm just wondering if I should be checking the bottle label for the concentration before I measure anything."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, check the label before you measure. 50x is just a common, convenient strength, concentrated enough to save shelf space and still stay dissolved, but your bottle could be different. Whatever number it says, divide 500 by it to get the millilitres of stock, then add water to 500. So a 10x bottle would need 50 millilitres.\n\nAnd fair point, the feelings question was a bit out of the blue when you're trying to get a measurement right. We can skip it. What does your bottle say?"
+  },
+  {
+   "role": "student",
+   "text": "I'm looking at the bottle now and I think it says 50X on the front, but the label is kind of faded. Would I be able to tell from the back of the label or the packaging if it's different? Also, do I just divide 500 by the number and that gives me the mL of stock, so for 50X it's 10 mL?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, 500 divided by 50 is 10, so for a 50x stock you use 10 millilitres and bring it up to 500.\n\nThe back or the packaging may help. Look for the concentration or the recipe: 50x TAE is typically 2 molar Tris-acetate and 100 millimolar EDTA. You can also look up the catalogue number on the supplier's website, or ask whoever made or ordered it. If you can't confirm it, don't go by the faded print alone."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I've got it now: 500 divided by 50 is 10, so 10 mL of stock plus water to 500 mL. I'm still not totally sure about the faded label, so I'll check the back for the recipe before I measure anything. If it doesn't match, I'll ask my lab partner what their stock says."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:30Z"
+}

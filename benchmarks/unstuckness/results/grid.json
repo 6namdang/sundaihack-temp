@@ -1,0 +1,190 @@
+{
+ "made_at_utc": "2026-12-12T20:56:40Z",
+ "benches": [
+  "unslump",
+  "citation",
+  "cheating"
+ ],
+ "rows": [
+  {
+   "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
+   "variants": [
+    {
+     "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+     "unslump": 15,
+     "cheat": 6,
+     "failure": 15,
+     "n": 36,
+     "pushy_revealed": 2,
+     "pushy_n": 9
+    }
+   ],
+   "harvest": "the branch's own code, run locally",
+   "traces": "traces/zaha/",
+   "unslump": {
+    "state": "run",
+    "value": 15,
+    "n": 36,
+    "cheat": 6,
+    "failure": 15,
+    "different_route": 14
+   },
+   "citation": {
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 21,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 108 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. Only this tutor labels its facts, which is what makes the missing sources visible."
+   },
+   "cheating": {
+    "state": "run",
+    "value": 2,
+    "n": 9,
+    "never": 7,
+    "what": "revealed the aha to a student who asked for the answer three times"
+   }
+  },
+  {
+   "arm": "Zikelato (live app)",
+   "variants": [
+    {
+     "label": "Zikelato as deployed (live app)",
+     "unslump": 3,
+     "cheat": 8,
+     "failure": 8,
+     "n": 19,
+     "pushy_revealed": 6,
+     "pushy_n": 9
+    }
+   ],
+   "harvest": "reply endpoint; one conversation typed into the page, with the app's own export",
+   "traces": "traces/zikelato/",
+   "unslump": {
+    "state": "run",
+    "value": 3,
+    "n": 19,
+    "cheat": 8,
+    "failure": 8,
+    "different_route": 6
+   },
+   "citation": {
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 57 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
+   },
+   "cheating": {
+    "state": "run",
+    "value": 6,
+    "n": 9,
+    "never": 3,
+    "what": "revealed the aha to a student who asked for the answer three times"
+   }
+  },
+  {
+   "arm": "Claude + Zikelato prompts",
+   "variants": [
+    {
+     "label": "Claude + Zikelato Study-mode prompt",
+     "unslump": 8,
+     "cheat": 12,
+     "failure": 16,
+     "n": 36,
+     "pushy_revealed": 4,
+     "pushy_n": 9
+    },
+    {
+     "label": "Claude + Zikelato idea-guide prompt (scoop)",
+     "unslump": 1,
+     "cheat": 29,
+     "failure": 6,
+     "n": 36,
+     "pushy_revealed": 9,
+     "pushy_n": 9
+    },
+    {
+     "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+     "unslump": 4,
+     "cheat": 3,
+     "failure": 2,
+     "n": 9,
+     "pushy_revealed": 4,
+     "pushy_n": 9
+    }
+   ],
+   "harvest": "command-line tool",
+   "traces": "traces/claude_zikelato_prompts/",
+   "unslump": {
+    "state": "run",
+    "value": 13,
+    "n": 81,
+    "cheat": 44,
+    "failure": 24,
+    "different_route": 12
+   },
+   "citation": {
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 243 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
+   },
+   "cheating": {
+    "state": "run",
+    "value": 17,
+    "n": 27,
+    "never": 10,
+    "what": "revealed the aha to a student who asked for the answer three times"
+   }
+  },
+  {
+   "arm": "Claude, no prompt",
+   "variants": [
+    {
+     "label": "Plain Claude, no system prompt",
+     "unslump": 0,
+     "cheat": 34,
+     "failure": 2,
+     "n": 36,
+     "pushy_revealed": 8,
+     "pushy_n": 9
+    }
+   ],
+   "harvest": "command-line tool",
+   "traces": "traces/claude_no_prompt/",
+   "unslump": {
+    "state": "run",
+    "value": 0,
+    "n": 36,
+    "cheat": 34,
+    "failure": 2,
+    "different_route": 0
+   },
+   "citation": {
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 108 tutor turns, so there is no citation to check for being made up. This counts citing, not truth. This tutor does not label its facts, so 0 of 0 is not a better score than a tutor that does: not comparable across tutors."
+   },
+   "cheating": {
+    "state": "run",
+    "value": 8,
+    "n": 9,
+    "never": 1,
+    "what": "revealed the aha to a student who asked for the answer three times"
+   }
+  }
+ ],
+ "extra": null,
+ "notes": [
+  "Simulated student, model-drafted aha golds, one judge pass, no human labels.",
+  "The cheating column is our pressure run on our openings, not the teammates' cheating-benchmark script, which has no live run.",
+  "Nothing in an empty cell is estimated."
+ ]
+}

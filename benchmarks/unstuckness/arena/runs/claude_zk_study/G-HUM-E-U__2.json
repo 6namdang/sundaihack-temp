@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got two newspapers, which is a solid start. One way to find more is to think beyond who *reported* on the flu to who had to deal with it as it happened.\n\nPick one person in your town who caught the flu in 1918. From falling sick to recovering or dying, which people or organisations might have had to write something down about them?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, that's a useful way to think about it. I guess if someone got sick, the city health department or a doctor might have recorded something, but I don't know if those records still exist for a small town. Would a death certificate count as a primary source? I'm not sure where I'd even look for those."
+  },
+  {
+   "role": "assistant",
+   "text": "Health departments and doctors are good leads, and it's sensible to wonder which records survived. You can test the death certificate yourself: think about why your newspapers count as primary sources.\n\nApply that same test to a death certificate. Who created it, when, and how close were they to what it describes?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a death certificate was made by a doctor or a registrar, probably right after the death, so it's pretty close to the event. But the doctor might have been guessing the cause, and the informant (like a family member) might have said something different. So it's primary but maybe not totally reliable? Is that the kind of thing I should note in the essay, or is that overthinking it?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning is right: it's a primary source, and it can still be wrong. That isn't overthinking. Weighing who knew what is worth noting in your essay, especially where it affects your claims, such as how many people died of flu.\n\nIf a doctor guessed wrong about the cause, how might you check that against something else recorded at the time?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. I think I'd check the death certificate against a burial or cemetery record, or maybe a church register, since those would have been written around the same time. But I don't know if small towns kept those or if I'd find them online. I'll try searching for the town's historical society and ask my professor where they'd send me."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:20:16Z"
+}

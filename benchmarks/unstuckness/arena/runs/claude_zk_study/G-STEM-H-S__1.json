@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good thing to investigate, and samples plus a microscope give you a place to start.\n\nLook closely at your claim: \"microplastics are harming the fish.\" It has more than one part, and each needs its own evidence. Before touching the microscope, it helps to check what your materials can actually tell you.\n\n**Suppose you find plastic particles in all three samples. What would that show about the fish, and what would it leave unanswered?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay, so if I find plastic in all three samples, I guess that shows there's plastic in the pond? But I don't really see how that tells me anything about the fish. Like, plastic being there doesn't mean the fish are actually getting hurt, right? I'm not sure what I'd even compare it to."
+  },
+  {
+   "role": "assistant",
+   "text": "Exactly right: finding plastic shows it's present, but presence alone doesn't show harm. You spotted that gap yourself.\n\nFor the comparison, start with what \"hurt\" would look like. A hint: think about how you could tell whether *any* factor was affecting a living thing.\n\n**If microplastics really were harming fish, what could you observe or measure in the fish that might be different from fish with little or no exposure?**"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think if fish were being harmed I'd look at their bodies? Like maybe check if they have plastic inside their guts, or look for sick fish? But I don't have any fish, I only have the water samples, so I'm not sure how I'd even get fish to compare. Is it okay to just catch some from the pond? Also I'm not sure what \"sick\" would even count as."
+  },
+  {
+   "role": "assistant",
+   "text": "Looking at fish themselves is a sensible line of thought. Don't catch any yet, though: research on vertebrates usually needs animal-care (IACUC) approval, and possibly a state collecting permit and campus permission. Ask your supervisor first.\n\n\"Sick\" needs to be something you could record the same way every time.\n\n**Suppose you found one pond fish with plastic in its gut that also looked unhealthy. What other explanations would you need to rule out before blaming the plastic?**"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure. I can guess a few things like parasites, bad water quality, or disease, but I don't know how I'd tell those apart from the plastic. I think I need to talk to my supervisor before I plan anything else."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:04:15Z"
+}

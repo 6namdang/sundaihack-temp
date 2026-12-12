@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down the three things that matter: your stock strength, your target strength and your final volume.\n\nFact: Dilutions follow C1V1 = C2V2 (starting concentration × starting volume = final concentration × final volume), and \"50x\" means 50 times the working concentration.\n\nWhat do you get when you put your own numbers into that, and which part of it makes you second-guess?"
+  },
+  {
+   "role": "student",
+   "text": "I think I get C1V1 = C2V2, so 50 × V1 = 1 × 500, which gives V1 = 10 mL? But my lab partner said we should use 25 mL for 500 mL, and now I'm not sure which of us is right. Is it 10 or 25?"
+  },
+  {
+   "role": "assistant",
+   "text": "You set up the equation with your own numbers and solved it, so you have reasoning to compare, not just two numbers.\n\nWhat would have to be true for your lab partner's 25 mL to be right, and how does that compare with what you know about your own stock and target?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not sure. If the stock is 50x and I want 1x, then 25 mL would give 25 × 50 = 1250 mL-equivalent, which is way more than 500, so that can't be right? But I don't really get why the 50 goes with the V1 and not the other way around."
+  },
+  {
+   "role": "assistant",
+   "text": "Testing your partner's number by working out what it would give is a solid way to check it yourself.\n\nFact: In C1V1 = C2V2, each concentration goes with the volume of the same liquid: subscript 1 is the stock you take, and subscript 2 is the final solution you make.\n\nIn your own words, what is concentration times volume telling you about each liquid, and why would those two amounts have to be equal?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and I'm still a bit shaky. I think concentration times volume is like how much of the stuff is in each liquid, so the stock's 50 × V1 is the amount of concentrate I pull out, and 1 × 500 is how much I need in the final tube, so they have to match or I'd be adding too much or too little. But I still don't fully see why the stock's number goes with V1 instead of the other way around. I'll probably just redo it with 10 mL and check it against the 500 mL target before I trust it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:38:38Z"
+}

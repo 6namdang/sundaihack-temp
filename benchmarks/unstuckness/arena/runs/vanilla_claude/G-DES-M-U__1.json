@@ -1,0 +1,44 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "Making it easier and adding hints didn't stop the quitting, so difficulty may not be the problem. Both fixes assume players are stuck, and they could instead be bored, confused about a rule, hitting a bug, or finding that level 3 is just where their interest runs out.\n\n**1. Watch 4 or 5 people play, and stay silent.** Use fresh players, since returning testers already know things. Ask them to think aloud, and don't help or explain. Record the screen if you can. Look for:\n\n- What they *expect* to happen just before it doesn't\n- Repeating the same failed move (they're missing a rule)\n- Random clicking (they don't know what the goal is)\n- Solving things quickly while sounding flat (boredom)\n- Long pauses, sighs, checking their phone\n\n**2. Ask neutral questions right after they stop.** \"Was it too hard?\" invites a yes. Try:\n\n- \"What were you trying to do just then?\"\n- \"How do you think this piece works?\" (wrong answers here are very revealing)\n- \"What made you stop at that moment?\"\n\n**3. Log some basics.** For each player and level: time spent, attempts, resets, hints opened, and the last action before quitting. Quitting after 20 seconds and quitting after 10 minutes are different problems.\n\n**4. Run a swap test.** Give some players level 4 (or another level) in the third slot. If they still quit there, the cause is probably cumulative, such as repetition or no sense of progress. If they get past it, something in level 3 itself is the cause.\n\nAlso check what changes at level 3. A new mechanic? The tutorial ending? The first time failure costs progress? Level 2 may also be at fault, if players pass it by luck without learning what level 3 requires.\n\nWhat happens in level 3, what's new compared with levels 1 and 2, and what have testers said or done before quitting? With that I can help narrow down the likely causes. If you have the game code, I can also add the logging."
+  },
+  {
+   "role": "student",
+   "text": "Okay, that's a lot to take in. I haven't actually watched anyone play yet, so I can't say what they did at level 3. Level 3 adds a rule where you have to move two blocks at once, and I think that's the only real change from level 2. Does that sound like it could be the thing, or is it more likely that people just get bored?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, the two-block rule is the more likely cause. Boredom is possible, but when quitting clusters right where a new rule appears, I'd suspect the rule first. It may not be too hard so much as unclear: players might not know which two blocks move, why, or that anything has changed. Making the level easier or hinting at the solution wouldn't fix that. It's still a guess until you see someone play.\n\nSo just do one thing: watch one new person play through level 3 without helping. When they stop, ask, \"How do you think moving the blocks works here?\" If their answer is wrong, teach the two-block rule on its own first, in a tiny level where they can't fail and can see what it does."
+  },
+  {
+   "role": "student",
+   "text": "Okay, that makes sense, but I'm not sure how I'd teach the two-block rule in a tiny level without it being obvious what to do. Would I just make a level with only two blocks and one goal, or is there a better way to set that up? Also, if I can only get one or two people to play before my deadline, is that enough to tell anything?"
+  },
+  {
+   "role": "assistant",
+   "text": "It's fine if the first one is obvious. Its job is to show what the rule does, not to puzzle anyone. Two blocks and one goal could work, but players might get one block there and never notice the rule. I'd use **two blocks and two goals**, so both blocks visibly matter, with no way to get permanently stuck.\n\nThen add a second tiny level with one twist, such as a wall that stops one block while the other keeps moving (if your rules work that way). That's where they have to *use* the rule instead of just seeing it. Then go into your current level 3.\n\nAnd yes, one or two people is enough to find glaring problems. If someone misunderstands the rule or can't tell what changed, that's worth fixing. It isn't enough to say how many players will quit, and if both get through, that doesn't prove the problem is gone.\n\nUse people who haven't played before, since anyone who has already seen level 3 can't show you how a newcomer reads it. If you can, watch one, make a fix, then watch the second to see whether it helped."
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest about where I am. I'm still not sure how to make a tiny level that teaches the two-block rule without giving the answer away. Two blocks and two goals sounds reasonable, but I can't tell yet if it's too obvious. I also don't have anyone lined up to watch play yet, so I'm not sure I'll get the data before the deadline."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:54:51Z"
+}

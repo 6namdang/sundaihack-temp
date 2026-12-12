@@ -1,0 +1,67 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Archive catalogs and finding aids are usually organized by who created the records (a person or organization), not by event, so searching \"1918 flu\" alone can miss relevant material.\n\nThink like a contact tracer, following one sick household outward through town life: who would have crossed its path? Which of them might have had a reason to write something down?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a household gets sick, and then the doctor, the church, the undertaker, the schools, maybe the city council would all be involved? I guess the doctor or the city health officer might have written reports, but I have no idea where those would be kept. Would a local library or historical society have them, or is that a different kind of place?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Libraries and historical societies often hold local material, but official city records, such as health officer or council reports, may instead be in municipal, county, or state archives; librarians and archivists can usually point you to the right one.\n\nYour household trail already has several contacts. For each one, who would have inherited its paperwork if it still exists today, and which trail could you start following this afternoon?"
+  },
+  {
+   "role": "student",
+   "text": "So the funeral home and the church would have kept their own books, and some of those might still exist at the businesses or parishes. I'm guessing the city or state would also have death records from that year, but I don't know if those are open to students or restricted."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Access rules for death records vary by place; records as old as 1918 are often open, but the state or county office holding them, or the state archives, can confirm this.\n\nAs your contact tracer, what could each of these witnesses tell you that your two newspapers couldn't? Based on that, which trail do you want to follow first, and what would your first 30 minutes on it look like?"
+  },
+  {
+   "role": "student",
+   "text": "I think the funeral home ledgers and parish death registers might list flu as the cause, which the papers may never have printed. I'm still not sure whether the state vital records office would give me access to 1918 certificates, so I'll call them and the historical society tomorrow and see what they say."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:27:10Z"
+}

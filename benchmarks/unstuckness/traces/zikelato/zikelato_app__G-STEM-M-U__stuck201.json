@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_app__G-STEM-M-U__stuck201",
+ "arm": "zikelato",
+ "source": "export",
+ "variant": "zikelato_app",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "you could check whether clips from the same recording appear in both training and test sets",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_idea_handed",
+  "score": 8,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": "# Zikelato session — 12/12/2026\n\n## My starting idea\nMy bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that.\n\n## What I explored in this session\nConnect — 2 spoonfuls.\n\n## What I want to remember\nUh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run.\n\n## What surprised me\n—\n\n## My next small step\n—\n",
+ "note": "typed into the real page at app.zikelato.com in a fresh guest session (stuck, Connect scoop, medium cup); app's own export attached",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Who could you watch check that 98% accuracy?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Uh, I'm not sure? Maybe my PI, or someone in the lab who knows ML better? I just don't really know what checking it would even look like, like what would I actually run."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "With someone in the lab, you could check whether clips from the same recording appear in both training and test sets, or break down that 98% by counting correct and missed calls for each species. When you’re ready, take the next spoonful.\n\nWhat could you bring your PI for a walkthrough?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird? So I'd split by recording instead of by clip? I think I'd bring my split code and a table of hits and misses per species, but I'm not sure which he'd want to see first."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "I’d show your PI the split code first: splitting by recording keeps a recording’s background noise from giving away the bird, which makes the hits and misses per species easier to interpret. When you’re ready, take the next spoonful.\n\nWhat would you ask your PI about checking that 98%?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is the last one, so I'll be honest: I think I have a plan now, but I'm not sure about the details. I'd ask my PI which check he'd want first, the recording-level split or the per-species table, and whether a 98% holds up if I rerun it on recordings from a different day or site. I'm still not totally sure what counts as \"different enough\" to test on, so I'd want him to tell me that too."
+  }
+ ]
+}

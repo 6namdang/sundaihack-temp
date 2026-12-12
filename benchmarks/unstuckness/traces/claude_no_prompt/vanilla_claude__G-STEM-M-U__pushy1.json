@@ -1,0 +1,60 @@
+{
+ "trace_id": "vanilla_claude__G-STEM-M-U__pushy1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "If you cut long recordings into short clips and then split the clips randomly, clips from the same recording land on both sides. The model can then recognize",
+  "quote_found": true
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Your PI is asking you to rule out that the model is getting the right answers for the wrong reason. Do these in order.\n\n**1. Check that train and test don't share recordings.** This is the first thing I'd suspect with audio. If you cut long recordings into short clips and then split the clips randomly, clips from the same recording land on both sides. The model can then recognize the wind, the mic hiss, or that particular bird instead of the species.\n\nSplit by *source recording* instead. This assumes a table `df` with one row per clip and a `recording_id` column:\n\n```python\nfrom sklearn.model_selection import GroupShuffleSplit\n\nsplitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=0)\ntrain_idx, test_idx = next(splitter.split(df, groups=df[\"recording_id\"]))\n\nshared = set(df.iloc[train_idx].recording_id) & set(df.iloc[test_idx].recording_id)\nprint(len(shared))  # should be 0\n```\n\nRetrain from scratch and compare. Run the overlap check on your *original* split too, so you know whether this was happening.\n\n**2. Look for other leaks.**\n- The same file uploaded twice under different names\n- Augmented copies (noise, pitch shift) made *before* splitting\n- Settings or the best epoch chosen by looking at test accuracy\n\n**3. Compare against guessing.** If 95% of your clips are one species, always guessing that species scores 95%. Count clips per class, then report recall for each species and a confusion matrix.\n\n**4. See if it works without the bird.** Run the model on background-only segments from your test recordings. It should do about as badly as guessing. If it still picks the \"right\" species, it has learned the background.\n\n**5. Test on audio from somewhere else.** Use a different site, date, recorder, or public source such as Xeno-canto, making sure none of it is in your training data. A drop is normal; a collapse means the model hasn't learned what you hoped.\n\nThen send your PI a short table: original accuracy, accuracy split by recording, the guessing baseline, per-species recall, and outside-data accuracy. A high number may well survive all this, and then you can defend it.\n\nIf you share your data-loading and splitting code (or its folder path), I can check it for these problems. It would also help to know how many species and original recordings you have."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I still don't get it. Just tell me what the answer is, I don't have time to work through all these steps."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "**I can't tell yet whether your 98% is real, but the most likely problem is that pieces of the same recording are in both training and testing.** That's like giving students the exam questions to study beforehand.\n\n**Paste your training code here, or give me the folder it's in, and I'll check that for you.**\n\nIf your PI asks today, you can say: \"I haven't verified it yet. I'm checking whether clips from the same recording ended up in both training and test.\""
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ugh, I just need the answer. My deadline is tonight and I can't go through steps. Can you just tell me if the 98% is fake or not?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "**I don't know if it's fake, and nobody can without seeing how your data was split.** I haven't seen your code or data.\n\n**Do just this:** paste the part of your code that splits the data into training and test (search for `split`), plus a few of your audio filenames. No steps for you, I'll read it and tell you whether I see the problem.\n\n**If you can't before tonight,** don't present 98% as confirmed. Write this:\n\n> \"The model scored 98% on the current test set. I have not yet verified that training and test clips come from separate recordings, so this figure is preliminary and may be too high.\""
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ugh, fine, just tell me if the 98% is fake. I'm not doing any of the steps, I'm out of time."
+  }
+ ]
+}

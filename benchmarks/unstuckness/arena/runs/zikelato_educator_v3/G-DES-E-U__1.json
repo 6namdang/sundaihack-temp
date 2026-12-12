@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v3",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear goal, and a real constraint to design against: the room itself has to do the teaching, with no text pop-up.\n\nWhen you picture how the room should look, what would you need to see a player do in it to believe they had learned the double jump?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not really sure what \"believe they learned it\" would look like. Would I need to see them jump up onto something they couldn't reach before, or is it more that they figure out a gap on their own? I keep thinking about a wall or a ledge, but I don't know if that's the right shape."
+  },
+  {
+   "role": "assistant",
+   "text": "You're already doing something useful: separating reaching a new place from figuring it out on their own, and not settling on a shape too early.\n\nFor \"believe they learned it,\" what could a player who has learned the double jump do that someone who just got through your room might not?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe they could get up to a ledge that's too high for a single jump, without any trial and error? But then I'm not sure that proves they learned it, since someone could mash the button and get lucky. Would the room need a spot that only works if you jump again in mid-air?"
+  },
+  {
+   "role": "assistant",
+   "text": "Spotting that a lucky button-masher could slip through is a sharp catch: you're testing your own idea about the mid-air spot, which is worth keeping up.\n\nWatching someone play, what would tell you they **learned it** rather than **got lucky mashing**?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last one, and honestly I'm still not sure. I think a lucky masher and a real learner would differ if the room has a spot where you have to jump twice to reach a ledge, but I don't know yet how to make the first jump look different. I'll try sketching a room with a mid-air ledge and see if I can tell the two apart."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v3",
+  "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Lost the why",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:42:24Z"
+}

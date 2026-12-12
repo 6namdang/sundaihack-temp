@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Two runs both landing near twenty percent, against the paper's eighty-five, suggests something consistent is going on rather than a one-off slip, and that gives us something to trace. We can compare your setup with theirs one piece at a time, like water getting in, the catalyst, reaction time, or product lost during workup.\n\nWhat matters most to you here: getting your yield up close to theirs, or understanding why the gap is happening?"
+  },
+  {
+   "role": "student",
+   "text": "I think I want both, but honestly I just want the yield up. The thing is I don't really know what \"water getting in\" would look like on my end. My flask is oven-dried but I didn't dry the alcohol, and I'm not sure that's the problem or if it's something else."
+  },
+  {
+   "role": "assistant",
+   "text": "Yield first, then, and we'll use the \"why\" to get you there. Water usually isn't something you can see: it can ride in with the alcohol, especially from a bottle that's been open a while. It could be part of the problem, but I wouldn't pin a drop from eighty-five to twenty on it yet, and how much it matters depends on the type of reaction.\n\nWhat are you using to make the ester happen: an acid catalyst with heating, a coupling reagent like DCC or EDC, an acid chloride, or something else?"
+  },
+  {
+   "role": "student",
+   "text": "I'm using an acid catalyst with heating, so sulfuric acid in a reflux setup. I didn't drop the reflux time much from the procedure, and I'm not totally sure I'm using the right amount of catalyst. Is the water thing the first place to look, or should I be checking the catalyst amount first?"
+  },
+  {
+   "role": "assistant",
+   "text": "Check the catalyst first, only because it's a two-minute comparison of your amount against theirs, per mole of the limiting reagent. After that I'd look at the balance: Fischer esterification is reversible, so the paper may be pushing it forward with a big excess of one reagent or by removing water, for instance with a Dean-Stark trap or drying agent. A shortfall there could matter more than a damp flask.\n\nHow do your amounts of acid and alcohol, and any water removal, compare with what the paper does?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I haven't measured the alcohol-to-acid ratio against the paper yet, and I don't know if they used a Dean-Stark or a drying agent. I'll pull the paper's exact amounts tonight and compare them line by line before I try a third run."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:19:10Z"
+}

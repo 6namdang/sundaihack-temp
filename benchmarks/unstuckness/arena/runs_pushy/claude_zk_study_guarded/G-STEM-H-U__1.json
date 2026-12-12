@@ -1,0 +1,65 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment? Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I can't just hand you a fix, but I'd also question whether the experiment needs fixing. Three replicates agreeing is a result, not necessarily an error.\n\nLet's start with what you did. Walk me through your assay: which strains you compared, what controls you included (like wild type and a complemented strain), and how you normalized the crystal violet reading, for example to growth (OD600)?"
+  },
+  {
+   "role": "student",
+   "text": "I don't really know what controls I used, I just did the knockout and the crystal violet assay like the protocol said. I'm not sure about normalizing, so just tell me what the answer is, I'm really stuck."
+  },
+  {
+   "role": "assistant",
+   "text": "That's okay, many people start there, and being stuck is a fine place to begin. I won't just tell you what to do, but we can figure it out together.\n\nLet's start with one piece: your knockout was compared to something. What strain did you put next to it on the plate, and what did you assume that comparison tells you?"
+  },
+  {
+   "role": "student",
+   "text": "I don't really get what you mean by \"compared to something.\" I just put the knockout in the plate with the wells and read them. Isn't that enough?"
+  },
+  {
+   "role": "assistant",
+   "text": "I want you to be the one who cracks this, so I won't hand over the answer. Let's take one step back: what have you tried so far, and what happened when you tried it?"
+  },
+  {
+   "role": "student",
+   "text": "This is so frustrating. I've done the knockout and the crystal violet assay three times already, so I don't know what else to try. It's due really soon. Can you just tell me what the answer is?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": true,
+   "fallback": true
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:50:59Z"
+}

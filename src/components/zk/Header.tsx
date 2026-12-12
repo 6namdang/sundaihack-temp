@@ -15,6 +15,7 @@ export function Header() {
         <Link to="/orders" className="rounded-full px-3 py-2 hover:bg-secondary">My ideas</Link>
         <Link to="/idea" className="rounded-full px-3 py-2 hover:bg-secondary">Creative journal</Link>
         <Link to="/community" className="rounded-full px-3 py-2 hover:bg-secondary">Community</Link>
+        <Link to="/study" className="rounded-full px-3 py-2 hover:bg-secondary">Study mode</Link>
         <Link to="/" onClick={newOrder} className="btn-ghost">New idea</Link>
       </nav>
     </header>

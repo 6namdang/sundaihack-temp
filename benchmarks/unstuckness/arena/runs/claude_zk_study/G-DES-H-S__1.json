@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "Ten weeks solo is a good constraint to design around, and your goal has an interesting tension in it: \"procedural\" and \"tightly hand-authored\" pull in different directions.\n\nBefore picking any tech, let's pin down what you're after. Think of a game story that felt tightly authored to you. **What specifically happened in it that gave you that feeling?** Describe one moment, and what had to be set up earlier for it to land."
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay. I think the one that got me was in a game where you find a letter from a character you'd barely met, and it only means something because you spent like an hour with them earlier. The writing itself wasn't amazing, but the setup made it feel planned.\n\nSo I guess the \"hand-authored\" feeling comes from the payoff being tied to specific earlier moments? But if the story is procedural, how would I even guarantee those setups happen before the payoff?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, and you reasoned it out well: the letter worked because of what you'd already lived through, more than the prose itself.\n\nYour new question is the right one to chase, and you can explore it on paper before writing code. Treat that letter as a single story event your generator *might* choose to use. Imagine two players: one spent the hour with that character, and one walked straight past them.\n\n**What would the game need to have recorded, and check, to decide whether each player should ever find the letter?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess the game would need to record that I talked to them, and maybe how long, and what they said? Like a flag that says \"player met character X\"? But then the letter is either there or not, and I don't see how that makes it feel planned instead of just a checkbox."
+  },
+  {
+   "role": "assistant",
+   "text": "You're right to be suspicious of the checkbox, and your list already goes beyond it: you mentioned *what they said*.\n\nTry a quick experiment. Write a two-line version of the letter for a player whose only record is `met = true`. Then picture two players who both met the character but spent that hour very differently. Read your letter as each of them.\n\n**What would the letter have to mention for each player to feel it was written for *their* hour, and where would that detail come from?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the letter would need to mention something specific I said or did, like a question I asked, so the game would have to save those exact details. But if every conversation needs its own letter, that's a lot of writing for ten weeks, and I still don't know how a generator would pick the right line. I'll try writing three versions myself and see what they have in common, but I'm honestly not sure that's the right move."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:03:08Z"
+}

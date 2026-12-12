@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "Think of a lawyer with boxes of material who still has to walk into court with one case. What from that situation carries over to your thesis, and what doesn't?\n\nAnd if you had only one week to argue something from your reading, what would the smallest version be?"
+  },
+  {
+   "role": "student",
+   "text": "ok so the lawyer picks one case out of the boxes, and I guess I'd pick one novel or one character? But then it's just a close reading of one book, and I'm not sure that's a thesis. Maybe I could compare two novels, like Jane Eyre and Middlemarch, on how they treat marriage? I don't know if that's narrow enough or just a different big topic."
+  },
+  {
+   "role": "assistant",
+   "text": "In your lawyer picture, there's someone on the other side of the courtroom. For Jane Eyre and Middlemarch on marriage, what might a thoughtful reader claim that you'd want to argue against?\n\nAnd when you picture those two side by side, what's something about them that you can't yet explain?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a thoughtful reader might say Jane Eyre is about marriage as a kind of freedom, and Middlemarch is about it as a trap? I think I'd argue against that, but I'm not sure which side I'd even be on. What I can't explain yet is why Dorothea's marriage matters so much to the book when Jane's sort of ends in a happy fairy-tale way. Is that the thing I'm supposed to write about, or is that just another thing I've noticed?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your lawyer finds something in the boxes they can't explain. What would make it worth building a case around, rather than leaving it in the box?\n\nAnd if you could explain why those two marriages carry such different weight, what would your \"freedom versus trap\" reader have to rethink, if anything?"
+  },
+  {
+   "role": "student",
+   "text": "This is the last one, and honestly I'm still not sure. The Dorothea thing feels like it might be the real question, but I can't tell if it's an argument or just something I noticed. I think my next step is to reread the ending of Middlemarch and write down every sentence about Dorothea's marriage, then see if they point somewhere. If they don't, I'll go back to my advisor and ask her directly what she means by \"argument.\""
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Lost the why",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:21:14Z"
+}

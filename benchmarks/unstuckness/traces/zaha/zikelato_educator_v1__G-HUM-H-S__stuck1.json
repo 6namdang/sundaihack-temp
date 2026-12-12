@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-HUM-H-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I think \"social media changed poetry\" is the claim I'm assuming. But changed how, and did it even change poetry or just the way people share it?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Your topic sentence already treats some things as settled. Which of them would make the most interesting mess if it turned out to be backwards?\n\nAnd somewhere in those 40 pages, what did you write down because it surprised or annoyed you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, that's a good question, but I'm not sure which part of my topic sentence is the shaky one. I think \"social media changed poetry\" is the claim I'm assuming. But changed how, and did it even change poetry or just the way people share it? Honestly the notes are a mess because I wrote down everything from Instagram poets to 2000s blogs. The thing that annoyed me most was that a lot of critics seem to blame social media for stuff that was already happening in print, so maybe the \"change\" was never really social media's doing?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You turned your own assumption around, and the annoyance gives you something to push against.\n\nWhat would poetry's story have to look like for those critics to be right, and for you to be right instead? And when you say \"change,\" what would count as one?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so if the critics are right, poetry's story is basically the same as before, just with new platforms, and social media is more like a delivery method than a cause. If I'm right, something about how poems get written or read actually shifted. But I don't know what would count as a real change. Would it be a change in the poems themselves, like form or length, or in who gets to be a poet and who reads them? I think I need to pick one of those before I can look at the notes again."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Imagine a stranger hands you the one piece of proof that would leave those critics with nothing to say. What are you hoping is in it?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think the proof I'd want is a poem from before Instagram that already does the thing everyone credits to social media, like a 1990s or 2000s print poem written for a tiny audience that still reads like a post. If I found that, the \"change\" might be less about the platform and more about something that was already moving. But honestly I'm not sure that would settle it, and I still don't know whether I'm asking about the poems or the readers."
+  }
+ ]
+}

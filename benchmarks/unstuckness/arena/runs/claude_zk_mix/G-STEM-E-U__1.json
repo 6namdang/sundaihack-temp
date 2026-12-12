@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "You want a **paired t-test**, because you measured the same 12 plants twice, so each plant's \"before\" belongs with its own \"after.\" It looks at how much each leaf width changed and asks whether the average change differs from zero.\n\nOne thing to keep in mind: basil would probably grow over two weeks anyway, so this can show the leaves got wider, but not that the new light caused it unless you have similar plants under the old light to compare.\n\nWhat matters most to you in this: showing the leaves grew, or finding out whether the new light is actually better?"
+  },
+  {
+   "role": "student",
+   "text": "ok paired makes sense, I did measure the same plants twice. honestly I want to know if the light is better, but I only have the one set of plants, so I'm not sure I can show that. could I just compare to the plants my roommate has under the regular lamp?"
+  },
+  {
+   "role": "assistant",
+   "text": "You can, as long as you call it a rough comparison. You'd work out how much each leaf width changed, then compare your plants' changes with your roommate's using **Welch's t-test**, the two-sample kind, since those are different plants.\n\nThe catch is that your roommate's spot may also differ in water, window light, pot size or plant age, so a gap couldn't be pinned on the lamp alone. For a cleaner test, you could split similar plants at random between the two lights and keep everything else the same.\n\nDo you have leaf widths for your roommate's plants from the start of those same two weeks?"
+  },
+  {
+   "role": "student",
+   "text": "No, I only measured mine at the start and the end, and my roommate just has the plants at the end. So would I compare my after-widths to hers with Welch's test? Or do I still need the change for each plant first?"
+  },
+  {
+   "role": "assistant",
+   "text": "You can't get change scores for hers, so Welch's test on the end widths is the only direct comparison. It would tell you whether your plants and hers differ now, but not why, since hers may have started bigger or smaller. I'd treat it as a hint at most, and still use your paired test to show how much yours changed.\n\nTo really answer the light question, you could run another two weeks, measuring similar plants at the start, splitting them randomly between the two lamps, and then comparing their changes with Welch's test. Could you borrow some of her plants, or get a few new basils, to try that?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I'll run the paired test on my 12 plants for sure. I don't think I can get new plants or borrow her set before the deadline, so I'll mention the roommate comparison as a rough hint and say the light question needs a proper test. I'm still not sure how to word that in the conclusion."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:55:46Z"
+}

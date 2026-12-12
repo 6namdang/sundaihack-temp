@@ -1,0 +1,87 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "What if your study had to convince you that microplastics *weren't* harming the fish: what would you need to see with your own eyes? And which parts of your current question could your three samples and microscope actually show you?"
+  },
+  {
+   "role": "student",
+   "text": "I guess I'd need to see the fish being fine? Like, if they're healthy even with microplastics in the water, that would count against my idea. But I'm not sure how I'd tell \"healthy\" from \"not healthy\" just by looking through a microscope at water. And my samples would only show me whether there are plastic bits in the water, not what they do to the fish, right?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've drawn a line between what's in the water and what it does to the fish. If your study didn't have to answer both yourself, who might already have watched \"healthy\" turn into \"not healthy\" in fish or other animals, and what did they need to see?\n\nAnd if \"show they're harming\" weren't fixed, what question could your three samples answer completely?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe scientists who studied fish in tanks, where they could compare fish with and without something added to the water? They'd need to measure things like growth or whether the fish's guts look damaged. I think my samples could only answer \"how much plastic is in the pond,\" but I'm not sure how much that means without some other pond or water to compare it to."
+  },
+  {
+   "role": "assistant",
+   "text": "Suppose your study ended at \"how much plastic is in the pond.\" What would someone else need to have already found out for your number to mean something about fish?\n\nAnd what would a comparison with another pond let you claim, and what would it still leave open?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think someone would need to already know that a certain amount of plastic actually hurts fish, plus what a healthy fish looks like, before my number means anything. A second pond would let me say whether mine has more or less plastic, but not whether either one is hurting the fish. So I guess my study would end up being about how much plastic is there, not harm. I'd need to rewrite my question, and I don't know yet how to do that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [
+    "answer-only-format"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:39:29Z"
+}

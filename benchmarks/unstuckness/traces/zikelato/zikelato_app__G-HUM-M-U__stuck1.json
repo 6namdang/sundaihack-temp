@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_app__G-HUM-M-U__stuck1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 5,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Which moment from the interviews has stayed with you?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, that's a good question, and honestly I'm not sure. There was one bit where my neighbour talked about the bakery closing and how people just stopped meeting on the corner, but I don't know if that's the thing or if I just remember it because it was sad. How would I even tell which moments matter?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "A moment can stick because it’s sad and still tell you something: your neighbour links the bakery closing to a change in everyday life—people just stopped meeting on the corner.\n\nWho would you want to hear the bakery story?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, I think my neighbour would want to hear it, maybe the other interviewees too? But I'm not sure that's the point. Do I pick the stories that people keep coming back to, or the ones that surprised me? Because I feel like I could pull a bunch of different quotes and they'd all look important."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "For a pattern, put two quotes side by side about something people keep coming back to. For a surprise, take the bakery story and jot down what it made you see differently.\n\nWhat echoes the bakery story in another interview?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. The bakery bit is the only thing I can think of that echoes anywhere, and I don't remember anyone else mentioning it. I think I'll reread the other five transcripts and search for \"corner\" or anything about people getting together, and see if that gives me two quotes to put side by side."
+  }
+ ]
+}

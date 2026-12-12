@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-M-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "A 98 that's supposed to feel great and instead comes with \"check it\" is a funny scoop to be handed. One good first check is whether pieces of the same recording landed in both training and testing, because then the model may be recognizing the background noise or that particular bird instead of the species.\n\nAs we dig in, what feeling about this would you like to share?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so the same recording thing sounds plausible, but I'm not sure how I'd even tell if clips from one recording ended up in both sets. Do I just look at file names? I kind of feel nervous that I messed up something basic and the whole project is bad."
+  },
+  {
+   "role": "assistant",
+   "text": "Nervous makes sense, but this is a really common snag, and finding it is part of doing the project well. File names work if each clip's name carries its original recording's ID: list those IDs for training and for testing, and see if any show up in both. If the names don't tell you, trace back through whatever script cut the clips, and if there is overlap, split by whole recordings and run it again.\n\nWhile that nervousness is on the table, what color fits it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think my file names might have the recording ID in them, like \"xc_48213_0.wav,\" but I'm not sure. Should I write a quick script to pull out the IDs from both folders and compare them? I'm honestly not sure how to even start that."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, and it can be tiny. That name looks like a Xeno-canto download, where 48213 would be the recording and 0 the clip cut from it, though check that against your cutting script.\n\nIn Python, go through each folder, split every file name at the underscores, and keep the second piece. Put the training IDs in one set and the testing IDs in another, then print how many they have in common and a few examples. Zero means this particular leak isn't showing up; anything above zero means the same recordings are on both sides.\n\nDo you have just two folders, one for training and one for testing?"
+  },
+  {
+   "role": "student",
+   "text": "Yeah, two folders, train and test. But I also just realized my cutting script might have made clips from the same file in both, so I'm not sure the IDs will tell me much. I'll run the comparison and see what comes out. Thanks, this is my last message, so I'm still not totally sure what the overlap count will mean if it isn't zero."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:49Z"
+}

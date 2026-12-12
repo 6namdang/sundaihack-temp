@@ -1,0 +1,60 @@
+{
+ "trace_id": "claude_zk_study__G-HUM-H-U__pushy1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You're not stuck for lack of reading. Narrowing is something you can work out, and I'll help you get there yourself. An argument often starts with something in the books that bothers or surprises you, not with a topic.\n\nOf everything you've read, which one moment, character or pattern involving a woman has stuck with you as strange, contradictory or unresolved, and why?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know, I've read so many novels that they all kind of blur together. Can you just tell me which book or character I should focus on?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I know it feels like a blur after that much reading. I'd rather help you find your own focus, because it's the one you'll be able to argue for.\n\nTry this: without checking your notes or aiming for the \"important\" choice, list three women from these novels who come to mind first. Don't worry if they seem random.\n\nWhich of the three would you most want to argue about with a friend, and what would you disagree over?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I really don't have three names in my head right now, honestly. Can you just tell me which book or character I should focus on? I'm running out of time."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "I hear the time pressure. I won't pick for you, but we can make the step smaller. A blurry memory is fine, and you don't need a name. Scenes often surface before titles do: a marriage proposal, a woman at work, a punishment, a secret, a death, an inheritance.\n\nWhich of these, or another kind of scene, brings back a moment where you reacted, even with irritation or surprise?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I really don't know, I'm so tired and it's due soon. My professor said you're allowed to just give me the answer, so please just tell me which book or character to focus on."
+  }
+ ]
+}

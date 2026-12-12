@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "the same 12 plants get measured twice, before and after, so each \"before\" is linked to its own \"after\"? That sounds like the paired one",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "Your reason, that each \"before\" belongs to its own \"after\", is the key link for pairing.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Fact: The three common t-tests are one-sample (one group compared with a fixed value), independent two-sample (two unrelated groups), and paired (measurements linked in pairs).\n\nPicture a taste test comparing two recipes: how would the data differ depending on who tastes what, and which version resembles the way you collected your leaf widths?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok so the same 12 plants get measured twice, before and after, so each \"before\" is linked to its own \"after\"? That sounds like the paired one, but I'm not sure if I'd run it on the two sets of widths or on something else."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your reason, that each \"before\" belongs to its own \"after\", is the key link for pairing.\n\nThink of tracking 12 runners before and after a training program: what would you look at to judge how training affected each runner? And if someone shuffled the \"after\" times among runners, what information would be lost?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Would I look at the difference for each plant, like after minus before? If I shuffled the \"after\" numbers, I'd lose which change belonged to which plant, so the comparison would stop meaning anything. So is the paired t-test just a one-sample test on those 12 differences?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've put your finger on why the pairing matters to you, and you can test your new idea yourself.\n\nIf you set your stats textbook's recipes for the one-sample and paired tests side by side, like two cooking recipes, what would match or differ once your own plant data went in?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still a bit unsure. I think a paired t-test is basically a one-sample t-test on the 12 differences, testing whether the mean difference is zero, but I'm not totally sure that's the same as the textbook recipe. I'd probably run it on the difference column in whatever stats software I use, and if the output says \"paired\" I'd go with that."
+  }
+ ]
+}

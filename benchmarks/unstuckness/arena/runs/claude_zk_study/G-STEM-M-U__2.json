@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-M-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good instinct from your PI, and checking a number like this is a skill you can learn. An accuracy score summarizes how predictions compared with labels on one particular set of examples, so we should start with those examples.\n\n**Where did your test clips come from, and how did you separate them from the training clips?** Walk me through the steps, starting from your raw audio files."
+  },
+  {
+   "role": "student",
+   "text": "Okay so I split the clips randomly, like 80/20, after I'd already done the feature extraction on everything. The raw audio is from a few xeno-canto recordings, and I cut them into 3 second chunks. I'm not sure if the same recording could end up in both train and test, though. Is that the part that matters?"
+  },
+  {
+   "role": "assistant",
+   "text": "You're asking about a good place to look. Rather than take my word for whether it matters, try reasoning it through with your own data.\n\nPicture two 3-second chunks cut from the *same* xeno-canto recording, one in train and one in test. **What would those two chunks have in common, besides the bird species?**"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think they'd both have the same background noise and maybe the same mic or the same location? So the model could just be learning the recording setup instead of the bird? Like if the test chunk sounds like a chunk it already saw, it'd be an easy match. Is that what you mean?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your reasoning is sound. Chunks from one recording can share noise, equipment and location, so a model can score well by recognizing those, and the test no longer shows how it handles new recordings. It's called data leakage. Whether it explains *your* 98% still needs testing.\n\n**How would you set up an experiment to find out, and what result would tell you leakage was inflating the score?**"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd re-split by recording instead of by clip, so no recording shows up in both train and test. Then I'd retrain and see if the accuracy drops a lot. If it falls to something like 70%, that probably means the 98% was leakage, but I'm not totally sure what counts as a big enough drop."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:36Z"
+}

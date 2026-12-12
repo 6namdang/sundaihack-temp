@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_educator_v4__G-DES-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-DES-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "But honestly I haven't watched anyone play it, so I could be totally off.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": [
+   "S2"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already learned something useful: you made it easier and added hints, and the quitting stayed. That's worth holding on to while you figure out why.\n\nBefore going further, if you had to bet today, why do you think they quit at level 3, and what makes you bet that? A rough guess is fine."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not totally sure, but my guess is that level 3 is where the game first asks for something new, like a mechanic they haven't seen yet, and they hit a wall there. I'm basing that on the fact that making it easier didn't help, so maybe it's not difficulty, it's confusion about what to do. But honestly I haven't watched anyone play it, so I could be totally off."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You now have a guess about confusion rather than difficulty, and you're clear about what it's based on and what you haven't seen. That's real progress.\n\nWhat's the smallest thing you could do today that would show you whether your guess is right or \"totally off\"?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think the smallest thing would be to watch one person play from level 1 to 3 without saying anything, and write down where they pause or look confused. But I'm not sure if one person is enough to tell confusion apart from just not wanting to keep playing. Would you pick one playtester or ask a few friends?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Watching someone play without saying anything is a solid start, and how many to watch is your call. What would you need to see or hear to tell \"confusion\" apart from \"just not wanting to keep playing\"?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly I'm not sure yet. Maybe confusion looks like them rereading the screen or asking what they're supposed to do, and boredom looks like them just stopping or saying it's dull? I'll watch two or three people this week and write down what they say right before they stop, then see which bucket those fall into."
+  }
+ ]
+}

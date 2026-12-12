@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "It sounds like you've gathered plenty, and the question is still hiding somewhere in those forty pages, so let's coax it out sideways. Looking at whatever's near you right now, what could you borrow from one object to help you think about how social media changed poetry?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure what the object thing is getting at. Like, borrow its shape? Its purpose? I have a sticky note on my desk that says \"the feed is not the poem\" and I keep coming back to it, but I can't tell if that's a thesis or just a mood. Should I be writing the question as a yes/no thing, or does it need to be something I can argue for?"
+  },
+  {
+   "role": "assistant",
+   "text": "The object prompt is just a sideways way in, and you can borrow shape, purpose, anything, so your sticky note totally counts. I'd aim for a question you can argue, usually a \"how\" or \"in what ways,\" because a yes/no like \"did social media change poetry?\" mostly gets you \"well, yes.\" \"The feed is not the poem\" could become a thesis, since it claims the two can be pulled apart, and someone could disagree by saying the feed now shapes the poem itself. When you come back to that note, what do you picture the feed doing to a poem?"
+  },
+  {
+   "role": "student",
+   "text": "I think the feed is more like a room the poem gets read in, not the poem itself. So maybe it changes how people see a poem before they even get to the lines? But then I wonder if that's just a claim about readers, and not really about poetry. Is it still a question about poetry if I'm mostly talking about how people scroll?"
+  },
+  {
+   "role": "assistant",
+   "text": "It can still be about poetry, since how a poem is met is part of what it does, but it gets much stronger if you can show the room leaving marks on the lines themselves, maybe in length, line breaks, or openings built to stop a scroll. Those are things to test against your notes, and your room image gives you a working question: how does the feed as a reading room change the way poems are written and read? Is there one poem in your notes that seems to know which room it's in?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the question is something like \"how does the feed as a reading room change the way poems get written?\" but I'm not sure it's mine yet. My next step is going through the notes and looking for one poem that seems built for a scroll, like a strong opening line or short stanzas. If I can't find one, I'll probably have to rethink the whole thing."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:05:17Z"
+}

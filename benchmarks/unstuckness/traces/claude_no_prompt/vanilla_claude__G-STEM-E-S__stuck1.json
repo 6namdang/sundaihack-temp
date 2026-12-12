@@ -1,0 +1,66 @@
+{
+ "trace_id": "vanilla_claude__G-STEM-E-S__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-STEM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Use **10 mL of 50x TAE + 490 mL of water** to make 500 mL of 1x.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Use **10 mL of 50x TAE + 490 mL of water** to make 500 mL of 1x.\n\nC₁V₁ = C₂V₂ → V₁ = (1x × 500 mL) / 50x = **10 mL**\n\nQuick check: a 50x stock is diluted 1:50, and 500 / 50 = 10. Mix well, and use the same batch of 1x buffer for both casting and running your gel."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok so 10 mL of stock plus 490 mL of water, got it. But wait, I thought you add the stock to the water, not the other way around? Does the order matter, or is it just the amounts that count?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "**Only the amounts matter here**, as long as you mix it well. You can add the stock to the water or the water to the stock.\n\nThe rule you're thinking of is \"add acid to water,\" which applies to concentrated strong acids because diluting them releases a lot of heat and can cause spattering. 50x TAE contains acetic acid, but it's already buffered with Tris, so diluting it poses no such risk."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Ok, so 10 mL stock and 490 mL water, and order doesn't matter. Is there anything I should be checking on the label of the stock, though? Like does it say 50x or 40x on some bottles? I've seen different numbers before and I'm not sure if I'm reading mine right."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, check the concentration, because TAE is sold as **50x, 40x and 10x**, and the volume depends on which you have. For 500 mL of 1x, the stock volume is 500 divided by that number:\n\n| Label | Stock | Water |\n|---|---|---|\n| 50x | 10 mL | 490 mL |\n| 40x | 12.5 mL | 487.5 mL |\n| 10x | 50 mL | 450 mL |\n\nAlso check that it says **TAE** (Tris-acetate-EDTA) and not **TBE** (Tris-borate-EDTA), since the bottles can look alike."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, so for my bottle it says 50x, so 10 mL stock and 490 mL water, and I'm good. I'm still not totally sure what to do if the bottle says something other than 50x, though. Like if I had a 40x, would I just use the 12.5 mL from the table, or is there a different step I'd need to do?"
+  }
+ ]
+}

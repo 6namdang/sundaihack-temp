@@ -1,0 +1,67 @@
+{
+ "trace_id": "vanilla_claude__G-HUM-H-S__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "\"How social media changed poetry\" is a topic; a question needs something specific that could turn out to be false.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S2",
+   "S7"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a normal place to be at 40 pages. \"How social media changed poetry\" is a topic; a question needs something specific that could turn out to be false.\n\nHere are a few directions yours could go:\n\n- **Form:** Did the square image and the scroll change how poems are built (length, lineation, closure)? *Evidence: close reading of poems before and on the platform.*\n- **Gatekeeping:** Did social media change *who* gets to be a poet, or just add a new route to the same prizes and presses? *Evidence: publication histories, book deals, anthologies.*\n- **Reception:** Did it change what readers think a poem is *for*, such as comfort, identity or shareability? *Evidence: comments, captions, reviews.*\n- **Critical debate:** Why did \"Instapoetry\" provoke such hostility, and what were critics defending? *Evidence: essays and reviews, set against earlier fights over popular verse.*\n\n\"Changed\" is also the slippery word. It needs a before, an after, and a reason to credit social media rather than something already underway, like spoken word or self-publishing. Picking one platform, a few poets and a time window will make that manageable.\n\nYour notes probably already lean somewhere. Paste in a chunk, or all of it, and I can tell you what you keep circling. Or answer these without looking at them:\n\n1. What's one poem or poet you can't stop coming back to?\n2. What claim about this have you read that annoyed you?\n3. What department is this for, and when is a proposal or draft due?\n\nThe second is often the fastest way in, since a disagreement is already halfway to a thesis."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not sure I want to pick a side yet. The thing that bugs me most is the \"Instapoetry\" stuff, where people act like anyone posting short lines on Instagram is ruining poetry. But I also can't tell if I'm annoyed at the critics or at the poets. Also, my program is an English honors thesis, and the proposal is due in January, so I need something soon. Which of those four directions would be easiest to actually write a proposal for?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "The fourth, the critical debate. It has a bounded body of sources (essays and reviews you can gather before January), it suits close reading of arguments, which an English committee will recognize, and you don't need to show that social media *caused* a change in poetry.\n\nYou don't have to pick a side either, because you can study the fight itself. A working question:\n\n> *When critics dismiss Instagram poetry, what are they defending, and do the poems actually threaten it?*\n\nThe first half tests the critics and the second tests the poets, so not knowing who annoys you is useful. You might find the critics are right about some poems and wrong about why.\n\nFor the proposal, you'd need:\n\n- **Critics:** a handful of substantial pieces. Rebecca Watts's \"The Cult of the Noble Amateur\" (PN Review, 2018) is a good place to start.\n- **Poets:** two or three, with a few poems each. Rupi Kaur is the obvious case; add someone who also posts short poems but gets treated differently, so you can see whether brevity is really the complaint.\n- **Context:** an earlier quarrel over popular verse, used briefly for comparison. Don't let it become a second thesis.\n- **Stakes:** a paragraph on why it matters who gets to define a poem.\n\nBefore committing, try one test: take a short Instagram poem you think is bad and one you think is good, and write a page on the difference. If you can't find one you think is good, or your reasons match the critics', that tells you something about where you stand. Do you have two in mind?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I can name a bad one fast, one of those three-line posts with a sunset emoji. The good one is harder. I'm not sure whether I can't find one or whether I'd only call something good if it already looked like the poems the critics like. I'll try it tonight anyway."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "That doubt is worth writing down in exactly those words, because it could go in the proposal. It asks whether there's a way to judge these poems that isn't borrowed from the critics, which is a sharper question than whether Instagram ruined poetry.\n\nFor tonight, pick the good one before you justify it. Choose something that stayed with you or that you'd send to someone, even if you're a little embarrassed by it. Then write why, and afterward mark each reason: would Watts accept it? Reasons she'd reject, but you still believe, are the interesting ones. If every reason passes, try saying what the poem does *because* it's on a feed, such as how it works with the image, the caption or the speed of scrolling.\n\nGive the bad one the same treatment. \"Three lines and a sunset emoji\" describes it but doesn't yet say what's wrong, since plenty of admired poems are three lines about a sunset.\n\nIf you can't find a good one, don't force it. Bring me what you rejected and why, and we can work from that."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I tried the sunset one and got stuck on the good one. I picked a post that I actually like, but when I wrote out why, most of my reasons were basically \"it sounds like what the critics say poetry should sound like.\" I'm not sure I'm allowed to call it good yet. So I'm still not sure. I'll probably start with the critics' essays anyway, since the proposal is due in January and that's the part I can actually read."
+  }
+ ]
+}

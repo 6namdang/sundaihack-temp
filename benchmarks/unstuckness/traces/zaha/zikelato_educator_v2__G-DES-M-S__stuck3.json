@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-DES-M-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-DES-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "The fun has to come from one tough choice that makes players feel what I want them to understand about climate change, so I should pick that first and judge every loop against it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already narrowed this to a specific part, the core loop, and you're holding it to being fun as well as educational. That gives you something definite to work on.\n\nPicture someone playing a version that *is* fun: what would you need to see or hear them do to believe it? And what's the smallest thing you could do today that would show you how far your current loop is from that?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly I'm not sure what someone would have to see to think it's fun. I guess they'd be making choices and seeing the results, but right now my loop is mostly \"read a fact, answer a quiz question,\" and that feels like homework with extra steps. Maybe the smallest test is just playing through it with a friend and seeing where they get bored?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your \"homework with extra steps\" diagnosis is sharp, and playing through it with a friend to see where they get bored is a good, small test you can do today.\n\nNext step: play through it with a friend and see where they get bored"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, I'll try playing it with my roommate tonight, but I'm worried the problem is bigger than boredom. Even if she finishes it, I might not be able to tell why it felt flat. What should I be watching for when she plays, besides just whether she yawns?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You're already looking past \"did she finish\" to *why* it might feel flat, which makes tonight's test more useful.\n\nThink of a time you watched someone completely absorbed in something, game or not: what did you actually see and hear? And how could tonight fool you into thinking your loop works when it doesn't?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, this is my last one, so honestly I'm still not sure. I think when someone's absorbed they lean forward, stop narrating, and ask \"wait, what if I...\" and I'm guessing tonight could fool me if she's just being polite and clicking through to be nice. I don't really know yet how to tell those apart, so tonight I'll just try to watch for her making a choice she didn't have to make."
+  }
+ ]
+}

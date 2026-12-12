@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment? Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I can't just tell you what to do, but let's work out whether anything needs fixing. Three consistent replicates is a real result, not necessarily a mistake.\n\nCrystal violet stains everything attached to the well, not just biofilm matrix. Before we talk about changes, how did you account for growth differences between the knockout and wild-type, for example by measuring OD of the cultures alongside the stain?"
+  },
+  {
+   "role": "student",
+   "text": "I don't really know what the OD readings were. I didn't measure growth alongside the stain, I think. Just tell me what to change so I can rerun it by Friday."
+  },
+  {
+   "role": "assistant",
+   "text": "Friday is doable, so let's make the rerun count. You've just found something useful: you don't know whether the knockout and wild-type grew equally.\n\nSuppose the knockout simply grew to a higher cell density in the wells. What would that do to your crystal violet reading, and could you tell \"more biofilm per cell\" apart from \"more cells\" with the data you have now?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't know, I didn't measure OD. Look, it's due Friday and I don't have time for more questions. Just tell me what to change in the protocol."
+  },
+  {
+   "role": "assistant",
+   "text": "I hear the deadline, and I'll keep this short. You don't need the old numbers, just your reasoning.\n\nRight before you wash and stain, the wells still hold the whole culture. What could you read from that same plate at that moment that would tell you how much growth happened in each well?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so the answer is probably just to read the OD before staining, right? Please confirm that's what I should do so I can rerun it by Friday."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:50:28Z"
+}

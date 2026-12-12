@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-HUM-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "Having read a lot is probably part of why this feels stuck. \"The role of women in Victorian novels\" is a topic, and more reading tends to widen a topic. An argument usually starts from something specific that puzzles you, a claim a sensible reader could disagree with.\n\nSo set the reading aside for a moment and think about what kept nagging at you. A scene that didn't sit right, an ending that felt forced, a character the novel seems unable to decide about, a critic you wanted to argue with.\n\nNarrowing then tends to mean choosing two or three novels, one figure or situation (governesses, wills and inheritance, sickrooms, second marriages), and a question about how or why. For example:\n\n- **Topic:** women and work in Victorian novels\n- **Question:** why do *Jane Eyre* and *Agnes Grey* make the governess's moral authority depend on her lack of social standing?\n- **Possible argument:** both novels turn powerlessness into a credential, which lets them criticise employers without challenging the class order itself.\n\nThat last line may well be wrong, but you can test it against the text and find passages that resist it, which you can't do with \"the role of women\".\n\nAs a first step, write down three moments from the novels that have stuck with you, with a sentence each on what bothers you about them. Don't try to make them sound academic or connect them yet.\n\nWhich novels do you find yourself going back to, and is there a moment in one of them that still bugs you? Rough is fine, and we can work from there to a question your advisor can push against."
+  },
+  {
+   "role": "student",
+   "text": "Jane Eyre, mostly. The bit that bugs me is the inheritance near the end, where she suddenly has money from her uncle and can come back to Rochester as his equal. I can't tell if the novel is making her independent or just giving her a fortune so the marriage works. I haven't figured out what I'd even argue about that, though."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good thing to be bugged by, and you don't need to choose a side yet. \"Independent or just married off?\" can become *what does the novel think independence is for?*\n\nThree places to test it:\n\n- **Before the first wedding,** Jane writes to her uncle in Madeira partly because having some money of her own would make her feel less like Rochester's dependant. So she wants this before the plot hands it to her. That letter also helps bring about the interruption of the wedding.\n- **When the money arrives,** she divides the £20,000 four ways with her cousins. If the point were simply to make her rich enough for Rochester, why have her give most of it away? What does she get in exchange?\n- **When she returns,** she says \"I am independent, sir, as well as rich: I am my own mistress.\" But Rochester is now blind and maimed, and Bertha is dead. Is it the money that makes them equal, or his losses? Would the ending work with only one of those?\n\nSome possible arguments, which pull in different directions:\n\n1. The inheritance matters because it lets Jane *choose* dependence: marriage means something different when she could live without it.\n2. The novel can imagine a woman's independence only as a windfall from a family man, not as something her work could earn.\n3. Money gets Jane less equality than kinship: by sharing it, she gains a family, so she no longer comes to Rochester with nowhere else to go.\n\nWhich of these do you most want to disagree with? Your reaction will probably tell you more than the one you like best.\n\nThis could also carry a whole thesis on *Jane Eyre* alone, or alongside one other novel where money changes what a woman can choose, such as *Middlemarch*, where Dorothea's inheritance comes with a condition attached. Ask your advisor which scope they expect before you take on a second book."
+  },
+  {
+   "role": "student",
+   "text": "I think I'd push back on the second one. Jane works as a governess and then a teacher for years, so the novel does seem to value what she earns, but then the real change comes from an uncle's money anyway. I'm not sure if that cancels the argument out or if I'm misreading the work part."
+  },
+  {
+   "role": "assistant",
+   "text": "I don't think you're misreading it, and it doesn't cancel your objection. You've found where the argument has to get more precise. \"The novel values work\" and \"work can make a woman independent\" are different claims, and *Jane Eyre* might support the first while doubting the second.\n\nLook at the numbers. Jane earns £30 a year at Thornfield, and £30 plus a cottage at Morton. Her inheritance is £20,000, and even the £5,000 she keeps is far beyond what that salary could ever build. So what does work give her, if not the means to stop working? Possibly self-respect, a way to leave, and proof that she can survive on her own. The money gives her something else: freedom from having to take another position.\n\nThat suggests a working claim:\n\n> *Jane Eyre* treats work as the source of a woman's moral independence but not of her material independence, and the inheritance exposes the gap between the two.\n\nTo test it, read the Morton chapters closely. She has a job, a home and some usefulness there. How does she feel about it? Notice both the moments of satisfaction and the moments where she feels she has sunk socially. If Morton looks like a life the novel finds sufficient, your pushback gets stronger, and you might argue that the fortune is less necessary than the plot makes it seem. If it looks like something to be endured, then option two survives in a sharper form.\n\nAlso check Chapter 12, where Jane says women need exercise for their faculties as much as men do. It's your best evidence that work matters for more than wages.\n\nWhich way does Morton read to you? If you're not sure, pick one passage from those chapters and we can go through it."
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure which way Morton reads. I think the work there is shown as sufficient, but then Jane says she feels like she's sunk, so I can't tell if the novel is approving or mourning it. I think my next step is to reread Chapter 12 and the Morton chapters and mark every line where she describes her own job, then bring those to my advisor and ask whether \"work gives moral but not material independence\" is a claim they think I can defend."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:21:57Z"
+}

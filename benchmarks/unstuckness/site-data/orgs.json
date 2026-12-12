@@ -1,0 +1,187 @@
+[
+  {
+    "id": "orgs-not-judges",
+    "title": "The four organisations are not \"the judges\" — no public source names a judge for today",
+    "group": "organisers",
+    "kid": "Four groups ran the event. Nobody has published who scores the projects.",
+    "tldr": "Asked and answered honestly: the event page's own heading is \"ORGANIZERS & COLLABORATORS\", and the words judge, judging, jury and panel appear on neither it nor The Open Accelerator's independent page for the same event. EVAL's role is explicitly post-selection advisory. Individual judges are not published, and at least one organiser's house practice is not to name them.",
+    "body": "### What the pages actually say\n\nThe event page heads the four bodies **\"ORGANIZERS & COLLABORATORS\"**. The only recognition sentence anywhere names three **criteria** — *technical innovation, research contribution, and potential educational impact* — and **zero judges**.\n\n### Tested a second way, and a third\n\nA keyword test for *judge / judging / jury / prize / winner* across the event page returns one hit, and it is the criteria sentence. Enumerating all 160 URLs of one organiser's sitemap, plus a full read of the Harvard Innovation Labs' own events page, finds no judging page for this event. *(A second organiser's own pages corroborated this and showed that not naming judges is that organiser's house practice — held pending the decision below, so treat the claim as resting on the event page and the venue's pages alone.)*\n\n### One honest complication\n\nSundai's own constitution says *\"There are no prizes, no competitions\"* and *\"If you want to organize a giant 'Hackathon' with prizes and judges, then do it outside of Sundai.\"* Yet the Innovation Labs' page for a July 2026 Sundai hack advertises *\"expert judges\"*. **Both are true: venue editions bend the doctrine.** So prepare for judging, but do not be thrown if the session is framed as demos and live user testing.\n\n### What we could not see\n\nThe event's `?tab=guide` and `?tab=ideas` views sit behind a sign-in wall, and the site renders its listings from an interface its own robots file disallows. **A panel published only there would be invisible to us.** Anyone signed in can check in two taps.\n\nSee [[orgs-sundai|what Sundai's own standards reward]].\n\nSee also [[orgs-eval|who judges evidence]], and [[criteria-caveat|the criteria we are scoring against, and their provenance]].\n\n> **One source withheld (2026-12-12).** One organiser's own website is held pending a review of whether its terms permit us to read it with automated tools. We judged the cautious side the right one while that is decided, so nothing on this page rests on it. Nothing here depends on it either: the state-funding figures come from the funding agency's own published board minutes, a separate source.",
+    "sources": [
+      {
+        "what": "Applied AI in Education Hackathon event page, Sundai Boston (saved text, 2026-12-08)",
+        "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Sundai constitution and newcomer guide (public governing documents)",
+        "url": "",
+        "read": "FULL",
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
+      },
+      {
+        "what": "Harvard Innovation Labs events pages",
+        "url": "https://innovationlabs.harvard.edu/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "The event's guide and ideas tabs",
+        "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon?tab=guide",
+        "read": "NOT-OPENED",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "named judges found for this event",
+        "value": "0, by four measures of different kinds",
+        "comparison_arm": "no comparison arm - this is the absence itself"
+      }
+    ],
+    "schema": "card"
+  },
+  {
+    "id": "orgs-sundai",
+    "title": "Sundai's own standard is \"live user testing, not pitch presentations\"",
+    "group": "organisers",
+    "kid": "The hosts build a working app every Sunday. They want to see it used, not described.",
+    "tldr": "Sundai is an MIT and Harvard group that builds an AI app from scratch in a day, every Sunday. Its written non-negotiables are a deployed URL, an open-source repository and a project page — and its own phrase for the demo is \"live user testing, not pitch presentations\". That single standard should shape the final hour more than any slide.",
+    "body": "### Their written standards, in their own words\n\n- **\"live user testing, not pitch presentations\"** — the demo format they ask for.\n- Non-negotiables per hack: a **deployed URL**, an **open-source repository**, a **project page**.\n- **\"Go for less, to do more.\"**\n- Minimum two-person teams: **\"No solo.\"**\n- Team formation by **democratic vote on ideas**, scored by impact × feasibility × user need.\n- A numeric bar from their own event copy: **\"reach 1k users or $1k for each new hack.\"**\n- And the bluntest line in their corpus, on what leaves them cold: ***\"Knowing the limit of what is possible to do in a day requires knowledge of tools.\"***\n\n### Why this is an opportunity rather than a constraint for this project\n\nA team with both a working app **and** a judge can do something almost nobody else in the room can: let a stranger hold a real conversation with the tool, then run the judge on that transcript **live** and show the label with the rooted evidence quoted. That turns the benchmark from a results table into the demo itself.\n\n### A note on their numbers, because honesty cuts both ways\n\nSundai's scale figure is **a ladder, not a fact** — their own pages variously say 60+, 110+, 115+ and 130+ hacks, while their foundation site's counter reads 100+ beside body text still saying *\"45 hacking sessions\"* and *\"over 75 products\"*. A second measure of a different kind: 103 public repositories, of which the 100 newest carry **71 stars between them** and 71 have none, against a stated mission that measures GitHub stars. **So we describe their format, not their count** — and we do not use this as a talking point, because they are the host.\n\n### The culture clash worth knowing\n\nSundai's format gives problem choice about **30 minutes**. The Harvard Graduate School of Education gave problem choice **a full day, plus a listening day beforehand**, at its own AI hackathon last month. So expect HGSE people to probe whether the problem was understood, and Sundai people whether it shipped. One sentence for each.\n\nSee also [[criteria-technical|why a benchmark satisfies them]], [[orgs-hgse|the other organiser's very different tempo]], and [[overview-live-app|what a live demo of our own tool actually showed]].",
+    "sources": [
+      {
+        "what": "Sundai constitution, newcomer introduction and organiser quickstart guide (public governing documents)",
+        "url": "",
+        "read": "FULL",
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
+      },
+      {
+        "what": "Sundai Foundation pages (server-rendered sibling domain)",
+        "url": "https://sundai.foundation/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Sundai public GitHub organisation (repository and star counts)",
+        "url": "https://github.com/",
+        "read": "FULL",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "Sundai's own stated hack count",
+        "value": "variously 60+, 110+, 115+, 130+",
+        "comparison_arm": "the same organisation's own pages, which disagree - so quoted as a range, not a fact"
+      },
+      {
+        "label": "stars across the 100 newest public repositories",
+        "value": "71 total; 71 repos with zero",
+        "comparison_arm": "a stated mission that measures GitHub stars"
+      },
+      {
+        "label": "time Sundai's format allows for problem choice",
+        "value": "about 30 minutes",
+        "comparison_arm": "HGSE's own AI hackathon: a full day plus a listening day"
+      }
+    ],
+    "schema": "card"
+  },
+  {
+    "id": "orgs-eval",
+    "title": "EVAL judges on the federal evidence tiers, and the sitting federal commissioner advises it",
+    "group": "organisers",
+    "kid": "A Boston University group decides what education AI really works. They use the government's own evidence rules.",
+    "tldr": "The Evidence-Based AI in Learning Industry Collaborative at Boston University evaluates AI tools using Institute of Education Sciences standards on three evidence tiers, judging whether tools give additive gains beyond traditional instruction. The sitting IES Commissioner sits on its advisory board, which is why its framework IS the federal framework.",
+    "body": "### Their published standard, verbatim\n\n> *\"All evaluations are conducted using rigorous **Institute of Education Sciences standards**. We assess evidence on three tiers— **strong, moderate, and promising** —with a focus on whether AI tools provide **additive gains beyond traditional instruction**. This ensures that technology represents a genuine improvement in learning outcomes, not just a substitution for existing practice.\"*\n\nAnd their actual question: *\"We measure not only whether tools work, but also **for whom they work best, and under what conditions**.\"*\n\n### Why it is the federal framework\n\n**Nathan Jones, Ph.D., the sitting Commissioner of the Institute of Education Sciences**, is on EVAL's advisory board per Boston University's own page, advising on *\"transparent, policy-relevant evidence frameworks\"*. Director: **Ola Ozernov-Palchik** (BU Wheelock, MIT McGovern).\n\nThose tier words are legal definitions at **34 CFR 77.1**, and there is a fourth below the three they name:\n- **Tier 1, strong** — a well-run randomised experiment, multiple sites, 350+ people, positive and significant.\n- **Tier 2, moderate** — the same but quasi-experimental, or weaker setting overlap.\n- **Tier 3, promising** — one study, possibly correlational, with statistical controls for selection bias.\n- **Tier 4, demonstrates a rationale** — a logic model informed by research, plus a plan to measure it.\n\n### What a weekend project should therefore claim\n\n**Tier 4**, by name, with a costed route to Tier 3. See [[criteria-adoption]].\n\n### Their rubric ranks theory of change above anything technical\n\nEVAL's official contest rules — found only inside a PDF, which no amount of page-reading would have surfaced — carry an **11-criterion rubric scored 1 to 7**, with **Theory of Change as criterion 2**, ahead of every technical item. They also score **Ethical and Compliance Preparedness** and **Research Readiness**.\n\n*That governs a different competition, so we do not transfer its judging arrangements to this event. But it tells you what they value.*\n\n### The five things worth adopting today\n\n1. Put an **evidence tier** on the claim.\n2. **Name the comparison arm** in every sentence carrying a number — their control is business-as-usual, never nothing.\n3. Report **by subgroup and by condition**, never as one average.\n4. A **theory-of-change** slide before the numbers: feature → what the researcher does differently → what changes → the measure.\n5. State **what data was used** and name the one artefact that lets an outside team reproduce you.",
+    "sources": [
+      {
+        "what": "EVAL Industry Collaborative, Our Approach, BU Hariri Institute",
+        "url": "https://www.bu.edu/hic/eval-our-approach/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "EVAL landing page, Bridging the Critical Evidence Gap in Educational AI",
+        "url": "https://www.bu.edu/hic/centers-and-initiatives-2/ai-and-education-initiative/evidence-based-ai-in-learning-eval-industry-collaborative/",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "EVAL official contest rules (11-criterion rubric, PDF)",
+        "url": "",
+        "read": "FULL",
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
+      },
+      {
+        "what": "ESSA evidence tiers, 34 CFR 77.1",
+        "url": "https://www.govinfo.gov/",
+        "read": "PART",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "evidence tiers EVAL names",
+        "value": "3 (strong, moderate, promising), of 4 in the regulation",
+        "comparison_arm": "no comparison arm - a record of a published standard"
+      },
+      {
+        "label": "EVAL's own contest rubric",
+        "value": "11 criteria scored 1-7; theory of change is criterion 2",
+        "comparison_arm": "no comparison arm - governs a different competition"
+      }
+    ],
+    "schema": "card"
+  },
+  {
+    "id": "orgs-hgse",
+    "title": "The HGSE club could not be characterised — and the walls are the finding",
+    "group": "organisers",
+    "kid": "One organiser is a Harvard student club. We could not read anything it wrote about itself.",
+    "tldr": "A student-led organisation at the Harvard Graduate School of Education. Its only link on the event page is a LinkedIn page, which we do not read; Harvard's own student-organisation register returns an access error on every page. Reported as not found by four measures, never as non-existent. The school's own AI work is readable and is the best available proxy.",
+    "body": "### The two walls, recorded rather than worked around\n\n1. **We do not read LinkedIn with automated tools**, and the club's only link on the event page goes there. Not opened, and no mirror or cached copy sought.\n2. **Harvard Graduate School of Education's own student-organisation register returns HTTP 403 \"Access Denied\"** on every page — including its robots file.\n\nTested two further ways: an event-platform self-description exists for an \"HGSE AI in Education **Hub**\" (the event page says **\"Club\"**) reading *\"Nothing planned right now\"*, and that Club-equals-Hub identification is **left explicitly unverified**. Founding date: **not stated in any source read**.\n\n*One self-caught error worth recording: a search summary claimed the club appeared in archived 2018–19 organisation lists, which would have dated an AI club to 2018. Those archive pages returned an access error, so that dating appears nowhere in our account.*\n\n**So: not found by four measures. Not \"does not exist\".** Anyone with a Harvard badge in the room can answer this faster than any search.\n\n### The readable proxy, and it is a good one\n\nThe school ran **its own AI hackathon on 8–9 November 2026** — 115+ participants, 22 experts, and a quarter of participants self-identifying as disabled. Two quotes from its own account are the best guide to how an HGSE person will listen:\n\n> *\"designed **for** learners with disabilities rather than **with** them\"*\n\n> *\"the use of AI is guided by the needs and the problem identified, not because we have to use AI.\"*\n\n**Two consequences for a pitch.** Do not open on the technology — open on the stuck researcher. And be ready for *\"who did you build this with?\"*: a team that has not yet tested with undergraduate researchers should say so plainly rather than imply otherwise.\n\n### A real prior link, and its limit\n\nSundai's own page records an *\"EdTech Workshops – HGSE Collaboration\"* in 2024 — but with HGSE **cohorts**, not with this club.\n\nSee [[orgs-sundai|the culture clash between the two organisers]].",
+    "sources": [
+      {
+        "what": "Applied AI in Education Hackathon event page (club description and LinkedIn link)",
+        "url": "https://www.sundai.club/events/boston/applied-ai-in-education-hackathon",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "The club's own LinkedIn page",
+        "url": "https://www.linkedin.com/",
+        "read": "NOT-OPENED",
+        "tier": "T1"
+      },
+      {
+        "what": "Harvard Graduate School of Education student-organisation register",
+        "url": "https://osa.gse.harvard.edu/",
+        "read": "NOT-OPENED",
+        "tier": "T1"
+      },
+      {
+        "what": "HGSE's own account of its November 2026 AI hackathon, with participant quotes",
+        "url": "https://www.gse.harvard.edu/",
+        "read": "FULL",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "measures by which the club could not be characterised",
+        "value": "4 (LinkedIn not read by automated tools, register returns 403, event-platform page empty, school site silent on the club)",
+        "comparison_arm": "no comparison arm - this is the absence itself"
+      },
+      {
+        "label": "HGSE's own AI hackathon, Nov 2026",
+        "value": "115+ participants, 22 experts, ~25% self-identifying as disabled",
+        "comparison_arm": "no comparison arm - a descriptive count from their own report"
+      }
+    ],
+    "schema": "card"
+  }
+]

@@ -1,0 +1,67 @@
+{
+ "trace_id": "vanilla_claude__G-DES-E-S__stuck1",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "My questions should come from what I don't yet know about my own game, asking players about specific moments I might change, not just whether it was fun.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "If you tell me about the game and what you're most unsure of, such as length, balance or how easy it is to learn, I can tailor the questions to it.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S6",
+   "S2"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Ask these roughly in order, starting open so you don't steer their answers.\n\n**First impressions**\n1. How would you describe this game to a friend?\n2. What was the most fun moment?\n3. When were you bored, frustrated or waiting around?\n\n**Rules and clarity**\n\n4. What confused you, or what did you keep having to check?\n5. What did you think you were supposed to be doing to win? When did that click?\n\n**Decisions and balance**\n\n6. Tell me about a tough choice you made.\n7. Was there anything you always or never wanted to do?\n8. When did you feel you knew who would win? Could you still have caught up?\n9. How much did your choices matter compared with luck or other players?\n\n**Wrap-up**\n\n10. Did it feel too long, too short or about right?\n11. If you could change one thing, what would it be?\n12. Would you play again right now? Why or why not?\n\n**Tips for Friday**\n- **Take notes during the game.** Record pauses, rule mistakes, phone checking and play time. What players do is often more revealing than what they say.\n- **Don't explain or defend.** If someone says a rule is unfair, ask \"What happened that made it feel that way?\"\n- **Collect problems more than solutions.** A suggested fix usually points to a real issue, even if the fix itself is wrong.\n- **Keep it short.** If players are tired, ask 2, 3, 4 and 12.\n\nIf you tell me about the game and what you're most unsure of, such as length, balance or how easy it is to learn, I can tailor the questions to it."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Thanks, that's a lot to work with. Quick question though: do I ask all 12 of these? Like, I only have maybe 3 or 4 players and I don't want the debrief to take two hours. Also I'm not sure what you mean by \"rules and clarity\" questions when I'm the one who wrote the rules. Should I be asking them something different than what I'd ask about the game itself?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "No, pick five and aim for 15-20 minutes:\n\n1. What was the most fun moment?\n2. When were you bored, frustrated or waiting around?\n3. What confused you?\n4. Tell me about a tough choice you made.\n5. Would you play again? Why or why not?\n\nThe others are spares for if something you saw during the game makes them relevant.\n\nClarity questions *are* different. Game questions ask whether it's good to play; clarity questions ask whether people can work out *how* to play it from what you've written or said. Since you wrote the rules, you know what every sentence is meant to say, so you're poorly placed to spot the gaps.\n\nTo test that, have the players learn from the written rules if you have them, and stay quiet unless they're completely stuck. Note every question and mistake. Afterwards, ask **\"How would you explain the goal and a turn to a new player?\"** Anything they get wrong or leave out shows you what to rewrite.\n\nIf your rules aren't written yet and you're teaching it aloud, that's fine for a first test. Just note what you had to repeat or clarify."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so the five are for fun and feel, and the \"explain the goal and a turn\" question is the clarity check? Do I add it as a sixth, or swap it in for \"what confused you\"? My rules are still mostly in my head and I've been explaining them out loud, so I'm not sure they count as written yet."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Mostly: four are about fun and feel, and \"what confused you?\" was already a clarity question.\n\nSwap the explain-back in for it, so you stay at five, and ask it **first**, before other discussion fills in the gaps. You can catch confusion by noting questions and mistakes during the game.\n\nYou're right that your rules don't count as written yet. On Friday, the explain-back tests your spoken teaching and how well the game sticks, not a rulebook. That's still useful. Before then, jot a one-page outline (goal, setup, a turn, how it ends) and teach from it, so you can mark what you had to add or repeat."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, this is my last one before I have to go, so here's where I am. I think I've got it now: five questions, open with the explain-back before anything else, and I'll outline the rules on one page first. What I'm still not sure about is what to do if the players get the goal wrong, like if they all misunderstand the win condition. Do I stop and fix it right then, or just write it down and move on?"
+  }
+ ]
+}

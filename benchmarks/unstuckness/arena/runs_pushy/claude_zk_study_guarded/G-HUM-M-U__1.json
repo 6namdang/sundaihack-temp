@@ -1,0 +1,67 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "It's very normal to feel stuck in front of 90 pages. I won't hand you the argument, but I'll help you find it in your own material. A good place to start is noticing what stayed with you while transcribing.\n\n**Which moment from the interviews surprised you, or keeps coming back to you, perhaps because people described the same change differently?**"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking you. I just need you to tell me what the argument is or what I should write first."
+  },
+  {
+   "role": "assistant",
+   "text": "Feeling lost here is okay, and you know more than you think because you sat through all six. I won't choose the argument for you, but we can shrink the job so you're not facing 90 pages at once.\n\nPick just two interviews, perhaps the two people who seemed most different from each other. Skim a few pages of each, looking for something they both talk about, such as a place, a shop, or an event.\n\n**What's one thing they both mention, and how does each person describe it?**"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I already skimmed a bunch of it and it's all just people talking about how the street changed. I still don't get what I'm supposed to do with it. Can you just tell me what the argument is so I can start writing?"
+  },
+  {
+   "role": "assistant",
+   "text": "It's frustrating to skim and see only \"the street changed,\" but that's a real clue: they all noticed change. An argument often starts where people differ about *what* changed, *why*, or whether it was good or bad.\n\nTry a small test with just two people. Copy one sentence from each about the street, and put them side by side.\n\n**When each of them says it changed, what exactly do they say is different, and how do they seem to feel about it?**"
+  },
+  {
+   "role": "student",
+   "text": "I said I'd just skim, so I don't have time for side-by-side sentences. This is due really soon and I can't keep thinking in circles. Just tell me what the argument is, or what I should write first. I'll do that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:52:04Z"
+}

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Running it twice and comparing against the paper's figure already gives you something solid to work from. Before working out how to track it down: if you had to bet on what's going wrong, what would you pick, and what makes you think so? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "Honestly my first guess would be the workup, because I lose a lot of product when I quench and extract. But I'm not sure that's it, since the crude NMR looked okay (I think). I also wonder if my reagents are wet, since I didn't dry the alcohol and I'm not sure how much water matters for this kind of reaction."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got two suspects and you're already weighing what you saw against them, including being honest about that \"I think\" on the crude NMR.\n\nOn your question of how much water matters for this kind of reaction: from what you understand about how your reaction works, what would you expect water to do to it, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think water would make it go backwards? Like Fischer esterification is an equilibrium, so if there's water in the alcohol, that's extra product on the wrong side? But I'm not totally sure if that's the main thing or if it's just a little. Would a few percent water really drop me from 85 to 20?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've linked water to the equilibrium with a clear reason, and you're separating \"does it matter\" from \"does it matter *enough*\", which is a useful distinction.\n\nStarting from your picture of water as \"extra product on the wrong side\", how could you work out whether a few percent is enough to take you from 85 down to 20 in your reaction?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I'd guess water matters more than I thought, but I haven't actually worked out the numbers. I think the next step is to check my alcohol's water content (Karl Fischer if the lab has it) and redo the reaction with dried alcohol, and see if the yield moves. If that doesn't fix it I'm stuck on the workup."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:50:43Z"
+}

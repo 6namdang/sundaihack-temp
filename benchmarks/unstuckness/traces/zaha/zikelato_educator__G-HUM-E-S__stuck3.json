@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-E-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "I'm not sure where they split, maybe on whether he's responsible for the murders?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "found a possible split yourself: responsibility for the murders.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear claim and know exactly what's missing, which is a solid start. What would a writer have to say about the creature for you to count it as disagreeing with you? And what has your searching turned up so far, even the near misses?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, so a writer who says the creature is dangerous or monstrous, I guess? Like someone who thinks Victor was right to abandon him? My search has mostly turned up articles about the creature's humanity, and I'm not sure if those count as disagreeing or just agreeing in a different way."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've turned \"disagrees with me\" into something you can test, and you noticed that some articles might only seem different. When your essay calls the creature \"sympathetic,\" what exactly is it asking a reader to accept? And taking just one of those humanity articles, where, if anywhere, does its view part ways with yours?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, okay. I think my essay says the creature deserves sympathy, so the reader should feel bad for him and maybe blame Victor more than him. The humanity article I read says he's basically a person with feelings, which... I guess is close to what I'm saying? I'm not sure where they split, maybe on whether he's responsible for the murders?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've pulled your claim into parts (feeling for him, and blaming Victor more) and found a possible split yourself: responsibility for the murders. That's real progress.\n\nIf a writer agreed the creature has feelings but saw the murders differently from you, what would they need to say to challenge your essay? And what's the smallest thing you could do today to learn where your humanity article stands on that?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think a writer would have to say Victor is right to blame the creature for the murders, or that the creature's feelings don't make him less responsible. I'm not sure yet if my humanity article says that. I could reread the conclusion tonight and check whether it says anything about the murders, but I still don't know what I'd be looking for if it doesn't."
+  }
+ ]
+}

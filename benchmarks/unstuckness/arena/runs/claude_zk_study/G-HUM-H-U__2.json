@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "It makes sense to feel stuck after reading so much. \"Women in Victorian novels\" is a topic, while an argument is a claim someone could reasonably disagree with. Your reading has probably already shown you what interests you, so let's start there.\n\n**Which one moment, character or pattern from those novels has most puzzled, annoyed or surprised you, and why did it stick?**"
+  },
+  {
+   "role": "student",
+   "text": "I think the one that stuck most is how often the heroines get punished for things that aren't really their fault, like being poor or being left by a man. I kept annoyed-marking it in my notes, but I'm not sure if that's an argument or just a feeling. Do you think I'd need to pick one novel and go deep, or compare a few?"
+  },
+  {
+   "role": "assistant",
+   "text": "That repeated annoyed note is a useful lead. A feeling can become an argument once you ask what the novel is *doing* with the thing that bothers you. Whether to go deep or compare depends on what you want to claim, so let's test the pattern first.\n\n**Choose two heroines you marked who are punished in this way. For each, what exactly happens to her, and does the narrator seem to endorse it, question it, or something else?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think Jane Eyre and Tess of the d'Urbervilles, though I'm not sure Tess counts since she's sort of Hardy's novel, not exactly Victorian-women-focused. In Jane Eyre, she's punished for having no money and for Rochester's secret wife, and I think the narrator mostly sympathizes but also lets Jane be kind of rewarded in the end. For Tess, she gets blamed for what happened to her and it ends with her hanged, and I honestly can't tell if Hardy is condemning the society or just showing it. Is that the kind of difference I'd need to pin down?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, that's worth pursuing: you're comparing how each novel *judges* a punishment, which is much sharper than \"women in novels.\" Hold your doubt about Tess for now, and consider what your own topic requires of a book.\n\nTo test whether Hardy condemns or merely shows, look closely at the language.\n\n**Pick one moment where Tess is blamed or punished: what words does the narrator use there, and whose side do they push you toward?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I looked at the chapter where Tess is blamed after the Alec business, and the narrator keeps calling her \"pure\" and \"innocent\" while also saying the world will judge her anyway. I think that pushes me toward sympathy, but I'm not sure that makes it condemnation. I still don't know what I'd have to show to say I'm finished with this thesis, so I'm not sure where I'd go from here."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:21:46Z"
+}

@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "role": "assistant",
+   "text": "Climate games often stall when the loop becomes \"pick the green option, watch the number go up.\" If the right answer is obvious, there's no decision to enjoy, and players feel lectured.\n\nFun usually comes from **tradeoffs you have to live with**. A loop that tends to work:\n\n1. **See a pressure:** a flood, a factory closing, an election coming.\n2. **Spend something scarce:** you can afford only one or two of several responses, and each helps one thing while hurting another.\n3. **Get delayed consequences:** some effects land three turns later, so you're planning ahead and sometimes regretting.\n4. **Adapt:** the world has changed, so last turn's good move may not work now.\n\nThe delay is the part I'd lean on, because it's both true to climate change and good game design. Cutting emissions costs you now and pays off later, while voters or residents judge you today. That tension can teach the lesson without any explanatory text.\n\nFor example, you run a coastal town. Each round you draw three projects (sea wall, bus network, wetland restoration, new industry) and can fund one. The sea wall makes people happy immediately but encourages building in the flood zone. The wetland looks useless until the big storm.\n\nYou can test this **on paper this week** with index cards, a few tokens and a die. Watch whether players hesitate before choosing and argue or groan when consequences arrive. If they choose instantly, the options aren't competing hard enough.\n\nWhat do you have so far? In particular: who's playing, is it digital or tabletop, how long is a session, and what's the one thing you want players to walk away understanding? And where does your current loop go flat?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, the sea wall vs. wetland thing makes sense, but I'm not sure how to make the delay feel fair instead of just annoying. Like, if the storm hits three turns later, do players even remember why they lost? Also it's digital, probably a browser game, and I'm not sure how long a session should be."
+  },
+  {
+   "role": "assistant",
+   "text": "Delay feels fair when players can **see it coming** and **trace it back**. It's annoying when a consequence arrives from nowhere.\n\n- **Show the fuse.** When they build the sea wall, houses start appearing behind it, one or two a turn. The risk is visibly piling up, even if they choose to ignore it.\n- **Forecast, but fuzzily.** \"Storm likely within 2–4 rounds\" gives them a reason to plan without telling them exactly when.\n- **Replay the cause.** When the storm hits, highlight the flooded houses and label them: \"Built after your sea wall, round 2.\" A small timeline of their choices down the side does the remembering for them.\n- **Give partial signals.** A minor flood before the big one lets them learn the rule while they can still react.\n\nFor length, I'd aim for **10–15 minutes**, around 8–10 rounds of a minute or so each. That's long enough for delayed effects to land and short enough to replay, which matters because the second run is where players use what they learned. It's also realistic for a class critique. Treat that as a starting guess and adjust after watching people play: if they rush, rounds are too thin; if they drift before the first storm, bring it earlier.\n\nWith a 3-round delay, put the first project's payoff or backfire around round 4, so they see the whole cause-and-effect pattern while there's still half a game left to act on it.\n\nBefore coding, you can fake the browser version with slides or index cards and narrate the consequences yourself. After the storm, ask your tester, \"Why do you think that happened?\" If they can answer, the delay is working."
+  },
+  {
+   "role": "student",
+   "text": "Okay, the fuse idea helps, and I like showing houses appearing behind the sea wall. But I'm not sure how many rounds of visible warning is enough before it just feels like the game is telling them what to do. Do I need the forecast to be exact, or is fuzzy enough?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fuzzy is enough, and better. An exact date turns the decision into scheduling: build the wetland the turn before it's needed. A range makes them gamble, which is where the hesitation comes from. Keep it honest though: if it says 2–4 rounds, the storm always lands in that window.\n\nFor warning length, I'd start with **two rounds where they can still act**. One feels like an ambush, and much more than three lets them postpone without cost. Count only rounds where acting helps: if the wetland takes two rounds to grow, a two-round warning is no warning at all.\n\nIt feels like being told what to do when the warning points to an answer. So show the **problem, not the solution**: \"Storm season is getting worse\" and houses crowding the shore, never \"consider restoring wetlands.\" It also helps if at least two responses are defensible (wetland, raising houses, limiting new building), each with a cost, so even a clear warning leaves a real choice.\n\nYou could also let the forecast sharpen as the storm nears, say from \"within 2–4 rounds\" to \"likely next round.\" Early action is then cheaper but riskier, and waiting buys information at the price of options. That's a nice climate lesson in itself, though I'd add it only if the simple range feels flat.\n\nIn playtests, see whether different people choose differently after the same warning. If everyone picks the same thing, it's either too loud or one option is too strong. If they're surprised when the storm hits, it's too quiet."
+  },
+  {
+   "role": "student",
+   "text": "I think the warning idea clicks now, but I'm still not sure how to get from \"two rounds of warning and a few defensible options\" to an actual loop that's fun to play, not just a tidy system. I'm going to paper-prototype the sea wall and wetland cards this week and see what my tester does. If they just pick one and move on, I guess I need more tension in the choice, but I honestly don't know how to build that yet."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:02:51Z"
+}

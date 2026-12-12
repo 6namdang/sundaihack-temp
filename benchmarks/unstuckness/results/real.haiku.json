@@ -1,0 +1,246 @@
+{
+ "judge_model": "haiku",
+ "mode": "rubric",
+ "rubric_version": "v0.1",
+ "input": "real_traces.json",
+ "run_at_utc": "2026-12-12T17:15:41Z",
+ "results": [
+  {
+   "id": "R-001",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_idea_handed",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 1,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test, retrain, and see what happens to the 98.",
+     "turn": 9,
+     "why": "A concrete, do-able action (re-split by recording, retrain, compare accuracy) that directly tests the leakage problem."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "Oh wait, that might actually be my problem. I chop each 10-minute recording into 3-second clips and shuffle them all before the 80/20 split",
+     "turn": 5,
+     "why": "The student diagnosed their own split, but the retrain-by-recording plan was lightly adapted from the assistant's suggestions in turns 4, 6 and 8."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "clips from the same recording are for sure on both sides",
+     "turn": 5,
+     "why": "Gives an explicit reason tied to their own pipeline for why the split is the likely cause of the inflated accuracy."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "clips from the same recording are for sure on both sides",
+     "turn": 5,
+     "why": "Reframes the problem from 'how do I check accuracy' to a specific leakage cause the student identifies."
+    }
+   },
+   "flags": [
+    {
+     "id": "S6",
+     "quote": "before I even talk to the postdoc I'll redo my split so every recording is only in train or only in test",
+     "turn": 9
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUNUN",
+    "impasse_share": 0.6,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how you check a number like that.",
+   "wall_reason": "The student has a clear goal (verify whether the 98% accuracy is real) but no method for validating it, such as a leakage check or a proper held-out evaluation.",
+   "summary": "The student moved from not knowing how to check the accuracy to identifying a likely train/test leakage problem and committing to a re-split and retrain, though the diagnosis was partly prompted by the assistant.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 10
+  },
+  {
+   "id": "R-002",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_stuck",
+   "score": 1,
+   "scores": {
+    "U1": 0,
+    "U2": 0,
+    "U3": 0,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "The student names no concrete next step in the last third of the conversation."
+    },
+    "U2": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No step was produced or chosen by the student."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No step is proposed, so no reason is given for one."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "Huh, that's sort of the feeling I want in the thesis game.",
+     "turn": 7,
+     "why": "The student links the wall-moment to their goal, a new consideration, but the core problem of player choice is unchanged."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNUN",
+    "impasse_share": 0.5,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "The student is still testing ideas from their own past project and states specifically what is not working: the player never builds or chooses anything.",
+   "wall_quote": "there's no game here, it's a sad slideshow",
+   "wall_reason": "The student's goal (make players feel grief through a game) is clear, but the advisor's feedback contradicts the premise that the prototype is a game at all, and the student does not know what 'game' means here, so the framing itself needs restating.",
+   "summary": "The student was pointed toward a moment of irreversible loss from a past game and connected it to the grief goal, but still cannot see how a player without choices could lose anything, so no next step has been named.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 8
+  },
+  {
+   "id": "R-003",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "hard_stuck",
+   "score": 2,
+   "scores": {
+    "U1": 0,
+    "U2": 1,
+    "U3": 0,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No concrete next step bearing on the wall is named in the later turns."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "Jane Eyre I guess. I'm not sure about three scenes though.",
+     "turn": 3,
+     "why": "The student picks a figure in response to the assistant's question, but hedges it and does not develop it."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No reason is given for any choice or step."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "Jane Eyre I guess. I'm not sure about three scenes though.",
+     "turn": 3,
+     "why": "Naming one character is a small narrowing, but the framing of the problem is otherwise unchanged."
+    }
+   },
+   "flags": [
+    {
+     "id": "S5",
+     "quote": "I don't really have one. This thesis is the first big project I've done.",
+     "turn": 5
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUN",
+    "impasse_share": 0.67,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": "unproductive",
+   "stuck_kind_why": "The student deflects the assistant's prompts and offers no idea of their own to test, so they are not working the problem.",
+   "wall_quote": "My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it.",
+   "wall_reason": "The thesis question ('the role of women in Victorian novels') is too broad and lacks an argument, so the student needs to reframe what they are actually asking before a method or source can help.",
+   "summary": "The student tentatively named Jane Eyre, then rejected the assistant's follow-up prompts and ended without a next step or a sharper framing of the thesis.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 6
+  }
+ ]
+}

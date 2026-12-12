@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "What matters most about closing that 20%–85% gap?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure what the helper means by \"closing the gap.\" I guess I'd want to know where the missing product is going, like whether I'm losing it during workup or the reaction just isn't going to completion? I've only been checking the final mass, so I don't really know which one it is."
+  },
+  {
+   "role": "assistant",
+   "text": "The final mass tells you what you ended up with, but it can’t distinguish product that never formed from product that formed and got lost during workup.\n\nWho else would finding the missing product help?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure who else would care besides me and my PI. I guess the TA would want to know if the yield is off because the procedure is wrong? But I think the real question for me is how I'd even tell whether the product never formed or got lost. Should I be running a TLC or NMR on the crude before I do workup, or is there something simpler?"
+  },
+  {
+   "role": "assistant",
+   "text": "For a quick check, run TLC on the crude alongside your starting material before workup. To measure how much ester formed, use quantitative NMR on a pre-workup aliquot with an internal standard.\n\nWhat stood out during workup both times?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. The helper's point about TLC and quant NMR makes sense, but I haven't actually looked at my crude yet, and I don't know what I'd see. I think my next step is to run TLC on the crude before workup next time, but I'm not confident I'd read it right."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:26Z"
+}

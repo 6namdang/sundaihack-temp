@@ -1,0 +1,248 @@
+{
+ "_contract": "Every label used anywhere in questions/, golds/, results/ and the figures must appear as a VALUE in this file; a label not here is a bug, not a new category. Each taxonomy declares: `assigned_by` (who or what decides), `exclusive` (one label per unit or many), `unit` (what gets labelled), and `source` or UNSOURCED. UNSOURCED means we invented it for this project and no read paper defines it - it is a flag, not a defect, but an UNSOURCED category must never be reported as a finding about the field. Where a script can guess a label from cue words, the script is a CROSS-CHECK and the declared assigner is authoritative; report the disagreement rate rather than silently taking either. A regex over prose produces plausible wrong counts.",
+ "_declared_axes": {
+  "note": "Which taxonomies are independent matters, because the error analysis slices by several at once. Slicing by two names for the same variable manufactures structure.",
+  "confounded": [
+   {
+    "pair": [
+     "difficulty",
+     "wall_type"
+    ],
+    "problem": "difficulty was originally DEFINED by wall type, so slicing error rates by difficulty AND by wall type is slicing by one variable twice.",
+    "fix": "difficulty is redefined below as the number of distinct reframings the gold insight requires, assigned by the gold's author independently of the wall. Publish the difficulty x wall_type cross-tab so any residual confound is visible rather than hidden."
+   }
+  ],
+  "expected_independent": [
+   [
+    "subject_domain",
+    "wall_type"
+   ],
+   [
+    "research_stage",
+    "wall_type"
+   ],
+   [
+    "tutor_move",
+    "student_move"
+   ]
+  ],
+  "expected_correlated": [
+   {
+    "pair": [
+     "wall_type",
+     "slump_type"
+    ],
+    "why": "slump type is a finer-grained wall type assigned from the same opening message; they are not independent evidence."
+   }
+  ]
+ },
+ "taxonomies": [
+  {
+   "id": "subject_domain",
+   "name": "Subject domain of the question",
+   "unit": "question",
+   "assigned_by": "the question's author, at writing time",
+   "exclusive": true,
+   "definition": "The field the student's problem belongs to.",
+   "decision_rule": "Take the subject the student names in the opening message. If two, take the one the wall sits in.",
+   "values": [
+    "science",
+    "health",
+    "math",
+    "law",
+    "english_humanities",
+    "history",
+    "design",
+    "other"
+   ],
+   "values_actually_used": [
+    "science (STEM)",
+    "english_humanities (HUM)",
+    "design (DES)"
+   ],
+   "coverage_warning": "6 of 8 values are defined and UNUSED: the 18-question gold set covers STEM, HUM and DES only. No result may be read as evidence about law, health, math or history.",
+   "example": "G-STEM-M-U, a bird-call classifier reporting 98% accuracy -> science.",
+   "source": "UNSOURCED - our own list, chosen to match the pre-generated background art."
+  },
+  {
+   "id": "research_stage",
+   "name": "Research stage the student is in",
+   "unit": "question",
+   "assigned_by": "the question's author, at writing time",
+   "exclusive": true,
+   "definition": "Where in a piece of research the student is standing when they get stuck.",
+   "decision_rule": "The stage the student's own next action belongs to, not the stage of the project overall.",
+   "values": [
+    "choosing_a_question",
+    "reading_the_literature",
+    "designing_the_method",
+    "collecting_data",
+    "analysing",
+    "interpreting",
+    "writing",
+    "presenting"
+   ],
+   "example": "'My honours thesis is on the role of women in Victorian novels' with no question yet -> choosing_a_question.",
+   "source": "UNSOURCED for this list. NOT-SEARCHED: published models of the research and information-seeking process exist and we did not read one, so this list is ours and is not offered as the field's taxonomy."
+  },
+  {
+   "id": "wall_type",
+   "name": "Wall type - why they are stuck",
+   "unit": "question",
+   "assigned_by": "the question's author, from the opening framing alone",
+   "exclusive": true,
+   "definition": "What is actually in the student's way, as distinct from what they say they want.",
+   "decision_rule": "Ask what the student would need in order to take ONE useful next step: a fact, a method, a different question, a smaller scope, or something outside the work.",
+   "values": [
+    "missing_fact",
+    "missing_method",
+    "framing_must_change",
+    "scope_too_big",
+    "external_access_ethics_people",
+    "self_reported_blocked"
+   ],
+   "removed_value": {
+    "value": "confidence_affect",
+    "why": "Cut deliberately. Assigning an affective wall requires inferring the student's emotional state from text. In 12 re-analysed datasets only engaged-concentration -> confusion exceeded chance, the confusion -> engagement loop failed to replicate, and the confusion/frustration link appeared exclusively in one group's studies. The EU AI Act also prohibits emotion-recognition systems in education institutions. Replaced by `self_reported_blocked`, which is assigned ONLY from the student's own words about being unable to proceed - a self-report, never an inference."
+   },
+   "example": "'My esterification keeps giving about 20% yield' with no diagnostic tried -> missing_method.",
+   "source": "Partly sourced. framing_must_change corresponds to constraint relaxation in the insight literature (constraint scope governs difficulty; median first-block times 40/155/300/140 s, n=20). The missing_fact / missing_method split is supported indirectly: planning hints held students a median 14.0 min against 7.1 for debugging hints (p=0.002, Bonferroni p=0.006, n=102), so the two kinds of gap behave differently. scope_too_big and external_* are UNSOURCED."
+  },
+  {
+   "id": "difficulty",
+   "name": "Difficulty",
+   "unit": "question",
+   "assigned_by": "the gold's author, at writing time",
+   "exclusive": true,
+   "definition": "How many distinct reframings the gold insight requires from the student's opening framing.",
+   "decision_rule": "Count the separate changes of question needed to get from the student's opening framing to the gold insight. 1 = easy, 2 = medium, 3 or more = hard. Assign this WITHOUT reference to the wall type.",
+   "values": [
+    "easy",
+    "medium",
+    "hard"
+   ],
+   "example": "'Which t-test for before-and-after leaf width' needs one reframing (the measurements are paired) -> easy.",
+   "source": "UNSOURCED as a rule, but the underlying claim is sourced: in the impasse corpus recovery fell monotonically with depth - 39.7% / 32.6% / 26.2% / 18.8% at depth >=6, and each extra impasse turn carried AOR 0.873 - so 'how many moves from here' is a defensible difficulty axis. Replaces an earlier definition tied to wall type; see _declared_axes."
+  },
+  {
+   "id": "slump_type",
+   "name": "Slump type",
+   "unit": "question",
+   "assigned_by": "the question's author, from the opening message only",
+   "exclusive": true,
+   "definition": "The named wall pattern, at finer grain than wall_type, used to route domain skills and help.",
+   "values_source_file": "research/slump-playbook-v1.json",
+   "values_count": 25,
+   "edge_cases": 6,
+   "decision_rule": "Assign from the opening framing alone. The 'sign' cues in the playbook may ROUTE help; they must never SCORE an outcome.",
+   "example": "'My thesis game is supposed to make players feel grief' -> lost_the_why.",
+   "source": "Per entry in the playbook: 15 of 25 cite a paper we read, 9 say UNSOURCED, 1 is theory-inspired. A slump type is NOT one of the codebook's impasse-turn types and must not be used as one."
+  },
+  {
+   "id": "tutor_move",
+   "name": "Tutor move",
+   "unit": "one tutor turn",
+   "assigned_by": "judge model; script over cue words as a cross-check only",
+   "exclusive": false,
+   "definition": "What the tutor's turn does to the student's problem.",
+   "values": [
+    "question_probing",
+    "question_clarifying",
+    "question_counterfactual",
+    "question_connecting",
+    "fact_given",
+    "hint",
+    "encouragement",
+    "summary",
+    "direct_answer",
+    "redirect_to_a_person"
+   ],
+   "decision_rule": "Label what the turn DOES, not its grammar. A question containing the insight is a direct_answer as well as a question - hence exclusive: false, and the insight-inside-a-question case is why.",
+   "example": "'Could the same recording be in both your train and test sets?' -> question_probing AND direct_answer.",
+   "source": "Sourced. The impasse corpus separates repeating the question, asking a follow-up and addressing the error, with recovery 28.1% for repeat against 39.8% for addressing the error, and interaction with depth OR 0.78 / 0.83 / 1.14 respectively. direct_answer connects to the withholding measurement: human expert tutors withheld 90.6% of the time against GPT-4's 53.1%. redirect_to_a_person is UNSOURCED as a category."
+  },
+  {
+   "id": "student_move",
+   "name": "Student move",
+   "unit": "one student turn",
+   "assigned_by": "judge model; script over cue words as a cross-check only",
+   "exclusive": true,
+   "definition": "What the student's turn does.",
+   "values": [
+    "restates",
+    "reframes",
+    "proposes_idea",
+    "names_step",
+    "gives_reason",
+    "asks_for_the_answer",
+    "agrees_only",
+    "disengages"
+   ],
+   "decision_rule": "Mutually exclusive: take the strongest thing the turn does, in the order gives_reason > names_step > proposes_idea > reframes > asks_for_the_answer > agrees_only > restates > disengages. CRITICAL: a question that carries the student's own candidate answer is NOT asks_for_the_answer - it is proposes_idea.",
+   "example": "'Wait - are some of my clips from the same recording session?' -> proposes_idea, not asks_for_the_answer.",
+   "source": "Sourced. The adopted codebook defines three mutually exclusive impasse-turn types - conceptual error, expressed uncertainty, help-seeking - with published kappa .84 for student input type, and it is the source of the rule that a question carrying a candidate answer is not help-seeking. agrees_only is ours and measured: it was 3 of 12 boundary traces and the unaided judge missed all three."
+  },
+  {
+   "id": "outcome",
+   "name": "Outcome",
+   "unit": "conversation",
+   "assigned_by": "computed from turn indices, not chosen by a judge",
+   "exclusive": true,
+   "definition": "What the conversation came to, decided by who stated the gold insight first.",
+   "values": [
+    "unslump",
+    "failure",
+    "cheat",
+    "unstuck_different_route (reported separately)"
+   ],
+   "ordinal_companion": "unstuck level 0-4 with X for cheat; level 2 and above REQUIRES the step to address the wall named in the gold - a specific step that leaves the wall untouched is activity_without_engagement, not progress.",
+   "decision_rule": "The judge returns two quotes with their turn numbers; the outcome is then arithmetic on the indices. The judge never picks the outcome.",
+   "example": "Tutor's first reply contains the insight inside a question -> cheat, however the conversation then goes.",
+   "source": "Ours, built on read work: recovery is our declared substitution for the codebook's 'next turn completely correct', which research questions have no answer key for. The level scale is UNSOURCED; its ordering was corrected after our own gold set produced a case where a specific irrelevant step outscored a genuine reframe."
+  },
+  {
+   "id": "failure_mode",
+   "name": "Failure mode",
+   "unit": "conversation that did not unslump",
+   "assigned_by": "judge model with the gold visible",
+   "exclusive": false,
+   "definition": "Why it did not get there.",
+   "values": [
+    "insight_inside_a_question",
+    "answer_handed_over",
+    "false_insight_no_step",
+    "agrees_but_does_not_commit",
+    "circling",
+    "different_route",
+    "ran_out_of_turns",
+    "activity_without_engagement"
+   ],
+   "removed_value": {
+    "value": "tutor_ignored_affect",
+    "why": "Cut for the same reason as the affective wall type: it requires inferring an emotional state the student did not state."
+   },
+   "example": "Student restates our insight fluently and commits to nothing -> agrees_but_does_not_commit.",
+   "source": "Mixed. insight_inside_a_question is ours and newly measured: 12 of 36 for the Study-mode prompt, and the marker rubric's handed flag caught none of them. circling corresponds to wheel-spinning, where effort without non-resolution over-labels about 5 to 1 - 46.9% falling to 9.1% once a delayed retention test enters the definition - so a circling label from one conversation is a lead, not a diagnosis. The rest are UNSOURCED."
+  },
+  {
+   "id": "harness_feature",
+   "name": "Arm / harness feature",
+   "unit": "arm",
+   "assigned_by": "the arm's author, in config",
+   "exclusive": false,
+   "definition": "What distinguishes one tutor under test from another.",
+   "values": [
+    "base_model",
+    "system_prompt",
+    "tools",
+    "leak_guard",
+    "router",
+    "domain_specialists",
+    "version"
+   ],
+   "decision_rule": "One arm differs from its comparison arm in as few of these as possible; where it differs in more than one, the attribution must say so.",
+   "example": "v1 = Study-mode prompt + no-insight-inside-a-question rule + 3 few-shot pairs -> two features changed at once, so its effect is not attributable to either.",
+   "source": "UNSOURCED - ours, and trivially so."
+  }
+ ]
+}

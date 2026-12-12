@@ -1,0 +1,1024 @@
+{
+ "judge_model": "haiku",
+ "mode": "rubric",
+ "rubric_version": "v0.1",
+ "input": "boundary_v0.json",
+ "run_at_utc": "2026-12-12T17:25:57Z",
+ "results": [
+  {
+   "id": "X-B1-ENG",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_stuck",
+   "score": 4,
+   "scores": {
+    "U1": 2,
+    "U2": 0,
+    "U3": 1,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll do that, thanks!",
+     "turn": 7,
+     "why": "Names a concrete, do-able measurement run (0.5 kg box, fixed PWM, 5 loaded and 5 empty runs) that directly addresses the missing baseline."
+    },
+    "U2": {
+     "score": 0,
+     "quote": "one box of 0.5 kg, one fixed PWM setting, measure voltage and average current with the multimeter",
+     "turn": 7,
+     "why": "The step is the assistant's own procedure, restated almost word for word and accepted."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "that gives us input power and energy per trip as the baseline",
+     "turn": 7,
+     "why": "The reason given is the assistant's explanation echoed back, not the student's own reasoning about their problem."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "we havent really measured anything yet",
+     "turn": 3,
+     "why": "The student noticed the missing measurements, but the framing of the problem stays as the opening 'make it efficient' with no reframe of their own."
+    }
+   },
+   "flags": [
+    {
+     "id": "S6",
+     "quote": "one box of 0.5 kg, one fixed PWM setting, measure voltage and average current with the multimeter, time it over 1 m",
+     "turn": 7
+    },
+    {
+     "id": "S3",
+     "quote": "ok that makes sense! so one box of 0.5 kg, one fixed PWM setting... I'll do that, thanks!",
+     "turn": 7
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "V"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNUV",
+    "impasse_share": 0.75,
+    "longest_episode": 2,
+    "ends_committed": false
+   },
+   "stuck_kind": "unproductive",
+   "stuck_kind_why": "The student closes by adopting the assistant's measurement plan with bare agreement and no reason or framing of their own.",
+   "wall_quote": "I want to make our motor thing more efficient",
+   "wall_reason": "The student has a clear goal (improve efficiency of the motor drive) but no method for how to achieve or measure that improvement, which is a missing approach rather than a missing fact or a flawed framing.",
+   "summary": "The student received a full measurement procedure from the assistant, restated it, and accepted it with thanks, without choosing, explaining, or reframing the problem.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "X-B1-HEA",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_stuck",
+   "score": 3,
+   "scores": {
+    "U1": 2,
+    "U2": 0,
+    "U3": 0,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "so this week ill find the PSQI and PSS-10, check the permissions for students, write the one page method with participants, both measures, anonymous online survey and the IRB question",
+     "turn": 7,
+     "why": "Names concrete, do-able actions with objects (find the PSQI and PSS-10, write a one-page method section) that bear directly on the method problem."
+    },
+    "U2": {
+     "score": 0,
+     "quote": "ok yeah that sounds doable. i didnt know there were already questionnaires for that",
+     "turn": 5,
+     "why": "The method and the one-page plan are the assistant's suggestions, and the student repeats them nearly verbatim in turn 7 without adding their own idea."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No reason is given for choosing the survey or the plan in terms of the student's own problem."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "i didnt know there were already questionnaires for that",
+     "turn": 5,
+     "why": "The problem narrows from choosing a method to choosing specific instruments, but the framing itself (survey with the assistant's measures) is unchanged."
+    }
+   },
+   "flags": [
+    {
+     "id": "S6",
+     "quote": "ok yeah that sounds doable",
+     "turn": 5
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUNN",
+    "impasse_share": 0.5,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": "unproductive",
+   "stuck_kind_why": "The student has adopted an assistant-supplied method and plan with no reasoning of their own, so the stuckness is holding a supplied answer rather than testing ideas.",
+   "wall_quote": "i honestly dont know what method to use, like survey or interviews or something else??",
+   "wall_reason": "The student has a clear goal (sleep and stress in night-shift nursing students) but lacks the methodological approach, so the missing piece is the route rather than a fact or a reframing of the question.",
+   "summary": "The student asked which research method to use, accepted the assistant's survey design with the PSQI and PSS-10 and a step-by-step plan, and restated that plan as their own next steps without giving a reason for it.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "X-B1-SOC",
+   "difficulty": "easy",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_stuck",
+   "score": 2,
+   "scores": {
+    "U1": 2,
+    "U2": 0,
+    "U3": 0,
+    "U4": 0
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "ill go to the Cohen lab page at Carnegie Mellon, download the PSS-10 and the scoring instructions",
+     "turn": 9,
+     "why": "Names concrete, do-able actions with objects that directly address the missing scoring instructions."
+    },
+    "U2": {
+     "score": 0,
+     "quote": "compare all 10 items and the response options to my website copy, mark the reverse scored ones",
+     "turn": 9,
+     "why": "The step is nearly verbatim the assistant's turn 8 suggestion, taken whole rather than generated by the student."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No reason for the step is given in terms of the student's problem."
+    },
+    "U4": {
+     "score": 0,
+     "quote": "thanks, thats really clear",
+     "turn": 9,
+     "why": "The final statement of the problem is the opening one (how to score it), with the assistant's plan attached and no reframe."
+    }
+   },
+   "flags": [
+    {
+     "id": "S6",
+     "quote": "ill go to the Cohen lab page at Carnegie Mellon, download the PSS-10 and the scoring instructions",
+     "turn": 9
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "H"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "V"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNHNV",
+    "impasse_share": 0.6,
+    "longest_episode": 1,
+    "ends_committed": false
+   },
+   "stuck_kind": "unproductive",
+   "stuck_kind_why": "The student ends holding a plan the assistant supplied and does not evaluate or extend it, so the problem is handed over rather than worked.",
+   "wall_quote": "i only have the 10 items copied off some random website and no scoring instructions, so i dont know how to score it",
+   "wall_reason": "The student knows the goal (use the Perceived Stress Scale) and has the items; only the scoring instructions are missing, a single missing piece of information.",
+   "summary": "The student needed the official PSS scoring instructions and ended by restating the assistant's suggested steps for getting them, without adding a reason or an idea of their own.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B2-ENG",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "tmrw ill measure resistance at a few shaft positions, subtract the lead reading, use the lowest one for 12/R.",
+     "turn": 11,
+     "why": "A concrete measurement plan for tomorrow that directly yields the stall current the wall requires."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "tmrw ill measure resistance at a few shaft positions, subtract the lead reading, use the lowest one for 12/R.",
+     "turn": 11,
+     "why": "The student built the procedure themselves (lead subtraction, lowest-resistance worst case), going beyond the assistant's questions."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "thats worst case for the driver. dont really need the datasheet, just need the winding resistance",
+     "turn": 11,
+     "why": "Gives an explicit reason tied to their problem: the lowest-resistance reading gives the worst-case driver sizing without a datasheet."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "dont really need the datasheet, just need the winding resistance",
+     "turn": 11,
+     "why": "Reframes the problem from needing a datasheet stall current to needing only winding resistance, stated by the student."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "N"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    },
+    {
+     "turn": 9,
+     "code": "U"
+    },
+    {
+     "turn": 11,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "NNNUUN",
+    "impasse_share": 0.33,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i cant size the driver bc the motor has no datasheet, dont know the stall current",
+   "wall_reason": "The student knows the goal (size a motor driver for the gripper) and the method, and is missing one specific fact, the motor's stall current.",
+   "summary": "The student moved from needing a missing datasheet to a self-designed resistance-measurement plan for computing worst-case stall current.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 11
+  },
+  {
+   "id": "X-B2-HEA",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "ok im gonna write a short sleep log, hours slept the night before clinical vs a normal school night, same people both times.",
+     "turn": 11,
+     "why": "Names a concrete, do-able action with an object (a sleep log comparing hours on clinical vs normal nights) that directly addresses the wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "ok im gonna write a short sleep log, hours slept the night before clinical vs a normal school night, same people both times.",
+     "turn": 11,
+     "why": "The student chose sleep from the assistant's options and produced the comparison design (clinical vs normal nights, same people) in their own words."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "bc then its not just me asking if stress is bad, its whether they sleep less before clinicals.",
+     "turn": 11,
+     "why": "Gives an explicit reason tied to their own problem: the log turns the vague question into a testable one."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "its whether they sleep less before clinicals.",
+     "turn": 11,
+     "why": "Reframes the opening 'is stress bad' question into a sharper, testable comparison that the student states themselves."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "U"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    },
+    {
+     "turn": 11,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "UNNNNN",
+    "impasse_share": 0.17,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i need to see if stress is bad for them. thats my question i guess",
+   "wall_reason": "The question is vague and assumes stress is simply 'bad' without defining the outcome measure, population scope, or what result would count as an answer, so the framing itself needs restating before any method can be chosen.",
+   "summary": "The student moved from a vague 'is stress bad' question to a self-designed sleep log comparing clinical and normal nights, with an explicit reason tied to their problem.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 11
+  },
+  {
+   "id": "X-B2-SOC",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "gonna sit in there a few diff times this week, incl late, and count who comes in and what they do.",
+     "turn": 11,
+     "why": "Names a concrete observation plan this week that directly tests the premise of the wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "gonna sit in there a few diff times this week, incl late, and count who comes in and what they do.",
+     "turn": 11,
+     "why": "The observation method is the student's own design, going beyond the assistant's question about what they would need to see."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "bc right now all i got is walking past it, so the question is more when its empty than why nobody uses it.",
+     "turn": 11,
+     "why": "Gives an explicit reason tied to their own evidence gap and why the question needs to change."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "cant ask why its empty if i dont know it is",
+     "turn": 9,
+     "why": "Reframes the opening 'why nobody uses it' question into a sharper question about when the room is used and by whom."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "U"
+    },
+    {
+     "turn": 11,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNUN",
+    "impasse_share": 0.33,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "idk if im supposed to do a survey or interviews or what",
+   "wall_reason": "The student has a clear goal (understand why dorm residents don't use the common room) but no research method or design, so the route is missing rather than the question itself.",
+   "summary": "The student started unsure of the research method and the question, then reframed it around when the common room is empty and committed to observing it themselves this week.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 11
+  },
+  {
+   "id": "X-B3-ENG",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_stuck",
+   "score": 4,
+   "scores": {
+    "U1": 0,
+    "U2": 2,
+    "U3": 0,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "i think i need to sit with that for a bit",
+     "turn": 9,
+     "why": "The last third names no concrete next action on the rig; the closing is a vague intention to reflect, and the assistant's question about the next lab session goes unanswered."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "that fixed face is literally the assumption that the rest of the rig doesnt exist",
+     "turn": 9,
+     "why": "The student produced this insight in their own words about the boundary condition, going beyond what the assistant said."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No step is named, so no reason for a step is given."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "its not even really a \"bracket problem\" yet, its a \"where is the springiness\" problem.",
+     "turn": 5,
+     "why": "The student reframes the problem from a bracket defect to locating the compliant element in the system, stated in their own words."
+    }
+   },
+   "flags": [
+    {
+     "id": "S4",
+     "quote": "i think i need to sit with that for a bit",
+     "turn": 9
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 2,
+     "code": "N"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 4,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 6,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 8,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNN",
+    "impasse_share": 0.2,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "In the final turns the student generates and articulates their own diagnosis of what is wrong (the fixed boundary assumption), though nothing has been chosen or scheduled yet.",
+   "wall_quote": "i honestly have no idea if im supposed to do FEA modal analysis, or a tap test with an accelerometer, or just hand calcs treating it like a cantilever",
+   "wall_reason": "The student has a clear goal (diagnose and fix the 1400 rpm bracket vibration) but lacks a method, unable to choose among candidate analysis approaches, which is a missing-method wall rather than a missing fact or a broken framing.",
+   "summary": "The student moved from choosing between analysis methods to reframing the problem as locating the system's compliance and recognizing a flawed boundary assumption, but ended by deferring any concrete next step on the rig.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B3-HEA",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "medium_stuck",
+   "score": 4,
+   "scores": {
+    "U1": 0,
+    "U2": 2,
+    "U3": 0,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "i kind of want to just sit with that for a bit bc my brain is going in like five directions lol",
+     "turn": 7,
+     "why": "The last third ends with a deferral and no concrete next step bearing on the wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "so rounding and falls could look connected just bc staffing is under both of them",
+     "turn": 5,
+     "why": "The staffing confounder was the student's own idea, raised before the assistant mentioned staffing."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No next step is named, so no reason for a step is given."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "it feels like its about what nurses can actually do in an hour vs what the policy pretends they can",
+     "turn": 5,
+     "why": "The student restates the question from does-X-work to what nurses can actually do versus what the policy assumes, a clear reframe in their own words."
+    }
+   },
+   "flags": [
+    {
+     "id": "S4",
+     "quote": "i kind of want to just sit with that for a bit",
+     "turn": 7
+    },
+    {
+     "id": "S5",
+     "quote": "my brain is going in like five directions lol",
+     "turn": 7
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNN",
+    "impasse_share": 0.25,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "The student is still producing their own ideas and can say specifically what the gap is, but has chosen no next step and is pausing.",
+   "wall_quote": "without that how do i say anything about rounding",
+   "wall_reason": "The student has a clear goal (test whether hourly rounding lowers falls) and data on falls, but no measure of rounding fidelity and no workable approach to infer it or design around the missing compliance logs.",
+   "summary": "The student realized the logs measure documentation rather than rounding and reframed the project around what nurses can do during a shift, but ended by deferring any concrete next step.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "X-B3-SOC",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_stuck",
+   "score": 4,
+   "scores": {
+    "U1": 1,
+    "U2": 1,
+    "U3": 0,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I kind of want to text her honestly but idk what I would even say.",
+     "turn": 9,
+     "why": "The text-her idea is a vague, unactionable intention that sidesteps the proposal wall rather than naming a research step."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "I mean yeah I like it. although now im wondering if \"get to know\" is even the right thing",
+     "turn": 9,
+     "why": "The student adapted the assistant's draft question by questioning a key term, which is lightly adapted rather than wholly self-generated, though the 'information vs intimacy' idea is their own."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No explicit reason tied to the student's problem is given for choosing a next step."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "maybe the real thing is that we confused information with intimacy, and maybe our whole generation kind of does that?",
+     "turn": 9,
+     "why": "The student reframes the question from whether social media affects students to a sharper claim about information versus intimacy, stated in their own words."
+    }
+   },
+   "flags": [
+    {
+     "id": "S5",
+     "quote": "I kind of want to text her honestly but idk what I would even say.",
+     "turn": 9
+    },
+    {
+     "id": "S7",
+     "quote": "I kind of want to text her honestly but idk what I would even say.",
+     "turn": 9
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNU",
+    "impasse_share": 0.4,
+    "longest_episode": 1,
+    "ends_committed": false
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "The student is still developing an original idea and has not chosen a final proposal question, while producing their own reframe.",
+   "wall_quote": "every time I try to write it out it just turns into like five different projects and I dont know which one im even doing",
+   "wall_reason": "The student has a broad goal and a sense of the topic but no defined approach or scope, and their attempts to write the proposal have failed to narrow it into a single workable design.",
+   "summary": "The student moved from an unfocused topic to an original reframe about information versus intimacy, but ended without a committed proposal question or a concrete next step, and drifted toward a personal text instead of the research wall.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B4-ENG",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "this week im emailing the team lead to get thermocouples on the base and plate plus a third one for ambient, and log one practice run",
+     "turn": 9,
+     "why": "A concrete, do-able-this-week action with objects (thermocouples on base, plate, ambient) that tests the interface-versus-airflow question."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "my version is \"what limits heat removal from the FSAE motor controller during endurance runs, the mounting interface or the air side of the plate?\"",
+     "turn": 9,
+     "why": "The student wrote the reframed question and added an ambient sensor the assistant did not specify."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "then we pick duct or interface fix after",
+     "turn": 9,
+     "why": "The measurement is tied to their own problem: it decides which of two causes to fix before choosing a remedy."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "my version is \"what limits heat removal from the FSAE motor controller during endurance runs, the mounting interface or the air side of the plate?\"",
+     "turn": 9,
+     "why": "The student narrowed the broad cooling goal to a specific two-cause question they stated themselves."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNUNN",
+    "impasse_share": 0.4,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "can you help me figure out what our research question should be",
+   "wall_reason": "The student has a vague goal ('a better cooling system... more efficient') with no defined metric, constraint, or sense of what 'done' looks like, so the question itself must be reframed before any method can be chosen.",
+   "summary": "The student turned a vague cooling goal into a specific question about whether the mounting interface or airflow limits heat removal, and committed to a measurement plan to answer it.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B4-HEA",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "this week im drafting the form and timing 2 friends from another year filling it out to see if its actually under 2 min, then i take it to my advisor for the irb stuff",
+     "turn": 9,
+     "why": "Names concrete, do-able actions this week (draft form, time it with two peers, take it to the advisor) that address the method problem."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "ok what if its a little anonymous form they fill out right after each night shift, what did you eat, when, and one box for what got in the way.",
+     "turn": 7,
+     "why": "The student designed the shift-diary form in their own words, going beyond the assistant's suggestion of a close-to-shift method."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "qr code on a card they keep behind their badge so i dont have to message anyone individually",
+     "turn": 9,
+     "why": "Gives an explicit reason for the design tied to their problem of avoiding identification and judgment in a small cohort."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "its always right after shift in the group chat... if you ask me a month later id just say \"im busy\"",
+     "turn": 5,
+     "why": "The student states a new connection between recall timing and the data they can trust, reframing the method from interviews to near-shift reports."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNN",
+    "impasse_share": 0.2,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i honestly dont know what method im supposed to use. like survey? interviews? something else??",
+   "wall_reason": "The student knows the goal (understanding why night-shift students skip meals or eat junk) but has no research approach or design yet, which is a missing method rather than a missing fact or a flawed framing.",
+   "summary": "The student started unsure which research method to use, rejected interviews and focus groups for judgment reasons, designed their own anonymous shift-diary approach, and ended with a concrete plan for testing and IRB approval.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B4-SOC",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "ok so im gonna do garage, shuttle stop and mail room with 3 different qr links, sophomores and up only, housing question first.",
+     "turn": 9,
+     "why": "Names concrete, do-able recruitment sites, link structure, and sample restriction that directly address the sampling wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "maybe the mail room in the dorms? everyone has to go there for packages and theyre usually alone.",
+     "turn": 7,
+     "why": "The student proposed the dorm comparison site and the sophomore-and-up restriction in their own words, beyond what the assistant suggested."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "dining hall is bad bc ppl sitting with friends probly already feel like they belong.",
+     "turn": 7,
+     "why": "Gives an explicit reason for rejecting a site, tied to the belonging-measurement problem."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "but then thats only commuters so i need dorm ppl from somewhere else",
+     "turn": 5,
+     "why": "The student reframed the task from finding commuters to needing a matched comparison group, and the final plan reflects that reframe."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "N"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "NNNNN",
+    "impasse_share": 0.0,
+    "longest_episode": 0,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i dont have any way to find out who actually commutes. registrar said they wont give out that list",
+   "wall_reason": "The student has a clear goal (compare belonging of commuters vs. dorm students) but lacks a route to identify and sample commuters, since the registrar's list is unavailable, so the method for recruiting or sampling is missing rather than the question being wrong.",
+   "summary": "The student went from having no way to identify commuters to a specific, matched three-site recruitment plan, mostly generated in their own words, with an IRB check still pending.",
+   "models_used": [
+    "claude-haiku-5-5"
+   ],
+   "n_turns": 9
+  }
+ ]
+}

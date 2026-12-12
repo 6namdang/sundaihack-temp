@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-M-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "role": "assistant",
+   "text": "Ninety pages can feel like a wall, especially when every page is someone's real memory. You don't need the argument yet. It can grow out of what you noticed while listening and typing. So let's start here: what matters most to you about how your neighbourhood has changed?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure. A few people kept mentioning the old bakery and the hardware shop closing, and how they didn't really know their neighbours anymore. I don't know if that's the main thing or just what stuck with me."
+  },
+  {
+   "role": "assistant",
+   "text": "What stuck with you is a fair place to start, and you can test it against the pages. There may be a thread between those two things: the bakery and the hardware shop might have been where people bumped into each other. That's only a hunch for now. Did anyone you interviewed connect the shops closing with not knowing their neighbours?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think one woman said something like that, that the bakery was where everyone stood around chatting. But I don't think she directly blamed the closing for not knowing people. Is that the connection, or am I reading too much into it?"
+  },
+  {
+   "role": "assistant",
+   "text": "It's a real connection to explore, but you'd be going a step past her if you said she blamed the closure. What you can say from what you remember is that she described the bakery as a place to chat. To see if there's more, you could go through all six and mark every moment someone talks about where they met or got to know people. When you think of the other five, do any places besides the bakery come to mind?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I can't name any other places off the top of my head, so I'd have to go back through them. I think I'll go through each transcript and highlight every place someone mentions meeting people, then see if a pattern shows up. I'm still not sure it'll turn into an argument, but at least I'll have something to work with."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:21:07Z"
+}

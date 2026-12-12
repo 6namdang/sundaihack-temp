@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Before changing anything, it's worth asking whether the experiment is actually broken. Three replicates all pointing the same direction is a result, even if it's not the one you expected.\n\nLet's start with what you have: how did you set up the assay (strain, growth medium, incubation time, and controls like wild type and an empty-vector or complemented strain), and how did you quantify the crystal violet (OD reading, normalization to growth)?"
+  },
+  {
+   "role": "student",
+   "text": "Strain is the knockout vs wild type, grown in LB in a 96-well plate for 24h, then stained with crystal violet and read at OD590. I don't think I normalized to growth, and I didn't make a complemented strain. Should I have? I'm not sure what the normalization would change."
+  },
+  {
+   "role": "assistant",
+   "text": "Good question. Let's reason about it: crystal violet stains everything stuck to the well, including cells. If your knockout grows to a different density than wild type in LB over 24h, what could that do to your OD590 reading, and how would that affect your interpretation of \"more biofilm\"?"
+  },
+  {
+   "role": "student",
+   "text": "I think if the knockout grows denser, there are just more cells stuck to the well, so the stain goes up even without any real biofilm change? But then it would go the other way if it grew worse, and I'm not sure how I'd even measure growth in the same wells."
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning holds: growth differences could push the stain in either direction, so growth is a confound to rule out.\n\nOn measuring it: crystal violet is done after you remove the liquid, so think about what's in the well *before* that step. What could you read at OD600 from that plate at the end of the 24h incubation, and what would you need to do to it before you wash?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so I'd read OD600 from the wells before I dump the media, then divide the OD590 by it? If the knockout still has more after that, I'm honestly not sure whether to redo the experiment or accept that the gene might not do what I thought. I'll run the normalization on my existing plate first and see."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:19:33Z"
+}

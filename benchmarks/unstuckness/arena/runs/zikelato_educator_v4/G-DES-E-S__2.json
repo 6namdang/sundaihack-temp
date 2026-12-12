@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Having a first playtest set for Friday, and already thinking about what you'll ask afterwards, is a good start.\n\nBefore writing any questions, what's your guess: after Friday, what will you most need the players' answers to tell you about your game, and why that?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need to know if people actually understood the rules without me explaining them? Like if they got stuck or kept asking how turns work. Or maybe whether they had fun, but that feels too vague to act on."
+  },
+  {
+   "role": "assistant",
+   "text": "Wanting to know whether people understood the rules without you explaining them gives you something concrete to work with, and you've noticed which part still feels loose.\n\nYou said \"had fun\" feels too vague to act on: what would a player's answer have to tell you before you *could* act on it?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure. I guess if someone said a rule was confusing, I'd rewrite that rule. But if they just said \"it was fun,\" I wouldn't know what to change. Maybe I need to ask about specific moments instead, like where they paused or what they expected to happen?"
+  },
+  {
+   "role": "assistant",
+   "text": "Moving from \"was it fun\" toward specific moments is your own idea, and you got there by asking what you could actually change.\n\nPicture one answer about a specific moment that would be useful to you: what would it need to contain for you to know what to change, when \"it was fun\" doesn't?"
+  },
+  {
+   "role": "student",
+   "text": "I think a useful answer would say where they paused, what they expected to happen, and what they did instead. I'm still not sure how to word the questions so people don't just say \"it was fine,\" so I'll try a couple of versions before Friday and see what sounds natural."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:50:04Z"
+}

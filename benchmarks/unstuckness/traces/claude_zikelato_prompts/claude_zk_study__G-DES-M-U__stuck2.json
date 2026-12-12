@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_study__G-DES-M-U__stuck2",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_study",
+ "scenario": "G-DES-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I haven't actually watched anyone play it, sorry. I only have the quit numbers from the playtest form",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "it's worth checking what's actually happening before changing anything else. Difficulty might be part of it, but watching behaviour can tell you more than guessing.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's frustrating, especially after you've already tried two fixes. Since neither one stopped the quitting, it's worth checking what's actually happening before changing anything else. Difficulty might be part of it, but watching behaviour can tell you more than guessing.\n\n**When a playtester reaches level 3, what exactly have you seen them do in the moments before they quit?**\n\nIf you haven't watched anyone play it directly, just say so, and tell me what information you do have."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I haven't actually watched anyone play it, sorry. I only have the quit numbers from the playtest form, and most people just write \"got bored\" or \"didn't get it\" with no more detail. I could ask a couple of testers to play while I sit next to them, but I'm not sure what I should be looking for."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "No need to apologise. Sitting next to testers is a great idea, and you already have a clue: \"got bored\" and \"didn't get it\" might not describe the same experience.\n\nOne tip for the session: ask them to think aloud, and try not to help or explain.\n\n**Before you watch, what would you expect a confused player to *do*, compared with a bored one?** Think about clicks, pauses, facial expressions and what they might say."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm not totally sure. I'd guess a confused player stops and stares at the screen, maybe clicks the same thing a few times, and a bored one just keeps clicking through stuff fast without really reading? Honestly I don't know if people would say that out loud though, or if I'd even notice the difference from the outside."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "That's a useful, testable guess: you've named specific behaviours you can note down. It's fine if the difference isn't obvious. Pauses or repeated clicks give you a moment to ask about afterwards, such as \"What were you trying to do there?\"\n\nSince players get through levels 1 and 2, those give you something to compare against.\n\n**What does level 3 ask a player to do, know, or notice that the first two levels don't?**"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly, I'm not sure yet. I think level 3 might be the first one where you have to use a rule or a feature that the earlier levels never showed you, but I haven't checked that against the actual level design. Next I'll play levels 2 and 3 myself, write down everything new that level 3 asks for, and then bring that list to the testers' sessions."
+  }
+ ]
+}

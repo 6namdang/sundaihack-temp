@@ -1,0 +1,44 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Two newspapers is a good start, and they can lead you further. A helpful way to think about sources: an epidemic forces many people and organisations to *write things down*, often for reasons other than telling the public.\n\nSkim your newspaper notes for who was involved in daily life during the outbreak.\n\n**Which people, offices or organisations do the articles mention as dealing with sickness, death or disruption?** List a few, and we'll work out what paper trail each might have left."
+  },
+  {
+   "role": "student",
+   "text": "The papers mention the city board of health closing schools and theatres, a few local undertakers who ran out of space, and the hospital being overcrowded. I'm not sure what a health board or undertaker would actually have written down beyond the notices in the paper, though. Would they have kept anything like that?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've pulled out three strong leads. Rather than guess what survived, think about what each one *had to keep track of* to do its job. A business or public body usually records things so it can get paid, prove it followed rules, or report to someone above it.\n\nStart with the undertakers, since their work is very concrete.\n\n**Picture one handling a single burial: who would they need to deal with, and what would have to be noted down along the way?**"
+  },
+  {
+   "role": "student",
+   "text": "Maybe they'd need a death certificate or burial permit from the health board before they could bury someone? And the cemetery would have a register of plots, but I don't know if the undertaker kept their own copies or just handed them over."
+  },
+  {
+   "role": "assistant",
+   "text": "That's sound reasoning: you followed one burial and found several points where paper gets created, by different hands. That also means if one copy is lost, another trail may survive. Whether any particular undertaker kept copies is something you'd need to check, not assume.\n\nThink about what happens to records after their creator closes, merges or hands over duties.\n\n**For just one of these, say the burial permits, who do you think would hold them today, and how could you find out?**"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I think the city archives or the local historical society would be my first guess, since the health board would have had to send records somewhere when it stopped operating. I'm still not sure, and I don't know whether any of the undertakers kept copies. I'll email the city clerk and the historical society tomorrow and ask what they have from 1918."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T18:56:53Z"
+}

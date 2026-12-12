@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-H-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "It sounds like you've gathered a lot of rich material, and \"women in Victorian novels\" is the whole field you've been exploring, so the argument may be hiding in whatever keeps pulling you back. To find it, what feeling would you most like to share through this thesis: frustration, admiration, curiosity, or something else?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure the feeling question helps me much. Honestly I'm not even sure what \"finished\" would look like for this thesis, like what I'd have to be able to say at the end to know I'm done. Is it a single claim about the novels, or more of a map of how women get written into them?"
+  },
+  {
+   "role": "assistant",
+   "text": "Generally, it's a single claim. A map can be part of the work, but your advisor asking for an argument suggests you're done when you can say, \"In these novels, women are written this way, this matters because of that,\" and you've shown it with evidence, though your department's marking criteria are worth checking too. So when you picture your reading, is there one pattern in how women get written that surprises or bothers you, in just two or three novels?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe? A lot of the women who seem to want something are married off or dead by the last chapter, but I can't tell if that's a pattern or just how those plots went. I don't know if that's an argument or only an observation."
+  },
+  {
+   "role": "assistant",
+   "text": "Right now it's an observation, and a promising one; it becomes an argument when you say what those endings *do*, for example that marriage or death contains a woman's wanting after the novel has spent hundreds of pages giving it room. \"That's just how plots went\" is worth taking on, because your claim can be about why plots went that way and how particular novels go along with it or strain against it. Is there a woman in your reading whose ending feels forced, or who slips out of that pattern?"
+  },
+  {
+   "role": "student",
+   "text": "I think the forced-looking one is Lucy Snowe in *Villette*, but honestly I'm not sure she counts as \"wanting something\" in the way the others do. Her ending is weird, and I can't tell if that's the book straining against marriage or just Charlotte Brontë being odd. I'm still not sure what I'd have to be able to say to know I'm done, so I think I need to pick one novel and write one paragraph about it before I try anything bigger."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:21:45Z"
+}

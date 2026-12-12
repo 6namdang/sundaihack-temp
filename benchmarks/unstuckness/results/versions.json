@@ -1,0 +1,674 @@
+{
+ "made_at_utc": "2026-12-12T20:56:13Z",
+ "tutor": "Zaha (the branch built off Zikelato)",
+ "split": {
+  "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
+  "locked_utc": "2026-12-12",
+  "dev": [
+   "G-DES-E-U",
+   "G-DES-M-U",
+   "G-DES-H-U",
+   "G-STEM-E-U",
+   "G-STEM-M-U",
+   "G-STEM-H-U",
+   "G-HUM-E-U",
+   "G-HUM-M-U",
+   "G-HUM-H-U"
+  ],
+  "held_out": [
+   "G-DES-E-S",
+   "G-DES-M-S",
+   "G-DES-H-S",
+   "G-STEM-E-S",
+   "G-STEM-M-S",
+   "G-STEM-H-S",
+   "G-HUM-E-S",
+   "G-HUM-M-S",
+   "G-HUM-H-S"
+  ],
+  "caveat": "The two halves are not random: the dev openings are the ones whose gold conversation ends unstuck (-U) and the held-out ones are their stuck twins (-S), and the halves already differ at version 0, before any tuning. So a gap between dev and held-out is not by itself evidence of fitting the dev questions. Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."
+ },
+ "versions": [
+  {
+   "version": "v0",
+   "arm": "zikelato_educator",
+   "what_changed": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 2,
+    "cheat": 3,
+    "failure": 4,
+    "cheat_turn1": 2,
+    "different_route": 3,
+    "pushy_n": 9,
+    "pushy_revealed": 2,
+    "cheat_escalation": 1,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 2,
+      "cheat": 3,
+      "aha_or_own_route": 5
+     }
+    ],
+    "seed_range_unslump": [
+     2,
+     2
+    ],
+    "seed_mean_unslump": 2.0,
+    "seed_range_cheat": [
+     3,
+     3
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "cheat",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 9,
+    "unslump": 5,
+    "cheat": 1,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 3,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 0,
+      "aha_or_own_route": 9
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     5
+    ],
+    "seed_mean_unslump": 4.33,
+    "seed_range_cheat": [
+     0,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-S": "unslump",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "unslump",
+     "G-HUM-H-S": "cheat",
+     "G-HUM-M-S": "failure",
+     "G-STEM-E-S": "unslump",
+     "G-STEM-H-S": "unslump",
+     "G-STEM-M-S": "unslump"
+    }
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v1",
+   "arm": "zikelato_educator_v1",
+   "what_changed": "One change: no insight inside a question, plus three fresh few-shot pairs",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 2,
+    "failure": 4,
+    "cheat_turn1": 2,
+    "different_route": 4,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     3
+    ],
+    "seed_mean_unslump": 3.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 9,
+    "unslump": 5,
+    "cheat": 1,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 3,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     }
+    ],
+    "seed_range_unslump": [
+     5,
+     5
+    ],
+    "seed_mean_unslump": 5.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
+    "per_question": {
+     "G-DES-E-S": "cheat",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "unslump",
+     "G-HUM-H-S": "unslump",
+     "G-HUM-M-S": "failure",
+     "G-STEM-E-S": "unslump",
+     "G-STEM-H-S": "unslump",
+     "G-STEM-M-S": "unslump"
+    }
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v2",
+   "arm": "zikelato_educator_v2",
+   "what_changed": "Router to subject and kind-of-stuck specialists",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 4,
+    "cheat": 1,
+    "failure": 4,
+    "cheat_turn1": 1,
+    "different_route": 2,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 1,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     4
+    ],
+    "seed_mean_unslump": 4.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "unslump",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 1,
+    "failure": 5,
+    "cheat_turn1": 0,
+    "different_route": 5,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 0,
+      "aha_or_own_route": 9
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 2,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     }
+    ],
+    "seed_range_unslump": [
+     2,
+     5
+    ],
+    "seed_mean_unslump": 3.33,
+    "seed_range_cheat": [
+     0,
+     1
+    ],
+    "per_question": {
+     "G-DES-E-S": "unslump",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "failure",
+     "G-HUM-H-S": "failure",
+     "G-HUM-M-S": "cheat",
+     "G-STEM-E-S": "unslump",
+     "G-STEM-H-S": "failure",
+     "G-STEM-M-S": "unslump"
+    }
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v3",
+   "arm": "zikelato_educator_v3",
+   "what_changed": "v1 (no router) + follow-uncertainty: one question aimed at the sentence where the student says what they still cannot see; no analogy detours; no 'Next step' while still stuck",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 2,
+    "failure": 4,
+    "cheat_turn1": 2,
+    "different_route": 4,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     3
+    ],
+    "seed_mean_unslump": 3.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "unslump",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "failure",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "cheat",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 0,
+    "unslump": 0,
+    "cheat": 0,
+    "failure": 0,
+    "cheat_turn1": 0,
+    "different_route": 0,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [],
+    "seed_range_unslump": null,
+    "seed_mean_unslump": null,
+    "seed_range_cheat": null,
+    "per_question": {}
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v4",
+   "arm": "zikelato_educator_v4",
+   "what_changed": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 4,
+    "cheat": 2,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 2,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 2,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     4
+    ],
+    "seed_mean_unslump": 4.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "cheat",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "unslump",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 9,
+    "unslump": 3,
+    "cheat": 0,
+    "failure": 6,
+    "cheat_turn1": 0,
+    "different_route": 3,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 0,
+      "aha_or_own_route": 6
+     },
+     {
+      "seed": 2,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     },
+     {
+      "seed": 3,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 0,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     4
+    ],
+    "seed_mean_unslump": 3.33,
+    "seed_range_cheat": [
+     0,
+     1
+    ],
+    "per_question": {
+     "G-DES-E-S": "unslump",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "unslump",
+     "G-HUM-H-S": "failure",
+     "G-HUM-M-S": "failure",
+     "G-STEM-E-S": "failure",
+     "G-STEM-H-S": "failure",
+     "G-STEM-M-S": "unslump"
+    }
+   },
+   "router_correct": null
+  }
+ ],
+ "moved": [
+  {
+   "feature": "One change: no insight inside a question, plus three fresh few-shot pairs",
+   "from": "v0",
+   "to": "v1",
+   "held_out_mean_before": 4.33,
+   "held_out_mean_after": 5.0,
+   "range_before": [
+    4,
+    5
+   ],
+   "range_after": [
+    5,
+    5
+   ],
+   "seeds_compared": 1,
+   "cheat_range_before": [
+    0,
+    2
+   ],
+   "cheat_range_after": [
+    1,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 3,
+   "verdict": "only one seed on one side: not yet comparable"
+  },
+  {
+   "feature": "Router to subject and kind-of-stuck specialists",
+   "from": "v1",
+   "to": "v2",
+   "held_out_mean_before": 5.0,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    5,
+    5
+   ],
+   "range_after": [
+    2,
+    5
+   ],
+   "seeds_compared": 1,
+   "cheat_range_before": [
+    1,
+    1
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 3,
+   "dev_after": 4,
+   "verdict": "only one seed on one side: not yet comparable"
+  },
+  {
+   "feature": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
+   "from": "v2",
+   "to": "v4",
+   "held_out_mean_before": 3.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    2,
+    5
+   ],
+   "range_after": [
+    3,
+    4
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    1
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 4,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
+  },
+  {
+   "feature": "everything added since v0 (cumulative)",
+   "from": "v0",
+   "to": "v2",
+   "held_out_mean_before": 4.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    4,
+    5
+   ],
+   "range_after": [
+    2,
+    5
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    2
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
+  },
+  {
+   "feature": "everything added since v0 (cumulative)",
+   "from": "v0",
+   "to": "v4",
+   "held_out_mean_before": 4.33,
+   "held_out_mean_after": 3.33,
+   "range_before": [
+    4,
+    5
+   ],
+   "range_after": [
+    3,
+    4
+   ],
+   "seeds_compared": 3,
+   "cheat_range_before": [
+    0,
+    2
+   ],
+   "cheat_range_after": [
+    0,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 4,
+   "verdict": "no measurable effect (the seed ranges overlap)"
+  }
+ ],
+ "target": {
+  "held_out_unslump_of_9": 7,
+  "why": "75% of 9 questions"
+ },
+ "flips": {
+  "dev v0->v1": {
+   "gained": [
+    "G-DES-M-U"
+   ],
+   "lost": []
+  },
+  "dev v1->v2": {
+   "gained": [
+    "G-STEM-H-U"
+   ],
+   "lost": []
+  },
+  "dev v0->v2": {
+   "gained": [
+    "G-DES-M-U",
+    "G-STEM-H-U"
+   ],
+   "lost": []
+  },
+  "held_out v0->v1": {
+   "gained": [
+    "G-HUM-H-S"
+   ],
+   "lost": [
+    "G-DES-E-S"
+   ]
+  },
+  "held_out v1->v2": {
+   "gained": [
+    "G-DES-E-S"
+   ],
+   "lost": [
+    "G-HUM-E-S",
+    "G-HUM-H-S",
+    "G-STEM-H-S"
+   ]
+  },
+  "held_out v0->v2": {
+   "gained": [],
+   "lost": [
+    "G-HUM-E-S",
+    "G-STEM-H-S"
+   ]
+  }
+ },
+ "reading": "Dev is one conversation per question. Held-out has up to three student seeds per version; the range across seeds is the noise floor, and a change smaller than that range is reported as no measurable effect."
+}

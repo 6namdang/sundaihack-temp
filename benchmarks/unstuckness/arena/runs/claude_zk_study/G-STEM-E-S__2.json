@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-STEM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "Dilutions are easy to second-guess, so let's build it so you can check it yourself.\n\nThink about what \"50x\" and \"1x\" tell you about how concentrated each solution is compared with the other.\n\n**What method or equation have you tried so far, and what did you get that made you doubt it?**"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd divide 500 by 50? That gives 10, so I'd add 10 mL of stock and then fill to 500 mL with water. But my lab partner said it should be more like 25 mL and I'm not sure who's right."
+  },
+  {
+   "role": "assistant",
+   "text": "You've laid out your steps clearly, which gives us something to test. Rather than picking between you and your partner by who sounds surer, you can check both volumes.\n\nHint: take a proposed volume of 50x stock, spread it through the full 500 mL, and see what happens to its concentration.\n\n**If you work that through for your 10 mL, what final \"x\" concentration do you get, and how did you calculate it?**"
+  },
+  {
+   "role": "student",
+   "text": "Okay so if I put 10 mL of stock into 500 mL total, that's 10/500 = 0.02, so it's 2% of the stock? And 2% of 50x would be 1x... wait, no, that doesn't sound right. I'm mixing up whether I multiply or divide. Is the final concentration 50 × 10/500 or something else?"
+  },
+  {
+   "role": "assistant",
+   "text": "You're closer to sorting this out than you feel. The multiply-or-divide doubt can be settled with a case where you already know the answer.\n\nImagine your whole 500 mL is stock, with no water added. You know what concentration that must be. Your fraction idea (stock volume ÷ total volume) should agree.\n\n**In that all-stock case, what is the fraction, and what must you do with it and 50x to get the right concentration?**"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and I'm still a bit unsure. I think if all 500 mL were stock the fraction would be 1, so I'd multiply 50 by the fraction, which gives 50x. So for my case it's 50 × (10/500) = 1x, and that matches the stock-only check. So 10 mL is right? But then my partner's 25 mL would give 50 × 25/500 = 2.5x, which is too strong, so I think I'm going with 10 mL plus water to 500 mL. I'm going to double check with my TA before I mix it though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:23Z"
+}
