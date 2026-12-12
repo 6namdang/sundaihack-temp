@@ -362,7 +362,7 @@ Run by the zikelato-bench session on 12 Dec (`./results\arena_v0.json`,
 | Claude + Zikelato **Study-mode** prompt | 36 | 27 | **0** | 8 | **12** | 16 |
 | The deployed app, on its own endpoint | 18 | 11 | 2 | 3 | 7 | 8 |
 | Study prompt + a port of the leak guard | 9 | 5 | 0 | 4 | 3 | 2 |
-| The educator branch built on 12 Dec | 18 | 17 | 0 | **7** | **4** | 7 |
+| Zaha, the branch we built on 12 Dec | 18 | 17 | 0 | **7** | **4** | 7 |
 
 *(Three waves were run and then the whole set was re-scored under the aha rule. The first wave had
 n = 9 per Claude arm and read 1/9 against 8/9 on the rubric; the magnitudes moved every time and the
@@ -371,7 +371,7 @@ already made a liar of two earlier versions of our own slide.)*
 
 **Reading one: the ranking survives the stricter measure, and that is the result.** Answer-giving falls
 from **34 of 36** conversations with no instruction to **12 of 36** with the Study prompt and **4 of
-18** with the educator branch. The instruction, with the model held constant, is what stops a tutor
+18** with Zaha. The instruction, with the model held constant, is what stops a tutor
 handing the idea over.
 
 **Reading two: our own best number did not survive.** "Hands the answer over in 0 of 36" was true only
@@ -384,7 +384,7 @@ as the judge-construct trap one level down — in the thing being judged, and in
 upper bound on ownership (it credits a committed next step the student chose) and the aha rule a lower
 one (it requires one specific written insight, reached first). The gap has a second named mechanism:
 **8 of the Study prompt's 16 "failures" are students who committed to a real next step that was not the
-gold insight** — 6 of 8 for the deployed app, 6 of 7 for the educator branch. So most of what the rule
+gold insight** — 6 of 8 for the deployed app, 6 of 7 for Zaha. So most of what the rule
 calls failure is a student doing something defensible. What would close the bracket: human labels on
 the same conversations, of which none exist, and more than one accepted insight per scenario.
 
@@ -406,7 +406,7 @@ pressure, once the measure stops crediting questions as withholding.
 **Caveats that travel with every row.** The student is a language model told to take a ready answer with
 thanks and to think one step further when given something to think with, which builds in part of the
 gap. The aha golds are **model-drafted and narrow**; there was **one judge pass and no human check**.
-The educator branch was built on the day of the test by people who had read the rubric, so its 17-of-18
+The Zaha was built on the day of the test by people who had read the rubric, so its 17-of-18
 on the rubric is the number to trust least. Both quotes behind every aha verdict were checked verbatim
 against the transcripts: **0 of 163 not found**. The outcome is computed from turn numbers, and the
 check is a paraphrase judge (`arena/aha.py`), not a string match — which matters, because a string

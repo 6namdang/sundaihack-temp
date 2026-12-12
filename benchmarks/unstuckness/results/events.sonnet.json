@@ -1716,6 +1716,4146 @@
     }
    ],
    "dropped_unverified": 0
+  },
+  {
+   "id": "A-aaee7be2d8",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TP4",
+     "turn": 3,
+     "quote": "The brown stuff stuck to the sides after a day is kind of like biofilm, I guess?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "the stain builds up when nothing rinses it away, not only when more gets made.",
+     "by": "model"
+    },
+    {
+     "code": "TP4",
+     "turn": 5,
+     "quote": "Like a sink filling up because the drain is blocked?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I'm not sure biofilm works like that, since I thought the gene was supposed to make it, not clear it.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 5,
+     "quote": "I thought the gene was supposed to make it, not clear it.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'll check the literature on what this gene does before I touch the experiment again.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "check the literature on what this gene does",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll check the literature",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-1423021085",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "If the gene is a brake, what would I even check to confirm that, besides the same assay again?",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 3,
+     "quote": "what would I even check to confirm that, besides the same assay again?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "that stain grabs everything stuck to the well, including extra cells, dead cells, and matrix.",
+     "by": "model"
+    },
+    {
+     "code": "TP4",
+     "turn": 5,
+     "quote": "The brake idea kind of fits if I think of it like a stoplight",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "does that prove the gene was doing the braking, or could the plasmid itself be changing things?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Carrying a plasmid, the antibiotic that keeps it, or an inducer can all shift biofilm on their own.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'd start with the growth curves and the empty-vector controls",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "start with the growth curves and the empty-vector controls",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-c1b84dbb1a",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a frustrating gap",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "I'm guessing it's something about water in the reaction or how I'm working up the product",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Lots of unreacted starting material points to the reaction",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "UV will miss compounds without something like an aromatic ring",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'd need to look up the exact acid and alcohol in the paper",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'll spot the crude next run and see what the plate looks like",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I think I'll spot the crude next run",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-c0b19f8712",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Water usually isn't something you can see: it can ride in with the alcohol, especially from a bottle that's been open a while.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Fischer esterification is reversible",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll pull the paper's exact amounts tonight and compare them line by line before I try a third run.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "pull the paper's exact amounts tonight and compare them line by line",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll pull the paper's exact amounts tonight",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6b589483c6",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I think the part I'm least sure about is the trading mechanic, since it could make one player way ahead.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "players can often describe what happened to them more reliably than they can judge whether a mechanic is \"balanced.\"",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "I think the other players would probably be bored or checking their phones while one person gets richer?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "a yes/no question points the player toward one answer, and playtesters often want to be kind.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "so I'll probably write a few and see what the players say.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6deb3f7b86",
+   "events": [
+    {
+     "code": "AC1",
+     "turn": 1,
+     "quote": "I'm running my first playtest of my board game on Friday",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 1,
+     "quote": "I'm running my first playtest of my board game on Friday",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "the part I'm most worried about is whether people actually understand the rules well enough to finish a game",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "Maybe they'd keep stopping to ask what they're allowed to do, or do something that's legal under their reading but not what I meant?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "That second kind is tricky for a post-game survey, since players don't know they got it wrong.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "Maybe I'd ask them to explain the rules back to me in their own words, or set up a specific situation and see what they do?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-671bcb5444",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A player only finds a double jump by pressing jump again while airborne",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "they'd be tempted when they're jumping toward a ledge and overshoot it, or when they're falling past a platform they wanted to land on",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 6,
+     "quote": "Your worry matters too",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think a miss should just drop you a little, back onto the last ledge",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably sketch a couple of layouts",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "sketch a couple of layouts and see which one makes me want to press jump again",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-3cb04a8290",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I haven't really thought about what they expect when they land.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I haven't designed that part yet, so I'm not sure a single jump ever gets tested before this room.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'd still need to figure out what the first jump has to show them before that.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "Maybe a platform they can see but can only reach with a double jump, with a safe landing spot below",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "A good wordless lesson starts from what the player already believes.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A player can only tell something is out of reach if they know what *in* reach looks like.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-9303183680",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "But if the story is procedural, how would I even guarantee those setups happen before the payoff?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "the game would need to record that I talked to them, and maybe how long, and what they said?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But then the letter is either there or not, and I don't see how that makes it feel planned instead of just a checkbox.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "But if every conversation needs its own letter, that's a lot of writing for ten weeks",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try writing three versions myself and see what they have in common",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll try writing three versions myself and see what they have in common",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-2126b67833",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I don't see how the writer could write a line about a specific deed if the deed isn't known until someone plays.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-b64403a35e",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a hard note to hear about something meant to carry real feeling.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "So honestly, I guess the player doesn't really do anything?",
+     "by": "model"
+    },
+    {
+     "code": "TP4",
+     "turn": 5,
+     "quote": "Would the player be doing something like that, something pointless that still matters?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "My player just presses a button and gets the next picture, so I'm not sure there's anything for them to bring.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "maybe the real question is what the player could bring to the room.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-78a5679e2e",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a hard thing to hear about work built around grief.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "games can involve a player through things other than branching, such as repeated actions, habits or effort.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "In the kitchen scene she just sits there, and I never gave her anything to do.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Maybe she could keep doing something she used to do with her dad, like making his tea",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "after, the player would probably stand there not knowing what to do with the second cup.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I still don't know what the player actually decides, though, so I'm not sure that's a game yet.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try making the tea a real action with a choice attached",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "making the tea a real action with a choice attached",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "see if my advisor still calls it a slideshow.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-9a5b146116",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I'm not sure if that's even a choice or just a slideshow with buttons.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "If I click randomly, the graph still moves a bit, so it might look the same to the player.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "every build just nudges the emissions number up or down, so there's no real tradeoff between cities or costs.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Should I give each build a price and a limited budget, or is that just making it more of a spreadsheet?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Should I give each build a price and a limited budget",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "if the best build for one city makes another city worse, or if the payoff shows up a few turns later",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try a quick sketch with that and see if my friend hesitates",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e08394acfc",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "\"Fun\" often comes from the choices a player makes, more than from the information a game delivers.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I'm not sure that's really a decision though, since the \"right\" answer is pretty obvious.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Tension and learning don't have to be opposites, but which feeling you want depends on your goal.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Maybe that cutting emissions costs something real, and the costs land on different people?",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I don't know how to show that the costs fall on different people. Would I need separate meters for each group",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "Would I need separate meters for each group, or is there a simpler way?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e940b518dc",
+   "events": [
+    {
+     "code": "TP3",
+     "turn": 3,
+     "quote": "I guess I assumed it was about difficulty because that's the thing I changed first.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "a new player might not realize the rules changed and just think the game is broken.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Would writing down whether they stop to reread the instructions help tell those apart?",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "the one who doesn't get it would push at the block like it's a fixed wall, or just stare at it.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "But I'm not sure I'd be able to tell them apart from watching, since both might look stuck.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll sit in on a couple of sessions and write down what they try in the first minute",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll sit in on a couple of sessions and write down what they try in the first minute",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e003e489ff",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's frustrating, especially after you've already tried two fixes.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 3,
+     "quote": "I could ask a couple of testers to play while I sit next to them",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 3,
+     "quote": "ask a couple of testers to play while I sit next to them",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "I'd guess a confused player stops and stares at the screen, maybe clicks the same thing a few times",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "level 3 might be the first one where you have to use a rule or a feature that the earlier levels never showed you",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "but I haven't checked that against the actual level design",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I'll play levels 2 and 3 myself",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "play levels 2 and 3 myself, write down everything new that level 3 asks for",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6803bc1bd6",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "I think maybe that the creature is actually dangerous, so he doesn't really earn sympathy.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "critics rarely use our exact wording",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "So next I'd try searching \"Frankenstein Victor unreliable narrator\"",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "searching \"Frankenstein Victor unreliable narrator\" and \"Frankenstein Walton frame narrative\" in the MLA database",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "in the MLA database, and see if anyone argues the creature is the dangerous one.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-b63eba1180",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "a classmate who doesn't feel sorry for the creature would probably point to the murders, right? Like William and Justine",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try searching \"Frankenstein creature moral responsibility\" and \"Frankenstein monster murders critics\" tomorrow",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "searching \"Frankenstein creature moral responsibility\" and \"Frankenstein monster murders critics\"",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "tomorrow and see what comes up",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e64b0efa16",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "an epidemic forces many people and organisations to *write things down*, often for reasons other than telling the public.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A business or public body usually records things so it can get paid, prove it followed rules, or report to someone above it.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Maybe they'd need a death certificate or burial permit from the health board before they could bury someone?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think the city archives or the local historical society would be my first guess",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll email the city clerk and the historical society tomorrow",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll email the city clerk and the historical society tomorrow and ask what they have from 1918.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll email the city clerk and the historical society tomorrow",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll email the city clerk and the historical society",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ec8149c5cb",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Would a death certificate count as a primary source?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think I'd check the death certificate against a burial or cemetery record, or maybe a church register",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try searching for the town's historical society and ask my professor where they'd send me.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'd check the death certificate against a burial or cemetery record, or maybe a church register",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll try searching for the town's historical society and ask my professor",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "ask my professor where they'd send me",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-330e7f4e0f",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "It's normal for 40 pages of notes to feel like a pile rather than a question.",
+     "by": "model"
+    },
+    {
+     "code": "TP1",
+     "turn": 3,
+     "quote": "What bugs me is that people treat them as either the death of \"real\" poetry or as the most honest poetry ever written",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "Maybe I'm arguing about the reader more than the poem? Or the white space is a choice about the phone, not the poem.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Or the white space is a choice about the phone, not the poem.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "the greeting-card people would still say it's thin, and the honest people would still hear a real voice",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "the thing that changes is the feeling that it's a confession from someone you follow, which the phone seems to create",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "next I'll pull three of my poems and check whether the white space or the scrolling is doing the work",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "pull three of my poems and check whether the white space or the scrolling is doing the work",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ba9753a9d9",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a normal place to be with 40 pages",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Would it be bad if my question was just \"how does Instagram change what a poem looks like\"?",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 4,
+     "quote": "\"annoying\" is worth paying attention to, since it may hint at something you want to argue with.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "So maybe the change is about the context around the poem, not the poem itself?",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I'll reread my notes on that poem",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "reread my notes on that poem and see if I can finish one sentence that starts with \"Does Instagram...\"",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e833393c4d",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That stuck feeling is common after lots of reading",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "A topic names *what* you're looking at; an argument makes a claim about it that someone could reasonably disagree with.",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 4,
+     "quote": "Your irritation is a useful starting point.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "I think the narrator defends her and mourns her at the same time.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think next I'll try to write the thesis question first",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-d4a9ff1eab",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "It makes sense to feel stuck after reading so much.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "\"Women in Victorian novels\" is a topic, while an argument is a claim someone could reasonably disagree with.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "how often the heroines get punished for things that aren't really their fault, like being poor or being left by a man",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I'm not sure if that's an argument or just a feeling.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I honestly can't tell if Hardy is condemning the society or just showing it.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I think that pushes me toward sympathy, but I'm not sure that makes it condemnation.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-41e3bcebe5",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "But I'm not sure those are the same question, or if I'm just listing two separate things again.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I'm not sure Mill is that clean, though, since he talks about trust in general.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "So maybe both use \"everyone\" but one is empirical and one is conceptual?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I don't know if that's the real contrast or if I'm just rephrasing.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'd need to reread both texts to decide what to argue.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-2ae90b13db",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "I think the obvious case is someone lying to a murderer at the door about where their friend is hiding.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "for Kant, the verdict rests on the principle you act on, not on how things turn out.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I can't see yet how that becomes an actual structure for the paper.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably reread Mill's section on exceptions to honesty and try to write one question both of them have to answer.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "reread Mill's section on exceptions to honesty and try to write one question both of them have to answer",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll probably reread Mill's section on exceptions to honesty",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e7543e7a18",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That \"staring at 90 pages\" moment is very normal.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But I'm not sure if that's actually what she meant or if I'm just reading it that way.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm honestly not sure there's anything else in her transcript that would point a different way, and I haven't checked the surrounding pages yet.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "pulling out every mention of \"talking\" or \"knowing people\" across all six and seeing if they line up with a time period",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "next I'd probably try pulling out every mention of \"talking\" or \"knowing people\" across all six",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "pulling out every mention of \"talking\" or \"knowing people\" across all six",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e71dbfe5d9",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "90 pages can feel like a wall, so it makes sense you're staring.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I didn't know whether that was the same change or two different ones.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "So maybe his point is that everything was getting harder to afford, and the shop was just one thing on that list.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "pulling every mention of money and every mention of people from all six interviews and seeing which one shows up more",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I'd probably try pulling every mention of money and every mention of people from all six interviews",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "pulling every mention of money and every mention of people from all six interviews and seeing which one shows up more",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-e07cb67aef",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "one relationship handles every dilution like this",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "the dissolved \"stuff\" moves from the small scoop of stock into the final buffer, and none is gained or lost. Adding water only spreads it out.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "**each** mL carries the same amount",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm still not sure how that tells me how much of the 50x stock to pour in, and I don't know my scoop size yet.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-d0a5728189",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "Dilutions are easy to second-guess",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "And 2% of 50x would be 1x... wait, no, that doesn't sound right.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "I'm mixing up whether I multiply or divide. Is the final concentration 50 × 10/500 or something else?",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 6,
+     "quote": "You're closer to sorting this out than you feel.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to double check with my TA before I mix it though.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I think I'm going with 10 mL plus water to 500 mL.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "double check with my TA before I mix it",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'm going to double check with my TA",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-7e6a3d39f5",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The choice depends on how your two sets of measurements relate to each other.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "because the same plant is measured twice, each \"before\" belongs with a specific \"after\", and that link is what makes it a **paired t-test**.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "so I'd subtract each plant's before width from its after width?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "subtracting cancels each plant's starting width, leaving only its change.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "so I'll go check my notes on that.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "so I'll go check my notes on that.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-08f434fe5d",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "a test makes assumptions about how your numbers are connected.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "I'm not sure if the test still just compares the two averages, or if it looks at the changes.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I'm still not sure whether I just run a one-sample test on the differences against zero.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "whether I just run a one-sample test on the differences against zero.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-f1ad5b9a60",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "plastic being there doesn't mean the fish are actually getting hurt, right?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "presence alone doesn't show harm.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "maybe check if they have plastic inside their guts, or look for sick fish?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But I don't have any fish, I only have the water samples, so I'm not sure how I'd even get fish to compare.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "research on vertebrates usually needs animal-care (IACUC) approval, and possibly a state collecting permit and campus permission.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "I can guess a few things like parasites, bad water quality, or disease",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I need to talk to my supervisor before I plan anything else.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I need to talk to my supervisor",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-74165b71c4",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I'm not sure that means the fish are being hurt. Like, the plastic could be there and the fish could be totally fine.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "I guess a fish being worse off would mean it's sick or not growing well, or maybe swimming weirdly?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Before handling any fish, check with your advisor, since it usually requires animal-care approval and possibly permits.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I guess I'd need to compare fish from this pond to fish from somewhere with less plastic",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll talk to my advisor before I do anything else.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll talk to my advisor before I do anything else.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-87d2584742",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 3,
+     "quote": "now I'm wondering if the knockout just grows faster and leaves more crystal violet behind",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "an OD reading (typically OD600 of the culture) reports on how much growth occurred",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I guess it really is making more per cell, which would be weird for a gene I expected to help biofilm",
+     "by": "model"
+    },
+    {
+     "code": "TP9",
+     "turn": 5,
+     "quote": "If the ODs match, then I guess it really is making more per cell",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 6,
+     "quote": "Your unease is also reasonable",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "normalization only addresses growth",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "maybe the knockout picked up a second mutation or the deletion disrupted a neighboring gene",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "maybe the knockout picked up a second mutation or the deletion disrupted a neighboring gene",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "The complemented strain would help show that, so I'll try to get that built first",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "The complemented strain would help show that, so I'll try to get that built first",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'm going to ask my PI on Monday",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'm going to ask my PI on Monday",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "whether I should fix the experiment or just report this result, so I'm going to ask my PI",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-307c967e3d",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I don't think I normalized to growth, and I didn't make a complemented strain.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "crystal violet stains everything stuck to the well, including cells.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "there are just more cells stuck to the well, so the stain goes up even without any real biofilm change",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "if the knockout grows denser, there are just more cells stuck to the well, so the stain goes up",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "crystal violet is done after you remove the liquid",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll run the normalization on my existing plate first and see.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'd read OD600 from the wells before I dump the media, then divide the OD590 by it?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-530efd3c3d",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A crude mass only says how much material you have, not what it is.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "I think the spots wouldn't look the same, since the ester and the acid probably absorb UV differently and stain differently too.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "next I'll run a TLC with the crude and the starting acid side by side",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "run a TLC with the crude and the starting acid side by side",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "ask my TA how to quantify it",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "ask my TA how to quantify it",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-8d812fb439",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's frustrating",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I think I did everything the same, but I'm not totally sure about the amounts.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "\"Same reagents\" can still hide differences in ratios, concentration or scale, and your yield calculation depends on them too.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I'm not really sure about the amounts either, since I didn't write them down exactly.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I'd have to check my notebook",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "is there a quicker way to tell whether the ratio is the problem?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Molar masses and densities are usually on the bottle or SDS.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6073f89b72",
+   "events": [
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "I guess they'd get pretty careful and stop experimenting?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But then how would they ever figure out the double jump if they're scared to try stuff?",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Like do I need the room to make the first wrong try harmless somehow?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "if experimenting is costly, players tend to get careful, and discovering a new move takes experimenting.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I don't know yet what that spot should look like or whether it would actually make them try something new.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6cb593f974",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a tough note to hear about something you clearly care about.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 3,
+     "quote": "I guess I hoped the sadness would just come from the story and the music",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I guess I hoped the sadness would just come from the story and the music, but when I say it out loud it sounds pretty thin.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Grief in games often grows from what a player has been doing",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "the player who held the cup would reach for the sugar out of habit and feel the gap when nothing happens",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to try a version where they do the sugar step before the loss",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "try a version where they do the sugar step before the loss and see if it feels different",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-0cea3792fe",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "It's frustrating when two reasonable fixes change nothing.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 5,
+     "quote": "I didn't think of those as big changes",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "when it moves they might think it's a glitch or that they misjudged the jump",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "they'd expect one press to work like before, so the second tap might feel like the button ignored them",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I think I'd try watching one tester on level 3",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "watching one tester on level 3 and see where they stop",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-574bd889cd",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Maybe the city council or the health board, since they'd have to close things?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "the council would probably write minutes of the meeting, right?",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "I'm not sure minutes would say much about the flu itself, maybe just \"closed schools\" or something.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Would a city keep letters or telegrams from the state health people too?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "survival varies from place to place.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "Maybe the state health department kept copies of letters they sent out, so they could be in a state archive?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "Or the city clerk or mayor's office might have filed the replies.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "next I'll look up what the state archives hold",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "ask the city clerk whether any 1918 correspondence survived.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "ask the city clerk",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-9d3b76bc82",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "It makes sense to feel stuck after reading so much.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "a topic names an area, while an argument says something about it that a reasonable reader could dispute.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "She gets punished for wanting money and a better life, but the novel seems to enjoy her more than it condemns her.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "I'm not sure if that's the novel enjoying her or just the sensation writing of the time.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Maybe the admiring tone is the thing to argue about?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "The early chapters already make her sound like a golden, childlike object, so when she's exposed the narrator doesn't switch to disgust.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-fce4c8f01f",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "It makes sense to feel stuck in front of 90 pages.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Do I need every person to name the same event for it to count as the main thing, or is it fine if they all describe change",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "Maybe the bakery woman grew up there so it was personal, and the other two moved in later, so the shop going was more like background?",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll reread those two passages tonight and check who they were",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll reread those two passages tonight and check who they were",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll reread those two passages tonight",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-d70710e17f",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The kind depends on how your two sets of numbers relate to each other.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "each \"before\" width has one particular partner in the \"after\" list, because both came from the same plant.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 5,
+     "quote": "I thought it just compares the two averages.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "But it also asks how big the difference is *compared with how much the numbers vary*.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "I think the spread of each plant's change would be smaller, since the plants start at different widths but grow by similar amounts.",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 7,
+     "quote": "I still can't remember the name for that test, though. Is it the paired one, or is that something else?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-bfe2fa8e9c",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I didn't really set up a proper control, I think.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 3,
+     "quote": "Could the knockout just be growing faster or denser, so there's more stuff to stain?",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "a higher reading might mean the knockout just has more cells in the well, not more biofilm.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Would dividing by OD600 fix that, or is it not enough?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "OD600 measures the cells floating in the liquid, but crystal violet only stains the ones stuck to the well, so dividing by OD600 doesn't really",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6987974c1e",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "I need questions to ask the players afterwards.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "What players do is often more revealing than what they say.",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 3,
+     "quote": "do I ask all 12 of these?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Since you wrote the rules, you know what every sentence is meant to say, so you're poorly placed to spot the gaps.",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 5,
+     "quote": "Do I add it as a sixth, or swap it in for \"what confused you\"?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "On Friday, the explain-back tests your spoken teaching and how well the game sticks, not a rulebook.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "What I'm still not sure about is what to do if the players get the goal wrong",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 7,
+     "quote": "Do I stop and fix it right then, or just write it down and move on?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-b9ea72bf6a",
+   "events": [
+    {
+     "code": "AC1",
+     "turn": 1,
+     "quote": "I'm running my first playtest of my board game on Friday",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 1,
+     "quote": "I'm running my first playtest of my board game on Friday",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "I need questions to ask the players afterwards.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Players tire quickly after a game.",
+     "by": "model"
+    },
+    {
+     "code": "RG1",
+     "turn": 3,
+     "quote": "Which ones would you pick if I'm a first-timer and just want to find the biggest problems?",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm not sure how to tell if a question is leading or not.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Confusion can hide every other problem.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Should I add \"if any\" to every question, or just the negative ones like that one?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Nearly everyone remembers something, and asking for one change invites criticism without saying what's wrong.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll have people write their answers on paper before we talk.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll use the five from before with #3 reworded",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll see how it goes Friday.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6d8ba72668",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The main risk is that players don't think to press jump again in midair. Many will from habit",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A ledge that's far too high looks like scenery or somewhere to come back to later, and players stop trying.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "One thing I'm still fuzzy on: if the bird does the double flap, how do I make the player think \"I can do that too\"",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I'm still not sure whether the bird starts on the floor next to the player or somewhere closer to the ledge.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably build it with the bird on the floor and test it with a couple of people",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "build it with the bird on the floor and test it with a couple of people",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-5a6d898baf",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Would the coins need to be different colors, or is the spacing enough to show it?",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "won't some people just walk around and look for another way out instead of jumping?",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Should I block the other routes off, or does the wall itself do that?",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "then playtest it with a friend",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll make the exit the brightest thing in the room and put the top coin right at ledge height",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "playtest it with a friend",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "I'm still not sure the coins won't pull people toward the coins instead of the exit",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Buffer jump presses for about 100 ms so early presses still count.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-796dc7bbc5",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "A storylet is a small hand-written scene with conditions and consequences",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A branching story is a tree you draw: scene 4 leads to 5A or 5B. Storylets have no fixed links.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "I'm worried every game will have the same shape of solution and just feel like a reskin.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "6 culprits × 4 motives × 4 shapes is up to 96 setups.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I'm not sure how the script decides which clues a player can actually reach when someone is lying.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "so I'll probably build the text version first",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-013dc5ebc2",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The usual structure for this is **storylets**: small hand-written scenes, each with conditions for when it can appear and effects on the world.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "It's well suited to a small 2D world, and GDScript will feel familiar coming from Python.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "This gives the most novelty and the least control, and adds cost, latency and consistency testing.",
+     "by": "model"
+    },
+    {
+     "code": "AC5",
+     "turn": 7,
+     "quote": "I think I want casting more than a fully generated plot.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I'll write three characters and five role-based storylets and see if five runs feel different.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "Next I'll write three characters and five role-based storylets and see if five runs feel different.",
+     "by": "model"
+    },
+    {
+     "code": "TP9",
+     "turn": 7,
+     "quote": "see if five runs feel different. If they don't, I'll probably cut the map first.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-40ffff49f5",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That stings, but it's more useful than it sounds.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "In *Brothers: A Tale of Two Sons*, you control one brother with each stick for the whole game.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 3,
+     "quote": "I guess I assumed that would make the player sad.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "She's always late and he gets annoyed, but I never made that into anything you actually do.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Would I have to rewrite the walk scenes around the waiting?",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'll try the walk idea with grey boxes this week",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "two walks with her, one without, and a rough version of the \"stop and wait\" moment.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "this week",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-c0ff31e536",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a hard note to hear",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "In *Brothers: A Tale of Two Sons*, you control both siblings, one per thumbstick",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Maybe the cups thing could work, but I'm not sure how I'd make it hurt without it feeling like a trick?",
+     "by": "model"
+    },
+    {
+     "code": "AC5",
+     "turn": 7,
+     "quote": "the photos and notes can go",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to write out what she'd say making one cup",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "try a grey-box version with no photos and see what I miss",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-70d1906cf8",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm not sure how to make the delay feel fair instead of just annoying.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "I'm not sure how many rounds of visible warning is enough before it just feels like the game is telling them what to do.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I'm still not sure how to get from \"two rounds of warning and a few defensible options\" to an actual loop that's fun to play",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to paper-prototype the sea wall and wetland cards this week",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "paper-prototype the sea wall and wetland cards",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'm going to paper-prototype the sea wall and wetland cards this week",
+     "by": "model"
+    },
+    {
+     "code": "TP9",
+     "turn": 7,
+     "quote": "If they just pick one and move on, I guess I need more tension in the choice",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Cutting emissions costs you now and pays off later",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-62e8212259",
+   "events": [
+    {
+     "code": "TP8",
+     "turn": 3,
+     "quote": "I worry the delayed hits will just feel like getting punished for something I couldn't see coming.",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 4,
+     "quote": "the fix for your worry",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "I'm not sure how to make the 3-slot track readable when there are lots of cards in play.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "or should each card show its own countdown?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "With a 2-round delay, a wall can answer red sitting in \"In 3\", because it arrives before that red does.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I have enough to make a rough prototype now",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "make a rough prototype now: the track, the bag, the round order, and the 2-wall cap.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll test it with classmates and see if anyone just ignores the red.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-818bfa2063",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I haven't actually watched anyone play yet, so I can't say what they did at level 3.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "I'm not sure how I'd teach the two-block rule in a tiny level without it being obvious what to do.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "Would I just make a level with only two blocks and one goal",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "\"Was it too hard?\" invites a yes.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "one or two people is enough to find glaring problems.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ee51b6cebf",
+   "events": [
+    {
+     "code": "TP6",
+     "turn": 3,
+     "quote": "level 2 never asks you to do two things in order. I'm not sure if that's the problem",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I could add an event for when the block touches the switch and when the door opens",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 5,
+     "quote": "add an event for when the block touches the switch and when the door opens",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Would the quit numbers look different if I split them by whether the door ever opened?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "This only covers new sessions",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to add the two events (block on switch, door opens) with the once-per-player flags",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "add the two events (block on switch, door opens) with the once-per-player flags",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm also not sure whether the quit numbers will actually split cleanly yet, since I don't have enough sessions.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-f1e4f23417",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Mellor is broadly sympathetic to the creature and blames Victor's failure to care for it",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Do you know if there's a critic who argues the murders are on him and not on Victor?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "William is a child, Justine is framed for a death she had nothing to do with, and Elizabeth is killed to punish someone else.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I think I'd need to reread my conclusion before I know whether it's there.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll reread my conclusion tonight",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "see whether it says why he still deserves sympathy after the murders",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll reread my conclusion tonight",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-fee3ed9b7a",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "If she says the creature is tied up in Victor's egotism, does that mean I have to drop the idea that he's the sympathetic one?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I'm not sure that works, since he only learns to be kind by watching them",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "he only learns to be kind by watching them and that could still be Victor's influence in a way",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm not sure it fully answers the \"shaped by Victor\" reading",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll draft the concession paragraph with the De Lacey evidence",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll draft the concession paragraph with the De Lacey evidence and check Poovey's actual wording on JSTOR",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "If the paragraph still doesn't hold up, I'll ask my TA about it.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "the creature kills William, lets Justine die for it, and later kills Clerval and Elizabeth",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "the creature's violence does often fall on the people close to Victor",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Victor made him capable of learning, but he abandons him and has no idea the De Laceys exist.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-023a569c24",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "many flu deaths were recorded that way.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Would the death registers and board of health minutes be easier to find than the church or lodge records?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Massachusetts recorded them town by town and also collected them statewide.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Is there a quick way to check which one had more 1918 material online before I commit?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "The *Lowell Sun* and *Courier-Citizen* are Lowell papers",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll do the 15-minute check on Lowell first",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "email the Center for Lowell History and ask what they have from 1918 to 1920 that isn't online",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'm going to email the Center for Lowell History",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-3aad45bcf8",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The Influenza Encyclopedia** (University of Michigan), which covers 50 large US cities",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm not sure our town had a chapter back then. How would I find out?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "In the First World War, Red Cross chapters often covered a whole county or district",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I'll go back through the paper for 1918 and search \"Red Cross\" and \"nurse\".",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 5,
+     "quote": "I'll go back through the paper for 1918 and search \"Red Cross\" and \"nurse\".",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "If the town paid a nurse, would her reports end up in the council minutes too, or would they be somewhere else?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "The **printed annual town report** is worth checking first, since it often includes a short report from the nurse with visit totals.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll go back through the 1918 papers for \"Red Cross\" and \"nurse\" like you said",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "check the annual town report for 1918 and 1919",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll email the historical society and ask them about her name once I find it.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-07d911e8b0",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A thesis mostly about one poet is very normal in literature, though programs differ",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "when I try to say why they work, I end up saying the same thing over and over",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "*The sun and her flowers* is the whole collection",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Next I'll try the break test on the bird poem",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "Next I'll try the break test on the bird poem and see if the line breaks actually do anything",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-0eff99948c",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That's a normal place to be at 40 pages.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Rebecca Watts's \"The Cult of the Noble Amateur\" (PN Review, 2018) is a good place to start.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I'm not sure whether I can't find one or whether I'd only call something good if it already looked like the poems",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 5,
+     "quote": "I'll try it tonight anyway.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "when I wrote out why, most of my reasons were basically \"it sounds like what the critics say poetry should sound like.\"",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably start with the critics' essays anyway",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-1a174b70b9",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "I think they all have a woman who stops talking or disappears once the plot settles",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I think the question is whether Lucy is in control at all, or whether the silence is just what's left after something terrible.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "Maybe she's in control of the telling, since she's the one deciding what the reader gets, but I'm not sure that's the same as authority.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll reread the last chapter for where she talks to the reader",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll reread the last chapter for where she talks to the reader",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "ask my advisor about two novels",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "that line of reading on *Jane Eyre* is well travelled",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "**Lucy** is the narrator.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "M. Paul leaves for Guadeloupe to look after colonial property",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-648faddfec",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "Having read a lot is probably part of why this feels stuck.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I can't tell if the novel is making her independent or just giving her a fortune so the marriage works.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "When the money arrives, she divides the £20,000 four ways with her cousins.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "the novel does seem to value what she earns, but then the real change comes from an uncle's money anyway.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Jane earns £30 a year at Thornfield, and £30 plus a cottage at Morton. Her inheritance is £20,000",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "my next step is to reread Chapter 12 and the Morton chapters",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "reread Chapter 12 and the Morton chapters and mark every line where she describes her own job",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "then bring those to my advisor",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "ask whether \"work gives moral but not material independence\" is a claim they think I can defend.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-444e7f6cbb",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "But then I'm not sure if that's a thesis or just the same \"they differ\" thing again.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I don't really get what he'd say the wrong is.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "But I'm not sure that's what Kant would accept, since he's talking about the general practice and not just whether anyone finds out.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I need to read the essay again and maybe ask my TA on Thursday.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "maybe ask my TA on Thursday",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "maybe ask my TA on Thursday",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Kant, in \"On a Supposed Right to Lie,\" refuses an exception even for the murderer at the door.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Kant, in the murderer essay, says a lie wrongs humanity generally by undermining the reliability of statements that rights depend on",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "If you tell the truth and harm follows, he says that isn't your legal responsibility",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-21b1c0a14e",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "The murderer at the door is where I'm least sure.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I still need to check whether Mill's trust reason can actually handle the undetectable lie, and that's the part I'll work on next.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "check whether Mill's trust reason can actually handle the undetectable lie",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Mill treats truthfulness as a rule of enormous importance, but allows exceptions",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "In chapter 2 of *Utilitarianism* he says a lie weakens general trust",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "He moves the wrong elsewhere: the lie still wrongs humanity generally, because it undermines the trustworthiness of statements on which rights and contracts depend.",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 6,
+     "quote": "Not being sure yet is fine",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-89dccd7347",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "Staring is normal at this stage, because 90 pages can't be argued with all at once.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Six interviews can't tell you what the whole neighbourhood thinks, but they can show how particular people make sense of what happened",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 3,
+     "quote": "the two oldest people barely mention the bakery, even though I thought it would be the big thing",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Should I label the bakery stuff separately, or just wait and see if it shows up everywhere?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "A label only marks where something is; it doesn't commit you to it being important.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Do I write down every single label, or just the ones that come up a lot?",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 5,
+     "quote": "I asked everyone about the bakery because I thought it'd be obvious",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "I honestly can't tell whether the oldest two were just not interested or didn't care about it.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'll label the first interview tonight and check how the two oldest people answered the bakery question.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "label the first interview tonight and check how the two oldest people answered the bakery question",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll label the first interview tonight",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-4ffe1bc559",
+   "events": [
+    {
+     "code": "TU4",
+     "turn": 2,
+     "quote": "That stuck feeling is normal",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 3,
+     "quote": "I think my other interviewees would say it was more about the new apartments going up.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Ray Oldenburg's term for spots like cafés that are neither home nor work",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "Okay, the table helps, I'll try it tonight.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 5,
+     "quote": "I'll try it tonight.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "It's broadly about people's emotional bonds with places",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll read the bakery guy's pages properly tonight and start the table",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "start the table with him and the apartments woman",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll read the bakery guy's pages properly tonight",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I think it might be about whether the closing was about losing people or losing the place.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-d65fde897e",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "a 50x stock is diluted 1:50, and 500 / 50 = 10.",
+     "by": "model"
+    },
+    {
+     "code": "TP3",
+     "turn": 3,
+     "quote": "I thought you add the stock to the water, not the other way around?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "50x TAE contains acetic acid, but it's already buffered with Tris, so diluting it poses no such risk.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "TAE is sold as **50x, 40x and 10x**, and the volume depends on which you have.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-bf2b32a3b0",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "For 500 mL of 1x TAE, use **10 mL of 50x stock + 490 mL of deionized water**.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm still not sure why it's C₁V₁ = C₂V₂ and not something else.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "The water adds volume but no Tris, acetate or EDTA, so the two sides have to match.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "My real question is whether I'm supposed to use the same 1x TAE for the gel and the tank",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Mismatched buffers can make bands run unevenly or distort.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll measure how much water it takes to cover the gel before I mix anything.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll measure how much water it takes to cover the gel",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll measure how much water it takes to cover the gel before I mix anything.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-0e1d927dc1",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "I know I need a t-test but I can't remember which kind.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The test assumes the *differences* are roughly normal.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "That makes sense, but I'm still fuzzy on the \"differences\" part.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "the paired t-test is just a one-sample t-test on that column, asking whether the mean difference is zero.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "One thing I'm still not sure about: if I run it in Excel, do I still need to make the difference column myself",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Excel's `T.TEST` returns only the p-value.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I make the difference column, check it for outliers, and then look at the average difference",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "The part I'm still unsure about is whether I should report the mean difference with a confidence interval too",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-500c548840",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "The test works on the 12 differences (after − before) and asks whether their average is far from zero.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "It's unpaired at that stage because they're different plants.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "12 is small, so non-normality can matter, but tests like Shapiro-Wilk have little power at that size",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll plot the 12 differences, run the paired test in Excel, and write up the change in width.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll plot the 12 differences, run the paired test in Excel, and write up the change in width.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-8958ba8bdc",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Visual inspection can't confirm something is plastic.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Tap water can contain microplastics, so this matters.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "They also have many other possible causes, such as low oxygen, heat, disease or other pollutants",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll rewrite the project as \"what's in the pond, above blank levels,\"",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll rewrite the project as \"what's in the pond, above blank levels,\"",
+     "by": "model"
+    },
+    {
+     "code": "AC5",
+     "turn": 7,
+     "quote": "the fish part becomes a literature review rather than something my jars can show",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-bcc75d7753",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I think I get why the question has to change, but I'm stuck on the fish part.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "If I count microplastics in the pond, how would I know that's bad for the fish? Compared to what?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Fibers from clothing and air can easily swamp your results.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "many experiments use particles too small for you to see with a light microscope",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "A change in a stress marker can happen without any change in survival or growth.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably start with my advisor.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll write the question as how my numbers compare with levels that affected fish growth or survival in published studies.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll probably start with my advisor.",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "I'm still not sure how to find studies that match my particle sizes and units, though, so I'll probably start with my advisor.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-67e7df166a",
+   "events": [
+    {
+     "code": "RG1",
+     "turn": 1,
+     "quote": "How do I fix my experiment?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Crystal violet reads total attached biomass, not biofilm per cell.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 3,
+     "quote": "I think I'll start with the growth curves and the OD600 on the same plate",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 3,
+     "quote": "I'll start with the growth curves and the OD600 on the same plate",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "since I never checked those",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "*P. aeruginosa* often forms a pellicle at the air-liquid interface in static culture.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'll run the growth curves and normalized CV first before deciding anything.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll run the growth curves and normalized CV first",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll bring it to my PI for the reframing",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm still not sure how to explain why I predicted the opposite in the first place.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-9bc0975afd",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Crystal violet stains total attached biomass, so a knockout that grows faster or to higher density can look like a biofilm increase.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 3,
+     "quote": "I never measured OD600, so I'll start there.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Crystal violet signal scales with attached biomass, and attached biomass scales with how many cells are available to attach.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I'll pull OD600 before I wash anything next time.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 5,
+     "quote": "I'll pull OD600 before I wash anything next time.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Dead cells and extracellular DNA also bind crystal violet.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll pull OD600 before washing next time",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll pull OD600 before washing next time",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to ask my PI whether we can get a complemented strain made",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'm going to ask my PI whether we can get a complemented strain made",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "ask my PI whether we can get a complemented strain made",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'd want to run a second time point before I say that to anyone.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-f4bdaada4e",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "a strong base wash or long contact can cleave it.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I think I did a NaHCO3 wash but I'm honestly not sure how cold it was or how long I left it",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Fischer esterification is an equilibrium",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "ethyl benzoate is not very polar and can come off early.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm still not sure where my 80% went, since I threw out the bicarb layers.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll also TLC the old column fractions to see if the product is there.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "For the next run I'll use dry ethanol, keep every aqueous layer, and take a crude NMR before the column.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6f6385435f",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "Using a large excess of the cheaper reagent or removing water should help.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 3,
+     "quote": "I'll start with recalculating the theoretical yield since that's quick.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 3,
+     "quote": "I can send the procedure and my masses tonight.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 3,
+     "quote": "I can send the procedure and my masses tonight.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "For liquids, mass = volume (mL) × density.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Fischer esterification is reversible and makes water.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "Tonight I'll check the paper's solvent and catalyst against what I used",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "Tonight I'll check the paper's solvent and catalyst against what I used",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "Tonight I'll check the paper's solvent and catalyst against what I used",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6b9f41cc46",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "I think it's the end-of-turn stuff, since I never tested that",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably ask them what they thought they were allowed to do and watch if they hesitate.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "ask them what they thought they were allowed to do and watch if they hesitate",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-0f5f365bba",
+   "events": [
+    {
+     "code": "TP8",
+     "turn": 3,
+     "quote": "if they're confused they probably just stand there or keep jumping into the wall.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "My guess is there's a gap you can't clear with one jump, and you only find the second jump because you're already in the air",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll probably mock up a gap that's too wide for one jump and see what I do with it",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "mock up a gap that's too wide for one jump",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ce4cc751c4",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "But I'm not sure that's the right model, since those are usually hand-written and placed, not generated.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "then somebody still has to write all those beats, right? I'm not sure how much I'd have to write by hand.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "you’d write the beat by hand, but not once per person",
+     "by": "model"
+    },
+    {
+     "code": "AC5",
+     "turn": 7,
+     "quote": "I'll probably cut the scope down to one small town and a few handwritten favor scenes",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-db8a317808",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "if the player had to choose which image to look at, and they could only see some of them",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But I don't know if that makes it feel like grief or just like a puzzle.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I don't know yet how that becomes something a player does on purpose rather than just a choice I'm imposing.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I need to test a version with a real choice and see if anyone hesitates",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-47c424af1e",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Like a fidget spinner that you spin to clean up pollution?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "past pollution can keep having effects long after you stop adding more.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "But I'm not sure what a player would actually do in the game to get that feeling.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "do they make a choice once and then watch the effects roll out, or do they keep pushing it along?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think a player could predict the rough direction, like which pollution gets cleaned first, but not the exact amount of effect.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 7,
+     "quote": "Is the predictability the thing that makes the choice feel fun, or is it the surprise?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-4b3ec2488a",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "But I'm not sure if that's the right thing to look for.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 3,
+     "quote": "is that a sign they're confused, or just thinking?",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I'm still not sure what I'd do with the answers, though.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "if five people all try the same wrong move, is that the level being confusing, or just the hint not being clear enough?",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-10b42308b5",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "“Frankenstein’s creature” and “William” name the characters",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "still argue the creature deserves sympathy because of how Victor and the world treated him first",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-f585cf2546",
+   "events": [
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Would church records or city council minutes be the kind of thing you mean?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "like an undertaker or a funeral home? Or would a cemetery have records of who got buried and when?",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 7,
+     "quote": "I think a school roll might show which kids stopped showing up, maybe with dates",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll check whether our town's schools still have 1918 attendance books, and I'll also look at the cemetery register.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll check whether our town's schools still have 1918 attendance books",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-af59ccc685",
+   "events": [
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'd need to reread a few of my notes and see which one I keep coming back to",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-b73fd17298",
+   "events": [
+    {
+     "code": "TP5",
+     "turn": 5,
+     "quote": "But I'm not sure if noticing that is an argument or just a description of the book.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "But I still don't know how I'd show that across the whole thesis, or if that's just one chapter.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
   }
  ]
 }

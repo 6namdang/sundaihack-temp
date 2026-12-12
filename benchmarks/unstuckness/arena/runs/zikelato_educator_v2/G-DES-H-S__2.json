@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "If one single piece of this were all you built in your 10 weeks, which would still teach you something, and why that one?\n\nAnd what would a player have to experience for you to conclude that your idea of \"generated but feels hand-authored\" doesn't work?"
+  },
+  {
+   "role": "student",
+   "text": "Um, okay, I think the one piece would be the procedural story part? Like, a generator that makes a quest chain, since that's the thing I'm most curious about. But honestly I'm not sure, because if the generated quests feel samey then the whole thing falls flat, and then I'd have spent the whole ten weeks on it. I don't really know what a player would have to see to decide it doesn't work. Like, how many playthroughs before I'd call it a fail?"
+  },
+  {
+   "role": "assistant",
+   "text": "When you picture a player saying these quests feel \"samey\", what exactly are they noticing, and how soon would that have to happen for your idea to be in trouble?\n\nWhat could you do in your first thirty minutes today that would show you whether you can recognize that sameness when it's there?"
+  },
+  {
+   "role": "student",
+   "text": "I think the sameness would show up in the quest structure more than the words, like every quest is \"go to place, grab item, come back.\" But I honestly can't tell yet if I'd notice that in my own generator or only after a player points it out. In the first thirty minutes I could generate maybe 20 quests, read them back, and see if I can tell them apart. Is that a fair test, or would I need a player to actually be playing them before it counts?"
+  },
+  {
+   "role": "assistant",
+   "text": "Whether it's fair depends on what you want it to show, and that's your call, so I won't rule on it for you.\n\nBefore you read any of them, what would you need to see, or fail to see, for each possible outcome to tell you something about \"samey\", and what would it leave untold?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm still not sure. I think if all 20 look different to me, that doesn't prove much, since I wrote the rules and I already know where the variety comes from. If they look samey, I might just be bored of my own generator by then. I think I'll generate the 20 and have a friend read them without telling them how they were made, but I don't know if that's the right test yet."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else",
+    "Specialist: Scoper (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else",
+    "Specialist: Scoper (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:34:18Z"
+}

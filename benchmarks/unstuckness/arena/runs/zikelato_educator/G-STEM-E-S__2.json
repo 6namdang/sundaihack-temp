@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down your stock, target strength and final volume, which is what you need to start.\n\nFact: Dilutions follow C1V1 = C2V2, where C is concentration, V is volume, 1 is the stock and 2 is the final solution.\n\nWhat do you get when you put your own numbers in, and how could you tell whether that result makes sense?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so C1V1 = C2V2 with C1 = 50x, C2 = 1x, V2 = 500 mL. That gives V1 = (1 × 500)/50 = 10 mL, so I'd add 10 mL of stock to about 490 mL of water? I'm not totally sure whether I should be subtracting it from 500 or just using 500 as the total, and I can't really tell if 10 mL seems right or just looks right."
+  },
+  {
+   "role": "assistant",
+   "text": "Your setup shows your reasoning clearly, and you noticed that \"looks right\" and \"is right\" aren't the same.\n\nFact: In C1V1 = C2V2, V2 is the total final volume of the solution, including the stock you add.\n\nWhat would have to be true about your finished buffer for 10 mL to be right, and how could you test that using only the numbers you have?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so V2 is the whole 500 mL including the stock, which means the water is 490 mL and not 500? I think 10 mL has to be right if the total is 500 and the stock is 1/50 of it, but I'm not sure how to check that without just redoing the same math. Would it be something like 10 mL of stock should be 1/50 of the final volume, so 500/50 = 10 again?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning holds: you explained it from what 50x and total volume mean, which is more than plugging into a formula.\n\nIf you started with your finished bottle and didn't know how it was made, how would you work out its strength? And what's the smallest step you'd take now toward making it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so if I had the finished bottle and didn't know how it was made, I'd probably check the strength by seeing if 10 mL of stock and 490 mL of water gives 1/50 of the total, which is back to the same math. I think the smallest step is just measuring 10 mL of stock into a graduated cylinder and then topping up to 500 mL in the bottle, but I'm still not sure if I'm supposed to mark the 500 mL line on the bottle before I add the stock or after. Is that the step you'd take?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:34:49Z"
+}

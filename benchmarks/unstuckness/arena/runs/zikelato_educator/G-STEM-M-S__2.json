@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Running it twice and comparing against the paper was a good move: you have a gap that showed up both times, which gives you something to investigate.\n\nWhat differences, however minor they seem, are there between what you did and what the paper describes? And what's the smallest thing you could do today whose result would tell you something about where the other yield is going?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, ok. The main differences I can think of are that I used a slightly different alcohol (the paper used ethanol, I used the one we had in the lab, which I think was 95%?) and I didn't dry the glassware overnight like they say. Not sure if those matter much though. Would running it with the dry solvent first be a reasonable test, or is that too much to change at once?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've found two concrete differences and you're already wondering about changing too much at once, which is a useful instinct.\n\nWhat's your reasoning for how each of those differences could affect the yield? And if you ran your proposed test and the yield went up, or stayed at 20%, what could you honestly conclude from each result?"
+  },
+  {
+   "role": "student",
+   "text": "I think the water is the main problem. The 95% ethanol has about 5% water, and esterification is an equilibrium, so water as a product would push it back toward the acid and alcohol. I'm not sure the glassware matters much next to that, though. If the dry-solvent run goes up, I'd guess water was the cause, but if it stays at 20%, I don't know what to test next."
+  },
+  {
+   "role": "assistant",
+   "text": "You've linked the water to a reason, the equilibrium, and you've spotted ahead of time that one result would leave you stuck. That's real progress.\n\nIf the yield stayed at 20%, what explanations would still be standing? And what would you need to see with your own eyes to know what happened to the other 80%?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly not sure. If the dry run stays at 20%, I guess I'd check whether the ester is actually forming at all, maybe with TLC or by looking at the crude mixture before workup, but I don't really know how to tell if I'm losing product during the extraction or if it never made it. I'll probably ask my TA on Monday which of those to check first."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:34:58Z"
+}

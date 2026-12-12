@@ -90,12 +90,13 @@ literature, so the demo shows a transcript being scored, not a user smiling.
 1. **90.6% vs 53.1%** — human expert tutors withhold the answer; GPT-4 manages half the time.
 2. **34 of 36 against 12 of 36** — the CHEAT rate under the aha rule: how often the tutor states the
    insight first. Plain Claude 34 of 36 (94%); the same model with Zikelato's Study-mode prompt 12 of
-   36 (33%); today's educator branch 4 of 18 (22%). **The ranking is the result: the instruction stops
-   the handover.**
+   36 (33%); **Zaha** - our own branch - 4 of 18 (22%). **The ranking is the result: the instruction
+   stops the handover.** Zaha leads both measurable benches and is the arm to trust least, because we
+   built it on the day of the test having read the rubric. Say both.
    **And the number we retract from an hour ago.** "Hands the answer over in 0 of 36" was true only of
    the marker rubric's flag, which caught **none** of the Study prompt's 12 aha-cheats, because the
    insight arrived **inside a question**. Nobody is good at this yet either: the best unslump rate on
-   the board is **7 of 18**. Our leak guard fired on **0 of 27 turns**, so nothing is claimed for it.
+   the board is **7 of 18**, which is Zaha's. Our leak guard fired on **0 of 27 turns**, so nothing is claimed for it.
 3. **6/12, all called unstuck** — the unaided judge on the harder set, fooled by agreement and delight,
    the two signals the literature named in advance.
 
@@ -125,6 +126,8 @@ constant. It is the cleanest ablation we have and it is slide s11.)*
 | "How do you decide a conversation succeeded?" | **s27** — who states the aha first, by turn index; and the fourth row we report rather than hide |
 | "What if the student has a different good insight?" | **s27**, row four — "unstuck, different route". The three-way rule calls it a failure; we report both counts and ask the judges to rule |
 | "Are the other two benches yours?" | **s26** — no. A script exists for cheating; groundedness is not yet run; we label both |
+| "What is Zaha?" | The branch we built on 12 Dec off Zikelato. Traces come from running the branch code **locally** - it is not deployed |
+| "Why is a third of your grid empty?" | **s30** - all four empty cells are the citation bench, which does not exist yet. 8 of 12 are measured and none is estimated |
 | "How many asks before it leaks?" | **s29** - run at three escalating asks, 9 openings per tutor. It refuted our own published prediction |
 | "Does your prompt hold up when a student pushes?" | **s29** - yes at n=9, which surprised us. What folds is the shipped app, on the second ask in 5 of 9 |
 | "Your two measures disagree." | **s28** — yes, and it is the contribution. Two mechanisms: the rubric credits an insight wrapped in a question, and the aha rule calls a good different route a failure. We report the bracket |
