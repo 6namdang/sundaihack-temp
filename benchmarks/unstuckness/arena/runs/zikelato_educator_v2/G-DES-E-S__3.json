@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-E-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Getting a playtest scheduled for Friday, and thinking ahead about what to ask, is a solid start. I can't write the questions for you, but I can help you work out your own.\n\nWhen Friday is over, what do you want to be able to decide about your game that you can't decide today?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the main thing I want to know is whether the rules actually work and whether it's fun, but I'm not sure how to get that out of people without just asking \"was it fun?\" I guess I'd want to know where people got confused or stuck. Is that the kind of thing I should be asking about?"
+  },
+  {
+   "role": "assistant",
+   "text": "Splitting \"do the rules work\" from \"is it fun\" is real progress, and you've already noticed that \"was it fun?\" may not tell you much.\n\nPicture Friday ending: what would you need to have seen or heard yourself to believe the rules work? And what could make it look that way even if they didn't?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think I'd need to see people actually get through a whole round without stopping to ask me how something works? But that's kind of vague. And what could fake it... maybe if they're just being polite and not saying they're confused? I'm not sure how to tell the difference."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned \"do the rules work\" into something you could watch happen, and you've spotted how politeness could fool you. Both are working.\n\nPicture two players, one who understands your game and one who is politely hiding confusion. Over a whole round, where would they start to look different?\n\nAnd what's one small thing you could do today to find out whether your idea of \"getting through a round\" is sharp enough to judge on Friday?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the confused player would probably stop and flip back to the rulebook, and the polite one would just nod and keep going. I could maybe test my idea by having a roommate play while I only watch and write down every pause. I'm still not sure what to actually ask them afterwards though, so that's where I'm stuck."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:37:33Z"
+}

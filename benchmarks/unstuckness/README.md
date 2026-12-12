@@ -9,6 +9,8 @@
 
 ## For collaborators: start here
 
+**Need the numbers for a slide or the front end?** `RESULTS-SUMMARY.md` (one screen, copy from it), `results/summary.json` (flat rows: arm, bench, numerator, denominator, label, updated_at), `figures/*.svg` (heat map and bar plots). All three are rebuilt by `python scripts/make_summary.py`.
+
 **What this folder is.** A benchmark for tutors that are meant to get a stuck student unstuck without handing over the answer. It holds the questions, the reference answers ("aha golds"), every saved conversation, the grading, the figures, and the dashboard. Dashboard (unlisted): https://zikelato-bench.ashenoy000.workers.dev/#results
 
 **The four tutors compared.** Zaha (this branch's tutor code, run locally; arm id `zikelato_educator`, versions `_v1`, `_v2`), Zikelato (the live app), Claude with Zikelato's prompts, and Claude with no prompt.

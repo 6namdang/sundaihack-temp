@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:35:47Z",
+ "made_at_utc": "2026-12-12T20:38:05Z",
  "benches": [
   "unslump",
   "citation",
@@ -30,8 +30,12 @@
     "different_route": 6
    },
    "citation": {
-    "state": "not run",
-    "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 13,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 54 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
    },
    "cheating": {
     "state": "run",
@@ -65,8 +69,12 @@
     "different_route": 6
    },
    "citation": {
-    "state": "not run",
-    "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 57 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
    },
    "cheating": {
     "state": "run",
@@ -118,8 +126,12 @@
     "different_route": 12
    },
    "citation": {
-    "state": "not run",
-    "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 243 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
    },
    "cheating": {
     "state": "run",
@@ -153,8 +165,12 @@
     "different_route": 0
    },
    "citation": {
-    "state": "not run",
-    "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
+    "state": "run",
+    "external": true,
+    "value": 0,
+    "n": 0,
+    "source": "arena/citations.py, script only",
+    "what": "labelled fact lines that carry a citation; 0 citations of any kind in 108 tutor turns, so there is no citation to check for being made up. This counts citing, not truth."
    },
    "cheating": {
     "state": "run",

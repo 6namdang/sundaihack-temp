@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "Try putting your question into one sentence, even a clumsy one. What does that sentence take for granted that someone could reasonably dispute?"
+  },
+  {
+   "role": "student",
+   "text": "ok so maybe: \"social media changed how poetry gets written\"? I guess that assumes social media actually caused the change, not just that it showed up at the same time as other stuff, but I'm not sure how I'd argue that."
+  },
+  {
+   "role": "assistant",
+   "text": "Noticing that \"caused\" and \"showed up at the same time\" differ is a real step. If someone insisted social media made no difference to how poetry gets written, what would they say explains what's in your notes? And what would you need to see with your own eyes to disagree?"
+  },
+  {
+   "role": "student",
+   "text": "Someone could say poets were already writing short, punchy stuff before Instagram, so platforms are just a new place to publish, not a cause. To disagree I guess I'd need to compare poems from before and after, but I'm not sure what would count as \"changed\" or whether that's even doable."
+  },
+  {
+   "role": "assistant",
+   "text": "You've given your sceptic a real argument, which gives your question something to push against.\n\nSuppose they're completely right that short, punchy poems came first. What could still have happened afterward that would surprise them? And which moment in your notes first made *you* feel something had changed?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe the surprise would be if the poems didn't just get shorter but were built around scrolling, like line breaks that only work in a phone-sized feed. The moment that first made me think something changed was probably a note about a poet whose lines looked different on her Instagram than in her book, but I'd have to dig through the notes to find it. I'm still not sure whether that's a question or just a topic with a better example."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:37:02Z"
+}
