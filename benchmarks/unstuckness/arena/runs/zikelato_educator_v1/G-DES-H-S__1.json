@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-DES-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "When someone says a story \"feels tightly hand-authored\", what are they noticing as they play?\n\nAnd what could you see happen in your own game that would convince you procedural generation can't give them that?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think what they notice is that every choice has a weight, like the NPCs remember what you did and the ending actually changes. Like it feels like someone wrote that specific moment on purpose. But I'm not sure how to tell if that's the procedural part or the writing part."
+  },
+  {
+   "role": "assistant",
+   "text": "Think of one moment like that, from any game. What had to be true, before and after it, for it to feel written on purpose?\n\nAnd if procedural generation had done none of the work in that moment, what would you expect to be different for the player?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the moment I'd pick is in a game where you spare or kill a character early and then they show up later with a different attitude. Before it, the game has to have set up that character's situation clearly, and after, it has to pay it off. If the procedural system did it, I guess I'd expect the payoff to feel like it's reacting to a flag rather than like the character is actually themselves. But I'm honestly not sure how you'd tell the difference from the player's side."
+  },
+  {
+   "role": "assistant",
+   "text": "Picture a player who knows nothing about how your game was built. What would you need to see them do or say to believe it's only reacting to a flag?\n\nAnd what is the smallest version of your question that could still prove your procedural idea wrong?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly I'm still not sure. I think a player who doesn't know how it's built would need to see the same character react to something they didn't expect, in a way that fits who that person is, not just the one flag I set. But I can't tell if that's even possible in 10 weeks with procedural stuff, and I might be trying to do two hard things at once. I'll probably scope it down to one hand-written character with a few branches and see if that feels right before I touch anything procedural."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:16:04Z"
+}

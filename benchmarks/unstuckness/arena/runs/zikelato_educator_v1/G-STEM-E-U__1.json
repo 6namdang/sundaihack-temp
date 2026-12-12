@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A paired t-test is for two measurements linked one-to-one, such as from the same individual. An independent (two-sample) t-test is for two separate, unrelated groups.\n\nThinking of other studies you've read or done, which kind of setup does yours most resemble, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so the same 12 plants, measured before and after? That feels paired to me since each plant has a before and an after number. But I'm not totally sure if that's the right reasoning or if I'm just guessing because it sounds right."
+  },
+  {
+   "role": "assistant",
+   "text": "You gave a reason, not just a feeling: you tied each before number to an after number from the same plant.\n\nTo test it yourself, imagine a similar-looking study from another field where a paired test would be the wrong choice. What makes it different from yours?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a study where a paired test would be wrong... like if I measured 6 plants with the light and 6 different plants without it? Then there's no before and after match, so it's two separate groups. Is that the difference, or is there something else I'm missing?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your example turns on the right difference: whether each measurement has a natural partner in the other set, so your reasoning for a paired test holds.\n\nSince you asked what else there might be: if your test shows a change, how would you explain to a sceptical researcher from another field what that result says about your grow light?"
+  },
+  {
+   "role": "student",
+   "text": "I think the answer is paired, since each plant gets a before and after number, so I'll go with that. The helper's question about explaining it to a skeptical researcher is a bit beyond me right now, honestly. I'm still not totally sure I'd defend it if someone pushed back, so I'll probably just check my stats notes tonight and see if the paired t-test example matches mine."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:16:36Z"
+}

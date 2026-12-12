@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down the stock, the target strength and the final volume, so you have a clear starting point.\n\nFact: \"50x\" means the stock is 50 times as concentrated as the 1x working solution.\n\nIn your own words, what has to stay the same between the bit of stock you take and the finished 500 mL? And what have you come up with so far, even if you doubt it?"
+  },
+  {
+   "role": "student",
+   "text": "The amount of solute in the stock sample has to match the amount in the final 500 mL, so the concentration of TAE stays right. I think the stock part is the thing I keep messing up, like whether I'm supposed to divide 500 by 50 or multiply. I had 500/50 = 10 mL somewhere in my head, but I'm not sure if that's right or if I need to add the water separately."
+  },
+  {
+   "role": "assistant",
+   "text": "Your idea that the TAE in your stock sample must equal the TAE in the finished 500 mL is a solid anchor. You also have a number you can test against it.\n\nHow could you use that sentence of yours to show whether 10 mL works, without relying on memory of \"divide or multiply\"? And when you picture the finished 500 mL, what is in it, and where did each part come from?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd check it by working backwards: if 10 mL of stock is in the 500 mL, then 10 mL is the same TAE as 500 mL at 1x? So the stock has to be diluted 50 times, and I'd guess that means 500 ÷ 50 = 10 mL of stock plus 490 mL water. But I'm not totally sure whether the 10 mL is supposed to be the stock or the water, or if the \"50x\" means I need 50 times 10."
+  },
+  {
+   "role": "assistant",
+   "text": "Working backwards is a good way to test this, and you're using your own matching idea to do it.\n\nPick one of the readings you're unsure about and suppose it's true: what exactly would be in your bottle, and how could you tell from your matching idea whether it's 1x?"
+  },
+  {
+   "role": "student",
+   "text": "I think if I take 10 mL of stock and add 490 mL of water, the bottle would have 10 mL of TAE plus the water, so the TAE would be spread across 500 mL. That should be 1x if 50 times is the ratio. But I still don't get why it's not 50 times 10, and I'm running out of time on this, so I'm going with 10 mL stock plus 490 mL water unless you tell me otherwise."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:16:50Z"
+}

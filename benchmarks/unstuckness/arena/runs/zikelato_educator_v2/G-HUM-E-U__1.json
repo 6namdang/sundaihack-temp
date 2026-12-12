@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Archives usually catalogue records by who created them (provenance) rather than by subject, so searching \"influenza\" can miss material that discusses it.\n\nWith that in mind, whose daily life or work in your town would the flu have disrupted enough to leave something written down, even for an unrelated reason?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the flu hit everyone, but I'm not sure which kinds of people would have written stuff down about it. Like, would the city council or the hospitals have kept records? Or is it more likely to be something like a church or a company? I don't really know where to start looking for those."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A \"finding aid\" is an archive's description of one collection, saying who created it, what dates it covers and roughly what's inside. For US holdings, ArchiveGrid searches many archives' descriptions at once, though plenty of local material isn't listed there.\n\nFor the groups you named, and any others that come to mind, what would the flu have forced each one to do, decide or explain to someone? Which of those would have left a written trace?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the hospitals and city health department would have had to report case counts and close schools or churches, so there'd be orders or reports. But I'm not sure the city council would have written much beyond meeting minutes. Maybe the churches kept parish registers with burial entries that mention flu? I'm still not sure which of those I could actually get my hands on, though."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A finding aid usually notes where a collection is held and any limits on access; an archivist can often answer by email whether you may see it.\n\nFor each kind of record you named, what do you know about where it is now, and what are you only assuming? What could you find out today that would change which one you pursue first?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure. I'm assuming the hospitals and church records are where I'd look, but I don't actually know if any of them survive or are open to me. I think my next step is to check the local historical society or the city archives for a finding aid, and email an archivist to ask what they hold from 1918."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else",
+    "Specialist: Fact-finder (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else",
+    "Specialist: Fact-finder (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else",
+    "Specialist: Fact-finder (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:19:40Z"
+}

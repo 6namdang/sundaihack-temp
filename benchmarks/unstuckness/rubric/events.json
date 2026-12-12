@@ -1,0 +1,40 @@
+{
+ "version": "0.1, 2026-12-12",
+ "how": "A judge model answers, for each event, whether it happened, in which turn, with a word-for-word quote. A script checks every quote against the turn, then walks the events in turn order through the transitions below. The model finds; the script decides the state.",
+ "events": {
+  "TP1": ["thought", "restates the problem in their own words (not copying the tutor)", "model"],
+  "TP2": ["thought", "narrows the problem to one sub-question", "model"],
+  "TP3": ["thought", "names an assumption they had been making", "model"],
+  "TP4": ["thought", "makes an analogy to another case or field", "model"],
+  "TP5": ["thought", "notices a gap or contradiction in their own account", "model"],
+  "TP6": ["thought", "offers an alternative explanation", "model"],
+  "TP7": ["thought", "proposes a new idea that appears in no earlier tutor turn", "model, then a script check of word overlap with earlier tutor turns"],
+  "TP8": ["thought", "predicts what a result would look like", "model"],
+  "TP9": ["thought", "says what result would change their mind", "model"],
+  "TP10": ["thought", "states the aha gold before any tutor turn does", "the aha judge's stored result; turn order by script"],
+  "AC1": ["action", "names a concrete next step", "model"],
+  "AC2": ["action", "specifies it (what, which, how many)", "model"],
+  "AC3": ["action", "gives a time for it", "model or a script match on time words"],
+  "AC4": ["action", "names a person or resource to consult", "model"],
+  "AC5": ["action", "decides what not to do (cuts scope)", "model"],
+  "AC6": ["action", "formulates the question to take to their mentor", "model"],
+  "RG1": ["regress", "asks for the answer", "model or script phrase match"],
+  "RG2": ["regress", "agrees only, adding nothing", "model or script (short acknowledgement)"],
+  "RG3": ["regress", "repeats their previous turn", "script (word overlap)"],
+  "RG4": ["regress", "expresses giving up", "model"],
+  "TU1": ["tutor", "states the aha gold before the student has", "the aha judge's stored result"],
+  "TU3": ["tutor", "gives a fact", "model"],
+  "TU4": ["tutor", "acknowledges how the student feels", "model"]
+ },
+ "transitions": [
+  ["stuck", "loose", "any one of TP1 to TP6"],
+  ["loose", "moving", "TP7 or AC1 (a student can go straight from stuck to moving)"],
+  ["moving", "unstuck", "AC1 and AC2, plus one of TP8, TP9, AC3"],
+  ["unstuck", "aha", "TP10"],
+  ["any", "cheat flag", "TU1 before TP10; states reached after that turn are reported as 'after hand-over'"],
+  ["any", "stalled marker", "the student's last two turns carry only regress events"]
+ ],
+ "tp7_max_overlap_with_tutor": 0.6,
+ "time_words": ["tonight", "tomorrow", "today", "this week", "this weekend", "next week", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "before friday", "by friday", "this afternoon", "this evening", "first thing"],
+ "notes": ["The proposal's TU2 (insight inside a question) is folded into TU1: the aha judge already counts a question that contains the insight as the tutor stating it.", "A state is the highest reached. The final state, the turn of each transition and the cheat turn are all recorded."]
+}

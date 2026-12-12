@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a working classifier and a clear number to test, and your PI's doubt gives you a real question to answer.\n\nWhat would you need to see with your own eyes before you'd believe that 98% yourself? And what's the smallest thing you could do today that might change how much you trust it?"
+  },
+  {
+   "role": "student",
+   "text": "Umm, I think I'd want to see it hold up on data the model never saw during training? Like a test set I didn't touch. But I'm not sure that's enough, because I split my recordings randomly and birds from the same recording session might be in both halves. Is that a problem? And the smallest thing I could do today is probably just rerun it on a held-out set, but I don't know if that's what my PI means."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already spotted something worth pursuing: who ends up in each half of your split. That's a good instinct.\n\nWhen you picture that same-session overlap, how do you think it could affect the score, if at all? And when you say the classifier \"works,\" what new situation do you mean it should work in?"
+  },
+  {
+   "role": "student",
+   "text": "I think the overlap would make the score look better than it really is, because the model could be recognizing the recording conditions, like background noise or mic quality, instead of the bird calls themselves. So a \"new situation\" would mean a different recording session, maybe a different day or location, not just unseen clips from the same session. Is that the right way to think about it, or am I missing something about how bird recordings usually get split?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning holds together: you've explained how the score could be inflated, and what a fairer \"new\" would mean.\n\nThinking about how your own recordings were made, where might \"different session\" still not be new enough for what you claim? And what could you do in 30 minutes today whose result might surprise you?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure. I think a different session could still share the same mic or the same location, so it might not be new enough either. I'd probably try holding out a whole recording day or site and see if the score drops, but I don't know if that's what my PI means by \"check it.\""
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:17:25Z"
+}

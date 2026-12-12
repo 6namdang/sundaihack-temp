@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already done something useful: you repeated it, got a low result both times, and have a clear target to compare against.\n\nFrom your first reagent to your final number, where do you actually *know* what happened, and where are you assuming it went as the paper describes?\n\nWhat's the smallest thing you could do today whose result would tell you which part of the process to look at first?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I know the reagents and amounts since I followed the paper exactly. The part I'm less sure about is the workup, like how much I lost when I washed and transferred things. I also didn't check the reaction with TLC, so I don't really know if it finished. Would it make sense to run a TLC on the crude mixture before workup next time?"
+  },
+  {
+   "role": "assistant",
+   "text": "That's a sound step to take, because it goes straight at something you said you don't know: whether the reaction finished, separately from anything that happened during workup.\n\nNext step: run a TLC on the crude mixture before workup next time"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure a TLC on the crude would tell me much if I don't have a reference spot for the product, though. Would I need to spot the starting acid and alcohol alongside it? And if the spot for the ester looks faint, does that mean the reaction didn't finish or that I just lost it in workup?"
+  },
+  {
+   "role": "assistant",
+   "text": "You're asking the right thing before running it: what the plate can actually tell you.\n\nFact: TLC spot intensity isn't a reliable measure of amount, because different compounds show up more or less strongly under the same visualisation method.\n\nFor each thing you might put on the plate, what question would its spot answer for you? And if the reaction hadn't finished, versus if ester were lost in workup, at what point would those two stories look different?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the starting acid and alcohol spots tell me whether they got used up, and if the acid spot is still strong on the crude plate, the reaction probably didn't finish. I'm still not sure how to tell a lost product from a missing one, though. I'll run the TLC with acid, alcohol, and crude side by side next time and check if the paper gives any reference for the ester."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:02Z"
+}

@@ -313,21 +313,34 @@ class ZikelatoEducator:
             "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
             "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"}
 
+    extra = {}
+
     def start(self, sc):
         self.problem, self.msgs, self.guard_log = sc["idea"], [], []
-        d = edu_call({"kind": "diagnose", "consent": True, "problem": self.problem, "level": "undergrad",
+        d = edu_call({"kind": "diagnose", "consent": True, **self.extra, "problem": self.problem, "level": "undergrad",
                       "messages": [{"role": "student", "text": self.problem}]})
         self.wall, self.scoop = d.get("wall"), d.get("scoop")
         self.guard_log.append({"diagnosed_wall": self.wall, "diagnosed_scoop": self.scoop, "guarded": False, "fallback": False})
 
     def reply(self, student_text):
         self.msgs.append({"role": "student", "text": student_text})
-        d = edu_call({"kind": "turn", "consent": True, "problem": self.problem, "level": "undergrad",
+        d = edu_call({"kind": "turn", "consent": True, **self.extra, "problem": self.problem, "level": "undergrad",
                       "messages": self.msgs, "wall": self.wall, "scoop": self.scoop})
         out = (d.get("reply") or "").strip()
         self.msgs.append({"role": "tutor", "text": out})
-        self.guard_log.append({"tactics": d.get("tactics"), "guarded": bool(d.get("guarded")), "fallback": False})
+        self.guard_log.append({"tactics": d.get("tactics"), "guarded": bool(d.get("guarded")), "fallback": False,
+                               "version": d.get("version"), "used": d.get("used"), "specialist": d.get("specialist")})
         return out
 
 
 ARMS[ZikelatoEducator.info["arm"]] = ZikelatoEducator
+
+
+def _edu_version(v, what):
+    cls = type("ZikelatoEducator_" + v, (ZikelatoEducator,), {"extra": {"version": v},
+               "info": dict(ZikelatoEducator.info, arm="zikelato_educator_" + v, label=f"Zikelato educator branch {v} ({what})")})
+    ARMS[cls.info["arm"]] = cls
+
+
+_edu_version("v1", "no insight inside a question + 3 few-shot pairs")
+_edu_version("v2", "v1 + router to specialists")

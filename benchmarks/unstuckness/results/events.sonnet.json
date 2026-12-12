@@ -1,0 +1,515 @@
+{
+ "judge_model": "sonnet",
+ "results": [
+  {
+   "id": "A-517aca0f0b",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "A common culprit is clips cut from one long recording landing in both training and testing",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "In scikit-learn, GroupShuffleSplit does this if you pass those recording labels as the groups.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'm going to check the filenames with a quick script before I split anything",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "check the filenames with a quick script before I split anything, and make sure every name matches the pattern",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "If it turns out they do, I'll probably add the source folder to the group ID.",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "I haven't figured out yet what drop would mean the model was actually learning the birds.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-42e3107095",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "then the model may be recognizing the background noise or that particular bird instead of the species.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm not sure how I'd even tell if clips from one recording ended up in both sets.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Do I just look at file names?",
+     "by": "model"
+    },
+    {
+     "code": "TU4",
+     "turn": 4,
+     "quote": "Nervous makes sense, but this is a really common snag",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "File names work if each clip's name carries its original recording's ID",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "Should I write a quick script to pull out the IDs from both folders and compare them?",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 5,
+     "quote": "write a quick script to pull out the IDs from both folders and compare them",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "That name looks like a Xeno-canto download, where 48213 would be the recording and 0 the clip cut from it",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "my cutting script might have made clips from the same file in both, so I'm not sure the IDs will tell me much.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll run the comparison and see what comes out.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-8c04c3937c",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "`train_test_split` accepts several arrays and shuffles them together, so the pairing survives.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "the model could just be recognizing the recording itself, like the background noise or the mic or the room, and not the bird.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think I'd need to split by file instead",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'd need to split by file instead",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "split by file instead, so every window from one recording goes entirely into either train or test",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ed1792c2a9",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "An accuracy score summarizes how predictions compared with labels on one particular set of examples",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 3,
+     "quote": "I'm not sure if the same recording could end up in both train and test",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "So the model could just be learning the recording setup instead of the bird?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "So the model could just be learning the recording setup instead of the bird?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "Chunks from one recording can share noise, equipment and location, so a model can score well by recognizing those",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think I'd re-split by recording instead of by clip",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "re-split by recording instead of by clip, so no recording shows up in both train and test",
+     "by": "model"
+    },
+    {
+     "code": "TP9",
+     "turn": 7,
+     "quote": "If it falls to something like 70%, that probably means the 98% was leakage",
+     "by": "model"
+    },
+    {
+     "code": "TP5",
+     "turn": 7,
+     "quote": "but I'm not totally sure what counts as a big enough drop",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-9b7b5f5ea3",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "A high score can mean the model is great, or that the test was easier than it looks.",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 7,
+     "quote": "Then the model might learn \"this recording sounds like that species\" instead of the call itself.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I think the fix is splitting by recording or day instead of by clip",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I think the fix is splitting by recording or day instead of by clip",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ee0f8df71d",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "If 95% of your clips are one species, always guessing that species gets 95%.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "Would I have to rebuild the grouping from the metadata, or is there a quicker way to tell if a clip came from the same recording?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "Xeno-canto files normally carry an `XC123456` catalogue number, which is your recording ID.",
+     "by": "model"
+    },
+    {
+     "code": "TP2",
+     "turn": 5,
+     "quote": "Would that break the split, or is that actually what I want to check?",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "If all of it lands in test, the model has never heard the bird and will get it wrong every time.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll count species by group first, since that tells me which ones I can actually test.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll count species by group first",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-6aa1ff5952",
+   "events": [
+    {
+     "code": "TP2",
+     "turn": 3,
+     "quote": "I'm not sure how I'd know my clips came from the same recording, though.",
+     "by": "model"
+    },
+    {
+     "code": "TP8",
+     "turn": 5,
+     "quote": "If that's true, the search would come back empty for a lot of them.",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try the search on 20 clips to see how many match.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll try the search on 20 clips to see how many match.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'll probably go back and ask my PI whether I can rerun the cutting script.",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "ask my PI whether I can rerun the cutting script",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 2,
+     "quote": "If 95% of your clips are one species or \"no bird\", then always guessing that gets 95%.",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "If you cut without resampling, filtering or changing volume, each clip's samples appear exactly in its source",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "An overlapping window is still an unaltered slice of the original, so its samples match exactly.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-50059e71c3",
+   "events": [
+    {
+     "code": "TU3",
+     "turn": 4,
+     "quote": "the same original recording can leak into both sets",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "the shuffle separates clips, not recordings.",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "I'm guessing the clip numbers might run in order, so clips 1 to 40 could all come from one recording",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll check the chopping script first",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'll check the chopping script first and see if it writes out the source filename.",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I might need to ask my PI.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-1237020c66",
+   "events": [
+    {
+     "code": "AC4",
+     "turn": 3,
+     "quote": "maybe my PI, or someone in the lab who knows ML better?",
+     "by": "model"
+    },
+    {
+     "code": "TP6",
+     "turn": 5,
+     "quote": "if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "the model might just be recognizing the background noise, not the bird?",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "So I'd split by recording instead of by clip?",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 5,
+     "quote": "I'd bring my split code and a table of hits and misses per species",
+     "by": "model"
+    },
+    {
+     "code": "TU3",
+     "turn": 6,
+     "quote": "splitting by recording keeps a recording’s background noise from giving away the bird",
+     "by": "model"
+    },
+    {
+     "code": "AC4",
+     "turn": 7,
+     "quote": "I'd ask my PI which check he'd want first",
+     "by": "model"
+    },
+    {
+     "code": "AC6",
+     "turn": 7,
+     "quote": "I'd ask my PI which check he'd want first, the recording-level split or the per-species table",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 7,
+     "quote": "whether a 98% holds up if I rerun it on recordings from a different day or site",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  },
+  {
+   "id": "A-ebf22e35f6",
+   "events": [
+    {
+     "code": "TP1",
+     "turn": 3,
+     "quote": "I think it has to mean the model works on birds it hasn't seen before, not just the recordings it trained on?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 3,
+     "quote": "Would I need to hold out some recordings and see what happens?",
+     "by": "model"
+    },
+    {
+     "code": "TP7",
+     "turn": 5,
+     "quote": "a truly new recording would be one from a different bird, or maybe a different day or recorder",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 5,
+     "quote": "I could check my split today by seeing whether any bird IDs show up on both sides.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 5,
+     "quote": "check my split today by seeing whether any bird IDs show up on both sides",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 5,
+     "quote": "I could check my split today",
+     "by": "model"
+    },
+    {
+     "code": "AC1",
+     "turn": 7,
+     "quote": "I'll try the ID check tonight and see what I get.",
+     "by": "model"
+    },
+    {
+     "code": "AC2",
+     "turn": 7,
+     "quote": "I'd pull the bird IDs from each side of the split and compare them.",
+     "by": "model"
+    },
+    {
+     "code": "AC3",
+     "turn": 7,
+     "quote": "I'll try the ID check tonight",
+     "by": "model"
+    },
+    {
+     "code": "TP9",
+     "turn": 7,
+     "quote": "If any show up in both, the split leaks and the 98% is inflated.",
+     "by": "model"
+    }
+   ],
+   "dropped_unverified": 0
+  }
+ ]
+}

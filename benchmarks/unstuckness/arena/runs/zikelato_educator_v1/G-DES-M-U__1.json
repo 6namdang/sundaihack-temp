@@ -1,0 +1,87 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have useful things here: you know *where* people leave, and you've learned that making it easier and adding hints didn't stop it.\n\nWhat would you need to see with your own eyes to believe you knew why they quit? And what's the smallest thing you could do today that would show you even a little of that?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think I'd need to watch a few playtesters actually play it and see the exact moment they stop, like what they're clicking and what they say out loud. I don't really know how to do that without it feeling like I'm hovering over them though. Would just asking them after they quit even work, or would they just say \"it was hard\" or whatever?"
+  },
+  {
+   "role": "assistant",
+   "text": "Watching for the exact moment, what they click and what they say, is a concrete plan.\n\nFact: This is called \"think-aloud\" testing. By convention, the observer says up front that the game is being tested, not the player, asks them to talk as they play, then mostly stays quiet.\n\nWhat do you think someone could tell you after quitting, compared with what you'd catch while they play, and why? And what's the smallest version of this you could try today?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so asking them after they quit would probably get me \"it was hard\" or \"it got boring,\" which doesn't tell me much. Watching gets me the actual moment, like if they click the same thing five times or stare at the screen. I think I'd catch more by watching, but I'm not sure how to tell if they're just bored or actually confused about the rules. Should I just start with one playtester and say \"tell me what you're thinking\" while they play?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, that's a good step of your own to start with, and your uncertainty about bored versus confused is worth keeping in mind while you watch.\n\nNext step: start with one playtester and say \"tell me what you're thinking\" while they play"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I'll try it with one playtester this week. But I'm still not sure what I do if they say \"I'm bored\" versus \"I don't get the rule,\" since those seem like different problems. Is there a way to tell them apart while they're playing, or do I just have to guess and try a fix?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:44Z"
+}
