@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v3",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A common method for this is called thematic analysis, where you label passages in transcripts and then look for patterns across the labels; Braun and Clarke's 2006 article \"Using thematic analysis in psychology\" describes it, and it's used well beyond psychology.\n\nWhen you picture your interviews turned into an argument, what would that argument do that your 90 pages of transcripts don't yet do on their own?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I think it would say why it changed, not just what people remember? Right now it's six people talking about different things, and I can't tell which parts matter. I looked up thematic analysis but I'm not sure whether I should start with codes or with a question."
+  },
+  {
+   "role": "assistant",
+   "text": "If you started with codes today, what would tell you whether something one of your six people said is a part that matters?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly not sure. I guess a part matters if it connects to something another person said too? But I've been reading and I keep flagging random stuff that feels interesting, like one guy's comment about the bakery closing, and I can't tell if that's a real pattern or just what caught my eye."
+  },
+  {
+   "role": "assistant",
+   "text": "Say a sceptic told you the bakery comment only stood out because it caught *your* eye: what would you need to be able to show them to call it a real pattern?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need to show that at least three of the six people mention something like it, not just the bakery guy. Like, if two others talk about shops closing or people leaving the high street, then it's a theme. But I'm honestly not sure yet if that's enough, or whether I'd need to show *why* they all say it, which is the bit I actually care about. I'll go back through the transcripts and pull out every place someone mentions local businesses and see what that looks like."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v3",
+  "label": "Zaha v3 (v1 + follow the student's own uncertainty)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Cannot write it up",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v3",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:45:02Z"
+}

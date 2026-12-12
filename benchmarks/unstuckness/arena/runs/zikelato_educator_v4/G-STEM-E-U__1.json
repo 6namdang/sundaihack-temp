@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "Before I fill in anything, which kind of t-test would you bet on, even from a fuzzy memory, and what about the way you collected your leaf widths makes you lean that way?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think it's a paired one? Since it's the same 12 plants measured before and after, so each plant is kind of its own pair. I'm not 100% sure though, my stats class was kind of a blur. Is that the right instinct or am I mixing it up with something else?"
+  },
+  {
+   "role": "assistant",
+   "text": "Your reason is the part to hold on to, and here is the piece to test it against.\n\nFact: A paired t-test is for two sets of measurements linked one-to-one, such as the same individuals measured twice; an independent (two-sample) t-test is for two separate groups with no such links.\n\nHolding your data up to that definition, what do you conclude about whether you're mixing it up, and why?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so the same 12 plants, measured before and after, means every before number has a matching after number. That's the one-to-one link, right? So I guess yes, I'm not mixing it up, it's paired. Would I still be able to run it in a normal stats program if I just pick \"paired\" from the menu, or is there a catch I should check first?"
+  },
+  {
+   "role": "assistant",
+   "text": "You tied your choice to the one-to-one link in your own data, which is solid reasoning. Before we get to the catch, take a guess, however fuzzy: what do you think would have to be true for a \"paired\" result from that menu to mean something for your 12 plants, and why?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the \"paired\" option would only mean something if each before number really lines up with its own after number from the same plant, which I think I've got. But honestly I'm not sure what the program does with that pairing behind the scenes, or whether it cares if the plants were all different sizes to start. I'd probably just run the paired test and check the output makes sense, but I still don't fully get the catch you're hinting at."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:43:39Z"
+}

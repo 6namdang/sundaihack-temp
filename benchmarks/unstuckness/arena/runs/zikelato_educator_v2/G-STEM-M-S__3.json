@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-M-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "Running it twice and comparing against the paper was a good move: you have a gap you've seen more than once, not just a single bad day.\n\nWhat would you need to see with your own eyes to know where your run and the paper's start to part ways? And what's the smallest thing you could do today that would show you some of that?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need to see the crude mass and the water or byproduct collected at each step, not just the final number? I haven't weighed anything beyond the product, so I'm not sure where to even start. Would checking my TLC plate before workup count as the quick one?"
+  },
+  {
+   "role": "assistant",
+   "text": "Wanting to see what happens along the way, not just the final number, is real progress, and you've already named something you could look at.\n\nPicture that TLC plate before workup: what different things might you see, and what would each tell you about your 20%? What could that plate *not* tell you, even if it looked great?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess if the plate has the starting ester spot still really strong and no clear product spot, that means the reaction isn't going far enough? And if it looks clean but I'm still at 20%, I'm not sure what it would be hiding, maybe losses during workup? I'm not totally sure how to tell which one it is from just looking at it though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've sketched two different explanations and noticed one plate might not separate them. That's careful thinking.\n\nIf each explanation were true in turn, what would have to be different, and at which points in your run could you see that difference? And what could fool you into believing the wrong one?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure. If the plate shows a lot of leftover starting ester, I'd guess the reaction didn't go far enough, but a clean plate could still be hiding losses during workup, and I don't know how to check that. My plan is to weigh the crude before workup next time and see whether the number lines up with what the paper expects."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: The pilot showed nothing",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:39:13Z"
+}

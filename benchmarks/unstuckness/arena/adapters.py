@@ -344,3 +344,5 @@ def _edu_version(v, what):
 
 _edu_version("v1", "no insight inside a question + 3 few-shot pairs")
 _edu_version("v2", "v1 + router to specialists")
+_edu_version("v3", "v1 + follow the student's own uncertainty")
+_edu_version("v4", "v3 + student predicts first")
