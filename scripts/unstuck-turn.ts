@@ -5,6 +5,9 @@
 //
 //   node --env-file=.env.local scripts/unstuck-turn.ts < request.json
 //   node scripts/unstuck-turn.ts --self-test          # offline: stub model, no API key needed
+//   node scripts/unstuck-turn.ts --backend=claude-cli < request.json
+//       # no API key: each model call goes through the `claude` command-line tool in print mode
+//       # (the benchmark arena's keyless backend). For benchmarks only; the app never uses it.
 //
 // Input (stdin): ONE JSON object, the same shape the route accepts:
 //   { "kind": "diagnose" | "turn" | "report", "consent": true, "problem": "...",
@@ -22,8 +25,10 @@
 // the model ids. Keys are read from the environment only and are never printed.
 //
 // Requires Node 22.18+ (built-in TypeScript type stripping). With older Node, use `npx tsx scripts/unstuck-turn.ts`.
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { modelsFromEnv } from "../src/lib/tutor/models.server.ts";
-import type { TutorModels } from "../src/lib/tutor/tutor.server.ts";
+import type { ModelCall, TutorModels } from "../src/lib/tutor/tutor.server.ts";
 import { diagnoseWall, runUnstuckTurn, writeStuckReport } from "../src/lib/tutor/unstuck.server.ts";
 import { unstuckRequestSchema, type UnstuckRequest } from "../src/lib/tutor/unstuck.ts";
 
@@ -45,6 +50,53 @@ function run(models: TutorModels, request: UnstuckRequest) {
   if (kind === "diagnose") return diagnoseWall(models, input);
   if (kind === "report") return writeStuckReport(models, input);
   return runUnstuckTurn(models, input);
+}
+
+/**
+ * Keyless benchmark backend: the `claude` command-line tool in print mode, no tools, no session.
+ * The conversation is passed as a transcript, the same way the arena's Python port does it.
+ */
+function claudeCliModels(): TutorModels {
+  const ids = {
+    tutor: process.env["TUTOR_MODEL"] || "sonnet",
+    judge: process.env["JUDGE_MODEL"] || "haiku",
+  };
+  const call: ModelCall = async ({ which, system, messages }) => {
+    const last = messages[messages.length - 1]?.content ?? "";
+    const earlier = messages
+      .slice(0, -1)
+      .map((message) => `${message.role === "user" ? "Student" : "You"}: ${message.content}`)
+      .join("\n\n");
+    const user =
+      messages.length > 1 ? `${earlier}\n\nStudent: ${last}\n\nWrite your next reply only.` : last;
+    const done = spawnSync(
+      "claude",
+      [
+        "-p",
+        "--model",
+        ids[which],
+        "--system-prompt",
+        system,
+        "--tools",
+        "",
+        "--strict-mcp-config",
+        "--disable-slash-commands",
+        "--no-chrome",
+        "--setting-sources",
+        "project",
+        "--output-format",
+        "json",
+        "--no-session-persistence",
+      ],
+      { input: user, encoding: "utf8", cwd: tmpdir(), timeout: 300_000, maxBuffer: 16_000_000 },
+    );
+    if (done.error) throw done.error;
+    const envelope = JSON.parse(done.stdout) as { is_error?: boolean; result?: string };
+    if (done.status !== 0 || envelope.is_error || !envelope.result?.trim())
+      throw new Error(`claude command-line call failed: ${String(envelope.result).slice(0, 200)}`);
+    return envelope.result.trim();
+  };
+  return { call };
 }
 
 async function selfTest(): Promise<number> {
@@ -97,7 +149,9 @@ if (!parsed.success)
     `Invalid request: ${parsed.error.issues.map((issue) => `${issue.path.join(".") || "request"}: ${issue.message}`).join("; ")}`,
   );
 
-const configured = modelsFromEnv();
+const configured = process.argv.includes("--backend=claude-cli")
+  ? { provider: "claude-cli", models: claudeCliModels() }
+  : modelsFromEnv();
 if (!configured)
   fail(
     "No model provider is configured. Set ANTHROPIC_API_KEY in the environment (for example in .env.local, then run with --env-file=.env.local), or LOVABLE_API_KEY for the Lovable gateway.",

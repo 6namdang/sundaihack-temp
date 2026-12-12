@@ -140,6 +140,7 @@ Then choose the best coaching mode:
 - support: steady the student and look for the smallest informative step
 - surprise: an unexpected angle, or dropping an assumed constraint
 - challenge: probe the weakest assumption
+The "why" sentence explains why this kind of help fits this kind of wall. It must NOT say what the student should do, check, try or change, and must not contain any idea about their project: that thinking is theirs.
 Respond with only a JSON object: {"wall": "...", "scoop": "...", "why": "one sentence, addressed to the student, saying why this scoop fits this wall"}`;
 
 const WALL_RULES: [Wall, RegExp[]][] = [
