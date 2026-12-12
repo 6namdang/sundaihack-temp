@@ -1,10 +1,10 @@
 {
   "kind": "zikelato-groundedness",
   "version": 1,
-  "ranAt": "2026-12-12T20:06:01.567Z",
+  "ranAt": "2026-12-12T20:39:09.607Z",
   "mode": "fixture",
   "origin": "fixture://deterministic",
-  "gitSha": "63e9ba6",
+  "gitSha": "02fb99a",
   "summary": {
     "cases": 5,
     "passed": 5,
@@ -15,13 +15,14 @@
   },
   "validation": {
     "structural": "Validates topic retention, step question, source shape, relevance filtering, and honest abstention using recorded search fixtures — not live web or quote verification.",
-    "grounding": "Not run in fixture mode."
+    "grounding": "Not run in fixture mode.",
+    "ai": "Zikelato AI evaluation skipped: LOVABLE_API_KEY not set"
   },
   "results": [
     {
       "id": "paper-prototyping",
       "interest": "paper prototyping for an app idea",
-      "durationMs": 3,
+      "durationMs": 2,
       "reply": {
         "topic": "paper prototyping for an app idea",
         "sources": [
@@ -53,7 +54,7 @@
     {
       "id": "nike-business",
       "interest": "how Nike became a shoe business",
-      "durationMs": 2,
+      "durationMs": 1,
       "reply": {
         "topic": "how Nike became a shoe business",
         "sources": [
@@ -80,7 +81,7 @@
     {
       "id": "paper-bus-stop",
       "interest": "a paper model of a bus stop for my neighborhood",
-      "durationMs": 1,
+      "durationMs": 2,
       "reply": {
         "topic": "a paper model of a bus stop for my neighborhood",
         "sources": [
@@ -112,7 +113,7 @@
     {
       "id": "grandmother-zine",
       "interest": "a zine about my grandmother's recipes",
-      "durationMs": 1,
+      "durationMs": 0,
       "reply": {
         "topic": "a zine about my grandmother's recipes",
         "sources": [

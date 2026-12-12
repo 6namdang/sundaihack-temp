@@ -1,5 +1,6 @@
 import { interestAnchors, type UnstuckReply } from "./unstuck";
 import { anchorMatchesTitle } from "./unstuck-sources";
+import type { AiEvalReport } from "./groundedness-ai-eval.server";
 import type { GroundingCheck } from "./source-verify";
 import { safePublicUrl } from "./web-tools.server";
 import type { CitedSource } from "./store";
@@ -101,7 +102,10 @@ export type BenchmarkReport = {
   validation: {
     structural: string;
     grounding: string;
+    ai?: string;
   };
+  /** Zikelato AI (Lovable gateway) qualitative judgment of each unstuck reply. */
+  ai?: AiEvalReport;
   results: CaseResult[];
 };
 
@@ -168,22 +172,35 @@ export function summarizeReport(results: CaseResult[]): BenchmarkReport["summary
   return summary;
 }
 
-export function validationNotes(mode: "fixture" | "live", verifyLive: boolean): BenchmarkReport["validation"] {
+export function validationNotes(
+  mode: "fixture" | "live",
+  verifyLive: boolean,
+  aiRan: boolean,
+  aiSkipped?: string,
+): BenchmarkReport["validation"] {
+  const ai = aiRan
+    ? "Each case judged by Zikelato AI (gpt-6-astra via Lovable gateway) for relevance, pedagogy, and citation quality."
+    : aiSkipped
+      ? `Zikelato AI evaluation skipped: ${aiSkipped}`
+      : undefined;
   if (mode === "fixture") {
     return {
       structural: "Validates topic retention, step question, source shape, relevance filtering, and honest abstention using recorded search fixtures — not live web or quote verification.",
       grounding: "Not run in fixture mode.",
+      ai,
     };
   }
   if (verifyLive) {
     return {
       structural: "Same structural checks as fixture mode, on replies produced by live search/fetch.",
       grounding: "Each cited URL is fetched; pass requires readable HTML and a substantial phrase from the quote appearing on the page. Does not judge factual correctness or source quality.",
+      ai,
     };
   }
   return {
     structural: "Live web retrieval without post-hoc quote verification.",
     grounding: "Skipped (set ZIKELATO_BENCHMARK_VERIFY=1).",
+    ai,
   };
 }
 
@@ -204,11 +221,18 @@ export function benchmarkReportToCsv(report: BenchmarkReport): string {
     "structural_pass",
     "grounding_pass",
     "quote_verified",
+    "ai_pass",
+    "ai_relevance",
+    "ai_pedagogy",
+    "ai_citation_quality",
+    "ai_rationale",
     "duration_ms",
   ];
   const lines = report.results.map((row) => {
     const s = row.reply.sources;
     const quoteVerified = row.grounding?.sources.filter((v) => v.quoteOnPage).length ?? "";
+    const aiCase = report.ai?.cases.find((item) => item.id === row.id);
+    const aiEval = aiCase?.eval;
     return [
       row.id,
       row.interest,
@@ -225,6 +249,11 @@ export function benchmarkReportToCsv(report: BenchmarkReport): string {
       row.score.pass && !row.error ? "yes" : "no",
       row.grounding ? (row.grounding.pass ? "yes" : "no") : "n/a",
       quoteVerified === "" ? "n/a" : String(quoteVerified),
+      aiEval ? (aiEval.pass ? "yes" : "no") : aiCase?.error ? "error" : "n/a",
+      aiEval ? String(aiEval.relevance) : "",
+      aiEval ? String(aiEval.pedagogy) : "",
+      aiEval ? String(aiEval.citationQuality) : "",
+      aiEval?.rationale ?? aiCase?.error ?? "",
       String(row.durationMs),
     ].map(csvCell).join(",");
   });
@@ -234,7 +263,7 @@ export function benchmarkReportToCsv(report: BenchmarkReport): string {
 export function benchmarkSummaryCsv(report: BenchmarkReport): string {
   const s = report.summary;
   return [
-    "ran_at,mode,git_sha,origin,cases,structural_passed,structural_failed,structural_pass_rate,grounding_passed,grounding_failed,grounding_pass_rate,with_sources,abstained",
+    "ran_at,mode,git_sha,origin,cases,structural_passed,structural_failed,structural_pass_rate,grounding_passed,grounding_failed,grounding_pass_rate,ai_passed,ai_failed,ai_pass_rate,with_sources,abstained",
     [
       report.ranAt,
       report.mode,
@@ -247,6 +276,9 @@ export function benchmarkSummaryCsv(report: BenchmarkReport): string {
       s.groundingPassed ?? "",
       s.groundingFailed ?? "",
       s.groundingPassRate ?? "",
+      report.ai?.summary?.passed ?? "",
+      report.ai?.summary?.failed ?? "",
+      report.ai?.summary?.passRate ?? "",
       s.withSources,
       s.abstained,
     ]

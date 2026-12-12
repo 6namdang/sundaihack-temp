@@ -43,7 +43,7 @@ describe("groundedness benchmark scoring", () => {
       origin: "fixture://deterministic",
       gitSha: "abc",
       summary: summarizeReport(results),
-      validation: validationNotes("fixture", false),
+      validation: validationNotes("fixture", false, false, "LOVABLE_API_KEY not set"),
       results,
     };
     expect(benchmarkReportToCsv(report)).toContain("demo");

@@ -12,6 +12,7 @@ import {
   type BenchmarkReport,
   type CaseResult,
 } from "./groundedness-benchmark";
+import { evaluateBenchmarkWithAi, shouldRunAiEval } from "./groundedness-ai-eval.server";
 import { verifyCitedSources } from "./source-verify";
 import { composeUnstuck } from "./unstuck";
 import { handleUnstuck } from "./unstuck.server";
@@ -107,6 +108,21 @@ export async function runGroundednessBenchmark(mode: BenchmarkMode = resolveBenc
   }
 
   const ranAt = new Date().toISOString();
+  const runAi = shouldRunAiEval();
+  const ai = runAi
+    ? await evaluateBenchmarkWithAi(
+        results.map((row) => ({
+          id: row.id,
+          caseDef: GROUNDEDNESS_CASES.find((item) => item.id === row.id)!,
+          reply: row.reply,
+        })),
+      )
+    : undefined;
+  const aiSkipped = !runAi
+    ? process.env.ZIKELATO_BENCHMARK_AI === "0"
+      ? "ZIKELATO_BENCHMARK_AI=0"
+      : "LOVABLE_API_KEY not set"
+    : undefined;
   return {
     kind: "zikelato-groundedness",
     version: 1,
@@ -115,7 +131,8 @@ export async function runGroundednessBenchmark(mode: BenchmarkMode = resolveBenc
     origin: mode === "live" ? ORIGIN : "fixture://deterministic",
     gitSha: gitSha(),
     summary: summarizeReport(results),
-    validation: validationNotes(mode, verifyLive),
+    validation: validationNotes(mode, verifyLive, Boolean(ai?.summary), aiSkipped),
+    ai,
     results,
   };
 }
