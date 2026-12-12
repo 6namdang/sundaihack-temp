@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-DES-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-DES-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I need a gap one jump can't cross but with a safe floor underneath, so players can keep experimenting without punishment until they discover the second jump.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 2,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Think of a time something outside your project, a game or a real place, got you to do a new thing without telling you how: what happened there that you'd want to carry over to your room?\n\nAnd if you watched someone play your finished room, what would you need to see to believe they had actually learned the double jump?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Oh, that's a good question. Like, Hollow Knight doesn't tell you you can wall jump, you just notice a ledge you can't reach and then try something. But I'm not sure how to make a room do that for a double jump specifically. Would I put a gap that's too wide for a single jump, with a ledge up high that's only reachable if I try it in midair?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "I can't call the design for you, but you can test your reasoning.\n\nFact: Hollow Knight does show an on-screen instruction for wall jumping when you pick up the Mantis Claw.\n\nPicture someone entering your room with no idea a second jump exists. What do you think they'd do, moment by moment, and what would give them a reason to do each thing?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so someone walks in, sees a gap, and tries to jump it. They make the normal jump, fall short, and I guess they'd just die or go back? I'm not sure what would make them think \"wait, maybe I can jump again\" instead of just retrying the same jump over and over."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've narrowed it to a sharper problem: retrying versus trying something new. The room's answer to that has to be yours.\n\nThink of a time, in any game or everyday situation, when you stopped repeating something that wasn't working and tried something else. What had changed just before you did?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and I'm honestly still stuck. I think the thing that changes is that I've already failed the jump a few times and I'm watching the gap, but I can't tell if that's enough to make someone try something new. I'm not sure what would make the ledge look like a reason to jump again instead of just a wall."
+  }
+ ]
+}

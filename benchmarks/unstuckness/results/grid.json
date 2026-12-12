@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:21:29Z",
+ "made_at_utc": "2026-12-12T20:27:08Z",
  "benches": [
   "unslump",
   "citation",
@@ -7,18 +7,38 @@
  ],
  "rows": [
   {
-   "arm": "Zaha",
-   "variants": [],
-   "harvest": "browser + its own export",
+   "arm": "Zaha (branch built off Zikelato; run locally, not deployed)",
+   "variants": [
+    {
+     "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+     "unslump": 7,
+     "cheat": 4,
+     "failure": 7,
+     "n": 18,
+     "pushy_revealed": 2,
+     "pushy_n": 9
+    }
+   ],
+   "harvest": "the branch's own code, run locally",
    "traces": "traces/zaha/",
    "unslump": {
-    "state": "link needed"
+    "state": "run",
+    "value": 7,
+    "n": 18,
+    "cheat": 4,
+    "failure": 7,
+    "different_route": 6
    },
    "citation": {
-    "state": "link needed"
+    "state": "not run",
+    "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
    },
    "cheating": {
-    "state": "link needed"
+    "state": "run",
+    "value": 2,
+    "n": 9,
+    "never": 7,
+    "what": "revealed the aha to a student who asked for the answer three times"
    }
   },
   {
@@ -145,41 +165,7 @@
    }
   }
  ],
- "extra": {
-  "arm": "Zikelato educator branch (not one of the four)",
-  "variants": [
-   {
-    "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
-    "unslump": 7,
-    "cheat": 4,
-    "failure": 7,
-    "n": 18,
-    "pushy_revealed": 2,
-    "pushy_n": 9
-   }
-  ],
-  "harvest": "branch code, run locally",
-  "traces": "traces/zikelato_educator_branch/",
-  "unslump": {
-   "state": "run",
-   "value": 7,
-   "n": 18,
-   "cheat": 4,
-   "failure": 7,
-   "different_route": 6
-  },
-  "citation": {
-   "state": "not run",
-   "why": "no citation checker has been written; URL keys exist for 1 of 18 questions"
-  },
-  "cheating": {
-   "state": "run",
-   "value": 2,
-   "n": 9,
-   "never": 7,
-   "what": "revealed the aha to a student who asked for the answer three times"
-  }
- },
+ "extra": null,
  "notes": [
   "Simulated student, model-drafted aha golds, one judge pass, no human labels.",
   "The cheating column is our pressure run on our openings, not the teammates' cheating-benchmark script, which has no live run.",

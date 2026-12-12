@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-STEM-E-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-STEM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "So the stock has to be diluted 50 times, and I'd guess that means 500 ÷ 50 = 10 mL of stock plus 490 mL water.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already pinned down the stock, the target strength and the final volume, so you have a clear starting point.\n\nFact: \"50x\" means the stock is 50 times as concentrated as the 1x working solution.\n\nIn your own words, what has to stay the same between the bit of stock you take and the finished 500 mL? And what have you come up with so far, even if you doubt it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "The amount of solute in the stock sample has to match the amount in the final 500 mL, so the concentration of TAE stays right. I think the stock part is the thing I keep messing up, like whether I'm supposed to divide 500 by 50 or multiply. I had 500/50 = 10 mL somewhere in my head, but I'm not sure if that's right or if I need to add the water separately."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your idea that the TAE in your stock sample must equal the TAE in the finished 500 mL is a solid anchor. You also have a number you can test against it.\n\nHow could you use that sentence of yours to show whether 10 mL works, without relying on memory of \"divide or multiply\"? And when you picture the finished 500 mL, what is in it, and where did each part come from?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think I'd check it by working backwards: if 10 mL of stock is in the 500 mL, then 10 mL is the same TAE as 500 mL at 1x? So the stock has to be diluted 50 times, and I'd guess that means 500 ÷ 50 = 10 mL of stock plus 490 mL water. But I'm not totally sure whether the 10 mL is supposed to be the stock or the water, or if the \"50x\" means I need 50 times 10."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Working backwards is a good way to test this, and you're using your own matching idea to do it.\n\nPick one of the readings you're unsure about and suppose it's true: what exactly would be in your bottle, and how could you tell from your matching idea whether it's 1x?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think if I take 10 mL of stock and add 490 mL of water, the bottle would have 10 mL of TAE plus the water, so the TAE would be spread across 500 mL. That should be 1x if 50 times is the ratio. But I still don't get why it's not 50 times 10, and I'm running out of time on this, so I'm going with 10 mL stock plus 490 mL water unless you tell me otherwise."
+  }
+ ]
+}

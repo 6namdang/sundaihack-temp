@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-STEM-H-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-STEM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I was trying to prove harm I can't test; with water and a microscope I can ask how much microplastic is in this pond, and accept whatever answer I get.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "Maybe the question I can answer is how much microplastic is in the water, and whether it varies between spots in the pond?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Suppose your job flipped and you had to convince someone the fish are doing fine despite any microplastics. What would you need to see with your own eyes to believe it?\n\nAnd which parts of \"microplastics are harming the fish\" can what you have in hand speak to, and which can't it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok so if I had to argue the fish are fine, I'd probably want to see them healthy, like normal size and swimming around, and maybe compare them to fish in another pond. I think my three water samples only show whether there's plastic in the water, not what it does to the fish? Though I'm not totally sure how you'd even test the fish without hurting them."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Fact: At US universities, research on live fish, sometimes even observation, usually needs review by an animal care committee (IACUC), so ask your advisor before starting.\n\nImagine your comparison shows the two ponds' fish differ. What would a sceptic say about that result?\n\nAnd if \"harming the fish\" didn't have to be your claim, what question could your study answer convincingly with what's within your reach?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, a skeptic would probably say the ponds differ in a bunch of other ways too, like food, temperature, or how crowded they are, so the plastic might not be the reason. I guess then I can't really say the plastic caused anything. Maybe the question I can answer is how much microplastic is in the water, and whether it varies between spots in the pond?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've narrowed this to something you can explain your reasons for.\n\nIf two spots gave you different numbers, what would have to be true for you to believe the difference really comes from the pond?\n\nAnd what's the smallest piece of this you could try today to find out whether your plan works?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly, I think the spots would need to be sampled the same way, same volume and same day, with blank samples so I know the plastic isn't just coming from my own gear. I'm still not sure how many spots I'd need before a difference means anything. I think I'd start by running a blank through the microscope tomorrow, but I'm not confident that's the right first step."
+  }
+ ]
+}

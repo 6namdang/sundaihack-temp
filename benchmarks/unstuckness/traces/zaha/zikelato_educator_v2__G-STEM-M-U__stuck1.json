@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-STEM-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I'd want to see it work on recordings it never saw during training, not just the ones I tested on?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You have a clear number to question, and saying you don't know how to check it is a useful place to start.\n\nWhat would you need to see with your own eyes to believe your classifier really recognizes these birds? And if the 98% were fooling you, how might that happen, given how you got it?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I guess I'd want to see it work on recordings it never saw during training, not just the ones I tested on? But I'm not sure that's what they mean. Like, I split my data 80/20 randomly, so the test set should be new stuff, right? Or could the same bird or same recording be in both halves somehow?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've already put your finger on something important by asking what \"new\" really means for your test set. You can reason this one through.\n\nWhen your 80/20 split shuffles your data, what exactly is one item being shuffled, and where does each one come from? And when you imagine your classifier out in use, what would have to be true of a sound for it to count as new?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, I think each item is one recording clip? Like one 5-second chunk of audio. And I'm guessing the clips come from a bunch of recordings, so maybe a lot of clips come from the same long recording or the same bird? So if I shuffle clips, the same bird could end up in train and test. Is that what makes it not new?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You traced this yourself, from \"new recordings\" down to what actually gets shuffled. I won't rule on it for you, because you can argue it and then test it against your own data.\n\nWhat's the smallest thing you could do today that would tell you whether your worry is real here, and why would it tell you that?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think the smallest thing is to check whether any recording IDs show up in both halves of my split. If they do, the 98% is probably inflated, but I'm not sure how I'd fix the split yet. I'll look at that tomorrow and let my PI know where I landed."
+  }
+ ]
+}

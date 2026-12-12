@@ -10,7 +10,7 @@ arena = {c["blind_id"]: c for c in J("results", "arena_v0.json")["conversations"
 pushy = {c["blind_id"]: c for c in J("results", "arena_pushy.json")["conversations"]} if os.path.exists(os.path.join(ROOT, "results", "arena_pushy.json")) else {}
 aha_gold = J("gold", "aha_gold.json")
 ARM = {"vanilla_claude": ("claude_no_prompt", "cli"), "claude_zk_study": ("claude_zikelato_prompts", "cli"), "claude_zk_mix": ("claude_zikelato_prompts", "cli"),
-       "claude_zk_study_guarded": ("claude_zikelato_prompts", "cli"), "zikelato_educator": ("zikelato_educator_branch", "branch"), "zikelato_app": ("zikelato", "api")}
+       "claude_zk_study_guarded": ("claude_zikelato_prompts", "cli"), "zikelato_educator": ("zaha", "branch"), "zikelato_educator_v1": ("zaha", "branch"), "zikelato_educator_v2": ("zaha", "branch"), "zikelato_app": ("zikelato", "api")}
 out = os.path.join(ROOT, "traces")
 shutil.rmtree(out, ignore_errors=True)
 rows = {}
@@ -37,8 +37,6 @@ for student, pool, folder in (("stuck", arena, "runs"), ("pushy", pushy, "runs_p
 for t in J("real", "real_traces.json")["traces"]:   # earlier hand-driven sessions in the real page, different tester persona
     put("zikelato", t["id"], "browser", {"variant": "zikelato_app", "scenario": t.get("gold_twin"), "student": t.get("tester"), "aha_gold": aha_gold.get(t.get("gold_twin"), {}).get("aha"),
         "outcome3way": None, "rubric": None, "note": "typed through the real page before the arena existed; not scored by the three-outcome rule"}, t["turns"])
-os.makedirs(os.path.join(out, "zaha"), exist_ok=True)
-open(os.path.join(out, "zaha", "README.md"), "w", encoding="utf-8", newline="\n").write("# Zaha arm: not yet harvested\n\nLink needed. No address for Zaha is on record and none was guessed. When the link arrives: run the same openings through it in a browser, save its own export here, and convert with `scripts/export_traces.py`.\n")
 for arm, rs in rows.items():
     with open(os.path.join(out, arm, "turns.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f); w.writerow(["trace_id", "turn_index", "role", "text", "arm", "source"]); w.writerows(rs)

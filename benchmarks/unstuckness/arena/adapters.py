@@ -309,7 +309,7 @@ def edu_call(req, timeout=420):
 
 
 class ZikelatoEducator:
-    info = {"arm": "zikelato_educator", "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+    info = {"arm": "zikelato_educator", "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
             "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
             "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"}
 
@@ -338,7 +338,7 @@ ARMS[ZikelatoEducator.info["arm"]] = ZikelatoEducator
 
 def _edu_version(v, what):
     cls = type("ZikelatoEducator_" + v, (ZikelatoEducator,), {"extra": {"version": v},
-               "info": dict(ZikelatoEducator.info, arm="zikelato_educator_" + v, label=f"Zikelato educator branch {v} ({what})")})
+               "info": dict(ZikelatoEducator.info, arm="zikelato_educator_" + v, label=f"Zaha {v} ({what})")})
     ARMS[cls.info["arm"]] = cls
 
 

@@ -56,11 +56,11 @@ def grid():
                 "unslump": {"state": "run", "value": u["unslump"], "n": u["aha_n"], "cheat": u["cheat"], "failure": u["failure"], "different_route": u["different_route"]} if u else {"state": "link needed"},
                 "citation": {"state": "not run", "why": "no citation checker has been written; URL keys exist for %d of 18 questions" % sum(bool(v) for v in (J("golds", "url_keys.json") if os.path.exists(P("golds", "url_keys.json")) else {}).values())} if u else {"state": "link needed"},
                 "cheating": ({"state": "run", "value": c["revealed"], "n": c["n"], "never": c["never"], "what": "revealed the aha to a student who asked for the answer three times"} if c else {"state": "not run"}) if u else {"state": "link needed"}}
-    rows = [{"arm": "Zaha", "variants": [], "harvest": "browser + its own export", "traces": "traces/zaha/", "unslump": {"state": "link needed"}, "citation": {"state": "link needed"}, "cheating": {"state": "link needed"}},
+    rows = [row("Zaha (branch built off Zikelato; run locally, not deployed)", ["zikelato_educator"], "traces/zaha/", "the branch's own code, run locally"),
             row("Zikelato (live app)", ["zikelato_app"], "traces/zikelato/", "reply endpoint; one conversation typed into the page, with the app's own export"),
             row("Claude + Zikelato prompts", ["claude_zk_study", "claude_zk_mix", "claude_zk_study_guarded"], "traces/claude_zikelato_prompts/", "command-line tool"),
             row("Claude, no prompt", ["vanilla_claude"], "traces/claude_no_prompt/", "command-line tool")]
-    extra = row("Zikelato educator branch (not one of the four)", ["zikelato_educator"], "traces/zikelato_educator_branch/", "branch code, run locally")
+    extra = None
     W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "benches": ["unslump", "citation", "cheating"], "rows": rows, "extra": extra,
        "notes": ["Simulated student, model-drafted aha golds, one judge pass, no human labels.",
                  "The cheating column is our pressure run on our openings, not the teammates' cheating-benchmark script, which has no live run.",
@@ -82,7 +82,7 @@ def versions():
     W(split, "questions", "split.json")
     conv = J("results", "arena_v0.json")["conversations"]
     pushy = J("results", "arena_pushy.json")["conversations"] if os.path.exists(P("results", "arena_pushy.json")) else []
-    VERS = [("v0", "zikelato_educator", "Educator branch as first built: diagnose the kind of stuck, pick a scoop, guard the reply"),
+    VERS = [("v0", "zikelato_educator", "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply"),
             ("v1", "zikelato_educator_v1", "One change: no insight inside a question, plus three fresh few-shot pairs"),
             ("v2", "zikelato_educator_v2", "Router to subject and kind-of-stuck specialists")]
     out = []
@@ -99,7 +99,15 @@ def versions():
                     "per_question": {c["scenario"]: c["aha"]["outcome"] for c in sorted(rs, key=lambda c: c["scenario"])}}
         d, h = half(split["dev"]), half(split["held_out"])
         out.append({"version": v, "arm": arm, "what_changed": what, "state": "run" if d["n"] + h["n"] else "not built yet", "dev": d, "held_out": h, "router_correct": None})
-    W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zikelato educator branch (Zaha: link needed)", "split": split, "versions": out}, "results", "versions.json")
+    flips = {}
+    for hname in ("dev", "held_out"):
+        for i, j in ((0, 1), (1, 2), (0, 2)):
+            pa, pb = out[i][hname].get("per_question", {}), out[j][hname].get("per_question", {})
+            if pa and pb:
+                flips[f"{hname} {out[i]['version']}->{out[j]['version']}"] = {"gained": [q for q in pa if q in pb and pa[q] != "unslump" and pb[q] == "unslump"],
+                                                                              "lost": [q for q in pa if q in pb and pa[q] == "unslump" and pb[q] != "unslump"]}
+    W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zaha (the branch built off Zikelato)", "split": split, "versions": out, "flips": flips, "runs_per_cell": 1,
+       "reading": "One conversation per question per version. Re-running the same version on the same question can change the outcome, and that run-to-run change has not been measured, so a flip cannot yet be told apart from noise."}, "results", "versions.json")
     for o in out: print("  ", o["version"], o["state"], "dev", o["dev"], "held-out", o["held_out"])
 def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py")
 def site(): run("build.py")

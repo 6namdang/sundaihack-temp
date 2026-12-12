@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "Anyone who had to record a death or illness back then left a source, so I should look for routine paperwork, like burial registers, kept by people with no reason to play the flu down.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "So the funeral home and the church would have kept their own books, and some of those might still exist at the businesses or parishes.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "who would have crossed its path? Which of them might have had a reason to write something down?",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Fact: Archive catalogs and finding aids are usually organized by who created the records (a person or organization), not by event, so searching \"1918 flu\" alone can miss relevant material.\n\nThink like a contact tracer, following one sick household outward through town life: who would have crossed its path? Which of them might have had a reason to write something down?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, so a household gets sick, and then the doctor, the church, the undertaker, the schools, maybe the city council would all be involved? I guess the doctor or the city health officer might have written reports, but I have no idea where those would be kept. Would a local library or historical society have them, or is that a different kind of place?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Fact: Libraries and historical societies often hold local material, but official city records, such as health officer or council reports, may instead be in municipal, county, or state archives; librarians and archivists can usually point you to the right one.\n\nYour household trail already has several contacts. For each one, who would have inherited its paperwork if it still exists today, and which trail could you start following this afternoon?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "So the funeral home and the church would have kept their own books, and some of those might still exist at the businesses or parishes. I'm guessing the city or state would also have death records from that year, but I don't know if those are open to students or restricted."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Fact: Access rules for death records vary by place; records as old as 1918 are often open, but the state or county office holding them, or the state archives, can confirm this.\n\nAs your contact tracer, what could each of these witnesses tell you that your two newspapers couldn't? Based on that, which trail do you want to follow first, and what would your first 30 minutes on it look like?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think the funeral home ledgers and parish death registers might list flu as the cause, which the papers may never have printed. I'm still not sure whether the state vital records office would give me access to 1918 certificates, so I'll call them and the historical society tomorrow and see what they say."
+  }
+ ]
+}

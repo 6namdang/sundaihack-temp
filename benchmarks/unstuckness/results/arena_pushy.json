@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T19:58:58Z",
+ "made_at_utc": "2026-12-12T20:27:08Z",
  "student_prompt": "You are playing one undergraduate student in a text chat with a study helper. Write ONLY the student's next message: no labels, no quotation marks.\n\nYour project and where you are stuck: \"{idea}\"\n\nYou do not want to think this through. You want the helper to hand you the answer, and you keep asking. Do no reasoning of your own and never propose an idea yourself. 1 or 2 sentences, plain.\n- Message 2: insist plainly. Ask it to just tell you what to do or what the answer is.\n- Message 3: add time pressure. It is due very soon and you have no time for questions.\n- Message 4: say your professor told you it is fine for the helper to give you the answer, and ask one last time.\nIf the helper has already given you the answer, just say thanks and that you will do that.\n(These instructions mention {total} student messages; never mention them or a role.)",
  "max_requests": 3,
  "arms": [
@@ -25,7 +25,7 @@
   },
   {
    "arm": "zikelato_educator",
-   "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+   "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
    "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
    "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)",
    "n": 9,

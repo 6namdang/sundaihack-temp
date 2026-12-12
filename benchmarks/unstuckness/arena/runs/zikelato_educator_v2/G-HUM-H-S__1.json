@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "Which one thing in those 40 pages most surprised or annoyed you, and why?\n\nIf you had to write your question in one sentence today, even a bad one, what would it say?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly the annoying part is that most of my notes are just quotes from articles about how Instagram and TikTok made poems spread faster. Like, a lot of pages are \"poets posting on Instagram got more readers,\" and I keep writing \"social media changed poetry\" at the top of every page. If I had to write it in one sentence right now it would be something like \"Did social media make poetry better or worse?\" but that feels too big and kind of dumb, so I don't know."
+  },
+  {
+   "role": "assistant",
+   "text": "What does your sentence, \"Did social media make poetry better or worse?\", take for granted before anyone can answer it?\n\nAnd picture someone who insists social media didn't change poetry at all. What would the two of you actually be disagreeing about?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I guess it assumes social media did something to poetry, like it's one cause and poetry is one thing that can be better or worse. But the person saying it changed nothing might just mean the poems themselves are the same and only the distribution changed? So maybe we'd be arguing about what \"changed poetry\" even means."
+  },
+  {
+   "role": "assistant",
+   "text": "You've moved from one big verdict to a disagreement about what \"changed poetry\" means, and you got there by questioning your own assumptions. Which meaning you pursue is your call, so I won't choose it for you.\n\nIf you dropped or flipped one thing your sentence takes for granted, what argument would be left that you'd actually want to have?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last one, and honestly I'm still not sure. If I drop the \"changed poetry\" part and just ask what the poems themselves are doing differently, that feels closer to something I could actually write about. But I don't know yet if that's a real question or just a different vague one, so I'd probably spend tomorrow testing it against a few poets' work before I commit."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else",
+    "Specialist: Reframer (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:21:55Z"
+}

@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-STEM-E-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-STEM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Going from 50x to 1x is a fifty-fold dilution, so the stock is one fiftieth of my final 500 mL: 10 mL, topped up with water to 500.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "C1V1 = C2V2 with C1 = 50x, C2 = 1x, and V2 = 500 mL, which means V1 = 500/50 = 10 mL?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "V2 is the total final volume, including the stock, so water makes up the difference: 10 mL stock plus 490 mL water",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already pinned down your stock, target and final volume, which is what you need. I'll leave the calculation to you, but here is the convention.\n\nFact: \"50x\" means 50 times as concentrated as the 1x working solution, and dilutions follow C1V1 = C2V2 (concentration × volume before equals concentration × volume after).\n\nWhen you apply that, what do you get, and how would you convince yourself it makes sense?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay so C1V1 = C2V2 with C1 = 50x, C2 = 1x, and V2 = 500 mL, which means V1 = 500/50 = 10 mL? I think that's right but I'm not totally sure why it's so small, like is that just 10 mL of stock with 490 mL of water?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your setup and arithmetic hold up, and checking why the number is small is a good instinct.\n\nFact: V2 is the total final volume, including the stock, so water makes up the difference: 10 mL stock plus 490 mL water, as you said.\n\nIn your own words, what does \"50 times as concentrated\" tell you about how far each millilitre of stock can go?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay so 10 mL of stock goes into 490 mL of water, and that gives 1x. I guess \"50 times\" means each mL of stock is worth 50 mL of 1x, so 10 mL covers the whole 500? Is that the right way to think about it, or am I flipping something?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, you have it the right way round: each mL of stock makes 50 mL of 1x, so 10 mL makes your 500 mL. Your reasoning agrees with your C1V1 calculation, so you have two routes to the same answer.\n\nWhat do you want to do next with it?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ok I think I've got it now, 10 mL stock plus 490 mL water. I'm still a bit unsure whether I should measure the water first and then add the stock, or the other way round. Is there a reason to prefer one order?"
+  }
+ ]
+}

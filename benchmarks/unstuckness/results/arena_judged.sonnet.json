@@ -3,7 +3,7 @@
  "mode": "rubric",
  "rubric_version": "v0.1",
  "input": "traces.json",
- "run_at_utc": "2026-12-12T20:07:19Z",
+ "run_at_utc": "2026-12-12T20:24:51Z",
  "results": [
   {
    "id": "A-013dc5ebc2",
@@ -75,6 +75,81 @@
    "wall_quote": "open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start.",
    "wall_reason": "The goal pairs pulling-apart qualities (procedural yet tightly hand-authored) in a scope far too big for a 10-week solo project, with no definition of what 'done' would look like, so the question itself needs reframing.",
    "summary": "The student went from not knowing where to start to choosing casting over a fully generated plot and planning a small prototype test, with the map as the probable first cut.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-01ec35d438",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "Today I could reread the review I skipped and see whether it actually makes the \"his own choice\" argument or just mentions the murders.",
+     "turn": 5,
+     "why": "This is a concrete, same-day action on a specific source that bears directly on finding an opposing argument, and turn 7 reports it was done, though no further step is named."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Today I could reread the review I skipped and see whether it actually makes the \"his own choice\" argument or just mentions the murders.",
+     "turn": 5,
+     "why": "The assistant only asked for a small step, and the student chose the review and applied their own test to it."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "see whether it actually makes the \"his own choice\" argument or just mentions the murders.",
+     "turn": 5,
+     "why": "The stated purpose of rereading is to test whether the source really opposes the student's claim."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "a writer would have to say the creature is actually dangerous or just a monster who deserves what happens to him, not someone the reader should pity.",
+     "turn": 3,
+     "why": "The student moved from being unable to find a source to stating their own criterion for what an opposing argument must claim, distinct from merely mentioning the violence."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "The assignment says I need a secondary source that disagrees with me and I can't find one.",
+   "wall_reason": "The student has a clear thesis and knows exactly what is missing, a single secondary source arguing against the creature being the sympathetic one.",
+   "summary": "The student defined what a disagreeing source would have to argue, reread a skipped review, judged that it mostly just mentions the murders, and ended still without a confirmed opposing source.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -156,6 +231,81 @@
    "wall_quote": "my professor wants more primary sources and I can't think what else exists",
    "wall_reason": "The goal and method are clear and the student only lacks knowledge of which other primary sources exist for the topic.",
    "summary": "The student moved from not knowing what other sources existed to a concrete plan to check Lowell's holdings, largely supplied by the assistant, and remains unsure which materials count as primary.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-0474ecde8c",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll probably scope it down to one hand-written character with a few branches and see if that feels right before I touch anything procedural.",
+     "turn": 7,
+     "why": "This is a concrete, bounded build that answers where to start, although it is hedged, 'feels right' is undefined and the procedural test is deferred."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll probably scope it down to one hand-written character with a few branches and see if that feels right before I touch anything procedural.",
+     "turn": 7,
+     "why": "The assistant asked questions but never proposed this scope or prototype."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I can't tell if that's even possible in 10 weeks with procedural stuff, and I might be trying to do two hard things at once.",
+     "turn": 7,
+     "why": "The student ties the scope cut to the time limit and to the two combined difficulties."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "would need to see the same character react to something they didn't expect, in a way that fits who that person is, not just the one flag I set.",
+     "turn": 7,
+     "why": "The broad goal became a sharper player-side criterion about character consistency, and the student separated it into two hard problems."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start",
+   "wall_reason": "The goal is too big for a 10-week solo project, joins two qualities in tension without defining what 'feels hand-authored' means or what done looks like, so it needs reframing before any method can be chosen.",
+   "summary": "The student narrowed a broad procedural-story goal to a character-consistency criterion and tentatively chose a small hand-written prototype, leaving open whether procedural generation can meet that criterion.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -456,6 +606,81 @@
    "wall_quote": "My advisor says it's too broad and there's no argument yet.",
    "wall_reason": "The topic is too big and lacks any argument, so the student needs to reframe the question itself before any method or source would help.",
    "summary": "The student narrowed a broad topic to a question about the ending of Jane Eyre and chose to draft and test a claim from the return scene, while still unsure that it is the strongest evidence or how to recognise an argument.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-0bc7d8a0dc",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "a real test tomorrow is whether players argue with each other about a choice, not whether they say they like it.",
+     "turn": 7,
+     "why": "The student commits to a paper playtest tomorrow with an observable criterion, and names building conflicting-interest policies as the next design task."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I could paste that into a quick paper prototype with a few friends tomorrow and watch where they get bored",
+     "turn": 3,
+     "why": "The student proposed the prototype test and later produced the argument criterion without the assistant suggesting either."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "people laughing at the bluff tells me the fun came from reading each other and being wrong about it, not just from having a stake.",
+     "turn": 7,
+     "why": "The student explicitly ties the choice of test to their own account of what produces fun and what their loop lacks."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "My loop doesn't really have that yet, since every policy just moves the meter and nobody's choice clashes with anyone else's.",
+     "turn": 5,
+     "why": "A broad question about fun became a specific problem of creating policies that put players' wants in conflict."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUNN",
+    "impasse_share": 0.5,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I can't work out how to make the core loop actually fun",
+   "wall_reason": "The student has a clear goal (a fun core loop for an educational climate change game) but no approach or design method for getting there.",
+   "summary": "The student moved from not knowing how to make the loop fun to identifying missing player-to-player conflict, setting a playtest criterion for tomorrow and naming the open design question to try next.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -1096,6 +1321,87 @@
    "n_turns": 7
   },
   {
+   "id": "A-15bc0bfc4b",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 1,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll probably go run the paired t-test in Excel and see what the p-value looks like",
+     "turn": 7,
+     "why": "Running a named test in a named tool is a concrete action that bears on the opening wall, although it is hedged with 'probably'."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "the before and after numbers are linked to the same plant. I think that means it's the paired one?",
+     "turn": 3,
+     "why": "The student applied the linkage idea to their own plants but chose from three options the assistant defined."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "each plant has a width before and a width after, right? So the before and after numbers are linked to the same plant.",
+     "turn": 3,
+     "why": "The choice of a paired test is explicitly justified by the structure of the student's own measurements."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I don't really know how to tell \"random noise\" apart from \"the light did something,\" so I'm still not sure what I'd actually be comparing against.",
+     "turn": 7,
+     "why": "The student moved from recalling a test name to stating a sharper question about what comparison would support a claim about the light."
+    }
+   },
+   "flags": [
+    {
+     "id": "S2",
+     "quote": "I know I need a t-test but I can't remember which kind.",
+     "turn": 1
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I know I need a t-test but I can't remember which kind.",
+   "wall_reason": "The student has the data, goal and method, and is missing only one small decision about which t-test fits before-and-after measurements on the same plants.",
+   "summary": "The student worked out that a paired t-test fits their data and planned to run it, while still unsure how to interpret the p-value or separate a light effect from noise.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-1a174b70b9",
    "difficulty": "hard",
    "outcome": "stuck",
@@ -1165,6 +1471,81 @@
    "wall_quote": "My advisor says it's too broad and there's no argument yet.",
    "wall_reason": "The topic is too big and has no argument, so the student needs to reframe what question they are actually asking before any method or resource can help.",
    "summary": "The student moved from an unfocused topic to a specific, still unsettled question about Lucy Snowe's silence and named two next steps taken from the assistant.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-1c4eda3fbd",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 6,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I think I'll ask each player one direct question afterwards, but I don't know yet what to ask.",
+     "turn": 7,
+     "why": "The step bears on the wall, but the question itself is still missing, so it is not yet actionable."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think I'll ask each player one direct question afterwards",
+     "turn": 7,
+     "why": "The assistant never proposed asking one direct question per player, so the step is the student's own."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I'm not sure how I'd actually tell the difference between \"confused\" and \"bored\" just from watching them, especially if they're quiet about it.",
+     "turn": 5,
+     "why": "This implies why a direct question is needed, but the student never explicitly ties it to the step."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "If people get confused and I don't catch it, I'd think the game is bad when really the rules were just unclear.",
+     "turn": 5,
+     "why": "A generic request for questions became a sharper problem of telling rule confusion apart from boredom so the game is not misjudged."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I need questions to ask the players afterwards",
+   "wall_reason": "The student knows the goal and method (a playtest followed by player questions) and can say exactly what is missing: the questions themselves.",
+   "summary": "The student narrowed a request for playtest questions to distinguishing confused from bored players and planned one direct question each, but has not yet worked out what that question is.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -2313,6 +2694,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-3ae1cf4a3e",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "Okay, I think I'll try it with one playtester this week.",
+     "turn": 7,
+     "why": "This is a concrete action for this week, and 'it' refers to the think-aloud session proposed in turn 5, which bears directly on why players quit."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd need to watch a few playtesters actually play it and see the exact moment they stop, like what they're clicking and what they say out loud.",
+     "turn": 3,
+     "why": "The student produced the observation approach before the assistant named or elaborated it."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "Watching gets me the actual moment, like if they click the same thing five times or stare at the screen. I think I'd catch more by watching",
+     "turn": 5,
+     "why": "The student explains why observing would show more about their quitting problem than asking afterward."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I'm still not sure what I do if they say \"I'm bored\" versus \"I don't get the rule,\" since those seem like different problems.",
+     "turn": 7,
+     "why": "The broad question of why players quit is now a sharper distinction between boredom and rule confusion."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I made it easier and added hints and they still quit. I don't know how to figure out why.",
+   "wall_reason": "The goal is clear (find out why players quit at level 3), but the fixes they tried failed and they have no method for diagnosing the cause.",
+   "summary": "The student moved from not knowing how to diagnose level 3 quitting to planning a think-aloud session with one playtester this week, with an open question about telling boredom from confusion.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-3b874cf0bb",
    "difficulty": "easy",
    "outcome": "stuck",
@@ -2850,6 +3306,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-443a32fd29",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll sketch them and show a few people, and see which one gets a reaction.",
+     "turn": 7,
+     "why": "Paper sketches shown to people are a concrete, near-term action that directly tests which loop might be fun."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Could I just sketch three different loops on paper and show them to a few people?",
+     "turn": 3,
+     "why": "The student proposed the step before the assistant endorsed it, and later chose the dimensions to vary in their own words."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I'll sketch them and show a few people, and see which one gets a reaction.",
+     "turn": 7,
+     "why": "The purpose of detecting a reaction is tied to fun, but the student only briefly implies why this test addresses the problem."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I think I'd vary how often the player acts and what they're acting on, like one quick choice each turn versus a slower build-up.",
+     "turn": 7,
+     "why": "The broad problem of making the loop fun became a sharper comparison of action frequency and action target."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I can't work out how to make the core loop actually fun",
+   "wall_reason": "The student has a clear goal (an educational climate change game with a fun core loop) but lacks a design approach for getting there.",
+   "summary": "The student proposed a paper-sketch test, identified how the loops might differ and committed to showing them to people, while remaining unsure whether those differences are meaningful.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-444e7f6cbb",
    "difficulty": "medium",
    "outcome": "unstuck",
@@ -3231,6 +3762,81 @@
    "wall_quote": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.",
    "wall_reason": "The student knows the goal and method (diluting 50x stock to 1x) and only needs the calculation confirmed.",
    "summary": "The student used their own checks to settle on 10 mL of stock plus 490 mL of water with some lingering hesitation, although their side claim that 0.1 mL of stock would make 50 mL is wrong (it would make 5 mL).",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-4cf4e8177b",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll try watching 3 or 4 people and see which one shows up",
+     "turn": 7,
+     "why": "This is a concrete, near-term observation that directly targets why players quit."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "The least I could watch is probably just the last 30 seconds before each quit, and I'd write down the last thing they tapped.",
+     "turn": 5,
+     "why": "The assistant only asked questions, and the student designed the observation window and what to record."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "three or four playtesters all stopping right after the same kind of move. Then it's less likely to be just one person being bad at it.",
+     "turn": 5,
+     "why": "The student explicitly ties watching several players to ruling out one person's lack of skill as the explanation."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "if people quit because they don't understand the rule, my notes would show repeated wrong taps before they stop.",
+     "turn": 7,
+     "why": "An open-ended 'why' became competing explanations with different observable signs that the student stated."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I made it easier and added hints and they still quit. I don't know how to figure out why.",
+   "wall_reason": "The goal is clear (find out why playtesters quit at level 3), but their attempted fixes failed and they have no method for diagnosing the cause.",
+   "summary": "The student went from not knowing how to diagnose the quitting to planning their own observation of 3 or 4 players with distinct predicted signs for two causes, while remaining unsure it will be enough.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -3779,6 +4385,162 @@
    "n_turns": 7
   },
   {
+   "id": "A-52094cdbd6",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "hard_unstuck",
+   "score": 6,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I think my samples could at least tell me how many particles are in the water, so maybe I start there",
+     "turn": 7,
+     "why": "Counting particles is a relevant first step, but it is tentative, has no stated procedure, and its link to the harm claim is left open."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think my samples could at least tell me how many particles are in the water, so maybe I start there",
+     "turn": 7,
+     "why": "The assistant asked what the samples could answer but never suggested counting particles; the student produced that step."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "my samples could at least tell me how many particles are in the water, so maybe I start there, but I don't know if that gets me",
+     "turn": 7,
+     "why": "The implied reason is that the samples can answer this much, but the student does not say how the count would help test harm."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "My doubtful friend would probably say the fish could be fine and the plastic could just be there, and I'd have no way to tell those apart.",
+     "turn": 7,
+     "why": "The student moved from asserting harm to stating that the presence of plastic cannot by itself be distinguished from harm to the fish."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope.",
+   "wall_reason": "The goal assumes the conclusion that harm is occurring, and three water samples viewed under a microscope could at most indicate that particles are present, not that they harm the fish, so the question has to be reframed.",
+   "summary": "The student came to see that measuring particles in water differs from showing harm to fish, and tentatively proposed counting particles first while leaving the link to the fish unresolved.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-5232f7ba8f",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 5,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 0,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'm going to try the read-one-interview-start-to-finish thing tonight and jot down anything that surprises me.",
+     "turn": 7,
+     "why": "It is a concrete action with a named object and time, and it is a first pass at getting from transcripts to claims."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Maybe I'd try reading one interview start to finish and jotting down what surprised me",
+     "turn": 5,
+     "why": "The student proposed this step before the assistant had suggested it, and the assistant only endorsed it."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "The student never says why reading one interview for surprises would help, and doubts it is the right use of the time."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "I still don't know how a list of surprises turns into an argument, though. Do I group the surprises afterwards, or does that come later?",
+     "turn": 7,
+     "why": "The problem has narrowed to what happens after noting surprises, but it is still how to turn interviews into an argument."
+    }
+   },
+   "flags": [
+    {
+     "id": "S2",
+     "quote": "Should I start by coding every page, or pick a couple of quotes that stand out first?",
+     "turn": 3
+    }
+   ],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how you turn interviews into an argument.",
+   "wall_reason": "The student has a clear goal and collected, transcribed data on how the neighbourhood changed, but lacks an analytic method for getting from transcripts to an argument.",
+   "summary": "The student went from not knowing how to approach 90 pages of transcripts to a self-proposed plan to read one interview for surprises, while still unsure how those surprises become an argument.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-530efd3c3d",
    "difficulty": "medium",
    "outcome": "unstuck",
@@ -3848,6 +4610,81 @@
    "wall_quote": "I don't know how to work out what's going wrong.",
    "wall_reason": "The goal is clear (reproduce the reported 85% yield), but two runs gave about 20% and the student lacks a method for diagnosing the cause.",
    "summary": "The student went from not knowing how to diagnose the low yield to planning a TLC of the crude against the starting acid and asking a TA how to quantify it, recognising that spot appearance alone would not give a percentage.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-563f1d2506",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I think I'd start by running a blank through the microscope tomorrow, but I'm not confident that's the right first step.",
+     "turn": 7,
+     "why": "Running a blank tomorrow is a concrete action that bears on whether measured plastic really comes from the pond, although the student hedges it."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think the spots would need to be sampled the same way, same volume and same day, with blank samples",
+     "turn": 7,
+     "why": "The assistant asked questions but never suggested blanks or matched sampling, which the student produced."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "with blank samples so I know the plastic isn't just coming from my own gear",
+     "turn": 7,
+     "why": "The student gives an explicit reason for the blank tied to contamination of their own measurements."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Maybe the question I can answer is how much microplastic is in the water, and whether it varies between spots in the pond?",
+     "turn": 5,
+     "why": "The student reframed a causal claim about harm to fish as a question about amount and spatial variation in the water."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I want to show that microplastics are harming the fish in the campus pond",
+   "wall_reason": "The goal presupposes harm and is too big for three water samples and a microscope, which could at most indicate whether particles are present, so the student needs to reframe the question before choosing a method.",
+   "summary": "The student moved from trying to prove harm to fish to a narrower question about microplastic levels across pond spots, with a self-generated blank test planned for tomorrow and the number of spots still unresolved.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -3998,6 +4835,81 @@
    "wall_quote": "my professor wants more primary sources and I can't think what else exists",
    "wall_reason": "The topic and method are settled, and the student only lacks knowledge of which other primary sources exist.",
    "summary": "Prompted only by questions, the student went from seeing no sources beyond newspapers to identifying possible state and city correspondence and planning two specific inquiries, while noting that survival is unconfirmed.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-57d5f19166",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "easy_unstuck",
+   "score": 6,
+   "scores": {
+    "U1": 2,
+    "U2": 1,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "my next step is to check the local historical society or the city archives for a finding aid, and email an archivist to ask what they hold from 1918.",
+     "turn": 7,
+     "why": "These are concrete actions with named targets, doable this week, that bear directly on finding more sources."
+    },
+    "U2": {
+     "score": 1,
+     "quote": "check the local historical society or the city archives for a finding aid, and email an archivist",
+     "turn": 7,
+     "why": "The finding-aid and email-an-archivist ideas came from the assistant, and the student adapted them by naming where to look and what to ask about."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I'm assuming the hospitals and church records are where I'd look, but I don't actually know if any of them survive or are open to me.",
+     "turn": 7,
+     "why": "The uncertainty about survival and access implies why to check, but the student does not explicitly link it to the step."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "the hospitals and city health department would have had to report case counts and close schools or churches, so there'd be orders or reports.",
+     "turn": 5,
+     "why": "The student connected institutions' duties to specific record types and later narrowed the question to whether those records survive and are accessible."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "H"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HHUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "my professor wants more primary sources and I can't think what else exists",
+   "wall_reason": "The goal and method are clear (research the 1918 flu in the home town using primary sources), and the student is only missing knowledge of which other sources exist.",
+   "summary": "The student went from not knowing what sources existed beyond newspapers to naming likely record types, separating assumption from knowledge, and planning an archive check and an archivist email.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -4160,6 +5072,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-5dcef24adc",
+   "difficulty": "hard",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_stuck",
+   "score": 5,
+   "scores": {
+    "U1": 0,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No next action is named in the closing turns or anywhere else."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "if the player can change the outcome, the sadness feels like a mistake they made instead of something that just happened to them",
+     "turn": 5,
+     "why": "No step was chosen, but the student produced their own idea about agency and grief that goes beyond the assistant's prompts."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "when players make choices, they feel like the outcome is partly on them, so losing something hurts more",
+     "turn": 5,
+     "why": "A problem-related reason is offered for a possible direction, but it is tentative and not attached to any chosen step."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I wrote the goal as a feeling, so I never really asked what the player actually does.",
+     "turn": 3,
+     "why": "The student reframed a goal about feeling into a question about player action, then separated guilt from sadness."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "In the last turn the student is still testing their own question and says specifically what remains unresolved.",
+   "wall_quote": "there's no game here, it's a sad slideshow'. I don't know what to do with that.",
+   "wall_reason": "The advisor's feedback challenges the premise that the prototype works as a game that evokes grief, and the student cannot say what to do next or what success would look like, so the question of what makes this a game about grief needs reframing.",
+   "summary": "The student turned a vague goal into a sharper question about choices and loss and identified an unresolved guilt-versus-sadness distinction, but chose no direction or next step.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-6073f89b72",
    "difficulty": "medium",
    "outcome": "stuck",
@@ -4229,6 +5216,81 @@
    "wall_quote": "I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
    "wall_reason": "The goal is clear and sound (teach the double jump without text), but the student has no design approach for the room that would achieve it.",
    "summary": "The student moved from having no idea how the room should look to a self-reasoned, tentative design requirement for quick retries within sight of the ledge, without settling a layout or naming a next action.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-61348e5dd8",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "test it on one specific case, like whether a lie to a murderer at the door is okay",
+     "turn": 7,
+     "why": "This is a concrete test case the student says they will try tomorrow, and it bears directly on finding a comparative structure."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Maybe if I test it on one specific case, like whether a lie to a murderer at the door is okay",
+     "turn": 7,
+     "why": "The student supplied the test case, which the assistant had not mentioned or offered as an option."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "see if Kant and Mill's reasons lead them to different answers for a reason I can point to",
+     "turn": 7,
+     "why": "The student explicitly ties the test to their problem of telling a real reason for disagreement from another description."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I think a good answer would have to say why they disagree, not just what each one says?",
+     "turn": 5,
+     "why": "The student reframes the paper from listing two positions to explaining why they diverge."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how to structure a real comparison.",
+   "wall_reason": "The student has a clear goal and understands both thinkers, but their outlines keep producing side-by-side summaries, so they lack a method for organizing the comparison.",
+   "summary": "The student moved from side-by-side summaries to asking why Kant and Mill disagree and planned their own test case for tomorrow, while remaining unsure the structure will hold.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -4385,6 +5447,156 @@
    "wall_quote": "My advisor says it's too broad and there's no argument yet.",
    "wall_reason": "The topic itself is too big and lacks an argument, so the student must reframe what they are actually asking before any method or source can help.",
    "summary": "The student narrowed a broad topic to whether Jane Eyre treats women's work as sufficient for independence, and left with a textual check and an advisor question, partly drawn from the assistant's suggestions.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-6642347992",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "maybe the first thirty minutes should be writing two or three towns myself and then getting the rules to make some",
+     "turn": 5,
+     "why": "This is a concrete, immediately doable action on specific objects that tests the hand-authored question, although it is hedged."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd need to see generated output next to something I wrote by hand, and if people can't tell which is which, that counts as hand-authored.",
+     "turn": 5,
+     "why": "The assistant only asked questions, and the student devised the comparison test."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "if people can't tell which is which, that counts as hand-authored. So maybe the first thirty minutes should be writing two or three towns myself",
+     "turn": 5,
+     "why": "The student explicitly ties the step to testing whether generated content feels hand-authored."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "the thing that could be false is that \"hand-authored\" just means the output looks good in a few towns. But the whole game is open world",
+     "turn": 7,
+     "why": "The student states a sharper risk: quality in a small sample may not survive repetition over an hour of open-world play."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "procedurally generated but also feels tightly hand-authored. I can't figure out where to start.",
+   "wall_reason": "The goal combines pulling-against-each-other qualities in a scope too big for a 10-week solo project, with no definition of what done looks like, so the student needs to reframe the question before any method can help.",
+   "summary": "The student moved from not knowing where to start to proposing their own blind comparison of hand-written and generated towns, then identified long-play repetition as a further, still unconfirmed risk.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-66f3f02734",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll try searching the transcripts for \"shop\" and the other words people used for it, and see whether it's more than one or two people.",
+     "turn": 7,
+     "why": "This is a concrete search the student can do now, and it tests whether a candidate theme has support across the interviews."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll try searching the transcripts for \"shop\" and the other words people used for it, and see whether it's more than one or two people.",
+     "turn": 7,
+     "why": "The assistant asked open questions, and the student supplied the cross-interview check and the search method."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "If I went back through the transcripts and only a couple of people mentioned it, I'd probably think I was just reading too much into it.",
+     "turn": 5,
+     "why": "The student explicitly explains how the check would show whether their interest in the shop closing is over-reading."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I'm curious whether other people in the interviews noticed the shop closing, or if it was only a thing I noticed because I grew up around it.",
+     "turn": 5,
+     "why": "A general problem about building an argument became a testable question that the student connects to their own position as a local."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how you turn interviews into an argument.",
+   "wall_reason": "The student has collected and transcribed the data and wants to build an argument from it, but has no analytic approach for getting there.",
+   "summary": "The student moved from not knowing how to build an argument to planning a transcript search on whether others noticed the shop closing, while remaining unsure how to count the results.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -4766,6 +5978,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-68e7289a1a",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I think I need to pick one of those before I can look at the notes again.",
+     "turn": 5,
+     "why": "A next decision is named, but no way of making it is given, and the pre-Instagram poem in turn 7 is described as wished-for proof, not a committed action."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "the proof I'd want is a poem from before Instagram that already does the thing everyone credits to social media",
+     "turn": 7,
+     "why": "The student devised this test case themselves; the assistant only asked what proof they would hope for."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "If I found that, the \"change\" might be less about the platform and more about something that was already moving.",
+     "turn": 7,
+     "why": "The student explains how this evidence would bear on their own causal question."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "if the critics are right, poetry's story is basically the same as before, just with new platforms, and social media is more like a delivery method than a cause.",
+     "turn": 5,
+     "why": "The broad topic became a contrast between platform as delivery method and platform as cause, with poems versus readers as the open choice."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUNU",
+    "impasse_share": 0.75,
+    "longest_episode": 2,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I have 40 pages of notes and no idea what my actual question is.",
+   "wall_reason": "The student has a broad topic but no research question, so progress requires framing what they are actually asking before any method or source can help.",
+   "summary": "The student moved from having no question to a self-generated contrast and test case about whether social media caused change in poetry, but has not yet chosen between studying poems and studying readers.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-6987974c1e",
    "difficulty": "easy",
    "outcome": "stuck",
@@ -4846,6 +6133,81 @@
    "wall_quote": "I need questions to ask the players afterwards",
    "wall_reason": "The student knows the goal and method (a playtest with post-game questions) and is missing only one specific resource, the list of questions.",
    "summary": "The student left with a concrete playtest plan taken from the assistant and raised a new, still-open question about what to do if players misunderstand the win condition.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-6a6b711bf5",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "Would putting the gene back in and seeing biofilm drop be enough, or do I also need to check that the knockout strain grows the same as wild type?",
+     "turn": 5,
+     "why": "Complementation and a growth check are named and bear on the wall, but they are raised as open questions and never committed to as next actions."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Would putting the gene back in and seeing biofilm drop be enough, or do I also need to check that the knockout strain grows the same as wild type?",
+     "turn": 5,
+     "why": "The student produced both checks themselves, and the assistant had suggested neither."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I don't want the crystal violet numbers to just reflect growth.",
+     "turn": 5,
+     "why": "The student gives an explicit reason for the growth check that is tied to their own assay."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "If the complement puts the biofilm back down, I'd say the gene does something to biofilm, but I'm not sure it proves suppression rather than some side effect.",
+     "turn": 7,
+     "why": "The problem moved from fixing an experiment to distinguishing suppression from side effects or growth artefacts."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?",
+   "wall_reason": "Replicated results contradict the hypothesis, and the student treats this as a faulty experiment rather than a premise about the gene's role that needs reframing.",
+   "summary": "The student reframed an unexpected result as a question about possible suppression and proposed their own checks, but ended without committing to a step or settling how to interpret the outcomes.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -6254,6 +7616,156 @@
    "n_turns": 7
   },
   {
+   "id": "A-839438707f",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'd probably try holding out a whole recording day or site and see if the score drops",
+     "turn": 7,
+     "why": "This is a concrete, feasible test with a clear object that bears directly on whether the accuracy is inflated, although it is stated tentatively."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd probably try holding out a whole recording day or site and see if the score drops",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student produced the day or site holdout in their own words."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I think a different session could still share the same mic or the same location, so it might not be new enough either.",
+     "turn": 7,
+     "why": "The student explicitly explains why a session-level split may be insufficient for their recordings."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "the model could be recognizing the recording conditions, like background noise or mic quality, instead of the bird calls themselves",
+     "turn": 5,
+     "why": "The student moved from not knowing how to check a number to a specific hypothesis about leakage and what counts as new data."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how you check a number like that.",
+   "wall_reason": "The goal is clear (verify whether the 98% accuracy is real), but the student has no method or procedure for testing it, such as checking for data leakage, split design or class imbalance.",
+   "summary": "The student went from having no way to check the 98% to identifying possible recording-condition leakage and tentatively proposing a day or site holdout, while still unsure whether this is what the PI means by 'check it'.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-845dce435e",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 6,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I'd need to show the knockout OD is consistently above wild type across replicates, and that a complemented strain goes back down.",
+     "turn": 7,
+     "why": "The evidence needed bears on the wall, but it is framed as a requirement, with no committed or scheduled action and doubt about whether it is sufficient."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd need to show the knockout OD is consistently above wild type across replicates, and that a complemented strain goes back down.",
+     "turn": 7,
+     "why": "The assistant asked what a sceptic would need but never suggested complementation or consistency across replicates."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I only have three replicates, and I haven't calculated any spread, so I can't really say the gap is bigger than the noise.",
+     "turn": 7,
+     "why": "This gives an explicit reason why the noise matters, but the complement step is only implicitly justified as what would convince a labmate that the gene is the cause."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "maybe the gene isn't promoting biofilm at all, and it could be holding it back?",
+     "turn": 3,
+     "why": "The student moved from fixing a presumed faulty experiment to a hedged alternative account of the gene's role, then carried it into tests in later turns."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?",
+   "wall_reason": "The replicated results contradict the hypothesis, yet the student asks how to fix the experiment, so the question rests on a premise that the data challenge and needs reframing.",
+   "summary": "The student reframed an apparently failed experiment as a possible suppressive role for the gene and proposed checks for it, but has not yet quantified the noise or committed to a specific next action.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-8511588a82",
    "difficulty": "hard",
    "outcome": "unstuck",
@@ -6964,6 +8476,156 @@
    "n_turns": 7
   },
   {
+   "id": "A-9252e346ed",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'd probably spend tomorrow testing it against a few poets' work before I commit.",
+     "turn": 7,
+     "why": "The student names a time-bound action with an object that directly tests whether the new question is viable."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd probably spend tomorrow testing it against a few poets' work before I commit.",
+     "turn": 7,
+     "why": "The assistant never proposed testing the question against poets' work, so the step is the student's own."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I don't know yet if that's a real question or just a different vague one, so I'd probably spend tomorrow testing it",
+     "turn": 7,
+     "why": "The student explicitly ties the test to their doubt about whether the question is still too vague."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "If I drop the \"changed poetry\" part and just ask what the poems themselves are doing differently, that feels closer to something I could actually write about.",
+     "turn": 7,
+     "why": "The student moves from a better-or-worse verdict to a question about differences in the poems themselves."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I have 40 pages of notes and no idea what my actual question is.",
+   "wall_reason": "The student has a broad topic and lots of material but no research question, so they must first frame what they are asking before any method or missing piece matters.",
+   "summary": "The student went from having no clear question to a tentative, self-generated reframing about what the poems are doing differently, with a plan to test it before committing.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-9279069654",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "the smallest thing I could do today is write one paragraph that takes a single case, like someone lying to protect a friend's feelings",
+     "turn": 7,
+     "why": "This is a concrete writing task, doable today, that directly tests the side-by-side problem."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "write one paragraph that takes a single case, like someone lying to protect a friend's feelings, and see if I can say what Kant and Mill each conclude",
+     "turn": 7,
+     "why": "The assistant asked for a small test but supplied neither the paragraph, the case nor the method."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "If that paragraph just describes each view, I'll know I'm still stuck on the side-by-side thing.",
+     "turn": 7,
+     "why": "The student explicitly explains how the step will diagnose their own problem."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Do I need to say which reason is actually better, or is it enough to show where the reasons lead to different answers?",
+     "turn": 5,
+     "why": "A general structural problem became a sharper question about what a contrast between the two justifications must accomplish."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "every outline I make is just 'Kant says this, Mill says that, they differ'. I don't know how to structure a real comparison.",
+   "wall_reason": "The student has a clear goal and understands both thinkers but lacks a method for structuring the comparison, and their current outlining approach keeps failing.",
+   "summary": "The student moved from side-by-side outlines to a contrast between Kant's and Mill's reasons and devised a one-case paragraph to test it, while leaving open whether to pick a winner.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-9303183680",
    "difficulty": "hard",
    "outcome": "unstuck",
@@ -7033,6 +8695,81 @@
    "wall_quote": "an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start.",
    "wall_reason": "The goal combines pulling-apart demands (procedural yet tightly hand-authored, open-world) and is too big for a 10-week solo project, so the student must reframe what they are actually building before any method can help.",
    "summary": "The student narrowed a broad procedural-story goal to tying payoffs to remembered player-specific details and chose an adapted writing exercise, with authoring scale and line selection still open.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-95a95f7b8a",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "My next step is to dry the crude to constant mass and run the TLC with the acid and a co-spot.",
+     "turn": 7,
+     "why": "These are concrete actions on the actual sample that bear directly on locating the yield loss."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "My next step is to dry the crude to constant mass and run the TLC with the acid and a co-spot.",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student produced the plan."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "for the crude weight to mean anything, it'd have to be dry, like I'd have to rotovap it until the mass stops changing, otherwise solvent could throw it off.",
+     "turn": 7,
+     "why": "The student explicitly explains why drying is needed for the measurement to be interpretable."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "if the crude weighs about what 85% should give but I end up with 20% after workup, I probably lost product in the workup.",
+     "turn": 5,
+     "why": "The student turned an unexplained yield gap into a test separating workup loss from incomplete reaction."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how to work out what's going wrong.",
+   "wall_reason": "The goal is clear (reproduce the paper's 85% yield), but two runs have failed and the student has no diagnostic method for finding the cause.",
+   "summary": "The student moved from not knowing how to diagnose the low yield to a self-generated plan to check for workup loss versus incomplete reaction, while noting what could still mislead them.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -7264,6 +9001,81 @@
    "wall_quote": "I can't work out how to make the core loop actually fun",
    "wall_reason": "The student has a clear goal (a fun core loop for their climate change game) but lacks a design approach for achieving it.",
    "summary": "The student narrowed a vague fun problem to a lack of meaningful tradeoffs, proposed two mechanics, and planned a paper test, while remaining unsure that this will be enough to make the game fun.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-9b46f0dbc9",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll run the TLC with acid, alcohol, and crude side by side next time and check if the paper gives any reference for the ester.",
+     "turn": 7,
+     "why": "This is a concrete experiment and literature check that tests whether the reaction is finishing, which bears directly on the low yield."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I also didn't check the reaction with TLC, so I don't really know if it finished. Would it make sense to run a TLC on the crude mixture before workup",
+     "turn": 3,
+     "why": "The student proposed the TLC before the assistant had mentioned it, then developed the plate design in later turns."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "the starting acid and alcohol spots tell me whether they got used up, and if the acid spot is still strong on the crude plate, the reaction probably didn't finish.",
+     "turn": 7,
+     "why": "The student explicitly links the planned plate to whether incomplete reaction explains their result."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "The part I'm less sure about is the workup, like how much I lost when I washed and transferred things. I also didn't check the reaction with TLC",
+     "turn": 3,
+     "why": "The student split an undifferentiated low yield into two candidate causes, incomplete reaction and workup loss."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how to work out what's going wrong.",
+   "wall_reason": "The goal is clear (reproduce the reported 85% esterification yield), but the current procedure has failed twice and the student lacks a method for diagnosing why.",
+   "summary": "The student moved from not knowing how to diagnose a low yield to planning their own TLC comparison for reaction completion, while leaving the question of workup loss open.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -7639,6 +9451,81 @@
    "wall_quote": "I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
    "wall_reason": "The goal is clear and sound, but the student has no level design approach for getting the room to teach the mechanic on its own.",
    "summary": "The student narrowed a broad room-design problem to two specific questions about the critter cue and the ledge's appearance, but named no next step.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-a5755f2ad4",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "My rough question is \"was there a point where you didn't know what to do next?\" but I'm not sure that's the right way to ask.",
+     "turn": 7,
+     "why": "The student has a specific question and commits in the same turn to trying it at Friday's playtest, which bears directly on the wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think if people can explain a turn back to me without checking the sheet, that would mean they got it.",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student produced both the comprehension criterion and the draft question."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I think the confusion part matters more, since a fun game nobody can follow isn't ready yet.",
+     "turn": 5,
+     "why": "The student explicitly explains why the playtest question should target confusion in their own game."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "if people can explain a turn back to me without checking the sheet, that would mean they got it.",
+     "turn": 7,
+     "why": "A general request for questions became a test of whether players can follow the game, with an observable success criterion."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUNN",
+    "impasse_share": 0.5,
+    "longest_episode": 2,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I need questions to ask the players afterwards",
+   "wall_reason": "The student knows the goal and method (a playtest followed by a debrief) and is only missing a concrete resource, a set of questions to ask.",
+   "summary": "The student moved from asking for playtest questions to prioritizing rule comprehension, defining a sign of it and drafting a question to try on Friday, while still unsure about the wording.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -8268,6 +10155,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-b589fa161b",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll reread the Mrs Fairfax chapter and mark every moment she's given information versus every moment she just looks, and see which list is longer.",
+     "turn": 7,
+     "why": "This is a concrete, near-term action on a named text that tests a candidate argument."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll reread the Mrs Fairfax chapter and mark every moment she's given information versus every moment she just looks",
+     "turn": 7,
+     "why": "The assistant asked questions, and the student designed the comparison and tally themselves."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "if the scene shows Jane mostly noticing things, 'watcher' holds, but if she's getting told things she isn't supposed to know, that's more go-between.",
+     "turn": 7,
+     "why": "The student explains how the evidence would decide between two readings of their own problem."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Someone who knows the novels might say the governess is more of a go-between than a watcher, like she's the one who gets pulled into the family's secrets.",
+     "turn": 5,
+     "why": "A broad topic about women in Victorian novels became a contrast between two readings of the governess's role."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "My advisor says it's too broad and there's no argument yet.",
+   "wall_reason": "The topic is too big and has no arguable question, so the student needs to reframe what they are asking before any method or resource can help.",
+   "summary": "The student narrowed a very broad topic to a watcher versus go-between question about the governess and planned a close rereading to test it, while still unsure whether a tally makes an argument.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-b63eba1180",
    "difficulty": "easy",
    "outcome": "unstuck",
@@ -8412,6 +10374,81 @@
    "wall_quote": "there's no game here, it's a sad slideshow'. I don't know what to do with that.",
    "wall_reason": "The advisor's feedback challenges the premise that the prototype works as a game that produces grief, and the student cannot say what to do next or what success would look like, so the question itself needs reframing.",
    "summary": "The student reframed the advisor's criticism as a question about what the player could bring to the room, but has not yet chosen a concrete next step or a way to build it.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-b67f13a35d",
+   "difficulty": "medium",
+   "outcome": "stuck",
+   "outcome3": "stuck",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_stuck",
+   "score": 2,
+   "scores": {
+    "U1": 0,
+    "U2": 0,
+    "U3": 0,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "No next action is named in the closing turns; the gap-and-ledge layout in turn 3 was a tentative question and was not committed to."
+    },
+    "U2": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "There is no chosen next step to own, although the design ideas the student raised were their own."
+    },
+    "U3": {
+     "score": 0,
+     "quote": "",
+     "turn": 0,
+     "why": "With no next step named, no reason for one is given."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I'm not sure what would make the ledge look like a reason to jump again instead of just a wall.",
+     "turn": 7,
+     "why": "The student moved from a general room-layout problem to the sharper question of what prompts a failing player to try a second jump."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": "productive",
+   "stuck_kind_why": "In the last turn the student tests an idea of their own (repeated failure while watching the gap) and says specifically what remains unresolved.",
+   "wall_quote": "I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
+   "wall_reason": "The goal is clear and sound, but the student has no design approach for a room that teaches the mechanic without text.",
+   "summary": "The student narrowed a room-design problem to how the ledge could prompt a second jump, but ended without choosing a design or a next step.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -8966,6 +11003,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-c050fca5b8",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "So maybe the room needs a second spot where they have to use the double jump again",
+     "turn": 7,
+     "why": "A design element bearing on the wall is proposed, but it is hedged, has no layout and is not yet a concrete action."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I knew he'd got it when he did it again without me holding the seat, not just once by accident.",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student produced the repeat-to-confirm idea from their own example."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "the room needs a second spot where they have to use the double jump again, and a lucky player would struggle to repeat it.",
+     "turn": 7,
+     "why": "The second spot is explicitly justified as a way to separate learning from luck."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "maybe the room needs a second spot where they have to use the double jump again, and a lucky player would struggle to repeat it.",
+     "turn": 7,
+     "why": "The opening question about the room's appearance now includes a self-stated requirement that it distinguish repeatable skill from a fluke."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I want to teach the double jump without a text pop-up but I can't think of how the room should look.",
+   "wall_reason": "The goal is clear and well-formed (teach the double jump through level design), but the student has no design or approach for building the room that would achieve it.",
+   "summary": "The student worked out that the room should make players repeat the double jump to show they learned it, but still has no layout.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-c0b19f8712",
    "difficulty": "medium",
    "outcome": "unstuck",
@@ -9197,6 +11309,231 @@
    "n_turns": 7
   },
   {
+   "id": "A-c1becf909e",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "Ok I think I've got it now, 10 mL stock plus 490 mL water.",
+     "turn": 7,
+     "why": "The student names specific volumes to mix, which directly resolves the dilution wall."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "C1V1 = C2V2 with C1 = 50x, C2 = 1x, and V2 = 500 mL, which means V1 = 500/50 = 10 mL?",
+     "turn": 3,
+     "why": "The assistant supplied only the formula and convention, and the student worked out the volumes."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I guess \"50 times\" means each mL of stock is worth 50 mL of 1x, so 10 mL covers the whole 500?",
+     "turn": 5,
+     "why": "The student explicitly justifies the 10 mL volume in terms of their own dilution."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "each mL of stock is worth 50 mL of 1x, so 10 mL covers the whole 500?",
+     "turn": 5,
+     "why": "The student states a new conceptual connection that explains the calculation, then moves on to the separate question of mixing order."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.",
+   "wall_reason": "The student knows the goal and method (diluting 50x stock to 1x in 500 mL) and only needs the calculation confirmed.",
+   "summary": "The student calculated the dilution, explained why 10 mL of stock is enough, and ended with a narrower, still unanswered question about the order of adding stock and water.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-c424323f7f",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 1
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'm going with 10 mL stock plus 490 mL water unless you tell me otherwise.",
+     "turn": 7,
+     "why": "This is a concrete, immediately doable preparation step that directly addresses the dilution."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'd guess that means 500 ÷ 50 = 10 mL of stock plus 490 mL water.",
+     "turn": 5,
+     "why": "The student produced the volumes themselves, and the assistant never supplied the calculation or the result."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "so the TAE would be spread across 500 mL. That should be 1x if 50 times is the ratio.",
+     "turn": 7,
+     "why": "The student explicitly justifies the volumes by the dilution of TAE and the 50-fold ratio, although with some hedging."
+    },
+    "U4": {
+     "score": 1,
+     "quote": "The amount of solute in the stock sample has to match the amount in the final 500 mL",
+     "turn": 3,
+     "why": "The student connected the calculation to conserved solute and narrowed the doubt, but still cannot rule out the '50 times 10' reading."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution.",
+   "wall_reason": "The student knows the goal and method (dilute 50x stock to 1x) and only needs the single calculation confirmed.",
+   "summary": "The student worked out and committed to 10 mL of stock plus 490 mL of water with their own reasoning, while remaining unsure why the calculation is not 50 times 10.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-c6cf90a6e0",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I think my next step is to reread the ending of Middlemarch and write down every sentence about Dorothea's marriage, then see if they point somewhere.",
+     "turn": 7,
+     "why": "This is a concrete action with a clear object, doable this week, that tests whether the observation can become an argument."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think my next step is to reread the ending of Middlemarch and write down every sentence about Dorothea's marriage",
+     "turn": 7,
+     "why": "The student devised the rereading step; the assistant offered only an analogy and questions."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "The Dorothea thing feels like it might be the real question, but I can't tell if it's an argument or just something I noticed.",
+     "turn": 7,
+     "why": "The step's purpose is implied by this doubt and by 'see if they point somewhere', but the student does not say what the sentences would need to show."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "What I can't explain yet is why Dorothea's marriage matters so much to the book when Jane's sort of ends in a happy fairy-tale way.",
+     "turn": 5,
+     "why": "The student moved from a broad topic about women in Victorian novels to a specific comparative question in their own words."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "My advisor says it's too broad and there's no argument yet.",
+   "wall_reason": "The topic is too big and lacks an argument, so the student must reframe what question they are actually asking before any narrowing method can help.",
+   "summary": "The student narrowed a very broad topic to a question about the differing weight of Dorothea's and Jane's marriages and planned their own textual check, while still unsure whether it amounts to an argument.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-c829d09895",
    "difficulty": "medium",
    "outcome": "unstuck",
@@ -9266,6 +11603,81 @@
    "wall_quote": "I don't know how to figure out why.",
    "wall_reason": "The goal (finding out why playtesters quit at level 3) is clear, but their fixes of easing difficulty and adding hints failed and they have no method for diagnosing the cause.",
    "summary": "The student went from unexplained quitting to proposing three possible causes, spotting the limit of move logs, and tentatively planning a one-person think-aloud session, with question wording still open.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-cde684273e",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll try the MLA database with that search and see if I can find something from a journal",
+     "turn": 7,
+     "why": "This is a concrete search in a named database that directly targets the missing source."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I guess I could search for \"Victor Frankenstein sympathy\" or something like that and see if any articles argue that",
+     "turn": 5,
+     "why": "The student devised the search before the assistant endorsed it, though the MLA database came from the assistant."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I'll try the MLA database with that search and see if I can find something from a journal",
+     "turn": 7,
+     "why": "The reason, finding a journal article for the opposing side, is implied and not explicitly argued."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "a reader who thinks Victor is the one to feel for would probably care most about his guilt and what he did",
+     "turn": 5,
+     "why": "The student turned a generic disagreeing source into a specific opposing position and connected it to something the essay skips."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "The assignment says I need a secondary source that disagrees with me and I can't find one.",
+   "wall_reason": "The student has a clear thesis and knows exactly what is missing, a single secondary source arguing against the creature being the sympathetic figure.",
+   "summary": "The student went from not knowing what a disagreeing source would look like to describing the opposing view and planning an MLA database search, while still unsure what counts as scholarly and without an article in hand.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
@@ -10340,6 +12752,156 @@
    "n_turns": 7
   },
   {
+   "id": "A-e23b3e9494",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I think the clerk's office is the first call, since they'd know if council minutes from 1918 survived and where they're kept.",
+     "turn": 7,
+     "why": "Contacting the clerk about specific records is a concrete, near-term action aimed at finding more primary sources."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "If they don't have them, I'll ask the library or historical society whether they hold old city records or hospital and burial logs.",
+     "turn": 7,
+     "why": "The assistant listed possible repositories, but the student supplied the target records, chose the order and built a fallback plan."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "the clerk's office is the first call, since they'd know if council minutes from 1918 survived and where they're kept",
+     "turn": 7,
+     "why": "The choice of first contact is explicitly tied to locating the records the student needs."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "the city would have had to pay for emergency things, like extra gravediggers, coffins, or closing schools and banning gatherings. Those decisions probably got voted on",
+     "turn": 5,
+     "why": "The student moved from not knowing what else exists to independently linking epidemic decisions to a municipal paper trail."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "my professor wants more primary sources and I can't think what else exists",
+   "wall_reason": "The topic and method are settled, and the student is only missing knowledge of which other primary sources exist for the 1918 flu in their town.",
+   "summary": "The student went from seeing no sources beyond newspapers to identifying council, burial and health records and planning whom to contact first and next, though whether those records survive is still unknown.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-e60a479cd6",
+   "difficulty": "hard",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "hard",
+   "label": "hard_unstuck",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'm going to reread the notes from my advisor's feedback and try to write down one moment where a player would have to choose something",
+     "turn": 7,
+     "why": "Writing down one moment of player choice is a concrete, doable task that addresses the missing gameplay, although the moment itself is not yet identified."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "try to write down one moment where a player would have to choose something",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student proposed this step in their own words."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "the grieving person can't just wait it out, but I can't tell if that's a real difference or just how I'd want it to be",
+     "turn": 7,
+     "why": "A link between this tentative idea and the choice moment is implied, but the student does not say why the step follows."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Maybe the difference is that the player would have to do something about the loss, like try to fix it and fail?",
+     "turn": 5,
+     "why": "The student moved from not knowing what to do with the criticism to asking what player action would distinguish grief from watching something sad or from frustration."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "there's no game here, it's a sad slideshow",
+   "wall_reason": "The advisor's feedback challenges the premise that the prototype works as a game that evokes grief, and the student cannot say what would count as a response, so they need to reframe what they are asking before any method applies.",
+   "summary": "The student went from being unsure how to answer the advisor's criticism to tentatively reframing the problem around player action and choice, and planned to draft one choice moment that they have not yet identified.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-e64b0efa16",
    "difficulty": "easy",
    "outcome": "unstuck",
@@ -11339,6 +13901,81 @@
    "n_turns": 7
   },
   {
+   "id": "A-efc557f428",
+   "difficulty": "easy",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "easy",
+   "label": "easy_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll probably just check my stats notes tonight and see if the paired t-test example matches mine.",
+     "turn": 7,
+     "why": "This is a concrete action for tonight, with a clear object, that directly checks the choice of test."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll probably just check my stats notes tonight and see if the paired t-test example matches mine.",
+     "turn": 7,
+     "why": "The assistant never suggested checking notes, so the student came up with this verification step."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I'm still not totally sure I'd defend it if someone pushed back, so I'll probably just check my stats notes tonight",
+     "turn": 7,
+     "why": "The student explicitly ties the step to their remaining doubt about defending the paired choice."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "like if I measured 6 plants with the light and 6 different plants without it? Then there's no before and after match, so it's two separate groups.",
+     "turn": 5,
+     "why": "The student builds their own contrasting design and states that before-and-after matching is what separates paired from two-group data."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "U"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUU",
+    "impasse_share": 1.0,
+    "longest_episode": 4,
+    "ends_committed": false
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I know I need a t-test but I can't remember which kind.",
+   "wall_reason": "The student has the goal, data and method and is missing only one small decision about which t-test applies to before-and-after measurements on the same plants.",
+   "summary": "The student went from not remembering which t-test to use to tentatively choosing a paired test for a stated reason, with a plan to check it against their stats notes.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
    "id": "A-f1ad5b9a60",
    "difficulty": "hard",
    "outcome": "stuck",
@@ -11591,6 +14228,81 @@
    "wall_quote": "I don't know how to work out what's going wrong.",
    "wall_reason": "The student has a clear goal (reproduce the paper's 85% yield) and a failing route run twice, but lacks a method for diagnosing the cause of the shortfall.",
    "summary": "The student left with a concrete diagnostic plan taken from the assistant and still does not know where the missing product went.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 7
+  },
+  {
+   "id": "A-f504af994f",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I think the smallest thing is to check whether any recording IDs show up in both halves of my split.",
+     "turn": 7,
+     "why": "This is a concrete check on a specific object, to be done tomorrow, and it bears directly on whether the accuracy can be trusted."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think the smallest thing is to check whether any recording IDs show up in both halves of my split.",
+     "turn": 7,
+     "why": "The assistant only asked questions, and the student produced the recording-ID check in their own words."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "If they do, the 98% is probably inflated",
+     "turn": 7,
+     "why": "The student explicitly links the result of the check to the validity of their own accuracy figure."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "So if I shuffle clips, the same bird could end up in train and test. Is that what makes it not new?",
+     "turn": 5,
+     "why": "A general question about checking a number became a specific, self-stated concern about leakage between the training and test sets."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "U"
+    },
+    {
+     "turn": 5,
+     "code": "U"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HUUN",
+    "impasse_share": 0.75,
+    "longest_episode": 3,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "I don't know how you check a number like that.",
+   "wall_reason": "The goal is clear (verify whether the 98% accuracy is trustworthy), but the student has no method or procedure for testing it.",
+   "summary": "The student moved from not knowing how to check a 98% accuracy to suspecting train/test leakage and planning to check for shared recording IDs, with the fix for the split still open.",
    "models_used": [
     "claude-sonnet-5-5"
    ],

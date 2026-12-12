@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": [
+   "S2"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Six interviews done and all 90 pages transcribed is real groundwork: your material is ready to work with.\n\nFact: researchers often use \"thematic analysis\" to get from transcripts to claims; Braun and Clarke's 2006 article \"Using thematic analysis in psychology\" sets out its phases.\n\nWhat did you most want to understand about your neighbourhood's change when you started these interviews? And what's the smallest piece of the transcripts you could work with today that might tell you something about that?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think I wanted to know why people on my street keep saying it \"feels different\" now, but I couldn't tell you what that actually means. The smallest piece I could start with is maybe just the parts where two or three people bring up the same thing, like rent or shops closing. I'm not sure if that counts as an argument yet, though."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Gathering the places where two or three people bring up the same thing is a good small start on what \"feels different\" means, and it doesn't need to be an argument yet.\n\nNext step: pull out just the parts where two or three people bring up the same thing, like rent or shops closing."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so I go through all six transcripts and highlight every spot where two or three people bring up the same thing? That could end up being a lot, though. Should I be writing down what each theme is as I go, or just collecting the quotes first and sorting them after?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've spotted a real choice before diving in, and that's useful. What will you want to be able to see when you come back to these passages later? And since it could be a lot, what could you try in the first 30 minutes that would show you which way of working suits you?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think I'd just start by collecting the quotes in a doc, one tab per interview, and see what keeps coming up. But honestly I'm still not sure how I get from a pile of quotes to an actual argument, so that's where I'm stuck. I'll try the first 30 minutes that way and see if it makes sense."
+  }
+ ]
+}
