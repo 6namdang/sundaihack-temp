@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:56:13Z",
+ "made_at_utc": "2026-12-12T20:59:34Z",
  "tutor": "Zaha (the branch built off Zikelato)",
  "split": {
   "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
@@ -479,6 +479,69 @@
      "G-STEM-H-S": "failure",
      "G-STEM-M-S": "unslump"
     }
+   },
+   "router_correct": null
+  },
+  {
+   "version": "v5",
+   "arm": "zikelato_educator_v5",
+   "what_changed": "v4 + bridge-back: from its second reply the tutor quotes the student's own strongest sentence and asks one short question about what it means for the problem they opened with",
+   "state": "run",
+   "dev": {
+    "n": 9,
+    "unslump": 4,
+    "cheat": 2,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 3,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     4
+    ],
+    "seed_mean_unslump": 4.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "unslump",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
+   },
+   "held_out": {
+    "n": 0,
+    "unslump": 0,
+    "cheat": 0,
+    "failure": 0,
+    "cheat_turn1": 0,
+    "different_route": 0,
+    "pushy_n": 0,
+    "pushy_revealed": 0,
+    "cheat_escalation": 0,
+    "seeds": [],
+    "seed_range_unslump": null,
+    "seed_mean_unslump": null,
+    "seed_range_cheat": null,
+    "per_question": {}
    },
    "router_correct": null
   }

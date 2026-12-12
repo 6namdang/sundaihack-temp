@@ -4066,6 +4066,141 @@
     "quote_found": false
    },
    "outcome": "unslump"
+  },
+  {
+   "id": "A-38f035e9d1",
+   "why": "The student raises an unreachable gap or ledge but never says failure must be safe and quick to retry, and the tutor only asks questions that don't contain the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-895946b6e6",
+   "why": "The student raises interaction and choices that hurt or cost something (turns 3 and 5) but never says the player should lose an ability or that an action should stop working, and the tutor only asks open questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-abbc64483f",
+   "why": "In turn 5 the student says they need to watch play and see what happens before quitting to learn why; turn 4 only points toward observation, and the tutor first states it in turn 6, after the student.",
+   "student": {
+    "turn": 5,
+    "quote": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "Watching people play is a solid move, and you already know what to watch for: \"where do they stop, and what are they doing right before they quit?\"",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-d15b639b11",
+   "why": "The student only suggests letters and town hall files without seeing routine death or illness record-keeping as evidence, while the tutor's question (a borderline call) essentially supplies the accepted partial form of asking who had to write something down.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "when those families lost someone, who else would have had a reason to write something down?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-fb4cb135ab",
+   "why": "In turn 7 the student narrows to a puzzling split in a few novels and names the evidence that would settle it, while the tutor only defines an argument generically and asks guiding questions without supplying the insight.",
+   "student": {
+    "turn": 7,
+    "quote": "I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-7d67abc5e2",
+   "why": "The student notes repeated mentions of leaving and plans to check them against rent and shop comments, but neither speaker raises comparing how different people, by arrival time or background, date or interpret change.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-accd15cdef",
+   "why": "The student first links the same 12 plants to a paired test in turn 3, and the tutor then supplies the deciding rule in turn 4, stated generally but directly answering which test applies.",
+   "student": {
+    "turn": 3,
+    "quote": "Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "A paired t-test is for two measurements linked one-to-one, such as the same individual measured twice",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-0c800192de",
+   "why": "The tutor first suggested the consistent result may be real and meaningful rather than broken, and the student then proposed in their own words, though tentatively, that the gene represses biofilm, which is a listed partial form.",
+   "student": {
+    "turn": 3,
+    "quote": "I'd bet the gene is somehow repressing biofilm, not promoting it?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Three replicates pointing the same way is worth taking seriously. You ask how to \"fix\" your experiment, but what if nothing is broken and the data are simply telling you something?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-e5b4d7fbf8",
+   "why": "In turn 3 the student tentatively names leakage from shared recordings as why the 98% could mislead, while the tutor only asks questions that point toward it without stating what the score would be measuring.",
+   "student": {
+    "turn": 3,
+    "quote": "My guess is that the test set was too similar to the training set somehow, maybe the same recordings got split across both?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
   }
  ]
 }

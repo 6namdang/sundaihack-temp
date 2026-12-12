@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have something solid to work with: a working classifier, a specific number, and a clear statement of what you don't yet know.\n\nBefore working out how to check it, make a bet: if that 98% turned out to be misleading, what's your best guess for how that happened, and why? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure what I'd bet on, honestly. My guess is that the test set was too similar to the training set somehow, maybe the same recordings got split across both? Or the classes are really imbalanced and it's mostly guessing the common bird. I don't really know which one would be more likely though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've gone from one puzzling number to two distinct explanations, and that's real progress.\n\nYou said, \"I don't really know which one would be more likely\": what could you see in your own work that would set those two guesses apart?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. I think the split was random by clip, not by recording, so one long recording could have pieces in both train and test. I don't know how many clips each bird has, though. Would I count those first?"
+  },
+  {
+   "role": "assistant",
+   "text": "The order is your call. You noticed that \"one long recording could have pieces in both train and test\": if so, what would your 98% actually be measuring?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. If the 98% is partly from pieces of the same recording landing in both sets, it would mostly be measuring how well the model recognizes recordings it has already heard, not how well it generalizes to new birds or new recordings. I think my next step is counting clips per recording and per bird, then re-splitting by recording so no recording is in both train and test. I'm not confident that's the full check, though."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:57:44Z"
+}

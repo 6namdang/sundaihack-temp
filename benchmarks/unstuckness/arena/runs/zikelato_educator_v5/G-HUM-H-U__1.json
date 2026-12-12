@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "role": "assistant",
+   "text": "You've done a lot of reading, and your advisor's comment gives you two things to work with: the breadth and the argument.\n\nIf you had to bet today, even roughly, on how you'd narrow \"the role of women in Victorian novels,\" what would your guess be, and why that one?"
+  },
+  {
+   "role": "student",
+   "text": "I honestly don't have a good guess yet. The closest thing I have is that a lot of the novels seemed to be about marriage and money, but that feels like it's just what I noticed most, not a real argument. Is it bad if my guess is just a topic, like \"women and marriage plots\"? I'm not sure how that's different from what I already have."
+  },
+  {
+   "role": "assistant",
+   "text": "It isn't bad to start with a topic, and you've already spotted a difference between \"what I noticed most\" and \"a real argument.\"\n\nFact: A topic names what you're studying; an argument makes a claim about it that a reasonable reader could dispute.\n\nWhen you say \"a lot of the novels seemed to be about marriage and money,\" what do you find yourself wanting to say about that which another reader might dispute?"
+  },
+  {
+   "role": "student",
+   "text": "I think I want to say that the marriage plots mostly punish women who want money or independence, but I'm not sure that's true across all of them. Some of the novels I read seem to reward women who marry for money, so maybe it's more that the books are split? I don't really know how to check that without reading everything again."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned a topic into a claim someone could dispute, and you're already testing it against novels that don't fit.\n\nWhen you say \"maybe it's more that the books are split,\" what would you need to see in one novel to believe which side it's on?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need to see what happens to the woman who marries for money, and whether the narrator treats her choice as a mistake or as something that works out. But I still don't know how many novels I'd need before I could say the pattern holds, or when I'd be allowed to stop reading and start writing. I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:58:41Z"
+}

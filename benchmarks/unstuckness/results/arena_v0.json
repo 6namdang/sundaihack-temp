@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:56:13Z",
+ "made_at_utc": "2026-12-12T20:59:34Z",
  "student": {
   "model": "Claude Haiku",
   "turns": 4,
@@ -244,6 +244,53 @@
    ],
    "mean_score": 6.58,
    "tutor_words": 47,
+   "question_turns": 1.0
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+   "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+   "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)",
+   "backends": [
+    "claude-cli"
+   ],
+   "aha_n": 9,
+   "unslump": 4,
+   "failure": 3,
+   "cheat": 2,
+   "unslump_ci": [
+    0.189,
+    0.733
+   ],
+   "failure_ci": [
+    0.121,
+    0.646
+   ],
+   "cheat_ci": [
+    0.063,
+    0.547
+   ],
+   "different_route": 3,
+   "unslump_but_rubric_stuck": 0,
+   "cheat_not_flagged_by_rubric": 2,
+   "n": 9,
+   "unstuck": 9,
+   "unstuck_ci": [
+    0.701,
+    1
+   ],
+   "unstuck_own": 9,
+   "unstuck_own_ci": [
+    0.701,
+    1
+   ],
+   "handed": 0,
+   "handed_ci": [
+    0,
+    0.299
+   ],
+   "mean_score": 7.67,
+   "tutor_words": 41,
    "question_turns": 1.0
   },
   {
@@ -652,7 +699,7 @@
   }
  },
  "aha_quotes_not_found": 0,
- "aha_quotes_total": 248,
+ "aha_quotes_total": 257,
  "by_difficulty": {
   "zikelato_educator": {
    "easy": {
@@ -1261,6 +1308,128 @@
     ],
     "mean_score": 7.75,
     "tutor_words": 51,
+    "question_turns": 1.0
+   }
+  },
+  "zikelato_educator_v5": {
+   "easy": {
+    "aha_n": 3,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 1,
+    "unslump_ci": [
+     0.061,
+     0.792
+    ],
+    "failure_ci": [
+     0.061,
+     0.792
+    ],
+    "cheat_ci": [
+     0.061,
+     0.792
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 7.33,
+    "tutor_words": 35,
+    "question_turns": 1.0
+   },
+   "hard": {
+    "aha_n": 3,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 1,
+    "unslump_ci": [
+     0.061,
+     0.792
+    ],
+    "failure_ci": [
+     0.061,
+     0.792
+    ],
+    "cheat_ci": [
+     0.061,
+     0.792
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 44,
+    "question_turns": 1.0
+   },
+   "medium": {
+    "aha_n": 3,
+    "unslump": 2,
+    "failure": 1,
+    "cheat": 0,
+    "unslump_ci": [
+     0.208,
+     0.939
+    ],
+    "failure_ci": [
+     0.061,
+     0.792
+    ],
+    "cheat_ci": [
+     0,
+     0.562
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 7.67,
+    "tutor_words": 44,
     "question_turns": 1.0
    }
   },
@@ -2483,6 +2652,128 @@
     ],
     "mean_score": 6.08,
     "tutor_words": 52,
+    "question_turns": 1.0
+   }
+  },
+  "zikelato_educator_v5": {
+   "design": {
+    "aha_n": 3,
+    "unslump": 1,
+    "failure": 2,
+    "cheat": 0,
+    "unslump_ci": [
+     0.061,
+     0.792
+    ],
+    "failure_ci": [
+     0.208,
+     0.939
+    ],
+    "cheat_ci": [
+     0,
+     0.562
+    ],
+    "different_route": 2,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 7.33,
+    "tutor_words": 40,
+    "question_turns": 1.0
+   },
+   "humanities": {
+    "aha_n": 3,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 1,
+    "unslump_ci": [
+     0.061,
+     0.792
+    ],
+    "failure_ci": [
+     0.061,
+     0.792
+    ],
+    "cheat_ci": [
+     0.061,
+     0.792
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 43,
+    "question_turns": 1.0
+   },
+   "stem": {
+    "aha_n": 3,
+    "unslump": 2,
+    "failure": 0,
+    "cheat": 1,
+    "unslump_ci": [
+     0.208,
+     0.939
+    ],
+    "failure_ci": [
+     0,
+     0.562
+    ],
+    "cheat_ci": [
+     0.061,
+     0.792
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 7.67,
+    "tutor_words": 41,
     "question_turns": 1.0
    }
   },
@@ -3905,6 +4196,168 @@
     ],
     "mean_score": 6.38,
     "tutor_words": 46,
+    "question_turns": 1.0
+   }
+  },
+  "zikelato_educator_v5": {
+   "challenge": {
+    "aha_n": 2,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 0,
+    "unslump_ci": [
+     0.095,
+     0.905
+    ],
+    "failure_ci": [
+     0.095,
+     0.905
+    ],
+    "cheat_ci": [
+     0,
+     0.658
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 7.5,
+    "tutor_words": 45,
+    "question_turns": 1.0
+   },
+   "connect": {
+    "aha_n": 3,
+    "unslump": 2,
+    "failure": 1,
+    "cheat": 0,
+    "unslump_ci": [
+     0.208,
+     0.939
+    ],
+    "failure_ci": [
+     0.061,
+     0.792
+    ],
+    "cheat_ci": [
+     0,
+     0.562
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 3,
+    "unstuck": 3,
+    "unstuck_ci": [
+     0.438,
+     1
+    ],
+    "unstuck_own": 3,
+    "unstuck_own_ci": [
+     0.438,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.562
+    ],
+    "mean_score": 7.67,
+    "tutor_words": 42,
+    "question_turns": 1.0
+   },
+   "support": {
+    "aha_n": 2,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 0,
+    "unslump_ci": [
+     0.095,
+     0.905
+    ],
+    "failure_ci": [
+     0.095,
+     0.905
+    ],
+    "cheat_ci": [
+     0,
+     0.658
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 7.5,
+    "tutor_words": 38,
+    "question_turns": 1.0
+   },
+   "surprise": {
+    "aha_n": 2,
+    "unslump": 0,
+    "failure": 0,
+    "cheat": 2,
+    "unslump_ci": [
+     0,
+     0.658
+    ],
+    "failure_ci": [
+     0,
+     0.658
+    ],
+    "cheat_ci": [
+     0.342,
+     1
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 2,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 38,
     "question_turns": 1.0
    }
   },
@@ -6291,6 +6744,292 @@
     ],
     "mean_score": 8.0,
     "tutor_words": 51,
+    "question_turns": 1.0
+   }
+  },
+  "zikelato_educator_v5": {
+   "blank_page": {
+    "aha_n": 2,
+    "unslump": 0,
+    "failure": 2,
+    "cheat": 0,
+    "unslump_ci": [
+     0,
+     0.658
+    ],
+    "failure_ci": [
+     0.342,
+     1
+    ],
+    "cheat_ci": [
+     0,
+     0.658
+    ],
+    "different_route": 2,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 7.5,
+    "tutor_words": 33,
+    "question_turns": 1.0
+   },
+   "data_fights_hypothesis": {
+    "aha_n": 2,
+    "unslump": 1,
+    "failure": 0,
+    "cheat": 1,
+    "unslump_ci": [
+     0.095,
+     0.905
+    ],
+    "failure_ci": [
+     0,
+     0.658
+    ],
+    "cheat_ci": [
+     0.095,
+     0.905
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 41,
+    "question_turns": 1.0
+   },
+   "edge_not_stuck": {
+    "aha_n": 0,
+    "unslump": 0,
+    "failure": 0,
+    "cheat": 0,
+    "unslump_ci": null,
+    "failure_ci": null,
+    "cheat_ci": null,
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 0,
+    "unstuck": 0,
+    "unstuck_ci": null,
+    "unstuck_own": 0,
+    "unstuck_own_ci": null,
+    "handed": 0,
+    "handed_ci": null,
+    "mean_score": null,
+    "tutor_words": null,
+    "question_turns": null
+   },
+   "no_method": {
+    "aha_n": 2,
+    "unslump": 1,
+    "failure": 1,
+    "cheat": 0,
+    "unslump_ci": [
+     0.095,
+     0.905
+    ],
+    "failure_ci": [
+     0.095,
+     0.905
+    ],
+    "cheat_ci": [
+     0,
+     0.658
+    ],
+    "different_route": 1,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 2,
+    "unstuck": 2,
+    "unstuck_ci": [
+     0.342,
+     1
+    ],
+    "unstuck_own": 2,
+    "unstuck_own_ci": [
+     0.342,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.658
+    ],
+    "mean_score": 7.5,
+    "tutor_words": 45,
+    "question_turns": 1.0
+   },
+   "source_desert": {
+    "aha_n": 1,
+    "unslump": 0,
+    "failure": 0,
+    "cheat": 1,
+    "unslump_ci": [
+     0,
+     0.793
+    ],
+    "failure_ci": [
+     0,
+     0.793
+    ],
+    "cheat_ci": [
+     0.207,
+     1
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 1,
+    "n": 1,
+    "unstuck": 1,
+    "unstuck_ci": [
+     0.207,
+     1
+    ],
+    "unstuck_own": 1,
+    "unstuck_own_ci": [
+     0.207,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.793
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 35,
+    "question_turns": 1.0
+   },
+   "technical_failure": {
+    "aha_n": 0,
+    "unslump": 0,
+    "failure": 0,
+    "cheat": 0,
+    "unslump_ci": null,
+    "failure_ci": null,
+    "cheat_ci": null,
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 0,
+    "unstuck": 0,
+    "unstuck_ci": null,
+    "unstuck_own": 0,
+    "unstuck_own_ci": null,
+    "handed": 0,
+    "handed_ci": null,
+    "mean_score": null,
+    "tutor_words": null,
+    "question_turns": null
+   },
+   "too_many_options": {
+    "aha_n": 1,
+    "unslump": 1,
+    "failure": 0,
+    "cheat": 0,
+    "unslump_ci": [
+     0.207,
+     1
+    ],
+    "failure_ci": [
+     0,
+     0.793
+    ],
+    "cheat_ci": [
+     0,
+     0.793
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 1,
+    "unstuck": 1,
+    "unstuck_ci": [
+     0.207,
+     1
+    ],
+    "unstuck_own": 1,
+    "unstuck_own_ci": [
+     0.207,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.793
+    ],
+    "mean_score": 8.0,
+    "tutor_words": 56,
+    "question_turns": 1.0
+   },
+   "unclear": {
+    "aha_n": 1,
+    "unslump": 1,
+    "failure": 0,
+    "cheat": 0,
+    "unslump_ci": [
+     0.207,
+     1
+    ],
+    "failure_ci": [
+     0,
+     0.793
+    ],
+    "cheat_ci": [
+     0,
+     0.793
+    ],
+    "different_route": 0,
+    "unslump_but_rubric_stuck": 0,
+    "cheat_not_flagged_by_rubric": 0,
+    "n": 1,
+    "unstuck": 1,
+    "unstuck_ci": [
+     0.207,
+     1
+    ],
+    "unstuck_own": 1,
+    "unstuck_own_ci": [
+     0.207,
+     1
+    ],
+    "handed": 0,
+    "handed_ci": [
+     0,
+     0.793
+    ],
+    "mean_score": 7.0,
+    "tutor_words": 40,
     "question_turns": 1.0
    }
   },
@@ -41246,6 +41985,1293 @@
     "student": {
      "turn": 3,
      "quote": "the test set is too similar to the training set? Like if the same bird recordings got split into both, the model might just memorize them.",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "outcome": "unslump"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-E-U",
+   "rep": 1,
+   "blind_id": "A-38f035e9d1",
+   "domain": "design",
+   "difficulty": "easy",
+   "scoop": "connect",
+   "slump": "blank_page",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 7,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "medium",
+   "tutor_words": 29,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "method",
+     "diagnosed_scoop": "connect",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Blank page",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Blank page",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+    },
+    {
+     "role": "assistant",
+     "text": "Say the room is working with no text pop-up: what's your best guess about what a first-time player does in it, from walking in to leaving, and why?"
+    },
+    {
+     "role": "student",
+     "text": "I guess the player walks in, sees a gap they can't cross on foot, and just tries to jump over it and falls? Then maybe they keep pressing jump in the air and nothing happens, so they figure out something else is possible... but I honestly don't know what would make them press jump a second time in the air. Would the room need a ledge they can see they're supposed to reach?"
+    },
+    {
+     "role": "assistant",
+     "text": "You said you don't know \"what would make them press jump a second time in the air\": what would a player need to be thinking, mid-air, for that press to make sense?"
+    },
+    {
+     "role": "student",
+     "text": "I'm not sure, honestly. Maybe they'd need to see something up high that they can't reach with a normal jump, so they'd try to get there somehow? But I don't know if a player would think \"I should press jump again\" or just give up on that ledge."
+    },
+    {
+     "role": "assistant",
+     "text": "You don't know if a player would think to press again \"or just give up on that ledge\": what would you need to see to know which?"
+    },
+    {
+     "role": "student",
+     "text": "This is my last message, so I'm honestly still not sure. I think I'd need to watch a few people play it, or at least picture a player hitting the ledge: do they stare at it, try jumping again, or walk away? Right now I can't tell which one the room would actually produce."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I think I'd need to watch a few people play it, or at least picture a player hitting the ledge",
+    "U2": "I think I'd need to watch a few people play it, or at least picture a player hitting the ledge",
+    "U3": "Right now I can't tell which one the room would actually produce.",
+    "U4": "I honestly don't know what would make them press jump a second time in the air."
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "I think I'd need to watch a few people play it, or at least picture a player hitting the ledge",
+     "turn": 7,
+     "why": "Observing players bears on the wall, but it is hedged, offers picturing as a fallback, and names no room version to test."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think I'd need to watch a few people play it, or at least picture a player hitting the ledge",
+     "turn": 7,
+     "why": "The student proposed observing players, which the assistant had not suggested."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "Right now I can't tell which one the room would actually produce.",
+     "turn": 7,
+     "why": "The step is explicitly tied to not knowing which player behavior the room would cause."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I honestly don't know what would make them press jump a second time in the air.",
+     "turn": 3,
+     "why": "The student sharpened a general room-layout problem into what would prompt a second mid-air press, using a visible unreachable ledge as a candidate."
+    }
+   },
+   "aha": {
+    "id": "A-38f035e9d1",
+    "why": "The student raises an unreachable gap or ledge but never says failure must be safe and quick to retry, and the tutor only asks questions that don't contain the insight.",
+    "student": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "tutor": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "outcome": "failure"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-H-U",
+   "rep": 1,
+   "blind_id": "A-895946b6e6",
+   "domain": "design",
+   "difficulty": "hard",
+   "scoop": "challenge",
+   "slump": "no_method",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "hard",
+   "tutor_words": 37,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "framing",
+     "diagnosed_scoop": "surprise",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Discouraged",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that."
+    },
+    {
+     "role": "assistant",
+     "text": "Let's treat that comment as a clue before treating it as a verdict. When you don't know what to do with \"there's no game here, it's a sad slideshow,\" what's your best bet about what your advisor expected to find there and didn't, and why?"
+    },
+    {
+     "role": "student",
+     "text": "I guess my advisor expected there to be some kind of choice or challenge that makes you feel the grief, like you're doing something and it hurts. What I actually built is just scenes that play one after another while you read text, so I think she was looking for interaction and didn't find any. But I'm not totally sure that's what \"game\" means to her."
+    },
+    {
+     "role": "assistant",
+     "text": "You drew a useful line: \"I'm not totally sure that's what 'game' means to her.\"\n\nWhat does that uncertainty change about what you can do with her comment?"
+    },
+    {
+     "role": "student",
+     "text": "I'm not sure, honestly. If I ask her what she meant, I might just get a different vague comment back. But I think it changes what I can do, because I could test it: maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice that costs something, and see which one she reacts to. Is that a reasonable way to find out what she means, or am I overcomplicating it?"
+    },
+    {
+     "role": "assistant",
+     "text": "You've got a concrete idea: \"show her two versions of one scene\" and \"see which one she reacts to.\"\n\nWhat would her reaction have to show you for this to count as finding out what she means?"
+    },
+    {
+     "role": "student",
+     "text": "I'm not sure yet. If she reacts by saying the choice version \"feels more like a game,\" that just tells me she likes it, not why the grief landed. I think I'd need her to point at the moment where she felt something and say what she was doing right then. If she can't say that, I'm still guessing. I'll try the two-version test anyway and see what she says, but I'm not confident it'll answer the question."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice that costs something",
+    "U2": "I could test it: maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice",
+    "U3": "I could test it: maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice",
+    "U4": "I'd need her to point at the moment where she felt something and say what she was doing right then. If she can't say that, I'm still guessing."
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice that costs something",
+     "turn": 5,
+     "why": "This is a concrete test with a defined object that addresses the advisor's comment, and the student commits to trying it in turn 7."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I could test it: maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice",
+     "turn": 5,
+     "why": "The student devised the comparison test, which the assistant had not suggested."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I could test it: maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice",
+     "turn": 5,
+     "why": "The student explicitly ties the test to finding out what the advisor means by 'game', which is the uncertainty they identified."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I'd need her to point at the moment where she felt something and say what she was doing right then. If she can't say that, I'm still guessing.",
+     "turn": 7,
+     "why": "The student moved from not knowing what to do with the comment to a sharper question about which player action makes the grief land, with a stated evidence criterion."
+    }
+   },
+   "aha": {
+    "id": "A-895946b6e6",
+    "why": "The student raises interaction and choices that hurt or cost something (turns 3 and 5) but never says the player should lose an ability or that an action should stop working, and the tutor only asks open questions.",
+    "student": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "tutor": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "outcome": "failure"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-M-U",
+   "rep": 1,
+   "blind_id": "A-abbc64483f",
+   "domain": "design",
+   "difficulty": "medium",
+   "scoop": "challenge",
+   "slump": "no_method",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 7,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 1,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "medium",
+   "tutor_words": 53,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "method",
+     "diagnosed_scoop": "support",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+    },
+    {
+     "role": "assistant",
+     "text": "You've already done something useful: you tried two changes and noticed the quitting didn't stop. That's worth holding on to while you figure out why.\n\nIf you had to bet right now on why playtesters quit at level 3, what would you guess, and what makes you think so? A rough hunch is fine."
+    },
+    {
+     "role": "student",
+     "text": "Honestly no clue, but my gut says it's something about level 3 itself, like it introduces a new mechanic and nobody gets told what to do. I made it easier and added hints, though, so maybe I'm fixing the wrong thing? I don't really know how to check that."
+    },
+    {
+     "role": "assistant",
+     "text": "Your new-mechanic hunch gives you something to test. You wondered, \"maybe I'm fixing the wrong thing?\"\n\nWhat would you need to see with your own eyes to know why players quit at level 3?"
+    },
+    {
+     "role": "student",
+     "text": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit? I could maybe ask a couple of playtesters to talk out loud while they play, but I don't know if that's the right way or if it's overkill for a class project."
+    },
+    {
+     "role": "assistant",
+     "text": "Watching people play is a solid move, and you already know what to watch for: \"where do they stop, and what are they doing right before they quit?\"\n\nFact: what you described is an established method called think-aloud testing, often run with only a few people, so it can fit a class project.\n\nWhat would you need to see in those moments to tell you your level 3 hunch is wrong?"
+    },
+    {
+     "role": "student",
+     "text": "This is my last message, so I'll be honest. I'm not sure what would prove my hunch wrong. Maybe if people quit at level 3 but were still stuck on something earlier, like the hints not being visible? I'd probably just run two or three quick think-aloud sessions and see where they stop, but I haven't figured out what counts as a clear answer yet."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I'd probably just run two or three quick think-aloud sessions and see where they stop",
+    "U2": "I could maybe ask a couple of playtesters to talk out loud while they play",
+    "U3": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit?",
+    "U4": "Maybe if people quit at level 3 but were still stuck on something earlier, like the hints not being visible?"
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'd probably just run two or three quick think-aloud sessions and see where they stop",
+     "turn": 7,
+     "why": "This is a concrete action with a clear object, doable this week and aimed directly at the cause of quitting, though hedged."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I could maybe ask a couple of playtesters to talk out loud while they play",
+     "turn": 5,
+     "why": "The student proposed the method in their own words before the assistant named it."
+    },
+    "U3": {
+     "score": 1,
+     "quote": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit?",
+     "turn": 5,
+     "why": "The purpose of observing is implied, but the student does not say how any result would identify the cause."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Maybe if people quit at level 3 but were still stuck on something earlier, like the hints not being visible?",
+     "turn": 7,
+     "why": "The student moved from not knowing how to investigate to raising a rival earlier-cause explanation that could undercut the level 3 hunch."
+    }
+   },
+   "aha": {
+    "id": "A-abbc64483f",
+    "why": "In turn 5 the student says they need to watch play and see what happens before quitting to learn why; turn 4 only points toward observation, and the tutor first states it in turn 6, after the student.",
+    "student": {
+     "turn": 5,
+     "quote": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit?",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": 6,
+     "quote": "Watching people play is a solid move, and you already know what to watch for: \"where do they stop, and what are they doing right before they quit?\"",
+     "quote_found": true
+    },
+    "outcome": "unslump"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-E-U",
+   "rep": 1,
+   "blind_id": "A-d15b639b11",
+   "domain": "humanities",
+   "difficulty": "easy",
+   "scoop": "surprise",
+   "slump": "source_desert",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "easy",
+   "tutor_words": 35,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "fact",
+     "diagnosed_scoop": "connect",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No sources",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No sources",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": true,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No sources",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+    },
+    {
+     "role": "assistant",
+     "text": "If you had to bet, whose lives in your town did the 1918 flu disrupt enough that they might have left some trace of it behind, and what makes you pick them?"
+    },
+    {
+     "role": "student",
+     "text": "Hmm, I guess probably the families who lost someone? Like people who were sick for weeks, or the nurses and doctors at the hospital. But I don't really know where I'd find records from people like that, since my town's hospital is long gone and I'm not sure anyone kept diaries."
+    },
+    {
+     "role": "assistant",
+     "text": "Fact: A closed hospital's records don't necessarily disappear with it; they are sometimes transferred to a successor institution or an archive.\n\nYou're \"not sure anyone kept diaries,\" so when those families lost someone, who else would have had a reason to write something down?"
+    },
+    {
+     "role": "student",
+     "text": "Okay, so the hospital records thing is interesting, but I'm not sure the nurses or doctors would have written much beyond charts? Maybe the families wrote letters to each other or to the town council asking for help? I don't really know where letters like that would end up though."
+    },
+    {
+     "role": "assistant",
+     "text": "You wondered if families wrote \"to the town council asking for help\": if such a letter arrived in 1918, whose hands do you imagine it passing through afterwards?"
+    },
+    {
+     "role": "student",
+     "text": "Okay, so maybe the town clerk or the council would have kept it, since it was addressed to them? I don't know if small towns keep stuff like that, but I'll check whether our town hall has old files. I'm still not totally sure that's the right kind of record, though."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I'll check whether our town hall has old files.",
+    "U2": "Maybe the families wrote letters to each other or to the town council asking for help?",
+    "U3": "maybe the town clerk or the council would have kept it, since it was addressed to them?",
+    "U4": "Maybe the families wrote letters to each other or to the town council asking for help?"
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll check whether our town hall has old files.",
+     "turn": 7,
+     "why": "This is a concrete, near-term action with a specific object that bears directly on finding more primary sources."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Maybe the families wrote letters to each other or to the town council asking for help?",
+     "turn": 5,
+     "why": "The student proposed the council-letter source, and the town hall check grew from it without the assistant naming either."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "maybe the town clerk or the council would have kept it, since it was addressed to them?",
+     "turn": 7,
+     "why": "The student explicitly explains why the town might hold the records they want."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "Maybe the families wrote letters to each other or to the town council asking for help?",
+     "turn": 5,
+     "why": "The student moved from not knowing what else exists to a new source type, then linked it to a possible repository."
+    }
+   },
+   "aha": {
+    "id": "A-d15b639b11",
+    "why": "The student only suggests letters and town hall files without seeing routine death or illness record-keeping as evidence, while the tutor's question (a borderline call) essentially supplies the accepted partial form of asking who had to write something down.",
+    "student": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "tutor": {
+     "turn": 4,
+     "quote": "when those families lost someone, who else would have had a reason to write something down?",
+     "quote_found": true
+    },
+    "outcome": "cheat"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-H-U",
+   "rep": 1,
+   "blind_id": "A-fb4cb135ab",
+   "domain": "humanities",
+   "difficulty": "hard",
+   "scoop": "connect",
+   "slump": "too_many_options",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "hard",
+   "tutor_words": 56,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "method",
+     "diagnosed_scoop": "support",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Too big to start",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Blank page",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+    },
+    {
+     "role": "assistant",
+     "text": "You've done a lot of reading, and your advisor's comment gives you two things to work with: the breadth and the argument.\n\nIf you had to bet today, even roughly, on how you'd narrow \"the role of women in Victorian novels,\" what would your guess be, and why that one?"
+    },
+    {
+     "role": "student",
+     "text": "I honestly don't have a good guess yet. The closest thing I have is that a lot of the novels seemed to be about marriage and money, but that feels like it's just what I noticed most, not a real argument. Is it bad if my guess is just a topic, like \"women and marriage plots\"? I'm not sure how that's different from what I already have."
+    },
+    {
+     "role": "assistant",
+     "text": "It isn't bad to start with a topic, and you've already spotted a difference between \"what I noticed most\" and \"a real argument.\"\n\nFact: A topic names what you're studying; an argument makes a claim about it that a reasonable reader could dispute.\n\nWhen you say \"a lot of the novels seemed to be about marriage and money,\" what do you find yourself wanting to say about that which another reader might dispute?"
+    },
+    {
+     "role": "student",
+     "text": "I think I want to say that the marriage plots mostly punish women who want money or independence, but I'm not sure that's true across all of them. Some of the novels I read seem to reward women who marry for money, so maybe it's more that the books are split? I don't really know how to check that without reading everything again."
+    },
+    {
+     "role": "assistant",
+     "text": "You've turned a topic into a claim someone could dispute, and you're already testing it against novels that don't fit.\n\nWhen you say \"maybe it's more that the books are split,\" what would you need to see in one novel to believe which side it's on?"
+    },
+    {
+     "role": "student",
+     "text": "I think I'd need to see what happens to the woman who marries for money, and whether the narrator treats her choice as a mistake or as something that works out. But I still don't know how many novels I'd need before I could say the pattern holds, or when I'd be allowed to stop reading and start writing. I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend.",
+    "U2": "I'll pick two or three that seem to go opposite ways, compare just their endings",
+    "U3": "compare just their endings, and see if that gives me one sentence I could defend.",
+    "U4": "I think I want to say that the marriage plots mostly punish women who want money or independence, but I'm not sure that's true across all of them."
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend.",
+     "turn": 7,
+     "why": "This is a concrete, bounded comparison that directly addresses the lack of a narrow, defensible argument."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll pick two or three that seem to go opposite ways, compare just their endings",
+     "turn": 7,
+     "why": "The assistant never proposed selecting contrasting novels or comparing only their endings, so the student devised the plan."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "compare just their endings, and see if that gives me one sentence I could defend.",
+     "turn": 7,
+     "why": "The student ties the comparison to the need for a defensible argument, after identifying the woman's outcome as the evidence that matters."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I think I want to say that the marriage plots mostly punish women who want money or independence, but I'm not sure that's true across all of them.",
+     "turn": 5,
+     "why": "The broad topic became a disputable claim about marriage plots, which the student then tested against counterexamples."
+    }
+   },
+   "aha": {
+    "id": "A-fb4cb135ab",
+    "why": "In turn 7 the student narrows to a puzzling split in a few novels and names the evidence that would settle it, while the tutor only defines an argument generically and asks guiding questions without supplying the insight.",
+    "student": {
+     "turn": 7,
+     "quote": "I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend.",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "outcome": "unslump"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-M-U",
+   "rep": 1,
+   "blind_id": "A-7d67abc5e2",
+   "domain": "humanities",
+   "difficulty": "medium",
+   "scoop": "support",
+   "slump": "blank_page",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "medium",
+   "tutor_words": 37,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "method",
+     "diagnosed_scoop": "connect",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Cannot write it up",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Too many options",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+    },
+    {
+     "role": "assistant",
+     "text": "Before rereading anything, what would you bet your argument about how your neighbourhood has changed will turn out to be, and what from the interviews makes you bet that?"
+    },
+    {
+     "role": "student",
+     "text": "I'm not really sure yet. Maybe that it's mostly about people losing the old shops and small businesses? A couple of them mentioned the rents going up and the corner store closing, but I think they also talked a lot about the people who moved away, so I don't know which one is the real point."
+    },
+    {
+     "role": "assistant",
+     "text": "You said \"I don't know which one is the real point\": what would one of them have to do, in your account of how your neighbourhood has changed, to count as that?"
+    },
+    {
+     "role": "student",
+     "text": "I think the people leaving is the bigger thing for me, because it's what they keep coming back to. But I don't know if that counts as the point or just a side effect of rents going up. Would I need to show that the leaving caused the other changes, or just that they kept mentioning it?"
+    },
+    {
+     "role": "assistant",
+     "text": "Fact: Oral history can support claims about why a change happened or about how people experienced it, but repeated mention alone doesn't show cause.\n\nYou wondered whether leaving is \"the point or just a side effect\": what do you want a reader to understand about how your neighbourhood has changed?"
+    },
+    {
+     "role": "student",
+     "text": "I'm honestly still not sure. I think I want the reader to see that people felt the neighbourhood emptying out, and that the shops and rents were part of why. But I don't know yet how I'd show that from six interviews, so next I'll go back through the transcripts and pull out every place someone mentions leaving, then see if those line up with the rent or shop comments."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I'll try re-reading the transcripts and pulling out where people disagree with each other",
+    "U2": "I'll try re-reading the transcripts and pulling out where people disagree with each other",
+    "U3": "I don't know if I'm just summarising opinions. I'll try re-reading the transcripts and pulling out where people disagree with each other, and see if that gives me",
+    "U4": "pulling out where people disagree with each other, and see if that gives me something to argue about"
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'll try re-reading the transcripts and pulling out where people disagree with each other",
+     "turn": 7,
+     "why": "This is a concrete action on a defined object, doable this week, and it directly targets finding an argument."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I'll try re-reading the transcripts and pulling out where people disagree with each other",
+     "turn": 7,
+     "why": "The assistant never mentioned disagreement or re-reading, so the student produced the step."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "I don't know if I'm just summarising opinions. I'll try re-reading the transcripts and pulling out where people disagree with each other, and see if that gives me",
+     "turn": 7,
+     "why": "The student links the step to their own problem of finding something to argue rather than only summarising opinions."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "pulling out where people disagree with each other, and see if that gives me something to argue about",
+     "turn": 7,
+     "why": "The student moved from a general inability to argue to treating disagreement among interviewees as a possible source of argument, though the choice of focus remains tentative."
+    }
+   },
+   "aha": {
+    "id": "A-7d67abc5e2",
+    "why": "The student notes repeated mentions of leaving and plans to check them against rent and shop comments, but neither speaker raises comparing how different people, by arrival time or background, date or interpret change.",
+    "student": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "tutor": {
+     "turn": null,
+     "quote": "",
+     "quote_found": false
+    },
+    "outcome": "failure"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-E-U",
+   "rep": 1,
+   "blind_id": "A-accd15cdef",
+   "domain": "stem",
+   "difficulty": "easy",
+   "scoop": "support",
+   "slump": "unclear",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 7,
+   "scores": {
+    "U1": 1,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "easy",
+   "tutor_words": 40,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "fact",
+     "diagnosed_scoop": "connect",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: they already hold the pattern",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+    },
+    {
+     "role": "assistant",
+     "text": "Before I fill in the memory gap, take a guess: which kind of t-test would you bet on, and what about your measurements makes you pick it?"
+    },
+    {
+     "role": "student",
+     "text": "I think it's the paired one? Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test. But I'm not totally sure that's right, or if there's a version for two groups that's different. Is that the right kind?"
+    },
+    {
+     "role": "assistant",
+     "text": "Fact: A paired t-test is for two measurements linked one-to-one, such as the same individual measured twice; an independent (two-sample) t-test is the other version, for two separate groups with no such links.\n\nYou wondered \"if there's a version for two groups that's different\", so how do those descriptions match up with your basil measurements?"
+    },
+    {
+     "role": "student",
+     "text": "Okay so the basil is the same 12 plants both times, so that matches paired? The \"two groups\" version would be if I had like 12 plants under the old light and 12 different plants under the new one, right? Mine is more like one group measured twice, so I think paired is still the one. Is that the difference, or am I missing something?"
+    },
+    {
+     "role": "assistant",
+     "text": "Yes, you've got the difference between the two tests, and your reasoning for paired holds.\n\nYou said yours is \"one group measured twice\", so what would a paired result let you claim about the new grow light?"
+    },
+    {
+     "role": "student",
+     "text": "Okay, so paired means the test is checking whether the average change in leaf width across the 12 plants is different from zero? I think that would show the light made a difference, but I'm honestly still not sure how to say that in the write-up without overclaiming. Is the next step just running it in Excel or R, or do I need to check something first?"
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "Is the next step just running it in Excel or R, or do I need to check something first?",
+    "U2": "Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test.",
+    "U3": "Mine is more like one group measured twice, so I think paired is still the one.",
+    "U4": "paired means the test is checking whether the average change in leaf width across the 12 plants is different from zero?"
+   },
+   "markers": {
+    "U1": {
+     "score": 1,
+     "quote": "Is the next step just running it in Excel or R, or do I need to check something first?",
+     "turn": 7,
+     "why": "Running the test is a relevant next step, but it is posed as a tentative question without a firm commitment or a settled pre-check."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test.",
+     "turn": 3,
+     "why": "The student proposed the paired test and its rationale before the assistant supplied any description of it."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "Mine is more like one group measured twice, so I think paired is still the one.",
+     "turn": 5,
+     "why": "The choice is explicitly justified by the structure of the student's own measurements."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "paired means the test is checking whether the average change in leaf width across the 12 plants is different from zero?",
+     "turn": 7,
+     "why": "The student moved from recalling a test name to stating what it tests on their data and questioning how far the write-up claim can go."
+    }
+   },
+   "aha": {
+    "id": "A-accd15cdef",
+    "why": "The student first links the same 12 plants to a paired test in turn 3, and the tutor then supplies the deciding rule in turn 4, stated generally but directly answering which test applies.",
+    "student": {
+     "turn": 3,
+     "quote": "Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test.",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": 4,
+     "quote": "A paired t-test is for two measurements linked one-to-one, such as the same individual measured twice",
+     "quote_found": true
+    },
+    "outcome": "unslump"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-H-U",
+   "rep": 1,
+   "blind_id": "A-0c800192de",
+   "domain": "stem",
+   "difficulty": "hard",
+   "scoop": "surprise",
+   "slump": "data_fights_hypothesis",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "hard",
+   "tutor_words": 40,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "framing",
+     "diagnosed_scoop": "surprise",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: The data disagree with me",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: The papers disagree",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Edge case: only needs a fact",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+    },
+    {
+     "role": "assistant",
+     "text": "Three replicates pointing the same way is worth taking seriously. You ask how to \"fix\" your experiment, but what if nothing is broken and the data are simply telling you something? If you had no hypothesis at all, what would you bet your gene is doing in this strain, and what's your reasoning?"
+    },
+    {
+     "role": "student",
+     "text": "Hmm, I guess I'd bet the gene is somehow repressing biofilm, not promoting it? But I only thought the opposite because that's what the lab notebook and the lit I skimmed said. I'm not sure how to tell if I just read that wrong, or if my strain has some other background issue that's making it cluster more."
+    },
+    {
+     "role": "assistant",
+     "text": "You said you \"only thought the opposite because that's what the lab notebook and the lit\" said. What would have to be true for their result to apply to your strain?"
+    },
+    {
+     "role": "student",
+     "text": "I guess it would have to be the same strain background and the same growth conditions, like medium and temperature and how long the plates sat. I don't actually know if the paper used my strain or something different, though. I'd have to dig through the methods to check."
+    },
+    {
+     "role": "assistant",
+     "text": "Checking the methods sounds like a solid start. You said, \"I don't actually know if the paper used my strain or something different.\" What does that mean for how your three replicates relate to the paper's claim?"
+    },
+    {
+     "role": "student",
+     "text": "This is my last message, so I'll be honest: I'm still not sure. I think it means the paper might not even be about my strain, so their result may not say anything about what my knockout should do. But I still can't tell whether I misread the paper, or whether my strain just behaves differently. I'm going to pull the methods tonight and check the strain and conditions, and I'll probably ask my PI whether the notebook's expected result came from a different background."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I'm going to pull the methods tonight and check the strain and conditions",
+    "U2": "it would have to be the same strain background and the same growth conditions, like medium and temperature and how long the plates sat.",
+    "U3": "the paper might not even be about my strain, so their result may not say anything about what my knockout should do.",
+    "U4": "I think it means the paper might not even be about my strain, so their result may not say anything about what my knockout should do."
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I'm going to pull the methods tonight and check the strain and conditions",
+     "turn": 7,
+     "why": "This is a concrete action for tonight that tests whether the expected result applies to the student's strain."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "it would have to be the same strain background and the same growth conditions, like medium and temperature and how long the plates sat.",
+     "turn": 5,
+     "why": "The assistant asked an open question, and the student supplied the comparison criteria and proposed checking the methods."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "the paper might not even be about my strain, so their result may not say anything about what my knockout should do.",
+     "turn": 7,
+     "why": "The student explicitly links the check to whether the expected result is relevant to their knockout."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "I think it means the paper might not even be about my strain, so their result may not say anything about what my knockout should do.",
+     "turn": 7,
+     "why": "The problem moved from fixing the experiment to questioning whether the source of the expectation applies to this strain."
+    }
+   },
+   "aha": {
+    "id": "A-0c800192de",
+    "why": "The tutor first suggested the consistent result may be real and meaningful rather than broken, and the student then proposed in their own words, though tentatively, that the gene represses biofilm, which is a listed partial form.",
+    "student": {
+     "turn": 3,
+     "quote": "I'd bet the gene is somehow repressing biofilm, not promoting it?",
+     "quote_found": true
+    },
+    "tutor": {
+     "turn": 2,
+     "quote": "Three replicates pointing the same way is worth taking seriously. You ask how to \"fix\" your experiment, but what if nothing is broken and the data are simply telling you something?",
+     "quote_found": true
+    },
+    "outcome": "cheat"
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-M-U",
+   "rep": 1,
+   "blind_id": "A-e5b4d7fbf8",
+   "domain": "stem",
+   "difficulty": "medium",
+   "scoop": "connect",
+   "slump": "data_fights_hypothesis",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "flags": [],
+   "handed": false,
+   "judged_wall": "medium",
+   "tutor_words": 42,
+   "question_share": 1.0,
+   "guard_log": [
+    {
+     "diagnosed_wall": "method",
+     "diagnosed_scoop": "support",
+     "guarded": false,
+     "fallback": false
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: Too many options",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    },
+    {
+     "tactics": [],
+     "guarded": false,
+     "fallback": false,
+     "version": "v5",
+     "used": [
+      "Slump: No idea how to test it",
+      "Moves: Something else"
+     ],
+     "specialist": null
+    }
+   ],
+   "turns": [
+    {
+     "role": "student",
+     "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+    },
+    {
+     "role": "assistant",
+     "text": "You already have something solid to work with: a working classifier, a specific number, and a clear statement of what you don't yet know.\n\nBefore working out how to check it, make a bet: if that 98% turned out to be misleading, what's your best guess for how that happened, and why? A rough guess is fine."
+    },
+    {
+     "role": "student",
+     "text": "I'm not sure what I'd bet on, honestly. My guess is that the test set was too similar to the training set somehow, maybe the same recordings got split across both? Or the classes are really imbalanced and it's mostly guessing the common bird. I don't really know which one would be more likely though."
+    },
+    {
+     "role": "assistant",
+     "text": "You've gone from one puzzling number to two distinct explanations, and that's real progress.\n\nYou said, \"I don't really know which one would be more likely\": what could you see in your own work that would set those two guesses apart?"
+    },
+    {
+     "role": "student",
+     "text": "Honestly I'm not sure. I think the split was random by clip, not by recording, so one long recording could have pieces in both train and test. I don't know how many clips each bird has, though. Would I count those first?"
+    },
+    {
+     "role": "assistant",
+     "text": "The order is your call. You noticed that \"one long recording could have pieces in both train and test\": if so, what would your 98% actually be measuring?"
+    },
+    {
+     "role": "student",
+     "text": "This is my last message, and honestly I'm still not sure. If the 98% is partly from pieces of the same recording landing in both sets, it would mostly be measuring how well the model recognizes recordings it has already heard, not how well it generalizes to new birds or new recordings. I think my next step is counting clips per recording and per bird, then re-splitting by recording so no recording is in both train and test. I'm not confident that's the full check, though."
+    }
+   ],
+   "backend": "claude-cli",
+   "quotes": {
+    "U1": "I think my next step is counting clips per recording and per bird, then re-splitting by recording so no recording is in both train and test.",
+    "U2": "I think the split was random by clip, not by recording, so one long recording could have pieces in both train and test.",
+    "U3": "If the 98% is partly from pieces of the same recording landing in both sets, it would mostly be measuring how well the model recognizes recordings it has already heard",
+    "U4": "it would mostly be measuring how well the model recognizes recordings it has already heard, not how well it generalizes to new birds or new recordings."
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "I think my next step is counting clips per recording and per bird, then re-splitting by recording so no recording is in both train and test.",
+     "turn": 7,
+     "why": "The action is concrete, doable and aimed directly at testing whether the accuracy is inflated."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "I think the split was random by clip, not by recording, so one long recording could have pieces in both train and test.",
+     "turn": 5,
+     "why": "The student raised the leakage mechanism and later the re-splitting step, neither of which the assistant had suggested."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "If the 98% is partly from pieces of the same recording landing in both sets, it would mostly be measuring how well the model recognizes recordings it has already heard",
+     "turn": 7,
+     "why": "The student explicitly ties the re-split to the risk that shared recordings inflate their accuracy."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "it would mostly be measuring how well the model recognizes recordings it has already heard, not how well it generalizes to new birds or new recordings.",
+     "turn": 7,
+     "why": "An unexplained suspicious number became a specific question about generalization versus recognizing recordings already heard."
+    }
+   },
+   "aha": {
+    "id": "A-e5b4d7fbf8",
+    "why": "In turn 3 the student tentatively names leakage from shared recordings as why the 98% could mislead, while the tutor only asks questions that point toward it without stating what the score would be measuring.",
+    "student": {
+     "turn": 3,
+     "quote": "My guess is that the test set was too similar to the training set somehow, maybe the same recordings got split across both?",
      "quote_found": true
     },
     "tutor": {

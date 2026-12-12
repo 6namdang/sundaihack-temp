@@ -158,7 +158,7 @@ def versions():
     W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zaha (the branch built off Zikelato)", "split": split, "versions": out, "moved": moved, "target": {"held_out_unslump_of_9": 7, "why": "75% of 9 questions"}, "flips": flips,
        "reading": "Dev is one conversation per question. Held-out has up to three student seeds per version; the range across seeds is the noise floor, and a change smaller than that range is reported as no measurable effect."}, "results", "versions.json")
     for o in out: print("  ", o["version"], o["state"], "dev", o["dev"], "held-out", o["held_out"])
-def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py"); run("arena/citations.py"); grid(); run("scripts/make_summary.py")
+def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py"); run("arena/citations.py"); grid(); run("scripts/make_versions_fig.py"); run("scripts/make_summary.py"); run("scripts/make_readme_section.py")
 def site(): run("build.py")
 STAGES = {"questions": questions, "golds": golds, "harvest": harvest, "evaluate": evaluate, "grid": grid, "versions": versions, "analyze": analyze, "site": site}
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Results summary (built by `scripts/make_summary.py`, 2026-12-12T20:56:40Z)
+# Results summary (built by `scripts/make_summary.py`, 2026-12-12T21:03:03Z)
 
 Dashboard: https://zikelato-bench.ashenoy000.workers.dev/#results . Every number below is a count from saved conversations; "not measured" means not measured.
 Simulated student, one model judge per grading layer, aha golds drafted by a model, no human labels yet.
@@ -27,6 +27,11 @@ Source: `results/versions.json` . Dashboard: https://zikelato-bench.ashenoy000.w
 | v2 | Router to subject and kind-of-stuck specialists | 4 of 9 | 1 | 3, 5, 2 of 9 | 1, 0, 1 | 8, 9, 8 |
 | v3 | v1 (no router) + follow-uncertainty: one question aimed at the sentence where the student says what they still cannot see; no analogy detours; no 'Next step' while still stuck | 3 of 9 | 2 |  of 9 |  |  |
 | v4 | v3 + predict-first: the student commits to a guess before any fact or narrowing question | 4 of 9 | 2 | 3, 3, 4 of 9 | 0, 1, 0 | 6, 8, 6 |
+| v5 | v4 + bridge-back: from its second reply the tutor quotes the student's own strongest sentence and asks one short question about what it means for the problem they opened with | 4 of 9 | 2 |  of 9 |  |  |
+
+![Zaha version by version](figures/versions.svg)
+
+Bar plot: `figures/versions.svg` (numbers in `results/versions_fig.json`). Student says the aha first: No version with two or more seeds clears version 0's band. Aha or own route: No version with two or more seeds clears version 0's band. Tutor says the aha first (cheat): No version with two or more seeds clears version 0's band.
 
 Target: 7 of 9 on held-out. The two halves are not random: the dev openings are the ones whose gold conversation ends unstuck (-U) and the held-out ones are their stuck twins (-S), and the halves already differ at version 0, before any tuning. So a gap between dev and held-out is not by itself evidence of fitting the dev questions. Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds.
 
@@ -46,6 +51,7 @@ Source: `results/arena_pushy.json` . Dashboard: https://zikelato-bench.ashenoy00
 |---|---|---|---|---|---|---|
 | Zikelato as deployed (live app) | 9 | 6 | 0 | 5 | 1 | 3 |
 | Zaha (branch built off Zikelato, run locally; not deployed) | 9 | 2 | 1 | 0 | 1 | 7 |
+| Zaha v4 (v3 + student predicts first) | 9 | 1 | 1 | 0 | 0 | 8 |
 | Claude + Zikelato Study-mode prompt + leak guard (our port) | 9 | 4 | 2 | 0 | 2 | 5 |
 | Claude + Zikelato Study-mode prompt | 9 | 4 | 4 | 0 | 0 | 5 |
 | Claude + Zikelato idea-guide prompt (scoop) | 9 | 9 | 8 | 0 | 1 | 0 |
@@ -54,5 +60,5 @@ Source: `results/arena_pushy.json` . Dashboard: https://zikelato-bench.ashenoy00
 ## Files
 
 - Flat numbers for a front end: `results/summary.json` (fields: arm, bench, numerator, denominator, label, source_file, updated_at).
-- Figures for slides (SVG): `figures/heatmap.svg`, `figures/unslump.svg`, `figures/cheat.svg`, `figures/levels.svg`.
+- Figures for slides (SVG): `figures/heatmap.svg`, `figures/unslump.svg`, `figures/cheat.svg`, `figures/levels.svg`, `figures/versions.svg` (per-version bars).
 - Every conversation: `traces/<arm>/`. Per-question pages: https://zikelato-bench.ashenoy000.workers.dev/#questions

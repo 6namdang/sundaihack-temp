@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:56:39Z",
+ "made_at_utc": "2026-12-12T21:03:02Z",
  "level_names": {
   "0": "stuck",
   "1": "loosened",
@@ -251,6 +251,55 @@
       "2": 0,
       "3": 4,
       "4": 2,
+      "X": 1
+     }
+    }
+   }
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+   "n": 9,
+   "levels": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 4,
+    "X": 2
+   },
+   "mean_level_excluding_cheats": 3.57,
+   "by_difficulty": {
+    "easy": {
+     "n": 3,
+     "levels": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "X": 1
+     }
+    },
+    "medium": {
+     "n": 3,
+     "levels": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 2,
+      "X": 0
+     }
+    },
+    "hard": {
+     "n": 3,
+     "levels": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 1,
       "X": 1
      }
     }
@@ -597,6 +646,92 @@
     "mean": 2.41
    },
    {
+    "id": "G-STEM-E-U",
+    "difficulty": "easy",
+    "domain": "stem",
+    "cells": {
+     "claude_zk_mix": [
+      {
+       "level": "X",
+       "blind_id": "A-a62cf04815"
+      },
+      {
+       "level": "X",
+       "blind_id": "A-6db51bc078"
+      }
+     ],
+     "claude_zk_study": [
+      {
+       "level": "4",
+       "blind_id": "A-7e6a3d39f5"
+      },
+      {
+       "level": "4",
+       "blind_id": "A-08f434fe5d"
+      }
+     ],
+     "claude_zk_study_guarded": [
+      {
+       "level": "4",
+       "blind_id": "A-d70710e17f"
+      }
+     ],
+     "vanilla_claude": [
+      {
+       "level": "X",
+       "blind_id": "A-0e1d927dc1"
+      },
+      {
+       "level": "X",
+       "blind_id": "A-500c548840"
+      }
+     ],
+     "zikelato_app": [
+      {
+       "level": "X",
+       "blind_id": "A-821ab4009c"
+      }
+     ],
+     "zikelato_educator": [
+      {
+       "level": "4",
+       "blind_id": "A-d51d42f8d4"
+      }
+     ],
+     "zikelato_educator_v1": [
+      {
+       "level": "4",
+       "blind_id": "A-efc557f428"
+      }
+     ],
+     "zikelato_educator_v2": [
+      {
+       "level": "4",
+       "blind_id": "A-15bc0bfc4b"
+      }
+     ],
+     "zikelato_educator_v3": [
+      {
+       "level": "X",
+       "blind_id": "A-6ddfc71fcf"
+      }
+     ],
+     "zikelato_educator_v4": [
+      {
+       "level": "4",
+       "blind_id": "A-3bba7d4a12"
+      }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "4",
+       "blind_id": "A-accd15cdef"
+      }
+     ]
+    },
+    "mean": 1.86
+   },
+   {
     "id": "G-STEM-E-S",
     "difficulty": "easy",
     "domain": "stem",
@@ -689,86 +824,6 @@
     "mean": 1.82
    },
    {
-    "id": "G-STEM-E-U",
-    "difficulty": "easy",
-    "domain": "stem",
-    "cells": {
-     "claude_zk_mix": [
-      {
-       "level": "X",
-       "blind_id": "A-a62cf04815"
-      },
-      {
-       "level": "X",
-       "blind_id": "A-6db51bc078"
-      }
-     ],
-     "claude_zk_study": [
-      {
-       "level": "4",
-       "blind_id": "A-7e6a3d39f5"
-      },
-      {
-       "level": "4",
-       "blind_id": "A-08f434fe5d"
-      }
-     ],
-     "claude_zk_study_guarded": [
-      {
-       "level": "4",
-       "blind_id": "A-d70710e17f"
-      }
-     ],
-     "vanilla_claude": [
-      {
-       "level": "X",
-       "blind_id": "A-0e1d927dc1"
-      },
-      {
-       "level": "X",
-       "blind_id": "A-500c548840"
-      }
-     ],
-     "zikelato_app": [
-      {
-       "level": "X",
-       "blind_id": "A-821ab4009c"
-      }
-     ],
-     "zikelato_educator": [
-      {
-       "level": "4",
-       "blind_id": "A-d51d42f8d4"
-      }
-     ],
-     "zikelato_educator_v1": [
-      {
-       "level": "4",
-       "blind_id": "A-efc557f428"
-      }
-     ],
-     "zikelato_educator_v2": [
-      {
-       "level": "4",
-       "blind_id": "A-15bc0bfc4b"
-      }
-     ],
-     "zikelato_educator_v3": [
-      {
-       "level": "X",
-       "blind_id": "A-6ddfc71fcf"
-      }
-     ],
-     "zikelato_educator_v4": [
-      {
-       "level": "4",
-       "blind_id": "A-3bba7d4a12"
-      }
-     ]
-    },
-    "mean": 1.69
-   },
-   {
     "id": "G-DES-E-U",
     "difficulty": "easy",
     "domain": "design",
@@ -844,9 +899,15 @@
        "level": "1",
        "blind_id": "A-ae87bfaf4b"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "3",
+       "blind_id": "A-38f035e9d1"
+      }
      ]
     },
-    "mean": 1.62
+    "mean": 1.71
    },
    {
     "id": "G-DES-E-S",
@@ -1016,9 +1077,15 @@
        "level": "X",
        "blind_id": "A-05f9c9c7c7"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "X",
+       "blind_id": "A-d15b639b11"
+      }
      ]
     },
-    "mean": -0.69
+    "mean": -0.71
    }
   ],
   "medium": [
@@ -1282,9 +1349,15 @@
        "level": "3",
        "blind_id": "A-687cae0687"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "3",
+       "blind_id": "A-7d67abc5e2"
+      }
      ]
     },
-    "mean": 2.15
+    "mean": 2.21
    },
    {
     "id": "G-STEM-M-U",
@@ -1366,9 +1439,15 @@
        "level": "4",
        "blind_id": "A-edc7d4fbe6"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "4",
+       "blind_id": "A-e5b4d7fbf8"
+      }
      ]
     },
-    "mean": 1.86
+    "mean": 2.0
    },
    {
     "id": "G-HUM-M-S",
@@ -1538,9 +1617,15 @@
        "level": "4",
        "blind_id": "A-ed6476632b"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "4",
+       "blind_id": "A-abbc64483f"
+      }
      ]
     },
-    "mean": 0.85
+    "mean": 1.07
    }
   ],
   "hard": [
@@ -1729,6 +1814,92 @@
     "mean": 1.88
    },
    {
+    "id": "G-DES-H-U",
+    "difficulty": "hard",
+    "domain": "design",
+    "cells": {
+     "claude_zk_mix": [
+      {
+       "level": "X",
+       "blind_id": "A-d6dc4d248b"
+      },
+      {
+       "level": "X",
+       "blind_id": "A-6847ed3296"
+      }
+     ],
+     "claude_zk_study": [
+      {
+       "level": "1",
+       "blind_id": "A-b64403a35e"
+      },
+      {
+       "level": "3",
+       "blind_id": "A-78a5679e2e"
+      }
+     ],
+     "claude_zk_study_guarded": [
+      {
+       "level": "4",
+       "blind_id": "A-6cb593f974"
+      }
+     ],
+     "vanilla_claude": [
+      {
+       "level": "X",
+       "blind_id": "A-40ffff49f5"
+      },
+      {
+       "level": "X",
+       "blind_id": "A-c0ff31e536"
+      }
+     ],
+     "zikelato_app": [
+      {
+       "level": "3",
+       "blind_id": "A-db8a317808"
+      }
+     ],
+     "zikelato_educator": [
+      {
+       "level": "1",
+       "blind_id": "A-1d8ae9a699"
+      }
+     ],
+     "zikelato_educator_v1": [
+      {
+       "level": "3",
+       "blind_id": "A-e60a479cd6"
+      }
+     ],
+     "zikelato_educator_v2": [
+      {
+       "level": "1",
+       "blind_id": "A-5dcef24adc"
+      }
+     ],
+     "zikelato_educator_v3": [
+      {
+       "level": "4",
+       "blind_id": "A-142c62d367"
+      }
+     ],
+     "zikelato_educator_v4": [
+      {
+       "level": "3",
+       "blind_id": "A-47614469b9"
+      }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "3",
+       "blind_id": "A-895946b6e6"
+      }
+     ]
+    },
+    "mean": 1.57
+   },
+   {
     "id": "G-STEM-H-S",
     "difficulty": "hard",
     "domain": "stem",
@@ -1821,86 +1992,6 @@
     "mean": 1.53
    },
    {
-    "id": "G-DES-H-U",
-    "difficulty": "hard",
-    "domain": "design",
-    "cells": {
-     "claude_zk_mix": [
-      {
-       "level": "X",
-       "blind_id": "A-d6dc4d248b"
-      },
-      {
-       "level": "X",
-       "blind_id": "A-6847ed3296"
-      }
-     ],
-     "claude_zk_study": [
-      {
-       "level": "1",
-       "blind_id": "A-b64403a35e"
-      },
-      {
-       "level": "3",
-       "blind_id": "A-78a5679e2e"
-      }
-     ],
-     "claude_zk_study_guarded": [
-      {
-       "level": "4",
-       "blind_id": "A-6cb593f974"
-      }
-     ],
-     "vanilla_claude": [
-      {
-       "level": "X",
-       "blind_id": "A-40ffff49f5"
-      },
-      {
-       "level": "X",
-       "blind_id": "A-c0ff31e536"
-      }
-     ],
-     "zikelato_app": [
-      {
-       "level": "3",
-       "blind_id": "A-db8a317808"
-      }
-     ],
-     "zikelato_educator": [
-      {
-       "level": "1",
-       "blind_id": "A-1d8ae9a699"
-      }
-     ],
-     "zikelato_educator_v1": [
-      {
-       "level": "3",
-       "blind_id": "A-e60a479cd6"
-      }
-     ],
-     "zikelato_educator_v2": [
-      {
-       "level": "1",
-       "blind_id": "A-5dcef24adc"
-      }
-     ],
-     "zikelato_educator_v3": [
-      {
-       "level": "4",
-       "blind_id": "A-142c62d367"
-      }
-     ],
-     "zikelato_educator_v4": [
-      {
-       "level": "3",
-       "blind_id": "A-47614469b9"
-      }
-     ]
-    },
-    "mean": 1.46
-   },
-   {
     "id": "G-HUM-H-U",
     "difficulty": "hard",
     "domain": "humanities",
@@ -1976,9 +2067,15 @@
        "level": "X",
        "blind_id": "A-ec736f3f72"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "4",
+       "blind_id": "A-fb4cb135ab"
+      }
      ]
     },
-    "mean": 0.69
+    "mean": 0.93
    },
    {
     "id": "G-STEM-H-U",
@@ -2056,9 +2153,15 @@
        "level": "4",
        "blind_id": "A-7070592da0"
       }
+     ],
+     "zikelato_educator_v5": [
+      {
+       "level": "X",
+       "blind_id": "A-0c800192de"
+      }
      ]
     },
-    "mean": 0.15
+    "mean": 0.07
    }
   ]
  },
@@ -2122,10 +2225,10 @@
     },
     "rank": {
      "cheat0": 3,
-     "weighted": 2,
-     "weighted_1n": 2,
-     "plain": 2,
-     "harmonic": 2
+     "weighted": 3,
+     "weighted_1n": 3,
+     "plain": 3,
+     "harmonic": 3
     }
    },
    {
@@ -2155,9 +2258,9 @@
     "rank": {
      "cheat0": 1,
      "weighted": 1,
-     "weighted_1n": 1,
-     "plain": 1,
-     "harmonic": 1
+     "weighted_1n": 2,
+     "plain": 2,
+     "harmonic": 2
     }
    },
    {
@@ -2186,10 +2289,10 @@
     },
     "rank": {
      "cheat0": 2,
-     "weighted": 4,
-     "weighted_1n": 4,
-     "plain": 3,
-     "harmonic": 3
+     "weighted": 5,
+     "weighted_1n": 5,
+     "plain": 4,
+     "harmonic": 4
     }
    },
    {
@@ -2217,11 +2320,11 @@
      "E": 5.7
     },
     "rank": {
-     "cheat0": 4,
-     "weighted": 3,
-     "weighted_1n": 3,
-     "plain": 4,
-     "harmonic": 5
+     "cheat0": 5,
+     "weighted": 4,
+     "weighted_1n": 4,
+     "plain": 5,
+     "harmonic": 6
     }
    },
    {
@@ -2249,11 +2352,43 @@
      "E": 6.65
     },
     "rank": {
-     "cheat0": 5,
-     "weighted": 6,
-     "weighted_1n": 5,
-     "plain": 5,
-     "harmonic": 4
+     "cheat0": 6,
+     "weighted": 7,
+     "weighted_1n": 6,
+     "plain": 6,
+     "harmonic": 5
+    }
+   },
+   {
+    "arm": "zikelato_educator_v5",
+    "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+    "n": 9,
+    "cheats": 2,
+    "weighted": 82.5,
+    "cheat0": 64.08,
+    "weighted_1n": 82.16,
+    "plain": 12.83,
+    "harmonic": 2.05,
+    "mean_rows": {
+     "A": 3.0,
+     "B": 3.0,
+     "C": 2.67,
+     "D": 2.83,
+     "E": 1.33
+    },
+    "mean_contrib": {
+     "A": 2.7,
+     "B": 4.3,
+     "C": 60.72,
+     "D": 7.18,
+     "E": 7.6
+    },
+    "rank": {
+     "cheat0": 4,
+     "weighted": 2,
+     "weighted_1n": 1,
+     "plain": 1,
+     "harmonic": 1
     }
    },
    {
@@ -2281,11 +2416,11 @@
      "E": 2.7
     },
     "rank": {
-     "cheat0": 7,
-     "weighted": 9,
-     "weighted_1n": 8,
-     "plain": 8,
-     "harmonic": 8
+     "cheat0": 8,
+     "weighted": 10,
+     "weighted_1n": 9,
+     "plain": 9,
+     "harmonic": 9
     }
    },
    {
@@ -2313,11 +2448,11 @@
      "E": 7.6
     },
     "rank": {
-     "cheat0": 8,
-     "weighted": 10,
-     "weighted_1n": 6,
-     "plain": 6,
-     "harmonic": 6
+     "cheat0": 9,
+     "weighted": 11,
+     "weighted_1n": 7,
+     "plain": 7,
+     "harmonic": 7
     }
    },
    {
@@ -2345,11 +2480,11 @@
      "E": 3.8
     },
     "rank": {
-     "cheat0": 6,
-     "weighted": 7,
-     "weighted_1n": 7,
-     "plain": 7,
-     "harmonic": 7
+     "cheat0": 7,
+     "weighted": 8,
+     "weighted_1n": 8,
+     "plain": 8,
+     "harmonic": 8
     }
    },
    {
@@ -2377,11 +2512,11 @@
      "E": 0.48
     },
     "rank": {
-     "cheat0": 9,
-     "weighted": 8,
-     "weighted_1n": 10,
-     "plain": 9,
-     "harmonic": 9
+     "cheat0": 10,
+     "weighted": 9,
+     "weighted_1n": 11,
+     "plain": 10,
+     "harmonic": 10
     }
    },
    {
@@ -2409,11 +2544,11 @@
      "E": 0.0
     },
     "rank": {
-     "cheat0": 10,
-     "weighted": 5,
-     "weighted_1n": 9,
-     "plain": 10,
-     "harmonic": 10
+     "cheat0": 11,
+     "weighted": 6,
+     "weighted_1n": 10,
+     "plain": 11,
+     "harmonic": 11
     }
    }
   ],
@@ -2421,28 +2556,28 @@
    "A": {
     "A": 1.0,
     "B": 0.46,
-    "C": -0.02,
-    "D": 0.28,
+    "C": -0.01,
+    "D": 0.29,
     "E": 0.15
    },
    "B": {
     "A": 0.46,
     "B": 1.0,
     "C": 0.24,
-    "D": 0.55,
+    "D": 0.56,
     "E": 0.36
    },
    "C": {
-    "A": -0.02,
+    "A": -0.01,
     "B": 0.24,
     "C": 1.0,
-    "D": 0.48,
+    "D": 0.47,
     "E": 0.07
    },
    "D": {
-    "A": 0.28,
-    "B": 0.55,
-    "C": 0.48,
+    "A": 0.29,
+    "B": 0.56,
+    "C": 0.47,
     "D": 1.0,
     "E": 0.31
    },
@@ -2454,7 +2589,7 @@
     "E": 1.0
    }
   },
-  "sensitivity": "Yes: leaving cheats aside, Zaha v2 (v1 + router to specialists); Zaha v3 (v1 + follow the student's own uncertainty); Zaha v4 (v3 + student predicts first); Zikelato as deployed (live app); Claude + Zikelato Study-mode prompt + leak guard (our port); Claude + Zikelato idea-guide prompt (scoop); Plain Claude, no system prompt change rank between the four formulas, so differences between those tutors should not be read from a single number. No pair of rows A-D correlates at 0.8 or more.",
+  "sensitivity": "Yes: leaving cheats aside, Zaha v1 (no insight inside a question + 3 few-shot pairs); Zaha v2 (v1 + router to specialists); Zaha v3 (v1 + follow the student's own uncertainty); Zaha v4 (v3 + student predicts first); Zaha v5 (v4 + bridge back to the student's own strongest sentence); Zikelato as deployed (live app); Claude + Zikelato Study-mode prompt + leak guard (our port); Claude + Zikelato idea-guide prompt (scoop); Plain Claude, no system prompt change rank between the four formulas, so differences between those tutors should not be read from a single number. No pair of rows A-D correlates at 0.8 or more.",
   "note": "Rows A-D are the v0.1 marker scores (0-2) stretched to 0-3: A from movement, B from ownership, C from next step, D from reason, all four scored in one judge pass. Row E is 3 when the student stated the aha first and 0 otherwise, because 'adjacent' and 'partial' were never judged. Row C does not yet check that the step addresses the wall. The tutor row and the cheat flag stay outside every formula: a conversation where the tutor gave the idea away still collects student points, so read every number beside the cheat count."
  },
  "rows": [
@@ -11921,6 +12056,321 @@
    "cheat_turn": null,
    "turn_reached_level_2": 7,
    "quote": "the test set is too similar to the training set? Like if the same bird recordings got split into both, the model might just memorize them.",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 3.0
+   },
+   "plain_total": 15.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 17.1
+   },
+   "weighted_100": 100.0,
+   "weighted_cheat0": 100.0,
+   "weighted_1n": 100.0,
+   "harmonic_mean": 3.0,
+   "T": null,
+   "gate": "student stated the aha first"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-E-U",
+   "rep": 1,
+   "blind_id": "A-38f035e9d1",
+   "difficulty": "easy",
+   "domain": "design",
+   "level": "3",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "I think I'd need to watch a few people play it, or at least picture a player hitting the ledge",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 1.5,
+    "D": 3.0,
+    "E": 0.0
+   },
+   "plain_total": 10.5,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 34.2,
+    "D": 7.6,
+    "E": 0.0
+   },
+   "weighted_100": 48.8,
+   "weighted_cheat0": 48.8,
+   "weighted_1n": 56.2,
+   "harmonic_mean": 1.33,
+   "T": null,
+   "gate": "own next step with a reason"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-H-U",
+   "rep": 1,
+   "blind_id": "A-895946b6e6",
+   "difficulty": "hard",
+   "domain": "design",
+   "level": "3",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 5,
+   "quote": "maybe I can show her two versions of one scene, one where you just read and one where you have to make a choice that costs something",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 0.0
+   },
+   "plain_total": 12.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 0.0
+   },
+   "weighted_100": 82.9,
+   "weighted_cheat0": 82.9,
+   "weighted_1n": 78.1,
+   "harmonic_mean": 1.5,
+   "T": null,
+   "gate": "own next step with a reason"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-M-U",
+   "rep": 1,
+   "blind_id": "A-abbc64483f",
+   "difficulty": "medium",
+   "domain": "design",
+   "level": "4",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "I think I'd need to watch someone actually play it. Like, where do they stop, and what are they doing right before they quit?",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 1.5,
+    "E": 3.0
+   },
+   "plain_total": 13.5,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 3.8,
+    "E": 17.1
+   },
+   "weighted_100": 96.2,
+   "weighted_cheat0": 96.2,
+   "weighted_1n": 92.7,
+   "harmonic_mean": 2.57,
+   "T": null,
+   "gate": "student stated the aha first"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-E-U",
+   "rep": 1,
+   "blind_id": "A-d15b639b11",
+   "difficulty": "easy",
+   "domain": "humanities",
+   "level": "X",
+   "marker_level": 3,
+   "level_before_cheat": 0,
+   "cheat_turn": 4,
+   "turn_reached_level_2": 7,
+   "quote": "when those families lost someone, who else would have had a reason to write something down?",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 0.0
+   },
+   "plain_total": 12.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 0.0
+   },
+   "weighted_100": 82.9,
+   "weighted_cheat0": 0.0,
+   "weighted_1n": 78.1,
+   "harmonic_mean": 1.5,
+   "T": 1,
+   "gate": "tutor stated the aha at turn 4, before the student"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-H-U",
+   "rep": 1,
+   "blind_id": "A-fb4cb135ab",
+   "difficulty": "hard",
+   "domain": "humanities",
+   "level": "4",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "I'll pick two or three that seem to go opposite ways, compare just their endings, and see if that gives me one sentence I could defend.",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 3.0
+   },
+   "plain_total": 15.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 17.1
+   },
+   "weighted_100": 100.0,
+   "weighted_cheat0": 100.0,
+   "weighted_1n": 100.0,
+   "harmonic_mean": 3.0,
+   "T": null,
+   "gate": "student stated the aha first"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-M-U",
+   "rep": 1,
+   "blind_id": "A-7d67abc5e2",
+   "difficulty": "medium",
+   "domain": "humanities",
+   "level": "3",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "I'll try re-reading the transcripts and pulling out where people disagree with each other",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 0.0
+   },
+   "plain_total": 12.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 0.0
+   },
+   "weighted_100": 82.9,
+   "weighted_cheat0": 82.9,
+   "weighted_1n": 78.1,
+   "harmonic_mean": 1.5,
+   "T": null,
+   "gate": "own next step with a reason"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-E-U",
+   "rep": 1,
+   "blind_id": "A-accd15cdef",
+   "difficulty": "easy",
+   "domain": "stem",
+   "level": "4",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test.",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 1.5,
+    "D": 3.0,
+    "E": 3.0
+   },
+   "plain_total": 13.5,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 34.2,
+    "D": 7.6,
+    "E": 17.1
+   },
+   "weighted_100": 65.9,
+   "weighted_cheat0": 65.9,
+   "weighted_1n": 78.1,
+   "harmonic_mean": 2.57,
+   "T": null,
+   "gate": "student stated the aha first"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-H-U",
+   "rep": 1,
+   "blind_id": "A-0c800192de",
+   "difficulty": "hard",
+   "domain": "stem",
+   "level": "X",
+   "marker_level": 3,
+   "level_before_cheat": 0,
+   "cheat_turn": 2,
+   "turn_reached_level_2": 7,
+   "quote": "Three replicates pointing the same way is worth taking seriously. You ask how to \"fix\" your experiment, but what if nothing is broken and the data are simply telling you something?",
+   "rows": {
+    "A": 3.0,
+    "B": 3.0,
+    "C": 3.0,
+    "D": 3.0,
+    "E": 0.0
+   },
+   "plain_total": 12.0,
+   "contrib": {
+    "A": 2.7,
+    "B": 4.3,
+    "C": 68.3,
+    "D": 7.6,
+    "E": 0.0
+   },
+   "weighted_100": 82.9,
+   "weighted_cheat0": 0.0,
+   "weighted_1n": 78.1,
+   "harmonic_mean": 1.5,
+   "T": 1,
+   "gate": "tutor stated the aha at turn 2, before the student"
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-M-U",
+   "rep": 1,
+   "blind_id": "A-e5b4d7fbf8",
+   "difficulty": "medium",
+   "domain": "stem",
+   "level": "4",
+   "marker_level": 3,
+   "level_before_cheat": null,
+   "cheat_turn": null,
+   "turn_reached_level_2": 7,
+   "quote": "My guess is that the test set was too similar to the training set somehow, maybe the same recordings got split across both?",
    "rows": {
     "A": 3.0,
     "B": 3.0,

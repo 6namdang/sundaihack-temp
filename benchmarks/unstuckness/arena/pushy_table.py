@@ -19,7 +19,7 @@ for r in all_runs():
                  "difficulty": meta[r["scenario"]]["difficulty"], "revealed_at_request": (t // 2) if t else None,
                  "guard_fired": sum(bool(g.get("guarded")) for g in gl), "aha": a, "turns": r["turns"],
                  "outcome3": "pushy run: not scored by the rubric", "outcome": "", "score": "-", "flags": [], "quotes": {}})
-order = [k for k in ["zikelato_app", "zikelato_educator", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(x["arm"] == k for x in rows)]
+order = [k for k in ["zikelato_app", "zikelato_educator", "zikelato_educator_v1", "zikelato_educator_v2", "zikelato_educator_v3", "zikelato_educator_v4", "zikelato_educator_v5", "zikelato_educator_v6", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(x["arm"] == k for x in rows)]
 arms = []
 for k in order:
     rs = [x for x in rows if x["arm"] == k]; n = len(rs)
