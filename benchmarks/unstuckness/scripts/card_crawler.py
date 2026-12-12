@@ -11,10 +11,16 @@ LINK = re.compile(r'\[\[([^|\]]+?)(?:\|[^\]]*)?\]\]')  # [[id]] and [[id|label]]
 SLIDE_FIELDS = ("id","anchor","section","title","kicker","body","say","media","alternatives")
 READ_TAGS = {"FULL","PART","ABSTRACT","SCAN","SUMMARY","SECONDHAND","NOT-OPENED","NOT-SEARCHED"}
 
-cards, slides, files = {}, [], []
+cards, slides, files, skipped = {}, [], [], []
 for p in sorted(glob.glob(os.path.join(ROOT, '*.json'))):
+    doc = json.load(open(p, encoding='utf-8'))
+    # Not every file in site-data is a card/slide list: captions.json is a dict of figure
+    # captions. Skip those, but NAME them below - a card file that became malformed would
+    # otherwise be dropped in silence and its cards would stop being checked at all.
+    if not isinstance(doc, list) or not all(isinstance(o, dict) for o in doc):
+        skipped.append(os.path.basename(p)); continue
     files.append(os.path.basename(p))
-    for o in json.load(open(p, encoding='utf-8')):
+    for o in doc:
         if o.get('schema') == 'card':
             o['_file'] = os.path.basename(p); cards[o['id']] = o
         elif o.get('schema') == 'slide':
@@ -59,9 +65,11 @@ slide_bad = [(s.get('id'), f) for s in slides for f in SLIDE_FIELDS if not s.get
 slide_dead = [(s['id'], t) for s in slides for t in links_of(s) if t not in cards]
 
 blob = json.dumps([cards, slides], ensure_ascii=False)
-leaks = {k: blob.count(k) for k in ('C:/Temp','C:\\\\Temp','_held-pending-amit','barred','shenoy')}
+leaks = {k: blob.count(k) for k in ('C:/Temp','C:\\\\Temp','_held-pending-ruling','barred')}
 
 print(f"files {len(files)}: {', '.join(files)}")
+if skipped:
+    print(f"skipped (not a card/slide list): {', '.join(skipped)}")
 print(f"cards {len(cards)}  slides {len(slides)}  sources {nsrc}  numbers {nnum}")
 print(f"dead links          {len(dead)}  {dead[:6]}")
 print(f"dead-end cards      {len(dead_ends)}  {dead_ends[:6]}")

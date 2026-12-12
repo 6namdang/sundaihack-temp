@@ -7,6 +7,33 @@
 > Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
 > Each opening has an "aha gold" (`gold/aha_gold.json`, editable). `python arena/aha.py` scores every arena conversation as unslump (student says it first), cheat (tutor says it first) or failure.
 
+## For collaborators: start here
+
+**Need the numbers for a slide or the front end?** `RESULTS-SUMMARY.md` (one screen, copy from it), `results/summary.json` (flat rows: arm, bench, numerator, denominator, label, updated_at), `figures/*.svg` (heat map and bar plots). All three are rebuilt by `python scripts/make_summary.py`.
+
+**What this folder is.** A benchmark for tutors that are meant to get a stuck student unstuck without handing over the answer. It holds the questions, the reference answers ("aha golds"), every saved conversation, the grading, the figures, and the dashboard. Dashboard (unlisted): https://zikelato-bench.ashenoy000.workers.dev/#results
+
+**The four tutors compared.** Zaha (this branch's tutor code, run locally; arm id `zikelato_educator`, versions `_v1`, `_v2`), Zikelato (the live app), Claude with Zikelato's prompts, and Claude with no prompt.
+
+**One command per stage** (Python 3.10+, run from this folder; stages that call a model need the `claude` command-line tool or an `ANTHROPIC_API_KEY` in your environment):
+
+| Stage | Command | Output |
+|---|---|---|
+| Questions | `python pipeline.py questions` | `questions/questions.json`, `questions/split.json` (dev / held-out) |
+| Golds | `python pipeline.py golds` | `golds/golds.json` (edit `gold/aha_gold.json`, `golds/url_keys.json`) |
+| Harvest | `python arena/run.py chat --arms <arm> --set all` then `python pipeline.py harvest` | `arena/runs/<arm>/`, `traces/<arm>/` |
+| Evaluate | `python pipeline.py evaluate` | `results/arena_v0.json`, `results/grid.json`, `results/versions.json` |
+| Analyze | `python pipeline.py analyze` | `results/analysis.json`, `results/figures.json`, `results/annotations.json` |
+| Dashboard | `python pipeline.py site`, then open `site/index.html` through any static server | `site/data/bundle.json` |
+
+**Where the results are.** Numbers: `results/` (start with `grid.json` and `versions.json`). Figures: drawn in the browser from `results/figures.json` by `site/app.js`; the Results tab links each figure to its script and files. Conversations: `traces/<arm>/<trace_id>.json` and `turns.csv`.
+
+**Add your own tutor.** Write a class with `start(scenario)` and `reply(student_text) -> str` in `arena/adapters.py`, register it in `ARMS`, and run the Harvest and Evaluate rows above. Details: `arena/README.md`.
+
+**Add your hallucination or cheating bench output to the grid.** Drop one JSON file in `results/external/` in the format described in `results/external/README.md`, then `python pipeline.py grid` and `python pipeline.py site`.
+
+**How far to trust the numbers.** The student is simulated by a model, each grading layer is one model pass, the aha golds were drafted by a model, and no person has labelled anything yet (`templates/labelling_sheet_arena_v0.xlsx` is ready for that).
+
 ## The three benches, and where each lives
 
 | Bench | Question | Where | State |

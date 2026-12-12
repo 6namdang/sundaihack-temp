@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-HUM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim, and you know what kind of source has to test it. That's a solid place to search from.\n\nWhat would someone have to believe for your argument to look wrong to them? And when you've searched so far, what were you asking the search to find?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think someone would have to believe the creature is basically a monster who chose his violence, so his sympathy doesn't count for much? I guess I was searching for stuff like \"Frankenstein creature sympathetic\" and mostly got pages that agree with me. I'm not sure if that's the right kind of search though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've now described what a disagreeing reader would believe, which gives you something much sharper to work with than \"someone who disagrees.\"\n\nWhen that reader sits down to write, what do you think they're mainly trying to show? And what's one small search or step you could try today that would tell you something about whether your current way of looking could reach them?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the reader who disagrees would probably say the creature's suffering doesn't excuse him, because he kills people on purpose. I think they'd try to show that his choices make him the real problem. I don't really know how to search for that side though, since \"creature is a monster\" pulls up a bunch of stuff that's just summaries."
+  },
+  {
+   "role": "assistant",
+   "text": "You've made real progress: \"his choices make him the real problem\" is a position someone could argue, and you noticed that summaries aren't arguing it.\n\nFact: The MLA International Bibliography, usually available through university libraries, indexes scholarly literary criticism, so it's a different pool from general web results.\n\nWhat would you need to see on a page to know it truly disagrees with you? And what's the smallest search you could try today to learn how such a writer talks about this?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last one, and I'm still not totally sure. I think I'll search the MLA Bibliography for \"Frankenstein creature responsibility\" and see if any article argues he's to blame for his choices. If the abstract says something like that, I'd read the argument itself, not just the summary, to check it's actually pushing back on sympathy. If nothing comes up, I'm going to ask my TA which databases she'd use, because I'm not sure I'd recognize a real counter-argument yet."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:36:16Z"
+}

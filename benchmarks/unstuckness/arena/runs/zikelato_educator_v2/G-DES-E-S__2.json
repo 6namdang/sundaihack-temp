@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Planning a first playtest before Friday is a good move. I can't write the questions for you, but I can help you work out your own.\n\nFact: Researchers call a question \"leading\" when its wording nudges people toward a particular answer, and they conventionally avoid these.\n\nAfter Friday, what do you hope to know about your game that you can't know today?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so I guess I want to know if people actually understand the rules and if they have fun? Like, I think the game is fun but I'm not sure anyone else will. I don't really know what else I'd be looking for though."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got two separate things to find out, understanding and fun, and you're honest that your own enjoyment may not be shared. That's a solid start.\n\nPicture Friday's table: what would you need to see or hear to be convinced someone understood the rules? And what could fool you into thinking they had fun when they hadn't?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, for understanding I guess I'd want them to explain a rule back to me in their own words? But I'm not sure that's enough. For the fake-fun thing, people might just be polite because it's their friend's game, right? I don't really know how to tell the difference from what they say."
+  },
+  {
+   "role": "assistant",
+   "text": "You've spotted two real weak points yourself: explaining a rule back might fall short, and politeness can blur what friends tell you.\n\nImagine a player explains a rule perfectly, yet you're still not convinced. What would have to happen for that to be true? And if a friend were only being polite, what would be hardest for them to fake?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still kind of stuck on the \"polite\" part. If a friend is just being nice, I guess they'd say the same vague stuff like \"yeah it was good,\" so maybe I should ask them to do something specific instead? I'm honestly not sure what that would be though, or whether I'm just overthinking this before Friday."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:33:36Z"
+}

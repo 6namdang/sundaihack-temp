@@ -1,0 +1,61 @@
+{
+ "_note": "Captions for the Results tab, written by the research session. Each has `title`, `shows` (what the figure supports), `cannot` (what it must not be read as), `n`, and `provenance` (fill the file/script paths you actually used - I have left them as the files you named). KEY ASSUMPTIONS about which figure is which are in `_assumed`: correct any mismatch rather than letting a caption sit under the wrong panel.",
+ "_assumed": {
+  "f1": "per-bench bars",
+  "f2": "outcome stack per arm",
+  "f3": "by difficulty",
+  "f4": "versions line (dev/held-out)",
+  "f5": "question x arm heat map",
+  "f6": "rubric inter-row correlations",
+  "f7": "event tags / state timeline"
+ },
+ "f1": {
+  "title": "One bar per tutor, per bench",
+  "shows": "The ranking of the four arms on the benches that have a run. Zaha leads both; plain Claude is last on both.",
+  "cannot": "Be read as a product comparison on equal footing: Zaha was built on the day of the test by people who had read the marker rubric, and its traces come from running the branch code locally rather than a deployment. The citation bench has no run, so its panel is empty by construction and not by result.",
+  "n": "18 conversations for Zaha and the live app; 36 for each Claude arm. N is printed on every bar.",
+  "provenance": "built by scripts/figures.py from results/arena_v0.json; traces under benchmarks/unstuckness/traces/"
+ },
+ "f2": {
+  "title": "What each tutor's score is made of",
+  "shows": "Why an arm scores as it does, which no single rate can: plain Claude's bar is almost entirely cheat, Zaha's is mostly insight and different-route. Two arms with the same unslump rate can fail completely differently.",
+  "cannot": "Be summed into a quality score. 'Different route' is a student committing to a real step that is not the gold insight - we report it rather than scoring it, because the rule's narrowness is ours, not the student's.",
+  "n": "Same conversations as f1; segments sum to N per bar.",
+  "provenance": "built by scripts/figures.py from results/arena_v0.json"
+ },
+ "f3": {
+  "title": "Outcomes by question difficulty",
+  "shows": "Whether an arm's advantage holds as the gold insight needs more reframings.",
+  "cannot": "Be read as difficulty causing the pattern. Difficulty is assigned by the gold's author as the number of distinct reframings required, and it was previously defined by wall type - see the difficulty x wall-type cross-tab on the Taxonomy tab before drawing any conclusion from this panel.",
+  "n": "6 questions per band at most; per-band N printed. Bands this small carry very wide intervals.",
+  "provenance": "built by scripts/figures.py from results/arena_v0.json + taxonomy/taxonomy.json"
+ },
+ "f4": {
+  "title": "Zaha v0 to v2, on the half we tuned on and the half we did not",
+  "shows": "The gap between the two lines IS the result. Dev climbs 2-3-4; held-out goes 5-5-3. v1 changed nothing on held-out and did not move its own target (turn-1 cheats, 2 before and 2 after on dev); v2 is worse by two of nine. The split was made before v1 was written.",
+  "cannot": "Be read as a measured regression. One conversation per question per version, n = 9 a side, and run-to-run noise is UNMEASURED - a two-question move may be nothing. Router accuracy was never measured (router_correct is null), so the router cannot be named as the cause.",
+  "n": "9 dev + 9 held-out per version, one conversation each.",
+  "provenance": "built by scripts/figures.py from results/versions.json; per-question flips under 'flips'"
+ },
+ "f5": {
+  "title": "Every question against every tutor",
+  "shows": "Candidates worth opening. One click per cell gets the conversation, which is the point - every colour here is checkable.",
+  "cannot": "Support a claim about any single cell. A cell is one or two conversations, not an estimate. Read ROWS BEFORE COLUMNS: a row where every arm is pale is as likely to be a badly written gold as a hard question, and our golds are model-drafted and unchecked by a human. Cheat is a cross, not a colour - it is off the stuck-to-unstuck scale, not the dark end of it. Cells are split per run and never averaged, because a half-level is not a level.",
+  "n": "18 rows x 4+ columns; 1-2 conversations per cell.",
+  "provenance": "built by scripts/figures.py from results/arena_v0.json + gold/gold_v0.json; cells link to traces"
+ },
+ "f6": {
+  "title": "Do the rubric's rows measure different things?",
+  "shows": "Whether five criteria are five judgements or one written five times. None of rows A-D reaches 0.8, so they are not collapsing into a single impression - which is what makes the row scores worth reading separately.",
+  "cannot": "Be skipped when quoting the weighted score. If rows were correlated above about 0.8 the weighting could not change the arm ranking at all, so an invariant ranking would be evidence of halo rather than robustness. This panel is what tells those two apart.",
+  "n": "All scored conversations; pairwise, so each coefficient uses the full set.",
+  "provenance": "built by scripts/figures.py from results/ rubric row scores"
+ },
+ "f7": {
+  "title": "One conversation, event by event",
+  "shows": "Where a conversation actually moved: each event tagged on its turn with the verbatim quote behind it, and the stuck-loose-moving-unstuck strip underneath. The judge supplies events and quotes; a script walks them, so the state is arithmetic on turn order and not an opinion.",
+  "cannot": "Be read as complete. AC0 - the event requiring a student's step to bear on the wall - is specified and NOT BUILT, so a specific step that leaves the problem untouched can still reach 'unstuck' here. That is a known hole, and it is the first thing to close.",
+  "n": "Per conversation; per-event base rates on the same tab, since an event firing on most turns separates nothing.",
+  "provenance": "built by annotate.py from results/ event tables; quotes verified verbatim against traces"
+ }
+}

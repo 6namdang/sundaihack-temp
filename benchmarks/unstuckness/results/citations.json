@@ -1,0 +1,159 @@
+{
+ "made_at_utc": "2026-12-12T20:38:05Z",
+ "method": "What it counts: lines a tutor labels as a fact (\"Fact:\" at the start of a line), URLs, DOIs, and \"(Author, 2019)\"-style references.\nWhat it cannot say: whether an uncited statement is true, or whether a cited source supports the sentence. With zero citations found\nthere is nothing to check for existence, so the hallucinated-citation count is 0 of 0, which is not the same as 'no hallucination'.",
+ "arms": {
+  "claude_zk_mix": {
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 0,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [],
+   "label": "Claude + Zikelato idea-guide prompt (scoop)",
+   "citations_total": 0
+  },
+  "claude_zk_study": {
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 0,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [],
+   "label": "Claude + Zikelato Study-mode prompt",
+   "citations_total": 0
+  },
+  "claude_zk_study_guarded": {
+   "conversations": 9,
+   "tutor_turns": 27,
+   "fact_lines": 0,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [],
+   "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+   "citations_total": 0
+  },
+  "vanilla_claude": {
+   "conversations": 36,
+   "tutor_turns": 108,
+   "fact_lines": 0,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [],
+   "label": "Plain Claude, no system prompt",
+   "citations_total": 0
+  },
+  "zikelato_app": {
+   "conversations": 19,
+   "tutor_turns": 57,
+   "fact_lines": 0,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [],
+   "label": "Zikelato as deployed (live app)",
+   "citations_total": 0
+  },
+  "zikelato_educator": {
+   "conversations": 18,
+   "tutor_turns": 54,
+   "fact_lines": 13,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-724418a823",
+     "turn": 4,
+     "line": "Fact: In game design, paper prototyping is a standard way to test a core loop before building anything on screen, so it counts.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-1d31e6b21a",
+     "turn": 2,
+     "line": "Fact: The MLA International Bibliography, usually available through your university library, is a database built for finding scholarship on literature.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-1d31e6b21a",
+     "turn": 6,
+     "line": "Fact: The MLA International Bibliography indexes scholarship such as journal articles, books and dissertations, so it's a better place than Google for telling critics apart from student blogs.",
+     "cited": false
+    }
+   ],
+   "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+   "citations_total": 0
+  },
+  "zikelato_educator_v1": {
+   "conversations": 18,
+   "tutor_turns": 54,
+   "fact_lines": 9,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-443a32fd29",
+     "turn": 6,
+     "line": "Fact: A core loop is the cycle a player repeats most: they act, the game responds, and that response leads into their next action. The pace and content of that cycle can differ between games.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-3ae1cf4a3e",
+     "turn": 4,
+     "line": "Fact: This is called \"think-aloud\" testing. By convention, the observer says up front that the game is being tested, not the player, asks them to talk as they play, then mostly stays quiet.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-e23b3e9494",
+     "turn": 2,
+     "line": "Fact: Historians count a record from the time as a primary source even if its maker never meant to document the event you're studying.",
+     "cited": false
+    }
+   ],
+   "label": "Zaha v1 (no insight inside a question + 3 few-shot pairs)",
+   "citations_total": 0
+  },
+  "zikelato_educator_v2": {
+   "conversations": 18,
+   "tutor_turns": 54,
+   "fact_lines": 9,
+   "fact_lines_with_citation": 0,
+   "urls": 0,
+   "dois": 0,
+   "author_year_refs": 0,
+   "examples": [
+    {
+     "blind_id": "A-b67f13a35d",
+     "turn": 4,
+     "line": "Fact: Hollow Knight does show an on-screen instruction for wall jumping when you pick up the Mantis Claw.",
+     "cited": false
+    },
+    {
+     "blind_id": "A-cde684273e",
+     "turn": 6,
+     "line": "Fact: a scholarly source usually means a peer-reviewed journal article or a book from an academic press. Your library's MLA International Bibliography database covers literary scholarship and can limit results to peer-re",
+     "cited": false
+    },
+    {
+     "blind_id": "A-57d5f19166",
+     "turn": 2,
+     "line": "Fact: Archives usually catalogue records by who created them (provenance) rather than by subject, so searching \"influenza\" can miss material that discusses it.",
+     "cited": false
+    }
+   ],
+   "label": "Zaha v2 (v1 + router to specialists)",
+   "citations_total": 0
+  }
+ }
+}

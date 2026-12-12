@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I need to make 500 mL of 1x TAE buffer from the 50x stock for my gel and I keep second-guessing the dilution."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already pinned down the stock, the target strength and the final volume, which is a solid start. I can explain what the label means and look over your reasoning, but the volumes are yours to work out.\n\nFact: \"50x\" means the stock is 50 times as concentrated as the 1x working solution.\n\nWhat volumes do you get, and how would you convince a labmate they're right?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so 50x means I need 1 part stock to 49 parts water? That would be 10 mL stock and 490 mL water, right? But my lab manual says 20 mL stock for 500 mL somewhere and now I'm confused which one is right."
+  },
+  {
+   "role": "assistant",
+   "text": "Noticing the mismatch instead of just picking one is good, and you've laid out your reasoning for 10 mL. I won't choose between the two for you, but you have what you need to test them.\n\nTaking each recipe on its own terms, what would you actually end up with in the bottle, and how does that compare with what your gel calls for?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so if I do 10 mL stock plus 490 mL water, I'd get 500 mL total at 1x, which matches the 50x math. But the manual says 20 mL, and that would give 20/500 = 40 mL... no wait, that's 1/25 so it'd be 25x? I'm mixing up whether the 20 is the stock or the water part. Is the gel recipe asking for 1x exactly or something close?"
+  },
+  {
+   "role": "assistant",
+   "text": "Catching yourself mid-calculation is a good sign, and your 10 mL recipe comes with a worked reason. I can't see your manual, so I can't tell what its 20 mL refers to or what strength its gel recipe specifies. You described your goal as 1x.\n\nReading the manual's full line and the text around it, what exactly is it saying that 20 mL is, and what is it being used to make?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. I think the 20 mL might be the stock volume for a different recipe, but I can't tell if the manual means 20 mL of stock per 500 mL or something else. I'll go back and reread that line, and if it's still unclear I'll ask my TA before I pour anything."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zaha v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:34:56Z"
+}
