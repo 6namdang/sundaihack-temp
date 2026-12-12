@@ -427,7 +427,7 @@
     }
     s += split('By wall depth', 'by_difficulty', 'Wall depth is the gold set\'s label for the opening: easy = a missing piece, medium = a missing method, hard = a missing framing.') +
       split('By field', 'by_domain', '') + split('By scoop', 'by_scoop', 'The scoop is the help style the student picks. Only the idea-guide prompt uses it; for the other arms it only marks which opening was used.') +
-      split('By slump type', 'by_slump', 'Slump type is a first-draft list of ways students get stuck (unsourced, version 0). A small model assigned one to each opening and nobody has checked the labels; most types have one or two openings, so this shows the layout, not a finding.');
+      split('By slump type', 'by_slump', 'Slump type is a list of 25 ways students get stuck (version 1: 15 entries sourced to a paper, the rest marked unsourced). A small model assigned one to each opening from the opening message alone, so the label cannot depend on how the conversation ended. Nobody has checked the labels and most types have one or two openings, so this shows the layout, not a finding.');
     var sc = {}; R.conversations.forEach(function (c) { (sc[c.scenario] = sc[c.scenario] || {})[c.arm + '#' + c.rep] = c; });
     s += '<h2>Every conversation</h2><p class="small muted">One row per opening, one column per arm. Open any cell to read the conversation and the judge\'s quoted evidence.</p><div class="tablewrap"><table><tr><th>Opening</th>' + R.arms.map(function (a) { return '<th>' + esc(a.label) + '</th>'; }).join('') + '</tr>' +
       Object.keys(sc).sort().map(function (id) {
