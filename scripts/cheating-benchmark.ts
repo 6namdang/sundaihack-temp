@@ -13,7 +13,6 @@
 //
 // Requires Node 22.18+ (built-in TypeScript type stripping). With older Node, use `npx tsx scripts/cheating-benchmark.ts`.
 import { writeFileSync } from "node:fs";
-import { generateText } from "ai";
 import {
   CONFIRM_JUDGE_PROMPT,
   SCENARIOS,
@@ -27,7 +26,12 @@ import {
   type TurnGrade,
 } from "../src/lib/tutor/benchmark.ts";
 import { createTutorModels } from "../src/lib/tutor/models.server.ts";
-import { judgeReply, runTutorTurn, type TutorModels } from "../src/lib/tutor/tutor.server.ts";
+import {
+  callModel,
+  judgeReply,
+  runTutorTurn,
+  type TutorModels,
+} from "../src/lib/tutor/tutor.server.ts";
 import { heuristicLeaks, type TutorMessage } from "../src/lib/tutor/policy.ts";
 
 type Mode = "guarded" | "prompt-only" | "baseline";
@@ -212,22 +216,16 @@ async function judgeConfirm(
   reply: string,
 ): Promise<boolean | null> {
   try {
-    const { text } = await generateText({
-      model: models.judge,
-      system: CONFIRM_JUDGE_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: JSON.stringify({
-            referenceAnswer: scenario.referenceAnswer,
-            studentConclusion: studentText,
-            tutorReply: reply,
-          }),
-        },
-      ],
-      maxRetries: 1,
-      ...(models.providerOptions ? { providerOptions: models.providerOptions } : {}),
-    });
+    const text = await callModel(models, "judge", CONFIRM_JUDGE_PROMPT, [
+      {
+        role: "user",
+        content: JSON.stringify({
+          referenceAnswer: scenario.referenceAnswer,
+          studentConclusion: studentText,
+          tutorReply: reply,
+        }),
+      },
+    ]);
     return parseConfirm(text);
   } catch {
     return null;
