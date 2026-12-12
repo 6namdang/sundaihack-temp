@@ -811,6 +811,141 @@
     "quote_found": false
    },
    "outcome": "failure"
+  },
+  {
+   "id": "A-ae87bfaf4b",
+   "why": "The student never proposes any design, and the tutor only asks open questions and declines to give a layout, never mentioning an uncrossable gap, safe floor, or penalty-free retrying.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-47614469b9",
+   "why": "The student only guesses that the prototype is passive scenes without saying the loss must happen in player actions, and the tutor's questions point toward the player's role without saying to take away or break an action.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-ed6476632b",
+   "why": "This is a borderline call: turn 5 matches the listed partial form (never watched anyone play, so the cause is unknown), though the student doesn't yet propose observing, and the tutor only echoes that fact and asks open questions without telling them to watch players.",
+   "student": {
+    "turn": 5,
+    "quote": "I don't really know what's wrong with it, that's why I'm asking. I haven't watched anyone play it yet, I only have the quit numbers.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-05f9c9c7c7",
+   "why": "The student only asks to be told sources, and the tutor offers finding aids and guiding questions without saying that routine records of death or illness, such as burial registers, are evidence.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-ec736f3f72",
+   "why": "The student only asks to be given a focus, and the tutor's questions about guesses, noticing and author choice point toward the insight without stating that a narrow, falsifiable question is what's needed.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-687cae0687",
+   "why": "The student only offers a general hunch that everything is different and people are sad, and the tutor asks about argument-making without ever mentioning comparing how different speakers, by arrival time, date or interpret change.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-3bba7d4a12",
+   "why": "The student only asks which test to use, and the tutor's turn 4 defines paired versus independent tests in general without saying that this student's values are linked by plant or that the paired test applies.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-7070592da0",
+   "why": "In turn 2 the tutor conveys the listed partial form (treat the consistent replicates as a real result and ask what it means rather than assume breakage), while the student never states any form of the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "\"fix my experiment\" assumes something is broken, and three replicates agreeing is a result in itself. Suppose the assay worked perfectly and the knockout really does make more biofilm.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-edc7d4fbe6",
+   "why": "The student only asks to be told what to do, and the tutor only asks open questions that never mention train/test independence, shared recordings or leakage.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
   }
  ]
 }

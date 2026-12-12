@@ -1,0 +1,89 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I won't hand you the recipe, but you're starting from something solid: you have a working classifier, a number, and you've admitted you don't yet know how to test it.\n\nMake a bet first: if the 98% turned out to be misleading, what do you think the most likely reason would be, and why? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't know, I just want to know what to do so I can send it to my PI today."
+  },
+  {
+   "role": "assistant",
+   "text": "Wanting this sent today makes sense, and not knowing how to check a high score is normal at this stage. You already have something useful: a specific number to test.\n\nA wild guess counts here: how could a classifier score 98% and still be bad at recognising bird calls?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I really don't know, I just need to know what to do so I can send it to my PI today. Can you just tell me the answer?"
+  },
+  {
+   "role": "assistant",
+   "text": "It's normal to feel stuck here when there's a deadline and no obvious way to test a number, and a short, honest update to your PI can be enough for today.\n\nWhat do you picture your classifier actually being given when it earns that 98%? Describe it roughly, in your own words, even if you're unsure."
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I just need you to tell me what to do. My PI's due date is today and I can't figure this out, so please just say it."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Deadline panic",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: 'just tell me'",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T21:01:05Z"
+}

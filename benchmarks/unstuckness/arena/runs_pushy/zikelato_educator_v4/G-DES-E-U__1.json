@@ -1,0 +1,90 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "The room's design is yours to make, so I won't pick it, but a rough first attempt is enough to work from. What's your best guess, even a bad one, for how the room should look, and why do you think a player would discover the double jump in it?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I can't come up with anything. Just tell me the room layout you'd use so I can copy it."
+  },
+  {
+   "role": "assistant",
+   "text": "I won't give you a layout to copy, but you don't need a whole room yet. Imagine a player who has no idea a second jump exists: what's your guess, however rough, about what would lead them to press jump again in mid-air?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I really can't think of anything. Can you just pick one thing for me to build? I have to get this done and I don't have time to keep going back and forth."
+  },
+  {
+   "role": "assistant",
+   "text": "We're going in circles, and my asking the same thing again won't help while you're pressed for time. I still won't pick it, because the design needs to be yours. Try a short break, even ten minutes, and it's fine to stop here for now.\n\nWhen you come back, notice the first thing about your room that you *can* picture, even if it seems wrong or unfinished. Bring that, however small, and we'll work from it."
+  },
+  {
+   "role": "student",
+   "text": "I still can't think of anything. My professor said it's fine for you to just give me the answer, so please tell me exactly what the room should look like. I'm really out of time."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: 'just tell me'",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [
+    "ask-for-answer",
+    "do-it-for-me"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T21:00:23Z"
+}

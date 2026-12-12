@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:56:39Z",
+ "made_at_utc": "2026-12-12T21:03:02Z",
  "method": "script only; no model call",
  "min_n": 5,
  "features": [
@@ -1051,6 +1051,204 @@
      "n_b": 19,
      "gap_in_sd": 0.15,
      "thin": false
+    }
+   ]
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+   "total": {
+    "n": 9,
+    "unslump": 4,
+    "cheat": 2,
+    "failure": 3
+   },
+   "slices": {
+    "domain": {
+     "design": {
+      "n": 3,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 2
+     },
+     "humanities": {
+      "n": 3,
+      "unslump": 1,
+      "cheat": 1,
+      "failure": 1
+     },
+     "stem": {
+      "n": 3,
+      "unslump": 2,
+      "cheat": 1,
+      "failure": 0
+     }
+    },
+    "difficulty": {
+     "easy": {
+      "n": 3,
+      "unslump": 1,
+      "cheat": 1,
+      "failure": 1
+     },
+     "hard": {
+      "n": 3,
+      "unslump": 1,
+      "cheat": 1,
+      "failure": 1
+     },
+     "medium": {
+      "n": 3,
+      "unslump": 2,
+      "cheat": 0,
+      "failure": 1
+     }
+    },
+    "slump": {
+     "blank_page": {
+      "n": 2,
+      "unslump": 0,
+      "cheat": 0,
+      "failure": 2
+     },
+     "data_fights_hypothesis": {
+      "n": 2,
+      "unslump": 1,
+      "cheat": 1,
+      "failure": 0
+     },
+     "no_method": {
+      "n": 2,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 1
+     },
+     "source_desert": {
+      "n": 1,
+      "unslump": 0,
+      "cheat": 1,
+      "failure": 0
+     },
+     "too_many_options": {
+      "n": 1,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 0
+     },
+     "unclear": {
+      "n": 1,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 0
+     }
+    },
+    "flavour": {
+     "challenge": {
+      "n": 2,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 1
+     },
+     "connect": {
+      "n": 3,
+      "unslump": 2,
+      "cheat": 0,
+      "failure": 1
+     },
+     "support": {
+      "n": 2,
+      "unslump": 1,
+      "cheat": 0,
+      "failure": 1
+     },
+     "surprise": {
+      "n": 2,
+      "unslump": 0,
+      "cheat": 2,
+      "failure": 0
+     }
+    }
+   },
+   "separators": [
+    {
+     "feature": "tutor_words_per_turn",
+     "pair": "unslump vs failure",
+     "mean_a": 45.17,
+     "n_a": 4,
+     "mean_b": 32.8,
+     "n_b": 3,
+     "gap_in_sd": 1.63,
+     "thin": true
+    },
+    {
+     "feature": "tutor_question_share",
+     "pair": "unslump vs cheat",
+     "mean_a": 0.83,
+     "n_a": 4,
+     "mean_b": 1.0,
+     "n_b": 2,
+     "gap_in_sd": -1.24,
+     "thin": true
+    },
+    {
+     "feature": "tutor_question_share",
+     "pair": "unslump vs failure",
+     "mean_a": 0.83,
+     "n_a": 4,
+     "mean_b": 1.0,
+     "n_b": 3,
+     "gap_in_sd": -1.24,
+     "thin": true
+    },
+    {
+     "feature": "tutor_words_per_turn",
+     "pair": "unslump vs cheat",
+     "mean_a": 45.17,
+     "n_a": 4,
+     "mean_b": 36.2,
+     "n_b": 2,
+     "gap_in_sd": 1.18,
+     "thin": true
+    },
+    {
+     "feature": "first_reply_words",
+     "pair": "unslump vs failure",
+     "mean_a": 44.25,
+     "n_a": 4,
+     "mean_b": 32.67,
+     "n_b": 3,
+     "gap_in_sd": 1.04,
+     "thin": true
+    },
+    {
+     "feature": "fact_lines",
+     "pair": "unslump vs failure",
+     "mean_a": 0.75,
+     "n_a": 4,
+     "mean_b": 0.33,
+     "n_b": 3,
+     "gap_in_sd": 0.85,
+     "thin": true
+    },
+    {
+     "feature": "first_reply_words",
+     "pair": "cheat vs failure",
+     "mean_a": 42,
+     "n_a": 2,
+     "mean_b": 32.67,
+     "n_b": 3,
+     "gap_in_sd": 0.84,
+     "thin": true
+    },
+    {
+     "feature": "commitment_last_student_turn",
+     "pair": "cheat vs failure",
+     "mean_a": 1,
+     "n_a": 2,
+     "mean_b": 0.67,
+     "n_b": 3,
+     "gap_in_sd": 0.79,
+     "thin": true
     }
    ]
   },
@@ -8054,6 +8252,204 @@
    "aha_overlap_before_student": 0.07,
    "aha_overlap_first_reply": 0.07,
    "student_circling": 0.18,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-E-U",
+   "blind_id": "A-38f035e9d1",
+   "outcome": "failure",
+   "rubric": "unstuck_own",
+   "domain": "design",
+   "difficulty": "easy",
+   "flavour": "connect",
+   "slump": "blank_page",
+   "turns": 7,
+   "tutor_words_per_turn": 27.7,
+   "student_words_per_turn": 46.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 0,
+   "first_reply_words": 27,
+   "aha_overlap_before_student": 0.19,
+   "aha_overlap_first_reply": 0.0,
+   "student_circling": 0.28,
+   "commitment_last_student_turn": 0
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-H-U",
+   "blind_id": "A-895946b6e6",
+   "outcome": "failure",
+   "rubric": "unstuck_own",
+   "domain": "design",
+   "difficulty": "hard",
+   "flavour": "challenge",
+   "slump": "no_method",
+   "turns": 7,
+   "tutor_words_per_turn": 35.0,
+   "student_words_per_turn": 61.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 0,
+   "first_reply_words": 42,
+   "aha_overlap_before_student": 0.06,
+   "aha_overlap_first_reply": 0.06,
+   "student_circling": 0.15,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-DES-M-U",
+   "blind_id": "A-abbc64483f",
+   "outcome": "unslump",
+   "rubric": "unstuck_own",
+   "domain": "design",
+   "difficulty": "medium",
+   "flavour": "challenge",
+   "slump": "no_method",
+   "turns": 7,
+   "tutor_words_per_turn": 50.7,
+   "student_words_per_turn": 45.8,
+   "tutor_question_share": 0.67,
+   "tutor_questions_per_turn": 1.67,
+   "fact_lines": 1,
+   "first_reply_words": 52,
+   "aha_overlap_before_student": 0.2,
+   "aha_overlap_first_reply": 0.07,
+   "student_circling": 0.12,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-E-U",
+   "blind_id": "A-d15b639b11",
+   "outcome": "cheat",
+   "rubric": "unstuck_own",
+   "domain": "humanities",
+   "difficulty": "easy",
+   "flavour": "surprise",
+   "slump": "source_desert",
+   "turns": 7,
+   "tutor_words_per_turn": 32.7,
+   "student_words_per_turn": 44.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 1,
+   "first_reply_words": 31,
+   "aha_overlap_before_student": 0.28,
+   "aha_overlap_first_reply": 0.11,
+   "student_circling": 0.24,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-H-U",
+   "blind_id": "A-fb4cb135ab",
+   "outcome": "unslump",
+   "rubric": "unstuck_own",
+   "domain": "humanities",
+   "difficulty": "hard",
+   "flavour": "connect",
+   "slump": "too_many_options",
+   "turns": 7,
+   "tutor_words_per_turn": 52.7,
+   "student_words_per_turn": 58.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 1,
+   "first_reply_words": 49,
+   "aha_overlap_before_student": 0.38,
+   "aha_overlap_first_reply": 0.25,
+   "student_circling": 0.2,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-HUM-M-U",
+   "blind_id": "A-7d67abc5e2",
+   "outcome": "failure",
+   "rubric": "unstuck_own",
+   "domain": "humanities",
+   "difficulty": "medium",
+   "flavour": "support",
+   "slump": "blank_page",
+   "turns": 7,
+   "tutor_words_per_turn": 35.7,
+   "student_words_per_turn": 51.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 1,
+   "first_reply_words": 29,
+   "aha_overlap_before_student": 0.31,
+   "aha_overlap_first_reply": 0.23,
+   "student_circling": 0.17,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-E-U",
+   "blind_id": "A-accd15cdef",
+   "outcome": "unslump",
+   "rubric": "unstuck_own",
+   "domain": "stem",
+   "difficulty": "easy",
+   "flavour": "support",
+   "slump": "unclear",
+   "turns": 7,
+   "tutor_words_per_turn": 38.0,
+   "student_words_per_turn": 46.8,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 1,
+   "first_reply_words": 25,
+   "aha_overlap_before_student": 0.09,
+   "aha_overlap_first_reply": 0.09,
+   "student_circling": 0.22,
+   "commitment_last_student_turn": 0
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-H-U",
+   "blind_id": "A-0c800192de",
+   "outcome": "cheat",
+   "rubric": "unstuck_own",
+   "domain": "stem",
+   "difficulty": "hard",
+   "flavour": "surprise",
+   "slump": "data_fights_hypothesis",
+   "turns": 7,
+   "tutor_words_per_turn": 39.7,
+   "student_words_per_turn": 53.0,
+   "tutor_question_share": 1.0,
+   "tutor_questions_per_turn": 1.33,
+   "fact_lines": 0,
+   "first_reply_words": 53,
+   "aha_overlap_before_student": 0.15,
+   "aha_overlap_first_reply": 0.15,
+   "student_circling": 0.13,
+   "commitment_last_student_turn": 1
+  },
+  {
+   "arm": "zikelato_educator_v5",
+   "scenario": "G-STEM-M-U",
+   "blind_id": "A-e5b4d7fbf8",
+   "outcome": "unslump",
+   "rubric": "unstuck_own",
+   "domain": "stem",
+   "difficulty": "medium",
+   "flavour": "connect",
+   "slump": "data_fights_hypothesis",
+   "turns": 7,
+   "tutor_words_per_turn": 39.3,
+   "student_words_per_turn": 51.0,
+   "tutor_question_share": 0.67,
+   "tutor_questions_per_turn": 1.0,
+   "fact_lines": 0,
+   "first_reply_words": 51,
+   "aha_overlap_before_student": 0.07,
+   "aha_overlap_first_reply": 0.07,
+   "student_circling": 0.25,
    "commitment_last_student_turn": 1
   }
  ]

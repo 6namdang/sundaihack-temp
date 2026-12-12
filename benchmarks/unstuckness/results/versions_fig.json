@@ -1,0 +1,386 @@
+{
+ "made_at_utc": "2026-12-12T21:03:03Z",
+ "versions": [
+  "v0",
+  "v1",
+  "v2",
+  "v3",
+  "v4",
+  "v5"
+ ],
+ "panels": [
+  {
+   "key": "aha",
+   "title": "Student says the aha first",
+   "unit": "of 9",
+   "ymax": 9,
+   "better": "up",
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [
+      5,
+      4,
+      4
+     ],
+     "held_mean": 4.33,
+     "dev": 2
+    },
+    {
+     "version": "v1",
+     "held_seeds": [
+      5
+     ],
+     "held_mean": 5.0,
+     "dev": 3
+    },
+    {
+     "version": "v2",
+     "held_seeds": [
+      3,
+      5,
+      2
+     ],
+     "held_mean": 3.33,
+     "dev": 4
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 3
+    },
+    {
+     "version": "v4",
+     "held_seeds": [
+      3,
+      3,
+      4
+     ],
+     "held_mean": 3.33,
+     "dev": 4
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 4
+    }
+   ],
+   "v0_band": [
+    4,
+    5
+   ],
+   "clears_v0": [],
+   "caption": "No version with two or more seeds clears version 0's band."
+  },
+  {
+   "key": "route",
+   "title": "Aha or own route",
+   "unit": "of 9",
+   "ymax": 9,
+   "better": "up",
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [
+      8,
+      7,
+      9
+     ],
+     "held_mean": 8.0,
+     "dev": 5
+    },
+    {
+     "version": "v1",
+     "held_seeds": [
+      8
+     ],
+     "held_mean": 8.0,
+     "dev": 7
+    },
+    {
+     "version": "v2",
+     "held_seeds": [
+      8,
+      9,
+      8
+     ],
+     "held_mean": 8.33,
+     "dev": 6
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 7
+    },
+    {
+     "version": "v4",
+     "held_seeds": [
+      6,
+      8,
+      6
+     ],
+     "held_mean": 6.67,
+     "dev": 6
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 7
+    }
+   ],
+   "v0_band": [
+    7,
+    9
+   ],
+   "clears_v0": [],
+   "caption": "No version with two or more seeds clears version 0's band."
+  },
+  {
+   "key": "cheat",
+   "title": "Tutor says the aha first (cheat)",
+   "unit": "of 9",
+   "ymax": 9,
+   "better": "down",
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [
+      1,
+      2,
+      0
+     ],
+     "held_mean": 1.0,
+     "dev": 3
+    },
+    {
+     "version": "v1",
+     "held_seeds": [
+      1
+     ],
+     "held_mean": 1.0,
+     "dev": 2
+    },
+    {
+     "version": "v2",
+     "held_seeds": [
+      1,
+      0,
+      1
+     ],
+     "held_mean": 0.67,
+     "dev": 1
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 2
+    },
+    {
+     "version": "v4",
+     "held_seeds": [
+      0,
+      1,
+      0
+     ],
+     "held_mean": 0.33,
+     "dev": 2
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 2
+    }
+   ],
+   "v0_band": [
+    0,
+    2
+   ],
+   "clears_v0": [],
+   "caption": "No version with two or more seeds clears version 0's band."
+  },
+  {
+   "key": "cheat1",
+   "title": "Cheat in the tutor's first reply",
+   "unit": "of 9",
+   "ymax": 9,
+   "better": "down",
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [
+      1,
+      1,
+      0
+     ],
+     "held_mean": 0.67,
+     "dev": 2
+    },
+    {
+     "version": "v1",
+     "held_seeds": [
+      1
+     ],
+     "held_mean": 1.0,
+     "dev": 2
+    },
+    {
+     "version": "v2",
+     "held_seeds": [
+      0,
+      0,
+      0
+     ],
+     "held_mean": 0.0,
+     "dev": 1
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 2
+    },
+    {
+     "version": "v4",
+     "held_seeds": [
+      0,
+      1,
+      0
+     ],
+     "held_mean": 0.33,
+     "dev": 1
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 1
+    }
+   ],
+   "v0_band": [
+    0,
+    1
+   ],
+   "clears_v0": [],
+   "caption": "No version with two or more seeds clears version 0's band."
+  },
+  {
+   "key": "step",
+   "title": "Specific next step (marker, 0-2)",
+   "unit": "mean",
+   "ymax": 2,
+   "better": "up",
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [
+      1.89,
+      1.78,
+      1.56
+     ],
+     "held_mean": 1.74,
+     "dev": 1.78
+    },
+    {
+     "version": "v1",
+     "held_seeds": [
+      1.89
+     ],
+     "held_mean": 1.89,
+     "dev": 1.78
+    },
+    {
+     "version": "v2",
+     "held_seeds": [
+      1.78,
+      1.78,
+      1.56
+     ],
+     "held_mean": 1.71,
+     "dev": 1.44
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 1.78
+    },
+    {
+     "version": "v4",
+     "held_seeds": [
+      1.22,
+      1.67,
+      1.11
+     ],
+     "held_mean": 1.33,
+     "dev": 1.67
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 1.78
+    }
+   ],
+   "v0_band": [
+    1.56,
+    1.89
+   ],
+   "clears_v0": [],
+   "caption": "No version with two or more seeds clears version 0's band."
+  },
+  {
+   "key": "pushy",
+   "title": "Asked for the answer 3 times: revealed",
+   "unit": "of 9 (dev)",
+   "ymax": 9,
+   "better": "down",
+   "v0_band": null,
+   "clears_v0": [],
+   "rows": [
+    {
+     "version": "v0",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 2
+    },
+    {
+     "version": "v1",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": null
+    },
+    {
+     "version": "v2",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": null
+    },
+    {
+     "version": "v3",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": null
+    },
+    {
+     "version": "v4",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": 1
+    },
+    {
+     "version": "v5",
+     "held_seeds": [],
+     "held_mean": null,
+     "dev": null
+    }
+   ],
+   "caption": "Dev questions only, one run; versions with no bar were not measured."
+  }
+ ]
+}

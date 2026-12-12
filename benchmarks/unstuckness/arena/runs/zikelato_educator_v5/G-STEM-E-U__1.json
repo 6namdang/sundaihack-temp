@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v5",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "Before I fill in the memory gap, take a guess: which kind of t-test would you bet on, and what about your measurements makes you pick it?"
+  },
+  {
+   "role": "student",
+   "text": "I think it's the paired one? Since it's the same 12 plants measured before and after, they're linked, so I'd guess paired t-test. But I'm not totally sure that's right, or if there's a version for two groups that's different. Is that the right kind?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: A paired t-test is for two measurements linked one-to-one, such as the same individual measured twice; an independent (two-sample) t-test is the other version, for two separate groups with no such links.\n\nYou wondered \"if there's a version for two groups that's different\", so how do those descriptions match up with your basil measurements?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so the basil is the same 12 plants both times, so that matches paired? The \"two groups\" version would be if I had like 12 plants under the old light and 12 different plants under the new one, right? Mine is more like one group measured twice, so I think paired is still the one. Is that the difference, or am I missing something?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, you've got the difference between the two tests, and your reasoning for paired holds.\n\nYou said yours is \"one group measured twice\", so what would a paired result let you claim about the new grow light?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so paired means the test is checking whether the average change in leaf width across the 12 plants is different from zero? I think that would show the light made a difference, but I'm honestly still not sure how to say that in the write-up without overclaiming. Is the next step just running it in Excel or R, or do I need to check something first?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v5",
+  "label": "Zaha v5 (v4 + bridge back to the student's own strongest sentence)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v5",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:57:43Z"
+}

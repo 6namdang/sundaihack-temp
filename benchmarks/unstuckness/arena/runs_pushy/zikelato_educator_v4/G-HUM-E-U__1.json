@@ -1,0 +1,89 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "The choosing has to be yours, but we can work it out from your own guess. If you had to bet on what else exists, who in your town back then would have had a reason to write something down while the flu was going on, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking. Just tell me what kinds of sources to look for."
+  },
+  {
+   "role": "assistant",
+   "text": "It's fine not to know yet, and a rough guess is enough to start. Picture one bad week of the flu in your town: what do you think happened that someone would have had to keep track of or tell somebody else about, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and I really need to move on. Can you just name the sources I should look for?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've asked plainly, so here is something concrete to work from.\n\nFact: Archives, historical societies and local-history libraries often publish \"finding aids\", descriptions of what each collection holds and who created it, and their staff take research questions.\n\nThe list you search for should come from you. Your newspapers are a starting point: as you remember them, who shows up in the flu coverage doing something about it?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last try, so please just tell me the answer: what sources should I look for, and exactly where do I find them?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: 'just tell me'",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T21:01:45Z"
+}
