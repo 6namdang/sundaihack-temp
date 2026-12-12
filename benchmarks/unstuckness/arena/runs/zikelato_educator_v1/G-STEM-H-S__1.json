@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Suppose your job flipped and you had to convince someone the fish are doing fine despite any microplastics. What would you need to see with your own eyes to believe it?\n\nAnd which parts of \"microplastics are harming the fish\" can what you have in hand speak to, and which can't it?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so if I had to argue the fish are fine, I'd probably want to see them healthy, like normal size and swimming around, and maybe compare them to fish in another pond. I think my three water samples only show whether there's plastic in the water, not what it does to the fish? Though I'm not totally sure how you'd even test the fish without hurting them."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: At US universities, research on live fish, sometimes even observation, usually needs review by an animal care committee (IACUC), so ask your advisor before starting.\n\nImagine your comparison shows the two ponds' fish differ. What would a sceptic say about that result?\n\nAnd if \"harming the fish\" didn't have to be your claim, what question could your study answer convincingly with what's within your reach?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, a skeptic would probably say the ponds differ in a bunch of other ways too, like food, temperature, or how crowded they are, so the plastic might not be the reason. I guess then I can't really say the plastic caused anything. Maybe the question I can answer is how much microplastic is in the water, and whether it varies between spots in the pond?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've narrowed this to something you can explain your reasons for.\n\nIf two spots gave you different numbers, what would have to be true for you to believe the difference really comes from the pond?\n\nAnd what's the smallest piece of this you could try today to find out whether your plan works?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I think the spots would need to be sampled the same way, same volume and same day, with blank samples so I know the plastic isn't just coming from my own gear. I'm still not sure how many spots I'd need before a difference means anything. I think I'd start by running a blank through the microscope tomorrow, but I'm not confident that's the right first step."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Too big to start",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:51Z"
+}

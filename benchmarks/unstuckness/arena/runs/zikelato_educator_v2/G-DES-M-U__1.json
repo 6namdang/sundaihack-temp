@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got something solid: you know *where* people quit, and you've learned that making it easier and adding hints didn't stop it. That second result tells you something too.\n\nWhat would you need to see with your own eyes to believe you knew why they quit? And what's the smallest thing you could do today that would show you even a little of that?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think I'd need to watch a few playtesters actually play level 3 and see where they stop, like what they tap and what they say out loud. But I'm not sure that's the smallest thing, since I don't really know what I'm looking for. Would I just be guessing at a reason from their faces?"
+  },
+  {
+   "role": "assistant",
+   "text": "You're already separating what you'd *see* (where they stop, what they tap, what they say) from what you'd *guess*. That worry is a useful one to have before you start.\n\nSuppose you watched someone and came away with a reason. What would have to be true for you to trust it over a different reason? And what's the least watching that could show you one thing you don't already know?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure. I think it'd have to be something I saw happen more than once, like three or four playtesters all stopping right after the same kind of move. Then it's less likely to be just one person being bad at it.\n\nThe least I could watch is probably just the last 30 seconds before each quit, and I'd write down the last thing they tapped. Is that enough to tell me anything, or would I be missing the real reason?"
+  },
+  {
+   "role": "assistant",
+   "text": "Looking for the same thing across several players gives you a way to check a hunch against more than one person. I can't tell you in advance whether your plan will catch the real reason, but you can test it before anyone plays.\n\nImagine two quite different reasons a player might quit: what would your notes look like under each one?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm still not sure. I think if people quit because they don't understand the rule, my notes would show repeated wrong taps before they stop. If they quit because it's just boring or too long, they might stop without tapping anything at all. I'll try watching 3 or 4 people and see which one shows up, but I don't know yet if that's enough."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:47Z"
+}

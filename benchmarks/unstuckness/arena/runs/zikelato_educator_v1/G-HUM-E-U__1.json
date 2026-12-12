@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Historians count a record from the time as a primary source even if its maker never meant to document the event you're studying.\n\nWhen the flu hit your town, whose ordinary routines would it have disrupted, and who would have had to write something down because of that?\n\nIf you think of the epidemic as a stone dropped in a pond, where might its ripples have left marks far from the newsroom?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, the ripples question helps. I'm guessing the city would have needed burial records since so many people died, and maybe the health board or hospitals wrote reports? But I don't know where those would be kept or if my town even has them. Do you think the city council minutes would mention it?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fact: Old local records may be held by the town or city clerk, a county or state archive, a public library or a historical society, and their archivists or staff can tell you which records survive and where.\n\nWhat's your reasoning for thinking the flu would have become the council's business? And what could you do today to find out what your town still has?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think the council would care because the city would have had to pay for emergency things, like extra gravediggers, coffins, or closing schools and banning gatherings. Those decisions probably got voted on, so there might be a motion or a budget line about it. I'm not sure whether the minutes from back then even survived, though. Would the town clerk's office be the place to ask first, or the library?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've reasoned your way from emergency costs to a paper trail you can look for. What would you need to learn from that first conversation or visit to know where to go next, and how does that shape your choice of where to start?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the clerk's office is the first call, since they'd know if council minutes from 1918 survived and where they're kept. If they don't have them, I'll ask the library or historical society whether they hold old city records or hospital and burial logs. I'm still not sure whether the town's records from that era made it to an archive at all, so that's the part I'd need to find out."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": true,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:19:34Z"
+}

@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my independent study I want to show that microplastics are harming the fish in the campus pond. I have three water samples and a microscope. What should I do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a clear claim, samples in hand and a microscope, which is a real starting point. I can't choose your next step, but I can help you test your own thinking.\n\nWhat would you need to see, from anything you could look at, to conclude that microplastics were *not* harming those fish?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I guess I'd need to see that the fish are healthy, like normal size and not sick? But I don't really know what healthy means for pond fish. And I'm not sure the microplastics are the thing I'd be measuring, or the fish."
+  },
+  {
+   "role": "assistant",
+   "text": "You've noticed something important: the microplastics and the fish may be two separate things to measure, and \"healthy\" still needs a meaning.\n\nIf a doubtful friend said, \"Those could both be true and have nothing to do with each other,\" what would you need to see with your own eyes to answer them? And which part of that could your samples and microscope tell you something about today?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not sure what a doubtful friend would accept as proof. Maybe I'd need to compare these fish to fish from somewhere without microplastics? But I don't know where I'd find that, and I'm not sure my three water samples could tell me anything about the fish themselves."
+  },
+  {
+   "role": "assistant",
+   "text": "Your reasoning is moving: you've brought in a comparison yourself, and you've spotted a possible gap between what your samples hold and what your claim is about.\n\nSuppose you had those other fish and they differed from yours. What could your doubtful friend still say? And what's the smallest question your three samples *could* answer today, whatever it turns out to be?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly still not sure. My doubtful friend would probably say the fish could be fine and the plastic could just be there, and I'd have no way to tell those apart. I think my samples could at least tell me how many particles are in the water, so maybe I start there, but I don't know if that gets me anywhere near the fish."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:58Z"
+}

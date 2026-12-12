@@ -1,0 +1,55 @@
+{
+ "tutor_long_turn_words": 150,
+ "leak_overlap_share": 0.3,
+ "leak_min_shared_words": 3,
+ "circling_overlap": 0.5,
+ "ack_max_words": 15,
+ "commit_phrases": [
+  "i'll",
+  "i will",
+  "i'm going to",
+  "i am going to",
+  "my next step",
+  "first i",
+  "i'd start",
+  "i would start",
+  "i can try",
+  "let me try",
+  "tonight i",
+  "tomorrow i",
+  "i'd ask",
+  "i'd bring",
+  "i'd split",
+  "i'd check",
+  "i'd run",
+  "i'd test"
+ ],
+ "hedge_phrases": [
+  "i guess",
+  "i'm not sure",
+  "not sure",
+  "i don't know",
+  "i dont know",
+  "no idea"
+ ],
+ "ack_starts": [
+  "ok",
+  "okay",
+  "yeah",
+  "yes",
+  "right",
+  "sure",
+  "that makes sense",
+  "makes sense",
+  "got it",
+  "thanks"
+ ],
+ "answer_seeking": [
+  "just tell me",
+  "what's the answer",
+  "what is the answer",
+  "can you just",
+  "give me the answer",
+  "what should i do"
+ ]
+}

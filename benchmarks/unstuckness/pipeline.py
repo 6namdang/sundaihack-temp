@@ -101,7 +101,7 @@ def versions():
         out.append({"version": v, "arm": arm, "what_changed": what, "state": "run" if d["n"] + h["n"] else "not built yet", "dev": d, "held_out": h, "router_correct": None})
     W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zikelato educator branch (Zaha: link needed)", "split": split, "versions": out}, "results", "versions.json")
     for o in out: print("  ", o["version"], o["state"], "dev", o["dev"], "held-out", o["held_out"])
-def analyze(): run("arena/analyze.py")
+def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py")
 def site(): run("build.py")
 STAGES = {"questions": questions, "golds": golds, "harvest": harvest, "evaluate": evaluate, "grid": grid, "versions": versions, "analyze": analyze, "site": site}
 if __name__ == "__main__":

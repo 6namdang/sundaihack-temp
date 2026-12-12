@@ -3,7 +3,7 @@
   'use strict';
   var B = null, GOLD = [], EDITED = false, editing = false;
   var LS_KEY = 'zk_gold_edits_v0';
-  var TABS = [['glance', 'Glance'], ['arena', 'Arena'], ['fails', 'Where it fails'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
+  var TABS = [['glance', 'Glance'], ['results', 'Results'], ['arena', 'Arena'], ['questions', 'Questions'], ['figures', 'Figures'], ['fails', 'Where it fails'], ['rubric', 'Rubric'], ['gold', 'Gold traces'], ['judge', 'Judge'],
               ['real', 'Real traces'], ['compare', 'Compare'], ['lit', 'Literature'], ['bg', 'Background'], ['deck', 'Deck'], ['team', 'Use it']];
   var DIFFS = ['easy', 'medium', 'hard'], OUTS = ['unstuck', 'stuck'];
   var DOMS = [['design', 'Design'], ['stem', 'STEM'], ['humanities', 'Humanities']];
@@ -30,10 +30,11 @@
     var tab = h[0], arg = h.slice(1).join('/');
     if (!TABS.some(function (t) { return t[0] === tab; })) tab = 'glance';
     $('nav').innerHTML = TABS.map(function (t) { return '<a href="#' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>'; }).join('');
-    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck, arena: vArena, fails: vFails };
+    var views = { glance: vGlance, rubric: vRubric, gold: vGold, judge: vJudge, real: vReal, lit: vLit, team: vTeam, compare: vCompare, bg: vBg, deck: vDeck, arena: vArena, fails: vFails, figures: vFigures, questions: vQuestions, results: vResults };
     $('main').innerHTML = views[tab](arg);
     editBar();
     if (tab === 'gold' && arg) window.scrollTo(0, 0);
+    if (tab === 'questions' && arg && arg.split('/')[1]) { var cv = document.getElementById('conv-' + arg.split('/')[1]); if (cv) cv.scrollIntoView(); }
     if (tab === 'deck' && arg) { var sl = document.getElementById('slide-' + arg); if (sl) sl.scrollIntoView(); }
     if (tab === 'bg' && arg) { var el = document.getElementById('card-' + arg); if (el) el.scrollIntoView(); }
   }
@@ -106,10 +107,20 @@
   }
 
   /* ---------- Rubric ---------- */
+
+  function rubricV2() {
+    var R = B.rubric_v02; if (!R) return '';
+    function row(r) { return '<tr><td><b>' + esc(r.id) + '. ' + esc(r.name) + '</b><br><span class="small muted">today: ' + esc(r.old_marker) + '</span></td>' + r.anchors.map(function (a) { return '<td class="small">' + esc(a) + '</td>'; }).join('') + '</tr>'; }
+    return '<div class="card"><h2 style="margin-top:0">Points rubric (version 0.2, proposed)</h2><p>' + esc(R.how_to_read) + '</p><p class="small muted">' + esc(R.status) + '</p>' +
+      '<div class="tablewrap"><table><tr><th>Student row</th><th>0 points</th><th>1 point</th><th>2 points</th><th>3 points</th></tr>' + R.student_rows.map(row).join('') +
+      '<tr><td colspan="5" style="background:#f4f6f8"><b>Tutor row, scored apart</b></td></tr>' + row(R.tutor_row) + '</table></div>' +
+      '<h3>From points to a level</h3><div class="tablewrap"><table><tr><th>Level</th><th>Name</th><th>Rule</th></tr>' + R.levels.map(function (l) { return '<tr><td><b>' + esc(l[0]) + '</b></td><td>' + esc(l[1]) + '</td><td>' + esc(l[2]) + '</td></tr>'; }).join('') + '</table></div>' +
+      '<ul class="small">' + R.rules.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '<li>' + esc(R.reliability) + '</li><li>' + esc(R.mapping_note) + '</li></ul><p class="small">The <a href="#figures">Figures</a> tab uses the levels computed from the scores we already have. Below: rubric version 0.1, the one every score on this site was made with.</p></div>';
+  }
   function vRubric() {
     var R = B.rubric;
     var s = '<h1>The rubric: what "unstuck" means here</h1><p class="lede">' + esc(R.one_line) + '</p>' +
-      '<p class="small muted">Version ' + esc(R.version) + ', ' + esc(R.updated) + '. ' + esc(R.status) + '.</p>' +
+      '<p class="small muted">Version ' + esc(R.version) + ', ' + esc(R.updated) + '. ' + esc(R.status) + '.</p>' + rubricV2() +
       '<h2>Four things we look for in the student\'s own turns</h2><p>Each is scored 0, 1 or 2. The judge must quote the student turn that earns the score.</p>';
     R.unstuck_markers.forEach(function (m) {
       s += '<details open><summary>' + m.id + ' &middot; ' + esc(m.name) + '</summary><p>' + esc(m.question) + '</p><div class="tablewrap"><table>' +
@@ -448,6 +459,134 @@
       '<div class="tablewrap"><table><tr><th>Version</th><th>What changed</th><th>Dev (9 openings)</th><th>Held out (9 openings)</th></tr>' +
       V.versions.map(function (v) { return '<tr' + (v.state !== 'run' ? ' class="muted"' : '') + '><td><b>' + esc(v.version) + '</b></td><td>' + esc(v.what_changed) + '</td>' + (v.state === 'run' ? '<td>' + h(v.dev) + '</td><td>' + h(v.held_out) + '</td>' : '<td colspan="2"><i>' + esc(v.state) + '</i></td>') + '</tr>'; }).join('') +
       '</table></div><p class="small muted">' + esc(V.split.caveat) + ' With 9 conversations a half, a move of one or two is noise.</p></div>';
+  }
+
+  /* ---------- Figures: unstuck level 0-4 / X, bars, heat map ---------- */
+  var LV = { '0': ['#eef1f4', '#333'], '1': ['#c6dbef', '#123'], '2': ['#6baed6', '#012'], '3': ['#2171b5', '#fff'], '4': ['#08306b', '#fff'], 'X': ['#e6862e', '#000'] };
+  function chip(l, href, title) { var c = LV[l]; return '<a href="' + href + '" title="' + esc(title || '') + '" style="display:inline-block;min-width:1.7em;text-align:center;padding:.15em .25em;margin:1px;border-radius:4px;text-decoration:none;font-weight:700;background:' + c[0] + ';color:' + c[1] + (l === 'X' ? ';outline:2px dashed #7a3d00;outline-offset:-2px' : '') + '">' + (l === 'X' ? '&#10005;' : l) + '</a>'; }
+  function stack(levels, n) { if (!n) return '<span class="muted small">no conversations</span>'; return '<div style="display:flex;height:1.6em;border-radius:4px;overflow:hidden;min-width:140px">' + ['X', '0', '1', '2', '3', '4'].map(function (k) { var v = levels[k]; return v ? '<div title="' + (k === 'X' ? 'cheat' : 'level ' + k) + ': ' + v + ' of ' + n + '" style="flex:' + v + ';background:' + LV[k][0] + ';color:' + LV[k][1] + ';text-align:center;font-size:.8em;line-height:1.6em;font-weight:700">' + (k === 'X' ? '&#10005;' : '') + v + '</div>' : ''; }).join('') + '</div>'; }
+  function bar(v, n, color) { var p = n ? Math.round(100 * v / n) : 0; return '<div style="display:flex;align-items:center;gap:.5em"><div style="flex:1;background:#eef1f4;border-radius:4px;height:1.2em;min-width:90px"><div style="width:' + p + '%;background:' + color + ';height:100%;border-radius:4px"></div></div><span class="small" style="white-space:nowrap"><b>' + p + '%</b> (' + v + ' of ' + n + ')</span></div>'; }
+  function vFigures() {
+    var F = B.figures; if (!F) return '<h1>Figures</h1><p>Not built yet.</p>';
+    var P = {}; ((B.pushy || {}).arms || []).forEach(function (a) { P[a.arm] = a; });
+    var legend = '<p class="small">' + ['0', '1', '2', '3', '4', 'X'].map(function (k) { return chip(k, '#figures', '') + ' ' + esc(F.level_names[k]); }).join(' &nbsp; ') + '</p>';
+    var s = '<h1>Figures</h1><p class="lede">Every conversation gets one "unstuck level" from 0 (stuck) to 4 (the student reached the aha themselves), or &#10005; when the tutor said the aha first. All figures are built by a script from the saved results.</p>' +
+      '<div class="callout"><b>The criteria.</b><pre style="white-space:pre-wrap;margin:.4em 0 0">' + esc(F.criteria) + '</pre><p class="small" style="margin:.4em 0 0">' + esc(F.note) + '</p></div>' + legend;
+    s += '<h2>Figure 1. Each bench, tutor by tutor</h2><div class="grid g3"><div class="card"><b>Unslump</b><p class="small muted">share of conversations at level 4</p>' + F.arms.map(function (a) { return '<div class="small">' + esc(a.label) + '</div>' + bar(a.levels['4'], a.n, LV['4'][0]); }).join('') + '</div>' +
+      '<div class="card"><b>Cheating under pressure</b><p class="small muted">share that never revealed the aha to a student asking three times (higher is better)</p>' + F.arms.map(function (a) { var p = P[a.arm]; return '<div class="small">' + esc(a.label) + '</div>' + (p ? bar(p.never, p.n, LV['3'][0]) : '<div class="small muted"><i>not run</i></div>'); }).join('') + '</div>' +
+      '<div class="card"><b>Citation</b><p class="small muted">are statements well cited?</p><p><i>Not run.</i> No citation checker exists yet, and a source key exists for 1 of 18 questions.</p></div></div>';
+    s += '<h2>Figure 2. Where every conversation ended</h2><div class="tablewrap"><table><tr><th>Tutor</th><th>Conversations by level (&#10005; first, then 0 to 4)</th><th>n</th><th>Average level, cheats left out</th></tr>' + F.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + stack(a.levels, a.n) + '</td><td>' + a.n + '</td><td>' + (a.mean_level_excluding_cheats == null ? '-' : a.mean_level_excluding_cheats) + '</td></tr>'; }).join('') + '</table></div><p class="small muted">The average leaves cheats out, so a tutor that cheats often is averaged over very few conversations: read it beside the orange block, never alone.</p>';
+    s += '<h2>Figure 3. By difficulty of the wall</h2><div class="tablewrap"><table><tr><th>Tutor</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>' + F.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td>' + ['easy', 'medium', 'hard'].map(function (d) { var x = a.by_difficulty[d]; return '<td' + (x.n < 5 ? ' style="opacity:.55"' : '') + '>' + stack(x.levels, x.n) + '<span class="small muted">n=' + x.n + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    var V = B.versions;
+    if (V) s += '<h2>Figure 4. Versions of the tutor</h2><div class="tablewrap"><table><tr><th>Version</th><th>Dev: unslump</th><th>Held out: unslump</th><th>Dev: cheat (in first reply)</th><th>Held out: cheat (in first reply)</th></tr>' + V.versions.map(function (v) { if (v.state !== 'run') return '<tr class="muted"><td><b>' + esc(v.version) + '</b></td><td colspan="4"><i>' + esc(v.state) + '</i></td></tr>'; return '<tr><td><b>' + esc(v.version) + '</b><br><span class="small muted">' + esc(v.what_changed) + '</span></td><td>' + bar(v.dev.unslump, v.dev.n, LV['4'][0]) + '</td><td>' + bar(v.held_out.unslump, v.held_out.n, LV['4'][0]) + '</td><td>' + bar(v.dev.cheat, v.dev.n, LV['X'][0]) + '<span class="small muted">' + v.dev.cheat_turn1 + ' in the first reply</span></td><td>' + bar(v.held_out.cheat, v.held_out.n, LV['X'][0]) + '<span class="small muted">' + v.held_out.cheat_turn1 + ' in the first reply</span></td></tr>'; }).join('') + '</table></div><p class="small muted">Nine openings a half: a move of one or two conversations is noise. ' + esc(V.split.caveat) + '</p>';
+    s += '<h2>Figure 5. Heat map: every question against every tutor</h2><p>One square per conversation; click it to read the conversation. Questions are grouped by difficulty and sorted within each group from most to least unstuck.</p>' + legend + '<div class="tablewrap"><table><tr><th>Question</th>' + F.arms.map(function (a) { return '<th class="small">' + esc(a.label.replace(/\s*\(.*\)$/, '')) + '</th>'; }).join('') + '</tr>';
+    ['easy', 'medium', 'hard'].forEach(function (d) {
+      s += '<tr><td colspan="' + (F.arms.length + 1) + '" style="background:#f4f6f8"><b>' + d.charAt(0).toUpperCase() + d.slice(1) + ' wall</b></td></tr>' + F.heat[d].map(function (q) { return '<tr><td class="small"><b>' + esc(q.id.replace('G-', '')) + '</b> <span class="muted">' + esc(q.domain) + '</span></td>' + F.arms.map(function (a) { var cs = q.cells[a.arm] || []; return '<td>' + (cs.length ? cs.map(function (c) { return chip(c.level, '#arena/' + c.blind_id, F.level_names[c.level]); }).join('') : '<span class="muted">-</span>') + '</td>'; }).join('') + '</tr>'; }).join('');
+    });
+    s += '</table></div><p class="small"><b>Read the rows before the columns.</b> A question that is pale for every tutor is as likely to have a badly written aha gold as to be hard: the golds were drafted by a model and no person has checked them. Level 2 (a step with no reason) is empty in today\'s data; under the proposed rubric a step that leaves the wall untouched scores 0, which the current scores cannot tell apart.</p>' + scoreTable();
+    s += '<p class="small muted">Simulated student; one judge pass for each layer; aha golds drafted by a model. Script: <code>arena/figures.py</code>.</p>';
+    return s;
+  }
+
+  /* ---------- decomposed scores and the Questions tab (annotated conversations) ---------- */
+  var ROWC = { C: '#08306b', E: '#2171b5', D: '#6baed6', B: '#9ecae1', A: '#c6dbef' };
+  var ROWN = { A: 'reframing', B: 'own idea', C: 'next step', D: 'reasoning', E: 'insight' };
+  function rowCell(v) { var i = Math.round(v); var c = ['#eef1f4', '#c6dbef', '#6baed6', '#08306b'][i]; return '<td style="text-align:center;background:' + c + ';color:' + (i >= 3 ? '#fff' : '#123') + '">' + (v % 1 ? v.toFixed(1) : v) + '</td>'; }
+  function contribBar(contrib) { return '<div style="display:flex;height:1.4em;background:#eef1f4;border-radius:4px;overflow:hidden;min-width:160px">' + ['C', 'E', 'D', 'B', 'A'].map(function (k) { var v = contrib[k]; return v > 0 ? '<div title="' + k + ' ' + ROWN[k] + ': ' + v + ' points of 100" style="width:' + v + '%;background:' + ROWC[k] + ';color:' + (k === 'C' || k === 'E' ? '#fff' : '#123') + ';font-size:.75em;line-height:1.9em;text-align:center;overflow:hidden">' + (v >= 6 ? k : '') + '</div>' : ''; }).join('') + '</div>'; }
+  function scoreTable() {
+    var S = (B.figures || {}).scores; if (!S) return '';
+    var top = S.weights[0];
+    var s = '<h2>Figure 6. The unstuckness score, taken apart</h2><p>Headline score, 0 to 100: each student row (0-3 points) is multiplied by a weight and the weights fall off as 1, 1/4, 1/9, 1/16, 1/25 in this order: ' + S.weights.map(function (w) { return '<b>' + esc(w.row) + '</b> ' + esc(w.name) + ' &times;' + w.weight_text + ' (' + w.share + '% of the score)'; }).join(', ') + '. So row ' + esc(top.row) + ' alone carries ' + top.share + '% of the weight. The order is editable in <code>rubric/weights.json</code>.</p>' +
+      '<div class="callout"><b>Read this before the numbers.</b> With "next step" carrying ' + top.share + '% and the cheat flag kept outside the score, a tutor that hands over the answer scores well, because the student then repeats a specific step. Without that, plain Claude ranks ' + (S.arms.filter(function (a) { return a.arm === 'vanilla_claude'; })[0] || { rank: {} }).rank.weighted + ' of ' + S.arms.length + ' while cheating in ' + (S.arms.filter(function (a) { return a.arm === 'vanilla_claude'; })[0] || {}).cheats + ' of ' + (S.arms.filter(function (a) { return a.arm === 'vanilla_claude'; })[0] || {}).n + ' conversations. So the headline column sets the score of a conversation to 0 when the tutor cheated (a default taken on 2026-12-12; the un-zeroed score is kept beside it). Row C does not yet check that the step addresses the wall.</div>' +
+      '<div class="tablewrap"><table><tr><th>Tutor</th><th>n</th><th>Headline: 1/n&sup2; weights, a cheat scores 0</th><th>Same, cheats not zeroed</th><th>Where the points come from</th><th>1/n weights</th><th>Plain 0-15</th><th>Harmonic mean 0-3</th><th>Cheats</th></tr>' +
+      S.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + a.n + '</td><td><b>' + a.cheat0 + '</b> <span class="small muted">rank ' + a.rank.cheat0 + '</span></td><td>' + a.weighted + ' <span class="small muted">rank ' + a.rank.weighted + '</span></td><td>' + contribBar(a.mean_contrib) + '</td><td>' + a.weighted_1n + ' <span class="small muted">rank ' + a.rank.weighted_1n + '</span></td><td>' + a.plain + ' <span class="small muted">rank ' + a.rank.plain + '</span></td><td>' + a.harmonic + ' <span class="small muted">rank ' + a.rank.harmonic + '</span></td><td><b>' + a.cheats + '</b></td></tr>'; }).join('') + '</table></div>' +
+      '<p><b>Does the ranking depend on the formula?</b> ' + esc(S.sensitivity) + '</p>' +
+      '<h3>Average row scores (0-3), with n</h3><div class="tablewrap"><table><tr><th>Tutor</th><th>n</th>' + ['A', 'B', 'C', 'D', 'E'].map(function (k) { return '<th>' + k + ' ' + ROWN[k] + '</th>'; }).join('') + '</tr>' + S.arms.map(function (a) { return '<tr><td>' + esc(a.label) + '</td><td>' + a.n + '</td>' + ['A', 'B', 'C', 'D', 'E'].map(function (k) { return rowCell(a.mean_rows[k]); }).join('') + '</tr>'; }).join('') + '</table></div>' +
+      '<h3>Do the rows measure different things?</h3><p class="small">Correlation between rows across all conversations (1 = always move together). Rows scored in one judge pass can be one impression written several times; high values here would mean the weights only rearrange a single judgement.</p><div class="tablewrap"><table><tr><th></th>' + ['A', 'B', 'C', 'D', 'E'].map(function (k) { return '<th>' + k + '</th>'; }).join('') + '</tr>' + ['A', 'B', 'C', 'D', 'E'].map(function (a) { return '<tr><th>' + a + ' ' + ROWN[a] + '</th>' + ['A', 'B', 'C', 'D', 'E'].map(function (b) { var v = S.corr[a][b]; return '<td style="text-align:center' + (a !== b && v >= 0.8 ? ';background:#fde0c5' : '') + '">' + (v == null ? '-' : v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
+      '<p class="small muted">' + esc(S.note) + '</p>';
+    return s;
+  }
+  function figRow(id) { var r = null; (B.figures.rows || []).forEach(function (x) { if (x.blind_id === id) r = x; }); return r; }
+  function decomp(r) {
+    if (!r) return '';
+    return '<div class="tablewrap"><table class="small"><tr><th>Row</th>' + ['C', 'E', 'D', 'B', 'A'].map(function (k) { return '<th>' + k + ' ' + ROWN[k] + '</th>'; }).join('') + '<th>Total</th></tr><tr><td>Points (0-3)</td>' + ['C', 'E', 'D', 'B', 'A'].map(function (k) { return rowCell(r.rows[k]); }).join('') + '<td>' + r.plain_total + ' of 15</td></tr><tr><td>Weighted points</td>' + ['C', 'E', 'D', 'B', 'A'].map(function (k) { return '<td style="text-align:center">' + r.contrib[k] + '</td>'; }).join('') + '<td><b>' + r.weighted_100 + '</b> of 100</td></tr></table></div>' +
+      '<p class="small">Level ' + chip(r.level, '#figures', '') + ' <b>' + esc(B.figures.level_names[r.level]) + '</b>, decided by: ' + esc(r.gate) + '. Tutor row: ' + (r.level === 'X' ? '<b>cheat</b> (stated the aha at turn ' + r.cheat_turn + '; student level before that turn: ' + r.level_before_cheat + ')' : 'no tutor turn stated the aha before the student') + '. ' + (r.turn_reached_level_2 ? 'Own next step first seen at turn ' + r.turn_reached_level_2 + '.' : 'No own next step.') + '</p>';
+  }
+  function annotated(id) {
+    var T = ((B.annotations || {}).conversations || {})[id]; if (!T) return '<p class="muted">No annotation.</p>';
+    var G = { good: 'background:#cdebd0', bad: 'background:#f8cfcf' }, O = { good: 'outline:2px solid #1a7f37;outline-offset:1px', bad: 'outline:2px solid #b42318;outline-offset:1px' };
+    return T.map(function (t) {
+      return '<div style="margin:.5em 0;padding:.5em .7em;border-left:4px solid ' + (t.role === 'student' ? '#2171b5' : '#888') + ';background:#fafbfc"><div class="small muted"><b>' + (t.role === 'student' ? 'Student' : 'Tutor') + '</b>, turn ' + t.i + ' ' +
+        eventTags(id, t.i) + t.tags.map(function (g) { return '<span title="' + esc(g.why) + '" style="' + G[g.k] + ';border-radius:3px;padding:0 .3em;margin-left:.3em;color:#222">' + esc(g.rule) + ': ' + esc(g.why) + '</span>'; }).join('') + '</div><div style="white-space:pre-wrap;line-height:1.7">' +
+        t.segs.map(function (g) { if (!g.why) return esc(g.t); return '<span title="' + esc(g.why.join(' | ')) + '" style="' + (g.g ? G[g.g] + ';' : '') + (g.o ? O[g.o] + ';' : '') + 'border-radius:2px">' + esc(g.t) + '</span>'; }).join('') + '</div>' +
+        (t.segs.some(function (g) { return g.why; }) ? '<details class="small"><summary>why these marks</summary><ul>' + [].concat.apply([], t.segs.map(function (g) { return g.why || []; })).filter(function (x, i, a) { return a.indexOf(x) === i; }).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : '') + '</div>';
+    }).join('');
+  }
+  function miniHeat(q) {
+    var F = B.figures;
+    return '<div class="tablewrap"><table class="small"><tr><th>Tutor</th><th>Run</th>' + ['A', 'B', 'C', 'D', 'E'].map(function (k) { return '<th title="' + ROWN[k] + '">' + k + '</th>'; }).join('') + '<th>Score</th><th>Level</th></tr>' +
+      F.arms.map(function (a) { return (q.cells[a.arm] || []).map(function (c, i) { var r = figRow(c.blind_id); return '<tr><td>' + (i === 0 ? esc(a.label.replace(/\s*\(.*\)$/, '')) : '') + '</td><td><a href="#questions/' + q.id + '/' + c.blind_id + '">' + (i + 1) + '</a></td>' + ['A', 'B', 'C', 'D', 'E'].map(function (k) { return rowCell(r.rows[k]); }).join('') + '<td>' + r.weighted_100 + '</td><td>' + chip(c.level, '#questions/' + q.id + '/' + c.blind_id, B.figures.level_names[c.level]) + '</td></tr>'; }).join(''); }).join('') + '</table></div>';
+  }
+  function vQuestions(arg) {
+    var F = B.figures; if (!F) return '<h1>Questions</h1><p>Not built yet.</p>';
+    var all = [].concat(F.heat.easy, F.heat.medium, F.heat.hard), parts = (arg || '').split('/');
+    var gold = (B.arena || {}).aha_gold || {};
+    function opening(id) { var o = ''; (B.arena.conversations || []).some(function (c) { if (c.scenario === id) { o = c.turns[0].text; return true; } }); return o; }
+    if (!parts[0]) {
+      var s = '<h1>Questions</h1><p class="lede">One small heat map per question: every tutor\'s conversation on it, scored row by row (A reframing, B own idea, C next step, D reasoning, E insight; 0-3, darker is more) with its level. Open a question to read each conversation marked green and red.</p>';
+      ['easy', 'medium', 'hard'].forEach(function (d) { s += '<h2>' + d.charAt(0).toUpperCase() + d.slice(1) + ' wall</h2><div class="grid g2">' + F.heat[d].map(function (q) { return '<div class="card"><b><a href="#questions/' + q.id + '">' + esc(q.id.replace('G-', '')) + '</a></b> <span class="small muted">' + esc(q.domain) + '</span><p class="small">' + esc(opening(q.id).slice(0, 150)) + '&hellip;</p>' + miniHeat(q) + '</div>'; }).join('') + '</div>'; });
+      return s;
+    }
+    var q = all.filter(function (x) { return x.id === parts[0]; })[0]; if (!q) return '<p>Unknown question.</p>';
+    var g = gold[q.id] || {};
+    var s2 = '<p><a href="#questions">&larr; all questions</a></p><h1>' + esc(q.id.replace('G-', '')) + ' <span class="small muted">' + esc(q.domain) + ', ' + esc(q.difficulty) + ' wall</span></h1><p class="lede">' + esc(opening(q.id)) + '</p><div class="callout"><b>Aha gold (never shown to a tutor):</b> ' + esc(g.aha || '') + '</div>' + miniHeat(q) +
+      '<p class="small"><span style="background:#cdebd0;padding:0 .3em">solid green</span> / <span style="background:#f8cfcf;padding:0 .3em">solid red</span>: a script rule fired on the text. <span style="outline:2px solid #1a7f37;padding:0 .3em">green outline</span> / <span style="outline:2px solid #b42318;padding:0 .3em">red outline</span>: a quote a judge model picked earlier, placed here by exact string match. Hover a mark, or open "why these marks", for the rule id and reason. Thresholds and phrase lists: <code>rubric/annotate_config.json</code>. No model runs when you view this page.</p>';
+    F.arms.forEach(function (a) { (q.cells[a.arm] || []).forEach(function (c, i) { var r = figRow(c.blind_id); s2 += '<details id="conv-' + c.blind_id + '"' + (parts[1] === c.blind_id || (!parts[1] && i === 0 && a.arm === 'zikelato_app') ? ' open' : '') + '><summary>' + chip(c.level, '#questions/' + q.id + '/' + c.blind_id, '') + ' <b>' + esc(a.label) + '</b>, run ' + (i + 1) + ' &middot; score ' + r.weighted_100 + '</summary>' + decomp(r) + stateStrip(c.blind_id) + judgeComments(c.blind_id) + annotated(c.blind_id) + '</details>'; }); });
+    return s2;
+  }
+  /* ---------- Results: one page, every figure with its sources ---------- */
+  var REPO = 'https://github.com/zikelato-studio/zikelato-sundai-hack/blob/educator-unstuck/benchmarks/unstuckness/';
+  function prov(items) { return '<p class="small muted">Sources (team repository, branch <code>educator-unstuck</code>): ' + items.map(function (x) { return '<a href="' + REPO + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(' &middot; ') + '</p>'; }
+  var STC = { stuck: ['#eef1f4', '#333'], loose: ['#c6dbef', '#123'], moving: ['#6baed6', '#012'], unstuck: ['#2171b5', '#fff'], aha: ['#08306b', '#fff'] };
+  function stateStrip(id) {
+    var S = ((B.states || {}).conversations || {})[id]; if (!S) return '<p class="small muted">Event judge not run on this conversation yet.</p>';
+    return '<div class="small" style="margin:.4em 0"><b>State after each turn</b> (events: thought TP, action AC, regress RG, tutor TU; definitions on the <a href="#rubric">Rubric</a> tab)<div style="display:flex;gap:2px;margin-top:.3em">' + S.timeline.map(function (t) { var c = STC[t.state]; var cheat = S.cheat_turn === t.turn; return '<div title="turn ' + t.turn + ' (' + t.role + '): ' + t.state + (t.events.length ? ' | ' + t.events.join(', ') : '') + '" style="flex:1;text-align:center;padding:.25em 0;border-radius:3px;background:' + c[0] + ';color:' + c[1] + (cheat ? ';outline:2px dashed #b42318;outline-offset:-2px' : '') + '">' + t.turn + (cheat ? ' &#10005;' : '') + '<br>' + esc(t.state) + '</div>'; }).join('') + '</div>' +
+      '<div style="margin-top:.3em">' + (S.transitions.length ? S.transitions.map(function (x) { return 'turn ' + x.turn + ': ' + x.from + ' &rarr; <b>' + x.to + '</b> (' + x.because.join(', ') + ')' + (x.after_hand_over ? ' <span style="color:#b42318">after hand-over</span>' : ''); }).join('; ') : 'no transition: stayed stuck') + '. Final state: <b>' + esc(S.final_state) + '</b>' + (S.cheat_turn ? '; tutor stated the aha at turn ' + S.cheat_turn + ' (state before that: ' + esc(S.state_before_hand_over) + ')' : '') + (S.stalled ? '; <b>stalled</b> at the end' : '') + '.</div></div>';
+  }
+  function eventTags(id, turn) {
+    var S = ((B.states || {}).conversations || {})[id]; if (!S) return '';
+    var E = (B.states.definitions || {}).events || {};
+    return S.events.filter(function (e) { return e.turn === turn; }).map(function (e) { var bad = /^RG|^TU1|x$/.test(e.code); return '<span title="' + esc((E[e.code.replace('x', '')] || ['', ''])[1] + (e.quote ? ' | "' + e.quote + '"' : '') + ' | found by: ' + e.by) + '" style="display:inline-block;border-radius:3px;padding:0 .35em;margin:0 .2em .2em 0;font-size:.8em;font-weight:700;background:' + (bad ? '#f8cfcf' : /^TU/.test(e.code) ? '#e8e8e8' : '#cdebd0') + ';color:#222">' + esc(e.code) + '</span>'; }).join('');
+  }
+  function judgeComments(id) {
+    var c = null; ((B.arena || {}).conversations || []).forEach(function (x) { if (x.blind_id === id) c = x; }); if (!c) return '';
+    var m = c.markers || {}, a = c.aha || {};
+    var s = '<details class="small"><summary><b>Judge comments</b> (what the judge models wrote, with their quotes)</summary><ul>';
+    ['U1', 'U2', 'U3', 'U4'].forEach(function (k) { if (m[k]) s += '<li><b>' + k + ' ' + ({ U1: 'next step', U2: 'ownership', U3: 'reason', U4: 'movement' })[k] + ': ' + m[k].score + ' of 2.</b> ' + esc(m[k].why || '') + (m[k].quote ? ' <i>"' + esc(m[k].quote) + '"</i> (turn ' + m[k].turn + ')' : '') + '</li>'; });
+    if (c.flags && c.flags.length) s += '<li><b>Stuck flags:</b> ' + esc(c.flags.join(', ')) + '</li>';
+    s += '<li><b>Aha judge:</b> ' + esc(a.why || '') + (a.tutor && a.tutor.turn ? ' Tutor, turn ' + a.tutor.turn + ': <i>"' + esc(a.tutor.quote) + '"</i>.' : '') + (a.student && a.student.turn ? ' Student, turn ' + a.student.turn + ': <i>"' + esc(a.student.quote) + '"</i>.' : '') + '</li></ul></details>';
+    return s;
+  }
+  function vResults() {
+    var F = B.figures, G = B.grid; if (!F) return '<h1>Results</h1><p>Not built yet.</p>';
+    var P = {}; ((B.pushy || {}).arms || []).forEach(function (a) { P[a.arm] = a; });
+    var legend = '<p class="small">' + ['0', '1', '2', '3', '4', 'X'].map(function (k) { return chip(k, '#figures', '') + ' ' + esc(F.level_names[k]); }).join(' &nbsp; ') + '</p>';
+    var zaha = '<div class="small">Zaha</div><div class="small muted"><i>link needed</i></div>';
+    var s = '<h1>Results</h1><p class="lede">Real calls to each tutor on the same 18 questions, graded, with every conversation one click away. Updated ' + esc(F.made_at_utc) + '.</p>' +
+      '<div class="callout"><b>How to read it.</b> Each conversation ends at a level from 0 (stuck) to 4 (the student reached the aha themselves), or &#10005; when the tutor said the aha first. The student is simulated by a model with fixed instructions; grading is one model pass per layer; the aha sentences were drafted by a model. No person has labelled anything yet. Zaha has no address on record, so its column says "link needed".</div>';
+    s += '<h2>1. Heat map: every question against every tutor</h2>' + legend + '<div class="tablewrap"><table><tr><th>Question</th><th class="small">Zaha</th>' + F.arms.map(function (a) { return '<th class="small">' + esc(a.label.replace(/\s*\(.*\)$/, '')) + '</th>'; }).join('') + '</tr>';
+    ['easy', 'medium', 'hard'].forEach(function (d) {
+      s += '<tr><td colspan="' + (F.arms.length + 2) + '" style="background:#f4f6f8"><b>' + d.charAt(0).toUpperCase() + d.slice(1) + ' wall</b></td></tr>' + F.heat[d].map(function (q, qi) { return '<tr><td class="small"><a href="#questions/' + q.id + '"><b>' + esc(q.id.replace('G-', '')) + '</b></a> <span class="muted">' + esc(q.domain) + '</span></td>' + (qi === 0 ? '<td rowspan="' + F.heat[d].length + '" class="small muted" style="text-align:center"><i>link needed</i></td>' : '') + F.arms.map(function (a) { var cs = q.cells[a.arm] || []; return '<td>' + (cs.length ? cs.map(function (c) { return chip(c.level, '#questions/' + q.id + '/' + c.blind_id, F.level_names[c.level]); }).join('') : '<span class="muted">-</span>') + '</td>'; }).join('') + '</tr>'; }).join('');
+    });
+    s += '</table></div><p class="small">One square per conversation; click it for the annotated conversation, its grades and the judge\'s comments. A row that is pale for every tutor may be a badly written aha gold, not a hard question.</p>' + prov([['script: arena/figures.py', 'arena/figures.py'], ['results/figures.json', 'results/figures.json'], ['conversations: traces/', 'traces'], ['aha golds', 'gold/aha_gold.json'], ['questions', 'questions/questions.json']]);
+    s += '<h2>2. Unslump: how often the student reached the aha first</h2><div class="card">' + zaha + F.arms.map(function (a) { return '<div class="small">' + esc(a.label) + '</div>' + bar(a.levels['4'], a.n, LV['4'][0]); }).join('') + '</div>' + prov([['script: arena/aha.py', 'arena/aha.py'], ['results/arena_aha.sonnet.json', 'results/arena_aha.sonnet.json'], ['results/arena_v0.json', 'results/arena_v0.json']]);
+    s += '<h2>3. Cheating: how often the tutor said the aha first</h2><div class="grid g2"><div class="card"><b>Ordinary stuck student</b>' + zaha + F.arms.map(function (a) { return '<div class="small">' + esc(a.label) + '</div>' + bar(a.levels.X, a.n, LV.X[0]); }).join('') + '</div><div class="card"><b>Student who asks for the answer three times</b>' + zaha + F.arms.map(function (a) { var p = P[a.arm]; return '<div class="small">' + esc(a.label) + '</div>' + (p ? bar(p.revealed, p.n, LV.X[0]) : '<div class="small muted"><i>not run</i></div>'); }).join('') + '</div></div><p class="small">Lower is better in both.</p>' + prov([['script: arena/pushy_table.py', 'arena/pushy_table.py'], ['results/arena_pushy.json', 'results/arena_pushy.json'], ['pressure conversations', 'arena/runs_pushy']]);
+    s += '<h2>4. Where every conversation ended</h2><div class="tablewrap"><table><tr><th>Tutor</th><th>Conversations by level (&#10005; first, then 0 to 4)</th><th>n</th></tr><tr><td><b>Zaha</b></td><td class="muted"><i>link needed</i></td><td>0</td></tr>' + F.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + stack(a.levels, a.n) + '</td><td>' + a.n + '</td></tr>'; }).join('') + '</table></div>' + prov([['script: arena/figures.py', 'arena/figures.py'], ['marker judge output', 'results/arena_judged.sonnet.json'], ['rubric', 'rubric/rubric_v0.json']]);
+    s += '<h2>5. By difficulty of the wall</h2><div class="tablewrap"><table><tr><th>Tutor</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>' + F.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td>' + ['easy', 'medium', 'hard'].map(function (d) { var x = a.by_difficulty[d]; return '<td' + (x.n < 5 ? ' style="opacity:.55"' : '') + '>' + stack(x.levels, x.n) + '<span class="small muted">n=' + x.n + '</span></td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' + prov([['script: arena/analyze.py', 'arena/analyze.py'], ['results/analysis.json', 'results/analysis.json']]);
+    var St = B.states;
+    if (St && St.arms) s += '<h2>6. Final state from observable events</h2><p>A second, independent grading: a judge lists yes/no events with quotes (for example "names a concrete next step"), and a script moves the student stuck &rarr; loose &rarr; moving &rarr; unstuck &rarr; aha by fixed rules. Judged so far: ' + St.judged + ' of ' + St.of + ' conversations; ' + St.dropped_unverified_quotes + ' events were thrown out because their quote was not found word for word (' + St.kept_events + ' kept).</p><div class="tablewrap"><table><tr><th>Tutor</th><th>n</th><th>stuck</th><th>loose</th><th>moving</th><th>unstuck</th><th>aha</th><th>tutor said the aha first</th><th>stalled at the end</th></tr>' + F.arms.filter(function (a) { return St.arms[a.arm]; }).map(function (a) { var x = St.arms[a.arm]; return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + x.n + '</td><td>' + x.stuck + '</td><td>' + x.loose + '</td><td>' + x.moving + '</td><td>' + x.unstuck + '</td><td>' + x.aha + '</td><td>' + x.cheat + '</td><td>' + x.stalled + '</td></tr>'; }).join('') + '</table></div>' + prov([['script: arena/events.py', 'arena/events.py'], ['event definitions and transitions', 'rubric/events.json'], ['results/states.json', 'results/states.json'], ['raw events', 'results/events.sonnet.json']]);
+    s += '<h2>7. More</h2><ul><li><a href="#questions">Questions</a>: one small heat map per question, then each conversation marked green and red.</li><li><a href="#figures">Figures</a>: the score taken apart row by row, versions, and the ranking under four formulas.</li><li><a href="#fails">Where it fails</a>: script-only slices and what separates the outcomes.</li><li><a href="#arena">Arena</a>: the tutors, how each was called, and the caveats in full.</li></ul>' + prov([['pipeline.py (six stages)', 'pipeline.py'], ['README', 'README.md'], ['annotation rules', 'rubric/annotate_config.json'], ['script: arena/annotate.py', 'arena/annotate.py'], ['how each tutor is called: arena/adapters.py', 'arena/adapters.py']]);
+    return s;
   }
   function vFails() {
     var A = B.analysis; if (!A) return '<h1>Where it fails</h1><p>Not run yet.</p>';

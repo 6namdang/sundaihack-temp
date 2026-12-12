@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "I can give you the distinction, and the match to your data is yours to make.\n\nFact: A one-sample t-test compares one set of values with a fixed number, an independent (two-sample) t-test compares two unrelated groups, and a paired t-test compares values that are linked one-to-one.\n\nHow are the numbers in your data related to each other, and which kind does that point you to?"
+  },
+  {
+   "role": "student",
+   "text": "Okay so each plant has a width before and a width after, right? So the before and after numbers are linked to the same plant. I think that means it's the paired one? But I'm not totally sure if that's the right way to think about it, since it's still the same 12 plants."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, your reasoning holds: each \"before\" belongs with one particular \"after\", and that link is what \"paired\" means. Having the same 12 plants both times is what creates the link, so it isn't a problem for your choice.\n\nOnce you've run it, what do you want to be able to say about the grow light, and what in your setup would let you say it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the grow light is what I want to show made the leaves wider? I guess I'd want to say the average width went up after the two weeks. But I'm not sure what else I'd need to check before saying that, like whether a 12-plant sample is enough or whether the plants were all the same to start with."
+  },
+  {
+   "role": "assistant",
+   "text": "You've said two different things there: the light made the leaves wider, and the average width went up. What to check is your call, so start here: if the new light had made no difference at all, what would you expect your before and after measurements to look like, and why?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest: I think it would be the same leaf widths as before, roughly, with the differences just being random noise between plants. But I don't really know how to tell \"random noise\" apart from \"the light did something,\" so I'm still not sure what I'd actually be comparing against. I'll probably go run the paired t-test in Excel and see what the p-value looks like, but I'd still need to figure out what it means."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "fact",
+   "diagnosed_scoop": "connect",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:16:44Z"
+}

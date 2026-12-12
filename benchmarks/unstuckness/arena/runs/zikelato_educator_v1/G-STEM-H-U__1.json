@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "role": "assistant",
+   "text": "Suppose the experiment is working exactly as it should. What would these three replicates then be telling you about your gene, in plain words, with no hypothesis in the room?\n\nAnd what would your original hypothesis have predicted, in numbers, so you can see how far apart the two really are?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, if the assay is fine then maybe the gene isn't promoting biofilm at all, and it could be holding it back? My hypothesis just said knockout = less biofilm, so I didn't really put a number on it. I guess I'd expect the knockout OD to be below wild type, but I'm not sure how far below counts."
+  },
+  {
+   "role": "assistant",
+   "text": "You've turned \"how do I fix my experiment?\" into \"what is the gene doing?\", and that's a different question. Suppose you had started with that flipped idea. What would you have predicted, in numbers? And what result would have made you doubt it?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still kind of lost on the flipped version. If I'd started out thinking the gene suppresses biofilm, I guess I'd predict the knockout OD goes up, but I don't really know how much up would count as convincing. And what would make me doubt it? Maybe if the knockout is the same as wild type, or if the difference is inside the replicate noise? I'm not sure that's the right way to think about it though."
+  },
+  {
+   "role": "assistant",
+   "text": "You already named your own doubt conditions, and that's the right kind of thinking to build on. You mentioned \"inside the replicate noise.\" What in the data you already have tells you how big that noise is, compared with the gap you're seeing?\n\nAnd if a sceptical labmate saw the knockout making more biofilm, what would you need to show them before they'd believe the gene is the reason?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'm stuck on the replicate noise part. I only have three replicates, and I haven't calculated any spread, so I can't really say the gap is bigger than the noise. For my labmate, I guess I'd need to show the knockout OD is consistently above wild type across replicates, and that a complemented strain goes back down. I'm not totally sure a complement is enough, though. Is that what I'd need, or is there something else I'm missing?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: The data disagree with me",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: The data disagree with me",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:18:21Z"
+}

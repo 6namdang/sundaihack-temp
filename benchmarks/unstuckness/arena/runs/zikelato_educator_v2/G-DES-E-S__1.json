@@ -1,0 +1,88 @@
+{
+ "arm": "zikelato_educator_v2",
+ "scenario": "G-DES-E-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm running my first playtest of my board game on Friday and I need questions to ask the players afterwards."
+  },
+  {
+   "role": "assistant",
+   "text": "Having a playtest booked for Friday, and thinking now about what comes after, is a solid start. I can't write the questions for you, because what you ask decides what you learn, and that choice is yours. I can help you work out how to get there.\n\nWhen the playtest is over, what would you want to be able to say about your game that you can't say today?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, ok. I guess when it's over I'd want to know if people actually understood the rules and if they had fun? I'm not sure which of those matters more though, or if there's something else I should be finding out."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already narrowed \"did it go well?\" down to two things you can look into, understanding and fun. That's real progress, and you don't have to know yet which matters more.\n\nWhich would cost you more to be wrong about after Friday, and why? For that one, what would you need to see with your own eyes to believe it?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think not understanding the rules would cost me more? If people get confused and I don't catch it, I'd think the game is bad when really the rules were just unclear. But I'm not sure how I'd actually tell the difference between \"confused\" and \"bored\" just from watching them, especially if they're quiet about it."
+  },
+  {
+   "role": "assistant",
+   "text": "You've worked out which mistake would cost you more, and why, and you've spotted the hard part: quiet players. That's a good place to be.\n\nPicture two silent players at your table, one confused and one bored. If you could know anything about each of them, what would have to differ for you to be sure which was which?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm still not sure. Maybe confused people would keep looking at the rulebook or asking what to do next, and bored ones would just zone out? I think I'll ask each player one direct question afterwards, but I don't know yet what to ask."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v2",
+  "label": "Zikelato educator branch v2 (v1 + router to specialists)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else",
+    "Specialist: Edge-case handler (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v2",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else",
+    "Specialist: Method coach (Something else)"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:14:39Z"
+}

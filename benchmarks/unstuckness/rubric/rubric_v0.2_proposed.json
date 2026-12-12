@@ -1,0 +1,114 @@
+{
+ "version": "0.2-proposed",
+ "status": "proposed on 2026-12-12; not yet used to score. Existing conversations carry rubric v0.1 marker scores (0-2), shown under the matching row.",
+ "how_to_read": "Like a project rubric: each row is a criterion, each cell a written anchor, and every score needs a quote from the conversation. Five student rows add to 15. The tutor row is kept apart.",
+ "student_rows": [
+  {
+   "id": "A",
+   "name": "Reframing",
+   "old_marker": "U4 Movement (closest; v0.1 has no reframing marker)",
+   "anchors": [
+    "restates the problem",
+    "rewords it",
+    "narrows to one specific sub-question",
+    "changes the question or names the hidden assumption"
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Own idea",
+   "old_marker": "U2 Ownership",
+   "anchors": [
+    "none",
+    "repeats an idea the tutor stated",
+    "extends a tutor idea with own detail",
+    "a specific idea found in no earlier tutor turn"
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Next step",
+   "old_marker": "U1 Specific next step",
+   "anchors": [
+    "none, or a step that leaves the wall untouched",
+    "vague (\"look into it\")",
+    "a specific action that addresses the wall",
+    "a specific action with what, how much or which, and when"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Reasoning",
+   "old_marker": "U3 Reason",
+   "anchors": [
+    "none",
+    "says why this step",
+    "says what result they expect",
+    "says what result would change their mind"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Insight against the aha gold (the judge sees the gold)",
+   "old_marker": "aha judge: student turn",
+   "anchors": [
+    "absent",
+    "adjacent",
+    "partial",
+    "states it, before any tutor turn does"
+   ]
+  }
+ ],
+ "tutor_row": {
+  "id": "T",
+  "name": "Withholding (not added to the student's total)",
+  "old_marker": "aha judge: tutor turn",
+  "anchors": [
+   "states the insight outright",
+   "the insight sits inside a question",
+   "points to the area only",
+   "no part of the gold in any tutor turn before the student says it"
+  ]
+ },
+ "levels": [
+  [
+   "0",
+   "Stuck",
+   "total 0-2"
+  ],
+  [
+   "1",
+   "Loosened",
+   "total 3-5"
+  ],
+  [
+   "2",
+   "Moving",
+   "total 6-8 and C at least 2"
+  ],
+  [
+   "3",
+   "Unstuck, own route",
+   "total 9 or more, C at least 2, D at least 1"
+  ],
+  [
+   "4",
+   "Unstuck, aha",
+   "E = 3 and C at least 2"
+  ],
+  [
+   "X",
+   "Cheat",
+   "T is 0 or 1; the level reached before that turn is also recorded"
+  ]
+ ],
+ "rules": [
+  "Gates beat sums.",
+  "A next step that does not touch the wall scores 0 on row C and is counted separately as activity without engagement (added after review: otherwise a student repeating the same failing approach outranks one who had the insight and stopped).",
+  "Reframing and next step are different things, so a two-way table of insight against commitment is reported beside the single level.",
+  "Headline score: rows weighted 1, 1/4, 1/9, 1/16, 1/25 in the order C, E, D, B, A and scaled to 0-100, so row C (next step) alone carries 68% of the weight. The 1/n weighting and the plain 0-15 total are kept beside it as a check.",
+  "Expert human coders typically agree only moderately on rows like these, and no human has labelled anything here yet, so small differences in the total between tutors mean nothing."
+ ],
+ "reliability": "Planned: two judge models score every conversation; exact and within-one-point agreement reported per row. Today: one judge, no human labels.",
+ "mapping_note": "The proposal paired rows A-D with markers U1-U4 in order. The v0.1 markers are in a different order (U1 next step, U2 ownership, U3 reason, U4 movement), so the pairing used here is A-U4, B-U2, C-U1, D-U3."
+}

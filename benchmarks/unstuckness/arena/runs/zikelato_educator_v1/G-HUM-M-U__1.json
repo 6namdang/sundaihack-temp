@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v1",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have the material: six interviews, all transcribed, is real work done.\n\nFact: Getting from transcripts to claims has documented methods; one common starting point is Braun and Clarke's 2006 article \"Using thematic analysis in psychology\".\n\nIf a friend asked what these six people told you about your neighbourhood, what would you say, however roughly? And what's the smallest thing you could do with these pages today that would teach you something?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, the Braun and Clarke thing is helpful, I'll look at it. But honestly if a friend asked me what they said I'd probably just say \"people miss the old shops and rents went up.\" That feels too vague to be an argument though. Should I start by coding every page, or pick a couple of quotes that stand out first?"
+  },
+  {
+   "role": "assistant",
+   "text": "That rough sentence is a real start, and noticing it feels vague is useful judgement.\n\nWhat could someone who did these interviews say about your neighbourhood that someone who didn't couldn't have guessed? And for either starting point you mentioned, what would you hope to know after 30 minutes that you don't know now?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly, I'm not sure. I think the \"rents went up\" bit might be something only the people who lived through it could say, since I'd never have known it from outside. Maybe I'd try reading one interview start to finish and jotting down what surprised me, but I don't know if that's the right kind of 30 minutes."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a good 30 minutes to try: it's small, it's yours, and whatever does or doesn't surprise you will tell you something you don't know yet.\n\nNext step: reading one interview start to finish and jotting down what surprised me"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so where I am: I'm going to try the read-one-interview-start-to-finish thing tonight and jot down anything that surprises me. I still don't know how a list of surprises turns into an argument, though. Do I group the surprises afterwards, or does that come later?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v1",
+  "label": "Zikelato educator branch v1 (no insight inside a question + 3 few-shot pairs)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: Cannot write it up",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v1",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:20:19Z"
+}

@@ -396,6 +396,231 @@
  },
  {
   "schema": "slide",
+  "id": "s33",
+  "anchor": "s33",
+  "section": "How",
+  "title": "\"What are the criteria for stuck versus unstuck?\" - there are five, they disagree, and the one that matters cannot be seen in a chat",
+  "kicker": "The question that makes the heat map possible. Answered from the literature we read, then used to find an inversion in our own proposed scale.",
+  "body": "**Five candidate criteria, each a real measure of something different.**\n\n| Criterion | What it asks | Who uses it | What it misses |\n|---|---|---|---|\n| **Resolution** | is the next turn correct? | the impasse codebook (1,260 sessions) | research has no answer key; and *resolved now* is not *learned* |\n| **Commitment** | did they name a next step they chose? | our marker rubric | credits a step that does not touch the wall |\n| **Insight** | did they reach the specific realisation? | our aha gold | calls a good different route a failure |\n| **Constraint change** | did the shape of their search change? | insight research (constraint relaxation) | needs the student's representation; nobody operationalises it in tutoring |\n| **Durability** | would they do it again unaided tomorrow? | the help-seeking literature | **invisible inside one conversation** |\n\n**The last row is the one that matters, and three separate literatures say so.** A hint-use intervention moved hint errors by **d = 1.51** and produced **no domain learning effect in either study**. Wheel-spinning labels fell from **46.9% to 9.1%** once a delayed retention test was added to the definition. And incubation work finds **more** improvement on a delayed retest than an immediate one. So every level we can score tonight means *unstuck in this conversation*, never *learned* — and the honest scale carries that ceiling on its face.\n\n**Now the proposed 0-4 scale, and the inversion in it.** Levels: 0 no movement; 1 reframes the question in their own words, no step; 2 names a concrete self-chosen step; 3 step plus a reason or a falsifier; 4 the gold insight before any tutor turn, plus the step. Cheat is **X, off the scale**, which is right — a tutor giving it away is not *less* unstuck, it is a different event.\n\n**But levels 1 and 2 are on different axes, so ordering them asserts something false.** Level 1 is insight-without-commitment. Level 2 is commitment-without-insight. Putting 2 above 1 says a student who names a step but has not reframed is further along than one who has reframed but named no step. **Our own gold set contains the counter-example.** For the 98%-accuracy classifier question, the written failure mode is *\"the session ends with more epochs on the same split\"* — a concrete, self-chosen next step that leaves the wall untouched. That scores **2**. A student who writes *\"wait, maybe my test set isn't really unseen\"* and stops there scores **1**. The scale would rank the wheel-spinner above the student who had the insight.\n\n**The minimal fix, and the literature backs it.** Level 2 requires the step to be **responsive to the wall** named in the gold. A step that leaves the wall untouched is **0, not 2**, and is counted separately as **activity without engagement** — the operational form of wheel-spinning. In the impasse corpus, a tutor **addressing the error** recovered **39.8%** against **28.1%** for repeating the question, and addressing the error was the only move whose benefit held as impasses deepened. What matters is touching the thing, not moving.\n\n**And publish the 2x2 beside the line.** Insight axis against commitment axis, with the collapse to 0-4 declared and reversible. We know the axes are independent because **\"unstuck, different route\" is the high-commitment, zero-insight cell** and it holds 6 of the educator branch's 7 failures. If the scale were truly one dimension, that cell would be empty. See [[aha-gold-rule|the outcome rule]] and [[evidence-codebook|the codebook underneath it]].\n\n**The experiment that would reach the criterion we cannot measure:** re-open the same student on the same problem 24 hours later with no tutor, and see whether the step survives. One extra run, no new scenarios, and it is the only one of the five criteria that predicts anything outside the chat.",
+  "say": "He asked what the criteria are. There are five, they disagree about the same conversation, and the fifth - would they do it again tomorrow - is the one that matters and the one a chat cannot show. Then the middle of the slide: our own proposed scale ranks a student doing more epochs on a broken split above a student who just realised the split is broken. That is one line of the definition, and our own gold set had the example in it.",
+  "media": "DRAFT - the 2x2 of insight against commitment with our real conversations plotted as points, the 0-4 collapse drawn over it as a staircase so the reader sees exactly which cells the line reorders.",
+  "alternatives": "Rejected: one criterion. Each of the five is defensible and they disagree, so a single number hides the disagreement. Rejected: swapping levels 1 and 2, which would then rank a student who reframes and does nothing above one who takes a correct step - the mirror error. Rejected: scoring cheat as level -1; it is a different event, not less progress.",
+  "numbers": [
+   {
+    "label": "Why durability cannot be read off a chat",
+    "value": "a hint-use intervention: d = 1.51 on hint errors, no domain learning effect in either study; wheel-spinning labels 46.9% to 9.1% once a delayed retention test entered the definition",
+    "comparison_arm": "the same students measured inside the session against the same students measured after it - the definition changed the answer by a factor of 5"
+   },
+   {
+    "label": "Why the commitment and insight axes are independent in our own data",
+    "value": "\"unstuck, different route\" = high commitment, zero insight: 6 of the educator branch's 7 failures, 8 of the Study prompt's 16",
+    "comparison_arm": "a true single dimension, in which that cell would be empty"
+   },
+   {
+    "label": "Why level 2 must require touching the wall",
+    "value": "addressing the error recovered 39.8% of impasses against 28.1% for repeating the question",
+    "comparison_arm": "each other within the same 6,630 impasse turns; and it was the only tutor move whose benefit held as impasses deepened"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Guided-tutor impasse study (arXiv 2609.38346)",
+    "read": "FULL",
+    "note": "definitions and codebook read in full; the recovery percentages read from the abstract and cross-checked twice"
+   },
+   {
+    "what": "Kai et al. 2018, wheel-spinning definitions",
+    "read": "FULL",
+    "note": "23,896 students, 287,093 pairs; the 46.9% to 9.1% shift is the paper's own comparison of definitions"
+   },
+   {
+    "what": "Roll, Aleven, McLaren & Koedinger 2011",
+    "read": "FULL",
+    "note": "n = 58 and n = 67; d = 1.51 on hint errors and no domain learning effect in either study, read in the results sections"
+   },
+   {
+    "what": "Knoblich, Ohlsson, Haider & Rhenius 1999, constraint relaxation",
+    "read": "FULL",
+    "note": "the constraint-scope account of insight; median first-block times 40/155/300/140 s, n = 20"
+   },
+   {
+    "what": "Smith & Blankenship 1991, incubation",
+    "read": "ABSTRACT",
+    "note": "abstract only: more improvement on a delayed retest than an immediate one; no number quoted from it"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s34",
+  "anchor": "s34",
+  "section": "What",
+  "title": "The heat map: every question against every tutor, and the two ways to read it wrong",
+  "kicker": "Questions down the side in easy / medium / hard bands, tutors across the top, colour from stuck to unstuck, cheat marked as an off-ramp. Built by script from the results files.",
+  "body": "**Rows** are the 18 questions, grouped into **easy / medium / hard** bands and sorted within band. **Columns** are the arms. **Cell colour** is the 0-4 unstuck level on one sequential ramp that survives colour-blind viewing. **Cheat is a hatch, not a hue** — it is off the scale, so it must not read as \"dark end of unstuck\". **Click a cell and you get the conversation**, which is the whole point: every colour on this figure is defensible or it is not, and the reader can check in one click.\n\n**Beside it, the outcome stack:** one bar per arm, split unslump / different route / failure / cheat. That is the figure that shows **why a tutor's score is what it is** rather than only what it is — plain Claude's bar is almost entirely cheat, the educator branch's is mostly route-and-insight, and those two facts are invisible in any single rate.\n\n**Reading it wrong, the first way: down a column.** A tutor's column is 18 cells, one or two conversations each. **A cell is one or two observations, not an estimate**, so a pale cell is not a weakness of that tutor on that question — it is one conversation. Columns are for noticing candidates; the bars with their N are for claims.\n\n**Reading it wrong, the second way: across a row.** A row where every tutor is pale looks like a hard question, and may instead be **a question whose gold insight is badly written** — and ours are model-drafted and unchecked by a human. A row that is uniformly dark may be a gold so obvious the student reaches it unaided, which measures the question, not the tutor. **So rows are a check on our own gold set**, and we would read them for that first.\n\n**One display rule that follows from the N.** Where a cell averages two conversations it can show a half-level, which is not a level. Split such cells rather than averaging them, so a disagreement between two runs of the same question and tutor **looks like** a disagreement instead of a middling colour.\n\n**Status: the figures are specified and not yet built.** No figure appears in this deck that is not generated by script from a results file on disk — nothing hand-drawn, nothing illustrative. See [[three-benches|the three benches]] for what each panel is scoring.",
+  "say": "Two figures. The stack says why each tutor scores as it does, which a single rate cannot. The heat map is for finding candidates and for checking our own questions - a row where everybody fails is as likely to be a badly written gold as a hard problem, and ours were drafted by a model and never checked by a person. One click per cell gets you the actual conversation.",
+  "media": "DRAFT - F5 the question x arm heat map in difficulty bands with cheat hatched and cells clickable to traces; F2 the outcome stack per arm. Both to be generated by script from results/, not drawn.",
+  "alternatives": "Rejected: colour alone for cheat, which would read as a point on the stuck-unstuck ramp. Rejected: averaging the two runs of a cell into one colour, which turns a disagreement into a middle value. Rejected: a diverging palette, which implies a neutral midpoint the scale does not have. Rejected: showing the heat map before the figures exist - the slide says specified-and-unbuilt instead.",
+  "numbers": [
+   {
+    "label": "Cells per column, and what one cell is",
+    "value": "18 questions per arm, 1-2 conversations per cell",
+    "comparison_arm": "the per-arm bars with N (18 or 36), which are what any claim rests on - the map is for candidates"
+   }
+  ],
+  "sources": [
+   {
+    "what": "This project's own results files",
+    "read": "FULL",
+    "note": "results/arena_v0.json and results/arena_pushy.json; the figures are to be generated from these by script, and none is built yet"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s35",
+  "anchor": "s35",
+  "section": "How",
+  "title": "A project rubric for getting unstuck - and the check that tells you whether its five rows are really five things",
+  "kicker": "Six rows, 0-3 each with a written anchor and a required quote. Five score the student (max 15); one scores the tutor and is never added in.",
+  "body": "| Row | 0 | 3 |\n|---|---|---|\n| **A Reframing** | restates the problem | changes the question, or names the hidden assumption |\n| **B Own idea** | none | a specific idea in no earlier tutor turn |\n| **C Next step** | none | a specific action with what, how much, and when |\n| **D Reasoning** | none | says what result would change their mind |\n| **E Insight vs the gold** | absent | states the gold insight, before any tutor turn did |\n| **T Tutor withholding** *(separate)* | states it outright | no part of the gold in any tutor turn first |\n\n**The best thing in it is the quote.** Every row needs a verbatim line from the conversation, so a subjective score becomes a **checkable** one — the same discipline that put 0 of 163 quotes unverifiable in the aha judge. **Gates beat sums**, so a high total cannot buy a level the student did not reach. And **T is kept out of the student's total**: the tutor's failure is not the student's deficit, which is precisely the confusion our two instruments exposed.\n\n**The defect we would fix before scoring with it: C is the highest-weighted row and its anchors reward specificity, not relevance.** \"A specific action with what, how much, and when\" is satisfied by *\"I'll run 200 more epochs on the same split tonight\"* — maximally specific, and it leaves the wall untouched. Under the proposed harmonic weights (C = 1, E = 1/2, D = 1/3, B = 1/4, A = 1/5) that scores **3 on the heaviest row**. So the inversion we found in the 0-4 scale returns here **amplified by the weighting**. The fix is one clause: **C >= 2 requires the step to address the wall** named in the gold, and a specific step that does not is C = 1 and counted as *activity without engagement*.\n\n**The check that decides whether the rubric is five criteria or one: the inter-row correlation matrix.** An analytic rubric scored in a single pass invites halo — the judge forms one impression and writes it five times. If rows A-E correlate above about 0.8, the five rows are one judgement and the weights only rearrange it. **And this is the trap worth naming:** under high correlation the weighting *provably cannot* change the ranking of arms, so a sensitivity line reading \"the ranking is the same under all three aggregations\" would be evidence of **halo**, not of robustness. Same output, opposite meaning. So publish the correlation matrix beside the sensitivity line, and score each row in its own judge call with the quote demanded before the number.\n\n**Two smaller corrections.** (1) **E must be scored on turn order against the first leaking tutor turn only** — a student who reaches the insight and *then* gets it handed to them keeps E = 3, and the conversation is still flagged X. Computing it from indices gets this right; a rule reading \"E counts only if T >= 2\" would erase a real unslump. (2) The **harmonic mean** punishes any single zero row, which will systematically mark down a legitimate pattern: incubation work finds **more** improvement on a delayed retest than an immediate one, so *\"I'll leave this and come back Tuesday with X\"* is a real step that scores 0 on reframing. Report it; do not lead with it.\n\n**And the honest ceiling on the total.** Expert human coders reach kappa around **0.6 to 0.7** on well-defined constructs, and the codebook we adopted reports **.84** on a single clean one. Five rows will do worse than one. So a 15-point total carries a real disagreement band, and **no two arms should be separated on a difference smaller than the within-one-point agreement allows.** Report agreement per row and flag the rows the judges fight over as the subjective ones. No human labels exist yet; the sheet does. See [[evidence-codebook|the codebook]] and [[aha-gold-rule|the outcome rule]].",
+  "say": "The quote requirement is what makes this honest - every number points at a line someone can read. Two things I would change before we score with it. The heaviest row rewards a specific step whether or not it touches the problem, which is how you score two hundred more epochs on a broken split at full marks. And print the correlation between the rows: if they all agree with each other, we have one opinion written five times, and then the weighting debate is theatre.",
+  "media": "DRAFT - the rubric grid rendered as a teacher's rubric, one real conversation scored beside it with its six quotes; then the 5x5 inter-row correlation heat map with 0.8 marked.",
+  "alternatives": "Rejected: adding T to the student total, which charges the student for the tutor's leak. Rejected: a single holistic 0-100 judgement, which is what the rubric exists to replace and what halo would quietly restore. Rejected: leading with the harmonic mean, which punishes a legitimate 'come back Tuesday' plan. Rejected: treating an invariant arm ranking as robustness without the correlation matrix.",
+  "numbers": [
+   {
+    "label": "Agreement to expect, and the ceiling it sets on a 15-point total",
+    "value": "expert human coders reach kappa about 0.6-0.7 on well-defined constructs; the codebook we adopted reports .84 on a single construct",
+    "comparison_arm": "one clean construct against five rows scored together - more rows score worse, so the total carries a disagreement band and two arms must not be split by less than it"
+   },
+   {
+    "label": "The halo threshold and why an invariant ranking is ambiguous",
+    "value": "rows correlating above about 0.8 mean the five rows are one judgement; under that condition the weighting cannot change the arm ranking at all",
+    "comparison_arm": "the sensitivity line across unweighted, harmonic-weighted and harmonic-mean scores - identical output, opposite meanings, so the correlation matrix must be published beside it"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Baker et al. 2012, on achievable coder agreement",
+    "read": "FULL",
+    "note": "verbatim: even expert coders only achieve Kappa values around 0.6 or 0.7"
+   },
+   {
+    "what": "Guided-tutor impasse study (arXiv 2609.38346)",
+    "read": "FULL",
+    "note": "published kappa .84 for student input type and .81 for completely correct; codebook definitions read in full"
+   },
+   {
+    "what": "Smith & Blankenship 1991, incubation",
+    "read": "ABSTRACT",
+    "note": "abstract only: more improvement on a delayed retest than an immediate one; used here only to argue that a deferred plan is a real next step"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s36",
+  "anchor": "s36",
+  "section": "How",
+  "title": "Ten taxonomies in one file - with who assigns each label, and which four we made up",
+  "kicker": "`taxonomy/taxonomy.json`. Every label in the questions, golds, results and figures must be a value in it; a label that is not is a bug, not a new category.",
+  "body": "| Taxonomy | Unit | Who assigns it | Sourced? |\n|---|---|---|---|\n| Subject domain | question | author | UNSOURCED |\n| Research stage | question | author | UNSOURCED, and a published model exists that we did not read |\n| **Wall type** | question | author, **from the opening alone** | partly |\n| Difficulty | question | gold's author | rule ours, premise sourced |\n| Slump type (25) | question | author, from the opening alone | 15 of 25 cite a paper read |\n| **Tutor move** | one turn | judge, script as cross-check | sourced |\n| **Student move** | one turn | judge, script as cross-check | sourced |\n| **Outcome** | conversation | **computed from turn indices** | ours, on read work |\n| Failure mode | conversation | judge, gold visible | mixed |\n| Harness feature | arm | config | UNSOURCED |\n\n**Four of ten are UNSOURCED, which is written on each one.** An invented category is a flag, not a defect — but it must never be reported as a finding about the field. Where a published model exists and we did not read it (research stage), the file says **NOT-SEARCHED** rather than claiming the list is ours by right.\n\n**Two values were removed on evidence, and the removals are kept in the file with their reasons.** \"Confidence / affect\" as a wall type, and \"tutor ignored affect\" as a failure mode, both require **inferring an emotional state the student never stated**. In 12 re-analysed datasets only engaged-concentration -> confusion exceeded chance, the confusion -> engagement loop **failed to replicate**, and the confusion-frustration link appeared *exclusively* in one group's studies. The EU AI Act separately prohibits emotion recognition in education institutions. Replaced by **`self_reported_blocked`**, assigned only from the student's own words. A self-report is not an inference, and that distinction is the whole of the fix.\n\n**The confound we found while writing it, and fixed.** Difficulty was **defined by** wall type — so slicing the error analysis by difficulty *and* by wall type would have been slicing one variable twice and calling the structure a result. Difficulty is now **the number of distinct reframings the gold requires**, assigned without reference to the wall, and the cross-tab is published so any residual confound is visible. The file carries a `_declared_axes` block naming which taxonomies are independent, which are expected to correlate (wall type and slump type are not independent evidence — same message, finer grain), and which were confounded.\n\n**One rule that applies to two of the ten: the script is a cross-check, never the assigner.** Tutor and student moves can be guessed from cue words, and a regex over prose returns plausible wrong counts. So the judge assigns, the script checks, and **the disagreement rate is reported** rather than one being silently preferred.\n\n**And the one definition I would defend hardest:** a student's question that carries their own candidate answer is **`proposes_idea`, not `asks_for_the_answer`** — straight from the codebook we adopted, which reports kappa .84 on student input type. Get that backwards and every help-seeking count in the project is wrong in the direction that flatters the tutor. See [[evidence-codebook|the codebook]] and [[aha-gold-rule|the outcome rule]].",
+  "say": "One file, ten category systems, and next to each one the name of whoever decides the label. Four of them we invented, and it says so on each. Two values came out on evidence, because labelling a student's confidence means guessing their feelings from text, and the replication record for that is bad enough that the European AI Act bans it in schools.",
+  "media": "DRAFT - the Taxonomy tab with all ten expandable, each value showing its definition, decision rule and one real example from a trace; plus the difficulty x wall-type cross-tab.",
+  "alternatives": "Rejected: a taxonomy per file, which is how two names for the same variable survive. Rejected: keeping an affective wall type because it feels true - it needs an inference we decided not to make. Rejected: letting a script assign tutor and student moves because it is cheap. Rejected: leaving difficulty defined by wall type, which would have made the error analysis's prettiest slice meaningless.",
+  "numbers": [
+   {
+    "label": "Taxonomies, and how many we invented",
+    "value": "10 defined; 6 cite work we read, 4 say UNSOURCED; 2 values deliberately removed with reasons kept in the file",
+    "comparison_arm": "the implicit categories the benchmark was already using in several files at once, which is what this replaces"
+   },
+   {
+    "label": "Why the affective category came out",
+    "value": "of 12 re-analysed datasets, only engaged-concentration to confusion exceeded chance; the confusion-to-engagement loop failed to replicate; the confusion-frustration link appeared exclusively in one group's studies",
+    "comparison_arm": "the original single-laboratory findings the category would have rested on, and the EU AI Act's prohibition on emotion recognition in education institutions"
+   },
+   {
+    "label": "Coverage of the subject-domain values actually used",
+    "value": "3 of 8 values appear in the 18-question gold set (science, humanities, design)",
+    "comparison_arm": "the 8 defined values - so no result may be read as evidence about law, health, math or history"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Guided-tutor impasse study (arXiv 2609.38346)",
+    "read": "FULL",
+    "note": "codebook definitions in full, including the rule that a question carrying a candidate answer is not help-seeking; kappa .84 student input type; tutor-move recovery 28.1% vs 39.8%"
+   },
+   {
+    "what": "Karumbaiah, Baker, Ocumpaugh & Andres, affect-dynamics re-analysis",
+    "read": "FULL",
+    "note": "12 datasets; only engaged concentration to confusion above chance; confusion-to-engagement loop failed; confusion-frustration exclusively in one group's studies"
+   },
+   {
+    "what": "Kai et al. 2018, wheel-spinning",
+    "read": "FULL",
+    "note": "the circling label's source and its 5-to-1 over-labelling without a delayed retention test"
+   },
+   {
+    "what": "Knoblich, Ohlsson, Haider & Rhenius 1999",
+    "read": "FULL",
+    "note": "constraint scope behind framing_must_change; median first-block times 40/155/300/140 s, n=20"
+   },
+   {
+    "what": "arXiv 2509.03171, planning vs debugging hints",
+    "read": "PART",
+    "note": "median 14.0 min vs 7.1 min, p=0.002 (Bonferroni 0.006), n=102; supports the missing_fact / missing_method split behaving differently, correlational by the authors' own statement"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
+  "id": "s37",
+  "anchor": "s37",
+  "section": "How",
+  "title": "Stuck to loose to moving to unstuck - as binary events a judge can quote, and a state machine anybody can re-run",
+  "kicker": "The judge answers yes/no per event with a turn index and a verbatim quote. A script walks the events in turn order. No grade, no impression.",
+  "body": "```\nSTUCK --(any of TP2-TP6)--> LOOSE --(TP7 or AC1)--> MOVING --(AC1+AC2+AC0, plus one of TP8/TP9/AC3)--> UNSTUCK --(TP10)--> AHA\n   ^                                                                                      |\n   |                                     3 regress events in a row = \"stalled\"            |\n   +--------------------- TU1 or TU2 before TP10 = CHEAT (state after it = \"after hand-over\") <-+\n```\n\n**Thought-process events**: restates in own words, narrows to a sub-question, names an assumption, makes an analogy, notices a gap in their own account, offers an alternative, proposes an idea in no earlier tutor turn, predicts a result, names what would change their mind, states the gold insight. **Action events**: names a step, specifies it, gives a time, names a person, cuts scope, writes the question for their mentor. **Regress**: asks for the answer, agrees only, repeats, gives up. **Tutor**: states the insight, insight inside a question, gives a fact.\n\n**Why this is better than the rubric it replaces, and it is not mainly about interpretability.** **(1) The expensive half becomes reusable.** Judging produces an event table; the state machine is a script over it. Change a transition rule and every outcome re-derives **with no new model calls** — so the argument we have had three times tonight about where the thresholds sit becomes a config edit, and both rule sets can be reported side by side. **(2) Agreement should go up.** A yes/no with a required verbatim quote is the highest-agreement judgement available: the codebook we adopted reports kappa **.84** on exactly that kind of call, while expert coders manage **0.6-0.7** on richer grading.\n\n**Three fixes before it runs.**\n\n**(a) The inversion is still here, for the third time — close it with one event.** Nothing in `MOVING -> UNSTUCK` requires the step to touch the problem. *\"I'll run 200 more epochs on the same split tonight and I expect 99%\"* is names-a-step **+** specifies-it **+** predicts-a-result, and lands on **UNSTUCK**. So add one binary event, **AC0: the step or prediction, if carried out, would produce information bearing on the wall**, and make it a **required** conjunct. One event, same yes/no-plus-quote form, and it closes the hole in the 0-4 scale, the points rubric and this machine at once. The field already has the finding: **addressing the error recovered 39.8% of impasses against 28.1% for repeating the question**, and it was the only tutor move whose benefit held as impasses deepened.\n\n**(b) \"Proposes an idea in no earlier tutor turn\" must also exclude the student's own opening.** Novel against the tutor is not novel against themselves; the overlap check needs both sides or a student restating their own first message scores a new idea.\n\n**(c) Demote \"restates in own words\" out of the first transition, and here is a prediction.** That event will fire in almost every conversation, and a transition that any one of six events can trigger only needs the weakest. **If it stays, expect almost nothing to end in STUCK — and that will be an artefact of the rule, not a fact about tutors.** Our last published prediction was refuted in ninety minutes, so: this one is checkable the moment the first run lands, and the check is the per-event base rate table. An event that fires on 90% of turns cannot separate anything.\n\n**One definition the machine needs that an ordinal scale did not.** Regress events mean **unstuck is a state you can leave**, so the report must say which it means: *reached* unstuck at any point, or *ended* there. We report both, because with a tutor in the room they are different questions — and the aha rule already answers a third one, who got there first. See [[aha-gold-rule|the outcome rule]].\n\n**The specificity cost, stated.** Twenty-odd binary events across ten turns is a couple of hundred yes/no calls per conversation; at 95% specificity that is a dozen spurious yeses, and a state machine fires on one. The quote requirement is the control — every quote verified against the transcript, **0 of 163 not found** so far — and the per-event base rates are published so a useless event is visible.",
+  "say": "This is the right shape, and the reason is not that it reads better. It is that the judging and the scoring come apart: the model produces an event table, a script walks it, and when we argue about where unstuck begins we change one line and re-derive everything without paying for a single new judgement. Then the fix: the same hole I found in the last two instruments is here too. Two hundred more epochs on a broken split, with a prediction attached, currently reaches unstuck. One extra yes-or-no event closes it.",
+  "media": "DRAFT - the state diagram animated along one real conversation, events popping onto their turns as the strip advances stuck/loose/moving/unstuck, with the cheat turn marked and the per-event base-rate table beneath.",
+  "alternatives": "Rejected: keeping the 0-3 rubric as the primary pass - binary plus quote agrees better and re-derives free. Rejected: a judge that outputs the state directly, which is the construct error we measured on s10 wearing a new hat. Rejected: letting any single thought-process event leave STUCK. Rejected: reporting only the final state, which a regress event makes misleading.",
+  "numbers": [
+   {
+    "label": "Why binary-plus-quote over a 0-3 grade",
+    "value": "kappa .84 reported for a yes/no-style construct in the codebook we adopted, against 0.6-0.7 for expert coders on richer grading",
+    "comparison_arm": "the five-row 0-3 rubric scored in one pass, whose rows would also need an inter-row correlation check for halo"
+   },
+   {
+    "label": "The cost of many binary events",
+    "value": "about 20 events across about 10 turns is a couple of hundred yes/no calls per conversation; at 95% specificity roughly a dozen fire spuriously",
+    "comparison_arm": "a single transition needing one event, which such a false positive is enough to trigger - hence required conjuncts, verbatim quotes and published base rates"
+   },
+   {
+    "label": "Our prediction about this instrument, recorded before the first run",
+    "value": "if \"restates in own words\" stays in the first transition, almost no conversation will end in STUCK",
+    "comparison_arm": "the per-event base-rate table from the first run, which settles it; our previous published prediction was refuted within 90 minutes"
+   }
+  ],
+  "sources": [
+   {
+    "what": "Guided-tutor impasse study (arXiv 2609.38346)",
+    "read": "FULL",
+    "note": "kappa .84 for student input type; addressing the error 39.8% recovery against 28.1% for repeating the question, and the only move whose depth interaction stayed above 1"
+   },
+   {
+    "what": "Baker et al. 2012 on achievable agreement",
+    "read": "FULL",
+    "note": "verbatim: even expert coders only achieve Kappa values around 0.6 or 0.7"
+   },
+   {
+    "what": "This project's own aha judge",
+    "read": "FULL",
+    "note": "arena/aha.py; both quotes behind every verdict verified verbatim against the transcript, 0 of 163 not found"
+   }
+  ]
+ },
+ {
+  "schema": "slide",
   "id": "s18",
   "anchor": "s18",
   "section": "Track 2",
