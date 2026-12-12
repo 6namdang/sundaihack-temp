@@ -17,6 +17,7 @@ import { SUBJECTS } from "./unstuck-tools.ts";
 import {
   HARNESS_VERSIONS,
   V1_BLOCK,
+  CITE_BLOCK,
   V3_BLOCK,
   V4_BLOCK,
   type Feature,
@@ -297,6 +298,7 @@ export function unstuckInstructions(args: {
     args.features?.no_insight ? V1_BLOCK : "",
     args.features?.follow_uncertainty ? V3_BLOCK : "",
     args.features?.predict_first ? V4_BLOCK : "",
+    args.features?.cite_facts ? CITE_BLOCK : "",
     args.tactics?.length ? guardReminder(args.tactics) : "",
     args.wrap ? WRAP_REMINDER : "",
     args.loop ? LOOP_REMINDER : "",
@@ -452,6 +454,7 @@ export const unstuckRequestSchema = z
         specialists: z.boolean(),
         follow_uncertainty: z.boolean(),
         predict_first: z.boolean(),
+        cite_facts: z.boolean(),
       })
       .partial()
       .strict()

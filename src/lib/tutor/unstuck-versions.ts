@@ -49,6 +49,7 @@ export const FEATURES = [
   "specialists",
   "follow_uncertainty",
   "predict_first",
+  "cite_facts",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 export type FeatureSet = Record<Feature, boolean>;
@@ -64,6 +65,8 @@ export const FEATURE_INFO: Record<Feature, string> = {
     "One question aimed at what the student says they still cannot see; no early next step.",
   predict_first:
     "Before any fact or narrowing question, the student is asked to commit to a guess first.",
+  cite_facts:
+    "Every Fact line says where the student can check it; no source the coach is not sure exists. Off in every version preset.",
 };
 
 export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
@@ -74,6 +77,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: false,
     predict_first: false,
+    cite_facts: false,
   },
   v1: {
     guard: true,
@@ -82,6 +86,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: false,
     predict_first: false,
+    cite_facts: false,
   },
   v2: {
     guard: true,
@@ -90,6 +95,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: true,
     follow_uncertainty: false,
     predict_first: false,
+    cite_facts: false,
   },
   v3: {
     guard: true,
@@ -98,6 +104,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: true,
     predict_first: false,
+    cite_facts: false,
   },
   v4: {
     guard: true,
@@ -106,6 +113,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: true,
     predict_first: true,
+    cite_facts: false,
   },
 };
 
@@ -165,6 +173,12 @@ ${V1_PAIRS.map(
 
 export const V3_BLOCK = `Follow the student's open uncertainty. In their latest message, find the sentence where they say what they still cannot see (it often starts "I'm not sure", "I don't know how", "I'm stuck on", or is a question to you). Your reply asks ONE question aimed straight at that sentence, using their own words for it. No second question on another topic. No analogy from another field, and no question about their memories or about other examples, unless they asked for one. The scoop sets your tone; it never adds a detour. If their message names no open uncertainty, ask what part still feels unclear.
 Do not close early. This replaces the next-step rule above whenever the student is still unsure: if the same message holds both a step and an open uncertainty about the problem itself, the conversation is not finished. Acknowledge the step in a few words, do NOT write a "Next step:" line, and ask about the uncertainty. Write "Next step:" only when the student states the step as their own decision and names nothing they are still stuck on.`;
+
+// ---------------------------------------------------------------------------
+// cite_facts: a switch outside the version line (it targets citation, not the aha rate)
+// Why: the benchmark counted 13 labelled Fact lines from v0 and none said where to check them.
+
+export const CITE_BLOCK = `Facts say where to check them. Every "Fact:" line ends with "Check: ..." naming where the student can verify it themselves: a standard reference work for the field, the official documentation of the tool, a named and well-known paper or textbook, or an exact search phrase. Name a specific author, year, title or web address ONLY if you are certain it exists and says this; never invent or guess one. If you cannot say where the fact can be checked, do not state it as a fact: ask the student where they would look it up instead.`;
 
 // ---------------------------------------------------------------------------
 // v4: prediction before help

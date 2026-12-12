@@ -608,6 +608,9 @@ describe("harness versions", () => {
     expect(on.system).toContain(V3_BLOCK);
     expect(on.system).not.toContain(V1_BLOCK);
     expect(resolveFeatures("v2").specialists).toBe(true);
+    const cited = await run("v3", "method", { cite_facts: true });
+    expect(cited.system).toContain("Facts say where to check them");
+    expect(cited.result.features).toContain("cite_facts");
     const v4 = await run("v4");
     expect(v4.result.features).toContain("predict_first");
     expect(v4.system).toContain("Prediction before help");
