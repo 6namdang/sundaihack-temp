@@ -14,7 +14,14 @@ import {
   parseSlumpPick,
   subjectMoves,
 } from "@/lib/tutor/unstuck-tools";
-import { V1_BLOCK, V1_PAIRS, pickSpecialist, resolveVersion } from "@/lib/tutor/unstuck-versions";
+import {
+  V1_BLOCK,
+  V1_PAIRS,
+  V3_BLOCK,
+  resolveFeatures,
+  pickSpecialist,
+  resolveVersion,
+} from "@/lib/tutor/unstuck-versions";
 import {
   LOOP_REMINDER,
   NOT_YET,
@@ -533,8 +540,9 @@ describe("coach tools", () => {
 
 describe("harness versions", () => {
   const run = async (
-    version: "v0" | "v1" | "v2" | undefined,
+    version: "v0" | "v1" | "v2" | "v3" | "v4" | undefined,
     wall: "method" | "scope" = "method",
+    features?: Record<string, boolean>,
   ) => {
     const { models, calls } = stub(
       () => "What would convince you?",
@@ -545,9 +553,10 @@ describe("harness versions", () => {
       wall,
       subject: "math",
       ...(version ? { version } : {}),
+      ...(features ? { features } : {}),
       messages: [student("Just tell me what to change.")],
     });
-    return { result, system: calls.find((call) => call.which === "tutor")?.system ?? "" };
+    return { result, calls, system: calls.find((call) => call.which === "tutor")?.system ?? "" };
   };
 
   it("defaults to v0, which has neither the v1 block nor a specialist", async () => {
@@ -575,5 +584,33 @@ describe("harness versions", () => {
     expect(result.used).toContain("Specialist: Edge-case handler (Math)");
     expect(pickSpecialist("scope", false)).toBe("scope");
     expect(pickSpecialist(undefined, false)).toBe("method");
+  });
+
+  it("v3 is v1 plus the follow-the-uncertainty block, with no specialist", async () => {
+    const { result, system } = await run("v3");
+    expect(result.version).toBe("v3");
+    expect(result.features).toEqual(["guard", "playbook", "no_insight", "follow_uncertainty"]);
+    expect(system).toContain(V1_BLOCK);
+    expect(system).toContain(V3_BLOCK);
+    expect(system).not.toContain("You are acting as");
+    expect((await run("v2")).system).not.toContain(V3_BLOCK);
+  });
+
+  it("switches any single feature off or on, on top of a version", async () => {
+    const off = await run("v3", "method", { no_insight: false, playbook: false, guard: false });
+    expect(off.result.features).toEqual(["follow_uncertainty"]);
+    expect(off.system).not.toContain(V1_BLOCK);
+    expect(off.system).toContain(V3_BLOCK);
+    expect(off.system).not.toContain("Playbook entry");
+    // No playbook and no guard: the only model call left is the coach's draft.
+    expect(off.calls.map((call) => call.which)).toEqual(["tutor"]);
+    const on = await run("v0", "method", { follow_uncertainty: true });
+    expect(on.system).toContain(V3_BLOCK);
+    expect(on.system).not.toContain(V1_BLOCK);
+    expect(resolveFeatures("v2").specialists).toBe(true);
+    const v4 = await run("v4");
+    expect(v4.result.features).toContain("predict_first");
+    expect(v4.system).toContain("Prediction before help");
+    expect((await run("v3")).system).not.toContain("Prediction before help");
   });
 });

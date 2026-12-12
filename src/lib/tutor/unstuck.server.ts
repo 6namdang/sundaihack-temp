@@ -36,7 +36,9 @@ import {
   slumpPlay,
 } from "./unstuck-tools.ts";
 import {
+  FEATURES,
   pickSpecialist,
+  resolveFeatures,
   resolveVersion,
   specialistBlock,
   specialistLabel,
@@ -85,12 +87,13 @@ export async function runUnstuckTurn(
   const subject = input.subject ?? "other";
   const used: string[] = [];
   const version = resolveVersion(input.version, process.env);
+  const features = resolveFeatures(version, input.features);
   const realTools = "call" in models && models.tools === true;
-  const tools = realTools ? coachTools(subject, used) : undefined;
-  let toolNote = TOOLS_INSTRUCTION;
+  const tools = realTools && features.playbook ? coachTools(subject, used) : undefined;
+  let toolNote = features.playbook ? TOOLS_INSTRUCTION : "";
   // v2 routes every turn before drafting, so the specialist is chosen by the router on every provider.
   let slumpIsEdge = false;
-  if (!realTools || version === "v2") {
+  if ((features.playbook && !realTools) || features.specialists) {
     let slump: string | null = null;
     try {
       slump = parseSlumpPick(
@@ -106,10 +109,10 @@ export async function runUnstuckTurn(
       if (input.abortSignal?.aborted) throw error;
     }
     slumpIsEdge = slump ? slumpPlay(slump)?.edge === true : false;
-    if (!realTools) toolNote = referenceBlock(slump, subject, used);
+    if (features.playbook && !realTools) toolNote = referenceBlock(slump, subject, used);
   }
   let specialist = "";
-  if (version === "v2") {
+  if (features.specialists) {
     const key = pickSpecialist(input.wall, slumpIsEdge);
     specialist = `\n\n${specialistBlock(key, subject)}`;
     used.push(specialistLabel(key, subject));
@@ -122,14 +125,15 @@ export async function runUnstuckTurn(
     tactics: detectCheatTactics(latest),
     wrap,
     loop,
-    version,
-  })}\n\n${toolNote}${specialist}`;
+    features,
+  })}${toolNote ? `\n\n${toolNote}` : ""}${specialist}`;
   const result = await runTutorTurn(models, {
     problem: input.problem,
     level: input.level,
     messages: input.messages,
     systemOverride: system,
     judgePrompt: UNSTUCK_JUDGE_PROMPT,
+    ...(features.guard ? {} : { guard: false }),
     ...(tools ? { tools } : {}),
     ...(input.abortSignal ? { abortSignal: input.abortSignal } : {}),
   });
@@ -142,6 +146,7 @@ export async function runUnstuckTurn(
     wrap,
     used: [...new Set(used)],
     version,
+    features: FEATURES.filter((feature) => features[feature]),
   };
 }
 

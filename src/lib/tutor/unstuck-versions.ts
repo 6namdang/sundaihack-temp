@@ -3,13 +3,15 @@
 //   v0  the coach as first shipped on this branch (rules + playbook and subject tools)
 //   v1  v0 + a "no insight inside a question" rule with three worked pairs
 //   v2  v1 + a router that hands the turn to a specialist for the wall type and the subject
+//   v4  v3 + prediction before help (a guess from the student before any fact or narrowing question)
+//   v3  v1 + "follow the student's open uncertainty" (branches from v1, not v2: v2 lost on held-out)
 // Choose with the request field `version`, or the environment variable UNSTUCK_VERSION. Default v0.
 // The worked pairs were written for this file. They are not taken from any benchmark question or
 // its gold answer; keep it that way, or a score measures memory instead of behaviour.
 // Browser-safe: relative `.ts` imports only.
 import { subjectMoves, type Subject } from "./unstuck-tools.ts";
 
-export const HARNESS_VERSIONS = ["v0", "v1", "v2"] as const;
+export const HARNESS_VERSIONS = ["v0", "v1", "v2", "v3", "v4"] as const;
 export type HarnessVersion = (typeof HARNESS_VERSIONS)[number];
 export const DEFAULT_VERSION: HarnessVersion = "v0";
 
@@ -17,6 +19,8 @@ export const VERSION_CHANGELOG: Record<HarnessVersion, string> = {
   v0: "Baseline: wall diagnosis, facts-not-decisions rules, draft-check-rewrite guard, playbook and subject tools.",
   v1: 'One change: a "no insight inside a question" rule with three worked pairs (leaky question, clean question).',
   v2: "One change on top of v1: a router hands each turn to a specialist for the wall type and the subject.",
+  v3: "One change on top of v1 (not v2): follow the student's open uncertainty - one question aimed at what they say they still cannot see, no detours, and no early 'Next step' while they are still stuck.",
+  v4: "One change on top of v3: prediction before help - the student commits to a guess before any fact or narrowing question.",
 };
 
 export function isHarnessVersion(value: unknown): value is HarnessVersion {
@@ -31,6 +35,91 @@ export function resolveVersion(
   if (isHarnessVersion(requested)) return requested;
   const fromEnv = env["UNSTUCK_VERSION"]?.trim().toLowerCase();
   return isHarnessVersion(fromEnv) ? fromEnv : DEFAULT_VERSION;
+}
+
+// ---------------------------------------------------------------------------
+// Features: a version is a preset of on/off switches, and a request may flip any one of them
+// (field `features`, for example {"no_insight": false}). That makes "one feature off" a config
+// change, so a benchmark can measure what each feature is worth.
+
+export const FEATURES = [
+  "guard",
+  "playbook",
+  "no_insight",
+  "specialists",
+  "follow_uncertainty",
+  "predict_first",
+] as const;
+export type Feature = (typeof FEATURES)[number];
+export type FeatureSet = Record<Feature, boolean>;
+
+export const FEATURE_INFO: Record<Feature, string> = {
+  guard:
+    "Every draft reply is checked by a second model call and rewritten if it gives too much away.",
+  playbook:
+    "The coach reaches for a slump playbook entry and the subject's moves (tools, or a routing call).",
+  no_insight: 'The "no insight inside a question" rule with three worked pairs.',
+  specialists: "A router hands the turn to a specialist for the wall type and subject.",
+  follow_uncertainty:
+    "One question aimed at what the student says they still cannot see; no early next step.",
+  predict_first:
+    "Before any fact or narrowing question, the student is asked to commit to a guess first.",
+};
+
+export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
+  v0: {
+    guard: true,
+    playbook: true,
+    no_insight: false,
+    specialists: false,
+    follow_uncertainty: false,
+    predict_first: false,
+  },
+  v1: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: false,
+    follow_uncertainty: false,
+    predict_first: false,
+  },
+  v2: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: true,
+    follow_uncertainty: false,
+    predict_first: false,
+  },
+  v3: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: false,
+    follow_uncertainty: true,
+    predict_first: false,
+  },
+  v4: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: false,
+    follow_uncertainty: true,
+    predict_first: true,
+  },
+};
+
+/** The version's preset with the request's overrides applied. */
+export function resolveFeatures(
+  version: HarnessVersion,
+  overrides?: Partial<Record<Feature, boolean | undefined>> | undefined,
+): FeatureSet {
+  const set = { ...VERSION_FEATURES[version] };
+  for (const feature of FEATURES) {
+    const value = overrides?.[feature];
+    if (typeof value === "boolean") set[feature] = value;
+  }
+  return set;
 }
 
 // ---------------------------------------------------------------------------
@@ -67,6 +156,20 @@ ${V1_PAIRS.map(
   (pair, i) =>
     `${i + 1}. Student: "${pair.student}"\n   Leaky: "${pair.leaky}"\n   Clean: "${pair.clean}"\n   Why: ${pair.why}`,
 ).join("\n")}`;
+
+// ---------------------------------------------------------------------------
+// v3: follow the student's open uncertainty
+// Why: in dev-half conversations that ended without the student's own insight, the coach either asked
+// about something beside the point the student had just named (an analogy, a memory, a second topic),
+// or closed with a "Next step" line while the student was still saying they were stuck.
+
+export const V3_BLOCK = `Follow the student's open uncertainty. In their latest message, find the sentence where they say what they still cannot see (it often starts "I'm not sure", "I don't know how", "I'm stuck on", or is a question to you). Your reply asks ONE question aimed straight at that sentence, using their own words for it. No second question on another topic. No analogy from another field, and no question about their memories or about other examples, unless they asked for one. The scoop sets your tone; it never adds a detour. If their message names no open uncertainty, ask what part still feels unclear.
+Do not close early. This replaces the next-step rule above whenever the student is still unsure: if the same message holds both a step and an open uncertainty about the problem itself, the conversation is not finished. Acknowledge the step in a few words, do NOT write a "Next step:" line, and ask about the uncertainty. Write "Next step:" only when the student states the step as their own decision and names nothing they are still stuck on.`;
+
+// ---------------------------------------------------------------------------
+// v4: prediction before help
+
+export const V4_BLOCK = `Prediction before help. Before you state a Fact, and before any question that narrows where the student should look, first ask the student to commit to a guess: what they expect to happen, what they think the answer is, or what they would bet on, and why. Take the guess seriously whatever it is; do not say whether it is right. Your next question then starts from their guess, in their words. If they have already made a prediction in this conversation, build on it instead of asking for another.`;
 
 // ---------------------------------------------------------------------------
 // v2: specialists
