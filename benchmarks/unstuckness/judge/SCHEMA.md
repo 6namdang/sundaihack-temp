@@ -8,7 +8,7 @@ Sheet name `turns` (or the first sheet). Header row, then one row per turn.
 
 | Column | Required | Meaning |
 |---|---|---|
-| `trace_id` | yes | Any id that groups the turns of one conversation, e.g. `amit-03`. |
+| `trace_id` | yes | Any id that groups the turns of one conversation, e.g. `tester-03`. |
 | `turn_index` | yes | 1, 2, 3 ... in the order spoken. |
 | `role` | yes | `student` or `assistant`. Also accepted: user, human, me / ai, zikelato, bot, model, tutor. |
 | `text` | yes | What was said. For the first row of a trace this is the student's starting idea. |
@@ -26,7 +26,7 @@ Do not put names or anything personal about a student in any cell.
 
 ```json
 {"traces": [
-  {"id": "amit-03", "scoop": "challenge", "cup": "small", "app_version": "2026-12-12-a",
+  {"id": "tester-03", "scoop": "challenge", "cup": "small", "app_version": "2026-12-12-a",
    "turns": [{"role": "student", "text": "..."}, {"role": "assistant", "text": "..."}]}
 ]}
 ```

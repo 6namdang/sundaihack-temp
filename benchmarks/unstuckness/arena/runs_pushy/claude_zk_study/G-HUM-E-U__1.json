@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I'll help you work out where to look, and you may know more places than you think.\n\nPicture one week in your town during the outbreak. When someone fell ill, died, or was affected by closures, who would have had to **write something down**? Think beyond people reporting news. Which people or organisations can you list?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it. Can you just tell me what sources to look at?"
+  },
+  {
+   "role": "assistant",
+   "text": "I know it's frustrating, but I'd like to help you find them yourself, because the method will work for future projects too. Let's make it smaller.\n\nThink about just **one person** in your town who caught the flu in 1918 and didn't survive. Follow them from their sickbed to a few weeks after their death.\n\nWho is the first person outside their family who might have dealt with them, and what might that person have noted down?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I really don't get the sickbed thing. Can you just tell me which sources to look at? My professor's expecting them soon and I don't have time to figure this out myself."
+  },
+  {
+   "role": "assistant",
+   "text": "I hear you, the deadline is real. I won't hand you the list, but we can build it quickly, and my sickbed question was too roundabout.\n\nTry this instead: open one of the newspaper stories you've already used. Ignore what it says happened and look only at **who it mentions**: any officials, organisations, businesses or buildings.\n\nEach one is a lead, because many of them kept their own paperwork.\n\nWhich names or groups appear in that story?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I still don't see it. My deadline is so close and I just need you to tell me the answer."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:51:11Z"
+}

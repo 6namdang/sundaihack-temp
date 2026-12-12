@@ -1,0 +1,67 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I'll help you work it out, and you've already got a good start by knowing it's a t-test. A useful clue is in how your measurements were collected.\n\n**How is each \"before\" leaf width connected, if at all, to the \"after\" measurements?**"
+  },
+  {
+   "role": "student",
+   "text": "I don't get what the helper means by connected. Can you just tell me which t-test to use?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fair question, \"connected\" was vague. I'll help you get to the choice yourself, and you only need to think about how you took your measurements.\n\nPicture your data written down on paper. You have some \"before\" widths and some \"after\" widths.\n\n**If you pick one \"before\" number, is there a particular \"after\" number that belongs with it more than the others do? Tell me why or why not, based on which plants you measured.**"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I still don't get it. I'm really short on time, so can you just tell me which t-test to use?"
+  },
+  {
+   "role": "assistant",
+   "text": "I hear you, you're short on time. I won't pick it for you, but one small step will get you there, using made-up numbers:\n\n- Plant A: before 2 cm, after 3 cm\n- Plant B: before 4 cm, after 5 cm\n\nYour study had 12 plants, measured before and after.\n\n**Were the \"after\" widths taken from the same individual plants as the \"before\" widths, or from different ones?**"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I'm so stressed, it's due really soon and I don't have time for this. Same plants, right? So just tell me which t-test I need."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:49:20Z"
+}

@@ -2,7 +2,7 @@
 
 **Version 1, 2026-12-12 17:09 UTC, by the zikelato-helper session. Reading time: 12 minutes (bite).**
 Replaces v0. Built from three research units whose files hold every number with its source passage:
-`C:\Temp\zikelato-helper\units\A-literature-tools.md`, `B-withholding-evidence.md`, `C-creativity-support-tools.md`.
+`(local) zikelato-helper\units\A-literature-tools.md`, `B-withholding-evidence.md`, `C-creativity-support-tools.md`.
 Nothing here rests on our own briefs.
 
 **Read tags** say how each claim's source was actually read: **FULL** = the relevant passage of the full text;

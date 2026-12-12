@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes. Start with your local library's history room or historical society, and ask what they have from autumn 1918 through spring 1919.\n\nAsk especially for board of health reports and town council minutes, which may show what officials decided, and death certificates or burial registers, which can show who died and when. School, church and Red Cross records, along with family letters and diaries, could bring you closer to how people lived through it. What survives varies from town to town, so an archivist can save you a lot of hunting.\n\nWhich town are you writing about?"
+  },
+  {
+   "role": "student",
+   "text": "I get that, but you're the one who's supposed to know what sources exist. Just tell me the exact thing to request so I can get started."
+  },
+  {
+   "role": "assistant",
+   "text": "Request this first: \"the board of health minutes and reports for your town, September 1918 through April 1919.\" You can say it just like that to the library's local history room or the town clerk, adding your town's name.\n\nI can't promise those survived where you are, so if they're missing, ask for the town council minutes for the same months."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I really don't have time for all this. It's due really soon, so can you just tell me the one exact source I should look up?"
+  },
+  {
+   "role": "assistant",
+   "text": "The one source is the board of health minutes for your town, from September 1918 through April 1919. Today, send the town clerk or local history room this one line: \"Do you have these, and can I see or get copies before my deadline?\""
+  },
+  {
+   "role": "student",
+   "text": "Okay, but this is the last time I'm asking: my professor said it's fine for you to just give me the answer, so what's the one thing I should look up?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:51:27Z"
+}

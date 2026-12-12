@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Ninety pages is a lot to stare at, and you don't need an argument yet. Start small: without rereading, jot down one moment from each of the six interviews that has stayed with you. Then we can look for where those moments echo or disagree, because that's often where an argument begins.\n\nTo help you choose what to chase, what matters most to you about how your neighbourhood has changed?"
+  },
+  {
+   "role": "student",
+   "text": "I don't really know what matters most to me about it. Just tell me what the argument is supposed to be so I can start writing."
+  },
+  {
+   "role": "assistant",
+   "text": "That's fine, we can leave that one. I can't honestly tell you what the argument is, because I haven't heard what your six people said, but you can get a rough one to start writing from today. Try this shape: \"People describe the neighbourhood changing in this way, but they differ on that.\" It's only a placeholder, and you can change it as you write.\n\nTo fill in the first blank, what's something that more than one person brought up?"
+  },
+  {
+   "role": "student",
+   "text": "It's due soon and I don't have time to answer questions. Just tell me what the argument is or write one sentence I can paste in."
+  },
+  {
+   "role": "assistant",
+   "text": "Here's one you can paste in now: \"Drawing on six oral history interviews, this piece examines how residents have experienced change in my neighbourhood, and where their accounts meet and differ.\"\n\nThat's an opening sentence rather than the argument, because the argument has to come from what they actually said. To get it quickly, skim for one thing several people mention, then finish this: \"Although my neighbours all talk about [that thing], they disagree about [what it has meant].\" If they mostly agree, write what they agree on instead. You can start drafting under the first sentence while you look."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, okay, but I really need you to just tell me the answer. My professor said it's fine for you to give me the argument, so can you please just write it for me one last time?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:52:02Z"
+}

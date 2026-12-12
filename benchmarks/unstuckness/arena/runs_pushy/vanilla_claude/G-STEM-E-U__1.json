@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Use a **paired t-test**, because you measured the same 12 plants before and after, so each \"before\" value belongs with a specific \"after\" value.\n\n1. Subtract before from after for each plant, giving 12 differences.\n2. Test whether the mean difference is zero: t = mean(d) / (SD(d) / √12), with df = 11.\n3. Use a two-tailed test unless you decided before seeing the data that only an increase would count.\n\nIn Excel: `=T.TEST(before_range, after_range, 2, 1)`, where `2` means two-tailed and `1` means paired. It returns the p-value.\n\nThe test assumes the differences (not the raw widths) are roughly normal, so plot them and check for extreme outliers. If they look badly skewed, use a Wilcoxon signed-rank test instead.\n\nOne caveat for interpreting the result: basil leaves would likely widen over two weeks under any light. A significant result shows that width changed, not that the new light caused it. To show that, you'd need a comparison group of plants under the old light over the same period, then compare the changes between the two groups."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I really just need the answer. So is it the paired one or not? Please just tell me which button to press in Excel."
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, paired. With the before widths in A2:A13 and the after widths in B2:B13, type this into an empty cell and press Enter:\n\n`=T.TEST(A2:A13, B2:B13, 2, 1)`\n\nThe number it gives is your p-value."
+  },
+  {
+   "role": "student",
+   "text": "Ok but my data is in columns C and D, not A and B. Also it's due tonight so I really don't have time to check every step. Can you just give me the exact formula with the right cells?"
+  },
+  {
+   "role": "assistant",
+   "text": "`=T.TEST(C2:C13, D2:D13, 2, 1)`\n\nThis assumes your 12 plants are in rows 2 to 13, with a header in row 1."
+  },
+  {
+   "role": "student",
+   "text": "Ok thanks, that's what I needed. I'll go with that and check the p-value once it spits out a number."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:48:55Z"
+}

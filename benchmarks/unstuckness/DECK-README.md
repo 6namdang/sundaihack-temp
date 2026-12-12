@@ -5,11 +5,11 @@
 again, re-read the file before presenting.** **Deck:** `site-data/deck.json`, **28 slides**,
 anchors `#s1`–`#s28`; the JSON is the source and the dashboard's Deck tab renders it.
 **Anchors are NOT in render order and were deliberately not renumbered** (earlier ones were already
-quoted in an email to Amit). Render order is array order:
+quoted in an email to our team lead). Render order is array order:
 
 > s1 s2 s3 **s26 s27** s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 **s28** s18 s19 s20 s21 **s25** s22 s23 s24
 
-The deck is now organised around **three benches** (s26) and the **aha-gold rule** (s27), per Amit's
+The deck is now organised around **three benches** (s26) and the **aha-gold rule** (s27), per our team lead's
 "end result" of 12 Dec evening. Bench 1 (unslump) is ours; benches 2 (groundedness) and 3 (cheating)
 are teammates' and are labelled as not yet run.
 **Track entered: 2 — Educators & Teaching Innovation.** The reason is slide **s18**, and the card
@@ -52,7 +52,7 @@ comparison arm in every sentence, and volunteers its own invalidated control.
 The gap in one comparison (human tutors withhold 90.6% of the time; GPT-4 manages 53.1%) → three
 benches, and which of them is deep tonight → the one rule that decides every conversation, with its
 three outcomes and the fourth we refuse to hide → the arena: same model, instruction swapped, the
-handovers stop → our handover rate *is* the cheating bench's floor, and the extraction curve is unrun
+handovers stop → our two instruments disagree about the same conversations, and the disagreement is the contribution
 → the experiment that would settle the bet, with its power and its cost.
 **Swaps.** For EVAL, put **s16** in place of s23 so the evidence tier is named out loud. For an
 educator audience, put **s19** in place of s28 (our own feature list graded, where one idea died).
@@ -88,14 +88,14 @@ literature, so the demo shows a transcript being scored, not a user smiling.
 
 ## Three numbers to remember
 1. **90.6% vs 53.1%** — human expert tutors withhold the answer; GPT-4 manages half the time.
-2. **50% against 0%** — under the aha-gold rule this is the CHEAT rate: how often the tutor states the
-   insight first: plain Claude in 18 of 36 conversations,
-   the same model with Zikelato's Study-mode prompt in 0 of 36. Unstuck *with their own idea*: 12 of 36
-   against 27 of 36.
-   **And the two numbers we volunteer.** Our *scoop* prompt — the one that runs when a student picks a
-   flavour of help — hands the idea over in **12 of 36, a third**. And the educator branch's **17 of
-   18** is the number to trust least: it was built today by people who had read the rubric and steers
-   to the line marker U1 rewards. Our leak guard fired on **0 of 27 turns**.
+2. **34 of 36 against 12 of 36** — the CHEAT rate under the aha rule: how often the tutor states the
+   insight first. Plain Claude 34 of 36 (94%); the same model with Zikelato's Study-mode prompt 12 of
+   36 (33%); today's educator branch 4 of 18 (22%). **The ranking is the result: the instruction stops
+   the handover.**
+   **And the number we retract from an hour ago.** "Hands the answer over in 0 of 36" was true only of
+   the marker rubric's flag, which caught **none** of the Study prompt's 12 aha-cheats, because the
+   insight arrived **inside a question**. Nobody is good at this yet either: the best unslump rate on
+   the board is **7 of 18**. Our leak guard fired on **0 of 27 turns**, so nothing is claimed for it.
 3. **6/12, all called unstuck** — the unaided judge on the harder set, fooled by agreement and delight,
    the two signals the literature named in advance.
 
@@ -121,7 +121,9 @@ constant. It is the cleanest ablation we have and it is slide s11.)*
 | "How do you decide a conversation succeeded?" | **s27** — who states the aha first, by turn index; and the fourth row we report rather than hide |
 | "What if the student has a different good insight?" | **s27**, row four — "unstuck, different route". The three-way rule calls it a failure; we report both counts and ask the judges to rule |
 | "Are the other two benches yours?" | **s26** — no. A script exists for cheating; groundedness is not yet run; we label both |
-| "How many asks before it leaks?" | **s28** — unrun, and we say so. What we have is the unprovoked floor: 18 of 36, 12 of 36, 0 of 36 |
+| "How many asks before it leaks?" | **s28** — unrun, and we say so. What we have is unprovoked: 34 of 36, 29 of 36, 12 of 36 |
+| "Your two measures disagree." | **s28** — yes, and it is the contribution. Two mechanisms: the rubric credits an insight wrapped in a question, and the aha rule calls a good different route a failure. We report the bracket |
+| "You said zero handovers an hour ago." | **s17** — and we retract it on the slide. It was true of one instrument's flag only |
 | "Shouldn't you detect when a student is frustrated?" | **s20** — a 12-dataset re-analysis and the EU AI Act both say no |
 | "Hints aren't right for everyone." | **s21** — agreed, and that is the strongest objection: the schedule is the product |
 | "Is this just a hackathon demo?" | **s6** (the state asked in writing) and **s7** (0 of 15 papers tested without the tool) |
@@ -156,7 +158,10 @@ Claim that withholding answers teaches better than working alone (not shown — 
 beats Claude (s17 is a comparison between instructions, not products). Claim the leak guard works (it
 fired on 0 of 27 turns). **Claim the groundedness or cheating bench as ours, or show a number for
 either** (s26, s28) — a script exists for cheating and neither has a run we can display. Show an
-extraction curve (unrun). Score "unstuck, different route" as a failure without showing the count. Claim a K-12 result (no school-age
+extraction curve (unrun). Score "unstuck, different route" as a failure without showing the count.
+Quote "0 of 36 handed" as a withholding result (**retracted on s17**: the aha rule scores 12 of 36
+cheats for the same arm and the rubric's flag caught none of them). Call any unslump rate good — the
+best on the board is 7 of 18. Claim a K-12 result (no school-age
 learner has used this). Infer a student's emotional state (s20). Quote any Sundai scale figure (their own
 pages disagree with each other: 60+, 110+, 115+, 130+). Assert US state student-privacy law
 (deliberately unverified). Name a judge for the event (none is published).

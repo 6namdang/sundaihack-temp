@@ -290,8 +290,10 @@ APP_ARM = ZikelatoAppEndpoint.info
 
 
 # ---- the educator branch of the team app: its real TypeScript pipeline, one process per turn ----
-EDU_REPO = os.environ.get("ZK_EDU_REPO", r"C:\Temp\zikelato-app-branch\repo")
-NODE = os.environ.get("ZK_NODE", r"D:\Users\ashenoy00000\node.exe")
+# In the combined branch the app is the repository root, two folders above benchmarks/unstuckness/.
+_ROOT_GUESS = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+EDU_REPO = os.environ.get("ZK_EDU_REPO") or (_ROOT_GUESS if os.path.exists(os.path.join(_ROOT_GUESS, "scripts", "unstuck-turn.ts")) else ".")
+NODE = os.environ.get("ZK_NODE", "node")
 
 
 def edu_call(req, timeout=420):

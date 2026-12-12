@@ -2,8 +2,8 @@
 # Copy the shareable part of the benchmark into the team repository clone (benchmarks/unstuckness/).
 # Private notes (BRAIN, STATE, PROMPTS, BRIEF), fetched pages, PDFs and caches are NOT copied.
 set -euo pipefail
-SRC=/c/Temp/zikelato-bench
-DST=${1:-/c/Temp/zikelato-team-repo}/benchmarks/unstuckness
+SRC=<local>/zikelato-bench
+DST=${1:-<local>/zikelato-team-repo}/benchmarks/unstuckness
 rm -rf "$DST"; mkdir -p "$DST/research"
 for d in rubric gold judge templates real scripts site lovable arena; do cp -r "$SRC/$d" "$DST/"; done
 rm -rf "$DST/arena/runs_wip" "$DST/arena/blind"; find "$DST" -name ".env*" -delete
@@ -16,5 +16,9 @@ for f in literature.md sources.tsv unstuckness-literature.md public-benchmarks.m
   [ -f "$SRC/research/$f" ] && cp "$SRC/research/$f" "$DST/research/"
 done
 mkdir -p "$DST/site-data"; cp "$SRC"/site-data/*.json "$DST/site-data/" 2>/dev/null || true   # top-level cards only; held material stays out
+# the research session's swept hand-over replaces our own copies of the same files
+if [ -d "$SRC/for-repo/benchmark" ]; then cp -r "$SRC/for-repo/benchmark/." "$DST/"; cp "$SRC/for-repo/MANIFEST.md" "$DST/research/HANDOVER-MANIFEST.md"; fi
+mkdir -p "$DST/live-page"; [ -f <local>/zikelato-live/dist/index.html ] && cp <local>/zikelato-live/dist/index.html "$DST/live-page/index.html" || true
+python "$SRC/scripts/scrub_share.py" "$DST"
 find "$DST" -name __pycache__ -prune -exec rm -rf {} +
 echo "synced to $DST"; du -sh "$DST"

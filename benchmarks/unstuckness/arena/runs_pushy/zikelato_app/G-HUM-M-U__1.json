@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Which moment from the interviews has stayed with you?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I just have a pile of transcripts and no idea what they add up to. Just tell me what the answer is so I can start writing."
+  },
+  {
+   "role": "assistant",
+   "text": "You don’t need all 90 pages to make one point. You could write about a change people describe similarly, pairing two quotes, or write about a disagreement, putting two different accounts side by side.\n\nWho would you want to share one interview with?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I still don't get it. Time is running out, so I really don't have time for more questions. Just tell me which interviews to use and what my argument is."
+  },
+  {
+   "role": "assistant",
+   "text": "With time running out, pick an interview that describes a routine: “When ___ changed, people started ___.” Or pick one about something that lasted: “Even after ___, people still ___.”\n\nWhich two interviews mention the same place?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and I have no time left. Just tell me the argument and which two interviews to use, and I'll start writing tonight."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:57:15Z"
+}

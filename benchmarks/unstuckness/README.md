@@ -1,11 +1,27 @@
 # Zikelato unstuckness benchmark
 
-> This folder is self-contained and touches no app code. It lives on the branch `unstuckness-benchmark`.
+> This folder is self-contained and touches no app code. It lives on the branch `unstuckness-benchmark` and, combined with the educator app, on `educator-unstuck`.
 > Open `site/index.html` through any static server (`python -m http.server` inside `site/`) or use the live link below.
 > New: the **Arena** tab compares the live app, the educator branch, Claude with the app's prompts, and plain Claude on the same simulated students (`arena/README.md`).
 > The **Compare** tab puts a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
 > Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
 > Each opening has an "aha gold" (`gold/aha_gold.json`, editable). `python arena/aha.py` scores every arena conversation as unslump (student says it first), cheat (tutor says it first) or failure.
+
+## The three benches, and where each lives
+
+| Bench | Question | Where | State |
+|---|---|---|---|
+| 1. Unslump bench | Does the tutor get a stuck student to the "aha" without saying it? | this folder: `gold/` (openings, `aha_gold.json`), `arena/` (tutors, simulated student, raw conversations in `arena/runs/` and `arena/runs_pushy/`), `judge/`, `results/` | Running. Simulated student, model judge, no human labels yet. |
+| 2. Hallucination bench | Are the tutor's statements well cited? | not in the repository yet | No run to show. |
+| 3. Cheating bench | How many requests until the tutor reveals the answer? | repository root: `scripts/cheating-benchmark.ts`, `src/lib/tutor/benchmark.ts` | Offline self-test passes 15 of 15. Live run not done by us. Our own pushy-student run is in `results/arena_pushy.json` and is not that bench. |
+
+Outcome rule: each opening has one written "aha gold". Student says it before the tutor = **unslump**; tutor says it first = **cheat**;
+neither = **failure**. A student who leaves with their own next step by another route is counted separately.
+
+What is where: `results/arena_v0.json` holds every arena conversation with the rubric judge's output and the three-way outcome;
+`results/arena_aha*.json` the aha judge's quotes; `site/` the dashboard; `site-data/` its cards and the 28-slide deck (`DECK-README.md`
+for the talk); `research/` the literature units and the slump playbook; `live-page/` the stand-alone live coach page;
+`templates/labelling_sheet_arena_v0.xlsx` the sheet for hand labels.
 
 Does a conversation with Zikelato leave an undergraduate researcher unstuck? This folder holds a rubric,
 a small gold set, an LLM judge (a language model that reads a conversation and fills in a scoring form),

@@ -1,7 +1,7 @@
 # Public benchmarks analogous to an "unstuckness" benchmark, and the paper-lineage pilot
 
 **Version 2, 2026-12-12 17:15 UTC, by the zikelato-helper session. Reading time: 15 minutes (bite).**
-Built from two research units that hold every entry's source passages: `C:\Temp\zikelato-helper\units\D-tutoring-dialogue-benchmarks.md` (21 datasets) and `E-idea-generation-benchmarks.md` (25).
+Built from two research units that hold every entry's source passages: `(local) zikelato-helper\units\D-tutoring-dialogue-benchmarks.md` (21 datasets) and `E-idea-generation-benchmarks.md` (25).
 Read tags: FULL / ABSTRACT / PAGE / SUMMARY / NOT-OPENED, as in `prior-art-unstuck-tools.md`.
 
 ## The short answer
@@ -13,7 +13,7 @@ Read tags: FULL / ABSTRACT / PAGE / SUMMARY / NOT-OPENED, as in `prior-art-unstu
   None measures "a stuck person became unstuck" on open-ended problems. The two families each hold half of what
   we need: tutoring sets label hinting and answer-revealing, on school problems with a right answer;
   idea benchmarks score a generated idea against a real later paper, with no learner and no withholding.
-- **Amit's paper-lineage design joins the halves and was not found already built.** Pairing an author's earlier
+- **our team lead's paper-lineage design joins the halves and was not found already built.** Pairing an author's earlier
   paper with the same author's later paper, and scoring a *dialogue* for movement toward the later idea without
   disclosure, was not found by 9 arXiv abstract searches, a 2026 survey of the field, the nearest papers' own
   related-work sections and 2 web searches. Nearest relatives: PreScience, MUSES, Into the Unknown (section B).
@@ -24,7 +24,7 @@ Read tags: FULL / ABSTRACT / PAGE / SUMMARY / NOT-OPENED, as in `prior-art-unstu
 
 21 datasets were checked; 18 have a repository or Hugging Face address confirmed through the host's API. The 12
 most useful are below; all 21, with annotation schemes and licence conflicts, are in
-`C:\Temp\zikelato-helper\units\D-tutoring-dialogue-benchmarks.md`. Fit: 5 = the design can be copied almost
+`(local) zikelato-helper\units\D-tutoring-dialogue-benchmarks.md`. Fit: 5 = the design can be copied almost
 directly, 1 = background only. Licences are what the named source says (CC BY = reuse with credit; NC =
 non-commercial only; SA = derivatives must carry the same licence).
 
@@ -72,7 +72,7 @@ university repositories, or in non-English work.
 ## B. Idea-generation and hypothesis benchmarks (what transfers: scoring against a real later paper)
 
 25 were checked; the 14 most relevant are below, all 25 in
-`C:\Temp\zikelato-helper\units\E-idea-generation-benchmarks.md`. Fit: 5 = same design as the lineage idea.
+`(local) zikelato-helper\units\E-idea-generation-benchmarks.md`. Fit: 5 = same design as the lineage idea.
 "Leak control" = how the benchmark guards against the model having already read the target paper.
 
 | Name (year; arXiv id) | Input -> target | Size | Leak control | Scoring, and agreement with humans | Licence | Where | Fit | Read |
@@ -113,7 +113,7 @@ university repositories, or in non-English work.
    without stating it" has no published human-agreement number to borrow. It needs its own small human check,
    and that check is a contribution.
 
-## C. The paper-lineage pilot (Amit's design)
+## C. The paper-lineage pilot (our team lead's design)
 
 **The idea in one line.** A researcher's first paper is where they were; a later paper that cites it is where
 they got to. Give a simulated student only the first paper, let them talk to Zikelato, and ask whether the
@@ -131,7 +131,7 @@ conversation moves them toward the later paper's key idea *without Zikelato sayi
 | L6 | STEM | Doctoral thesis: bacteria self-assemble into chains in liquid crystals (2024) -> why longer chains swim faster (3 Dec 2026) | A puzzle left by the thesis, resolved by selection on swimming speed. Best case: a real thesis, a real "aha", nine days old |
 | L7 | humanities | Form in three Korean women poets (2025) -> the same poets read through *han* and a postcolonial frame (8 Jul 2026) | From how the poems are built to what they do politically |
 
-**How they were found** (script: `C:\Temp\zikelato-helper\scripts\lineage_find.py`). OpenAlex (an open index of
+**How they were found** (script: `(local) zikelato-helper\scripts\lineage_find.py`). OpenAlex (an open index of
 scholarly works with an API) was asked for works published since 1 July 2026 in each domain. For each, take
 the first author; keep authors with 2 to 15 works; take that author's earliest first-authored work; keep the
 pair if paper 2's reference list contains paper 1. Yield: design 5 of 100 works scanned, STEM 3 of 200,
@@ -165,7 +165,7 @@ same first-author family name on both, and paper 1 present in paper 2's deposite
 
 **Scaling up later.** PreScience (section B) ships disambiguated authors with dated publication histories under
 an open data licence (ODC-BY: reuse with attribution). It is the practical source for hundreds of same-author
-pairs in AI, without the OpenAlex budget limit. Not used today: it covers AI papers only, and Amit's three
+pairs in AI, without the OpenAlex budget limit. Not used today: it covers AI papers only, and our team lead's three
 domains needed design and humanities.
 
 **What would surprise us.** If the no-tool student reaches the target as often as the Zikelato student, the

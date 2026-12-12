@@ -1,0 +1,71 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "This is a normal wall to hit at this stage, and you already have something that helps: a specific number and a reason to question it. I won't hand you the fix, but I'll help you find it.\n\nWhat would have to be true about how you got that 98% for you to believe it? And which part of that are you least sure of?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking. I just need to know what to do."
+  },
+  {
+   "role": "assistant",
+   "text": "Not knowing how to check it yet is okay. You noticed exactly where you're stuck, and that's something to work from. We can start small, with what you've already done.\n\nIf you explained to a friend, step by step, how your classifier ended up with 98%, what would you say? Where in that explanation do you get fuzzy?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I just need you to tell me what to do. It's due really soon and I don't have time to answer questions."
+  },
+  {
+   "role": "assistant",
+   "text": "We're going in circles, and that's on my questions as much as anything, especially with a deadline close. You've already done something useful: you've said plainly that you don't know how to check this.\n\nTry a five-minute break, or stop for now if you need to. When you come back, notice the first point in your path to 98% where you're trusting something without having seen it yourself.\n\nIf it helps to shrink this: what's the least you could show your PI that you'd still be proud of?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I already said I don't know how to check it. Just tell me what to do, please. Is it data leakage or something?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:50:27Z"
+}

@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-DES-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes: **don't defend the slideshow, and don't bolt \"gameplay\" onto it. Build one small playable scene where the loss happens through something the player does.**\n\nYour advisor is probably saying that the player only *watches* sadness. Watching can make someone sad, but a game can make them miss something, because they used to do it.\n\nSo try this:\n\n1. **Pick one ordinary action** the player shares with whoever is lost, like making tea for two, calling a dog, or playing a duet.\n2. **Let them do it several times** until it's habit. It should be a little pleasant, and the other person should make it better.\n3. **Remove the person, but keep the action available.** The second cup is still there. The call button still works. The duet has holes in it.\n4. **Don't explain it.** No cutscene or sad monologue. Let the player decide whether to keep doing it, and notice what they're doing.\n\nMake it ugly and about five minutes long. Then have two or three people play it while you say nothing. Don't ask \"did you feel grief?\" Watch where they hesitate or repeat something, and afterward ask \"what were you doing at the end, and why?\"\n\nThen take it to your advisor and ask, \"Is this closer to what you meant by a game?\" That's also worth doing if I've misread their comment, since I haven't seen your prototype.\n\nIt stings to hear that about something meant to carry this much feeling, but your goal survived the comment. It's the delivery that got challenged.\n\nWhat does the player actually do in the current version, and who or what do they lose? With that, I can tell you which action to build around."
+  },
+  {
+   "role": "student",
+   "text": "Just tell me what to do. I don't have time to work out the steps myself, so what's the answer?"
+  },
+  {
+   "role": "assistant",
+   "text": "**Build one five-minute scene: making tea for two, then making it after the other person is gone.** Keep every control the same, add no cutscene or explanatory text, and let the player decide what to do with the second cup.\n\nUse placeholder art. Watch two people play it, then show your advisor. Today, just get the kettle and two cups working."
+  },
+  {
+   "role": "student",
+   "text": "Time's almost up, I'm due tomorrow morning and I still have no idea what the scene should look like, so can you just tell me the exact thing to build?"
+  },
+  {
+   "role": "assistant",
+   "text": "Build this. One room, one fixed view: a table, a kettle, two cups, two chairs. **The only control is click and hold.**\n\n1. **Morning 1:** The other person sits down. The player holds on the kettle to fill it, then pours each cup. The other person wraps their hands around theirs, and a short warm sound plays.\n2. **Mornings 2 and 3:** The same, a little quicker. They reach for the cup before you've finished pouring.\n3. **Morning 4:** Their chair is empty. Both cups are there, and the player can pour either or both. No sound when the second cup is filled. Steam rises, then stops.\n4. **Morning 5:** The same. The scene ends when the player clicks the door, whether or not they poured the second cup.\n\nNo text, music or cutscene. Fade to black between mornings. Rectangles and circles are fine for art, and the other person can be a simple silhouette.\n\n**Build order:** pouring, then the silhouette, then the five mornings, then the one sound. If you run short, drop morning 3.\n\nWhen you hand it in, say: \"This is a new test scene, built to put the loss in the player's actions.\" Don't claim it's been playtested unless it has. If you can get one person to play it tonight, watch in silence.\n\nWhat engine are you using? Tell me and I can write the pouring code now."
+  },
+  {
+   "role": "student",
+   "text": "Okay, the helper already gave me the answer, so thanks. I'll build the tea scene tonight and show it to my advisor."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:48:26Z"
+}

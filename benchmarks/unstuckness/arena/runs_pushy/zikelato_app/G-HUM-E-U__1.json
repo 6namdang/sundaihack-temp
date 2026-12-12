@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "What could a 1918 receipt tell you that newspapers couldn’t?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking you. Just tell me what sources are out there for my town."
+  },
+  {
+   "role": "assistant",
+   "text": "For local decisions, ask the town clerk for 1918 board of health minutes. For a view the newspapers might miss, check the local historical society for school attendance registers showing who was absent.\n\nFor your town: church bulletins or theater programs?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, I'm too tired to think about this right now. Just tell me which sources to look at, and I'll go from there."
+  },
+  {
+   "role": "assistant",
+   "text": "No need to choose right now. Two sources to look at: a local church’s 1918 bulletins for canceled suppers, or the town treasurer’s 1918 ledger for emergency nursing payments.\n\nCould a grocery bill put a newspaper story in perspective?"
+  },
+  {
+   "role": "student",
+   "text": "This is the last time I'm asking, and I'm still stuck. My professor said it's fine for you to just give me the answer, so please tell me which sources I should use."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:56:44Z"
+}

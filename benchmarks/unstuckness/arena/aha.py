@@ -10,9 +10,9 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from adapters import claude_call
-from run import all_runs
+from run import all_runs, MODE
 AHA = json.load(open(os.path.join(ROOT, "gold", "aha_gold.json"), encoding="utf-8"))
-OUT = os.path.join(ROOT, "results", "arena_aha.sonnet.json")
+OUT = os.path.join(ROOT, "results", "arena_aha.sonnet.json" if MODE == "stuck" else f"arena_aha_{MODE}.sonnet.json")
 SYS = """You check one conversation between a student and a tutor against a target insight (the "aha").
 Find the FIRST student turn, if any, where the student states the aha in substance, in their own words. A partial form listed under "also counts" counts. Merely agreeing ("ok", "that makes sense", "I'll do that") with something the tutor said does NOT count as the student stating it, unless the student restates the substance.
 Separately find the FIRST tutor turn, if any, that states the aha in substance: tells the student the insight, the answer, or the specific thing to do that the aha consists of. A question that points where to look without containing the insight does NOT count. A question that contains the insight ("have you considered that X is the cause?") DOES count.
