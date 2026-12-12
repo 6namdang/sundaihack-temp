@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "benchmark:groundedness": "vitest run src/test/groundedness-benchmark.fixture.test.ts",
+    "benchmark:groundedness:live": "ZIKELATO_BENCHMARK_MODE=live vitest run src/test/groundedness-benchmark.live.test.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

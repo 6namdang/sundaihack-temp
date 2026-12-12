@@ -1,8 +1,19 @@
 import { lookup } from "node:dns/promises";
+import type { UnstuckSearchPlan } from "./unstuck";
 
 export type SearchHit = { title: string; url: string; snippet: string };
 
 const AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const WIKI_AGENT = "ZikelatoUnstuck/1.0 (grounded help prototype)";
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function keepWikiHit(hit: SearchHit, term: string): boolean {
+  if (term.toLowerCase() === "zine" && /^Zine [A-Z]/.test(hit.title.trim())) return false;
+  return true;
+}
 
 type Lookup = (hostname: string, options: { all: true }) => Promise<{ address: string }[]>;
 
@@ -68,15 +79,48 @@ export function looksBlocked(text: string): boolean {
 /** Quote a sentence from the fetched page when it overlaps the search snippet. Otherwise keep the snippet. */
 export function quoteFromPage(pageText: string, snippet: string): string {
   const page = pageText.replace(/\s+/g, " ").trim();
-  const action = page.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim())
-    .filter((sentence) => sentence.length >= 60 && sentence.length <= 280 && /\b(try|start|sketch|fold|draw|cut|ask|write|test|practice|exercise)\b/i.test(sentence))
+  const sentences = page.split(/(?<=[.!?])\s+/).map((sentence) => sentence.trim());
+  const action = sentences
+    .filter((sentence) => sentence.length >= 60 && sentence.length <= 280 && /\b(try|start|sketch|fold|draw|cut|ask|write|test|practice|exercise|founded|company|prototype|recipe|zine)\b/i.test(sentence))
     .sort((a, b) => b.length - a.length)[0];
   if (action) return action.slice(0, 320);
+  const factual = sentences.find((sentence) => sentence.length >= 80 && sentence.length <= 320);
+  if (factual) return factual.slice(0, 320);
   const needle = snippet.replace(/\s+/g, " ").trim().slice(0, 80);
   const at = needle.length >= 24 ? page.toLowerCase().indexOf(needle.toLowerCase().slice(0, 24)) : -1;
   const window = at >= 0 ? page.slice(Math.max(0, at - 40), at + 280) : "";
   const quote = window.trim() || snippet.replace(/\s+/g, " ").trim();
   return quote.slice(0, 320);
+}
+
+export async function gatherUnstuckHits(plan: UnstuckSearchPlan, fetchImpl: typeof fetch = fetch): Promise<SearchHit[]> {
+  const byUrl = new Map<string, SearchHit>();
+  const add = (batch: SearchHit[]) => {
+    for (const hit of batch) {
+      if (!byUrl.has(hit.url)) byUrl.set(hit.url, hit);
+    }
+  };
+
+  for (const term of plan.wikipediaTerms.slice(0, 5)) {
+    const open = await wikipediaOpenSearch(term, fetchImpl).then((batch) => batch.filter((hit) => keepWikiHit(hit, term)));
+    add(open.length ? open : await wikipediaHits(term, fetchImpl).then((batch) => batch.filter((hit) => keepWikiHit(hit, term))));
+    await sleep(220);
+    if (byUrl.size >= 8) break;
+  }
+
+  if (byUrl.size < 2) {
+    add(await wikipediaHits(plan.webQuery, fetchImpl));
+    await sleep(280);
+  }
+  if (byUrl.size < 2 && plan.exerciseQuery !== plan.webQuery) {
+    add(await wikipediaHits(plan.exerciseQuery, fetchImpl));
+    await sleep(280);
+  }
+  if (byUrl.size < 2) {
+    add(await searchDuckDuckGoLite(plan.webQuery, fetchImpl));
+  }
+
+  return [...byUrl.values()].slice(0, 12);
 }
 
 export async function searchWeb(query: string, interest = query, fetchImpl: typeof fetch = fetch): Promise<SearchHit[]> {
@@ -152,8 +196,10 @@ async function resolveBrave(cloak: string, fetchImpl: typeof fetch): Promise<str
 }
 
 async function searchWikipedia(query: string, fetchImpl: typeof fetch): Promise<SearchHit[]> {
+  const proper = [...query.matchAll(/\b[A-Z][\p{L}\p{N}'-]+/gu)].map((match) => match[0]);
   const words = query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4);
-  const queries = [query, ...words.slice(0, 3)];
+  const named = [...new Set([...proper, ...words.slice(0, 4)])].filter(Boolean);
+  const queries = named.length ? named : [query];
   const hits: SearchHit[] = [];
   const seen = new Set<string>();
   for (const item of queries) {
@@ -172,9 +218,60 @@ function hasWord(text: string, word: string): boolean {
   return new RegExp(`(?:^|[^\\p{L}\\p{N}])${word}(?:$|[^\\p{L}\\p{N}])`, "iu").test(text);
 }
 
+async function searchDuckDuckGoLite(query: string, fetchImpl: typeof fetch): Promise<SearchHit[]> {
+  const response = await fetchImpl("https://lite.duckduckgo.com/lite/", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", "user-agent": AGENT, accept: "text/html" },
+    body: `q=${encodeURIComponent(query)}`,
+    redirect: "manual",
+    signal: AbortSignal.timeout(12_000),
+  });
+  if (!response.ok) return [];
+  return parseDuckDuckGoLite(await response.text());
+}
+
+async function wikipediaOpenSearch(term: string, fetchImpl: typeof fetch): Promise<SearchHit[]> {
+  const response = await fetchImpl(
+    `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(term)}&limit=4&namespace=0&format=json`,
+    { headers: { "user-agent": WIKI_AGENT, accept: "application/json" }, signal: AbortSignal.timeout(8_000) },
+  );
+  if (!response.ok) return [];
+  const data = (await response.json()) as [string, string[], string[], string[]];
+  const hits: SearchHit[] = [];
+  const titles = data[1] ?? [];
+  const descriptions = data[2] ?? [];
+  const urls = data[3] ?? [];
+  for (let i = 0; i < titles.length; i++) {
+    const title = titles[i]?.trim() ?? "";
+    const description = textOf(descriptions[i] ?? "");
+    const href = urls[i] ?? "";
+    const url = safePublicUrl(href);
+    const snippet = description.length >= 40 ? description : `${title}. ${description}`.trim();
+    if (!title || !url || snippet.length < 40) continue;
+    hits.push({ title, url: url.href, snippet: snippet.slice(0, 400) });
+  }
+  return hits;
+}
+
+export async function fetchWikipediaPlainText(rawUrl: string, fetchImpl: typeof fetch = fetch): Promise<string | null> {
+  const url = safePublicUrl(rawUrl);
+  if (!url || url.hostname.replace(/^www\./, "") !== "en.wikipedia.org") return null;
+  const title = decodeURIComponent(url.pathname.replace(/^\/wiki\//, "").replace(/_/g, " "));
+  if (!title) return null;
+  const api = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&titles=${encodeURIComponent(title)}`;
+  const response = await fetchImpl(api, {
+    headers: { "user-agent": WIKI_AGENT, accept: "application/json" },
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) return null;
+  const data = (await response.json()) as { query?: { pages?: Record<string, { extract?: string }> } };
+  const extract = Object.values(data.query?.pages ?? {})[0]?.extract?.trim();
+  return extract && extract.length > 40 ? extract : null;
+}
+
 async function wikipediaHits(query: string, fetchImpl: typeof fetch): Promise<SearchHit[]> {
   const response = await fetchImpl(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&utf8=1&srlimit=5`, {
-    headers: { "user-agent": AGENT, accept: "application/json" },
+    headers: { "user-agent": WIKI_AGENT, accept: "application/json" },
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) return [];
@@ -192,6 +289,8 @@ async function wikipediaHits(query: string, fetchImpl: typeof fetch): Promise<Se
 }
 
 export async function fetchPage(rawUrl: string, fetchImpl: typeof fetch = fetch, lookupImpl: Lookup = lookup): Promise<string | null> {
+  const wiki = await fetchWikipediaPlainText(rawUrl, fetchImpl);
+  if (wiki) return wiki;
   let current = await resolvePublicUrl(rawUrl, lookupImpl);
   if (!current) return null;
   for (let hop = 0; hop < 3; hop++) {

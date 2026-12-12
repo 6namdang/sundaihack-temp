@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeUnstuck, searchQuery } from "@/lib/unstuck";
+import { composeUnstuck, interestAnchors, searchQuery } from "@/lib/unstuck";
 import { handleUnstuck } from "@/lib/unstuck.server";
 import { isPrivateAddress, looksBlocked, parseBrave, parseDuckDuckGoLite, quoteFromPage, safePublicUrl } from "@/lib/web-tools.server";
 
@@ -13,20 +13,16 @@ const fixture = `
 `;
 
 describe("composeUnstuck", () => {
-  it("asks the step and cites every try", () => {
+  it("keeps topic and sources for the structured UI", () => {
     const reply = composeUnstuck("a zine about recipes", [
       { title: "Paper Prototyping", url: "https://example.com/paper", quote: "Sketch the interface on paper, then have someone try the tasks while you watch." },
       { title: "Zine workshop", url: "https://example.com/zine", quote: "Fold one sheet and draw eight small pages before you write any finished text." },
     ]);
-    expect(reply.message).toContain("Okay. You're into “a zine about recipes”.");
-    expect(composeUnstuck("a zine about recipes.", []).message).toContain("Okay. You're into “a zine about recipes”.");
-    expect(composeUnstuck("a zine about recipes.", []).message).not.toContain("recipes.”.");
+    expect(reply.topic).toBe("a zine about recipes");
+    expect(composeUnstuck("a zine about recipes.", []).topic).toBe("a zine about recipes");
     expect(reply.message).toContain("What step are you in right now?");
-    expect(reply.message).toContain("I'm not going to hand you the answer.");
-    expect(reply.message).toContain("Try this:");
-    expect(reply.message).toContain("And try that:");
-    expect(reply.message).toContain("https://example.com/paper");
-    expect(reply.message).toContain("https://example.com/zine");
+    expect(reply.message).toContain("two small tries");
+    expect(reply.message).not.toContain("https://example.com/paper");
     expect(reply.sources).toHaveLength(2);
   });
 
@@ -34,14 +30,18 @@ describe("composeUnstuck", () => {
     const reply = composeUnstuck("a tool library", []);
     expect(reply.sources).toEqual([]);
     expect(reply.message).toContain("What step are you in right now?");
-    expect(reply.message).toContain("I won't invent a try");
-    expect(reply.message).not.toContain("Try this:");
+    expect(reply.message).toContain("couldn't cite a real page");
   });
 });
 
 describe("searchQuery", () => {
   it("asks for a hands-on exercise about the interest", () => {
-    expect(searchQuery("paper prototyping")).toBe("paper prototyping creative exercise hands-on");
+    expect(searchQuery("paper prototyping")).toBe("paper prototyping hands-on guide tutorial");
+  });
+
+  it("pulls anchors for a business question", () => {
+    expect(interestAnchors("How did Nike become a shoe business?")).toEqual(expect.arrayContaining(["Nike"]));
+    expect(searchQuery("How did Nike become a shoe business?")).toBe("Nike shoe company history founding");
   });
 });
 
@@ -95,7 +95,7 @@ describe("handleUnstuck", () => {
     expect(response.status).toBe(403);
   });
 
-  it("returns sourced tries from the search and the fetched page", async () => {
+  it("returns topic, message, and sources", async () => {
     const response = await handleUnstuck(
       new Request("http://localhost:8080/api/unstuck", {
         method: "POST",
@@ -103,15 +103,15 @@ describe("handleUnstuck", () => {
         body: JSON.stringify({ interest: "paper prototyping" }),
       }),
       {
-        searchWeb: async () => parseDuckDuckGoLite(fixture),
+        gatherHits: async () => parseDuckDuckGoLite(fixture),
         fetchPage: async (url) => (url.includes("stanford") ? "Please check your connection, disable any ad blockers, or try using a different browser." : "Stanford HCI paper prototyping exercise. Sketch the interface on paper, then have someone try the tasks while you watch."),
       },
     );
     expect(response.status).toBe(200);
-    const body = (await response.json()) as { message: string; sources: { url: string; quote: string }[] };
+    const body = (await response.json()) as { topic: string; message: string; sources: { url: string; quote: string }[] };
+    expect(body.topic).toBe("paper prototyping");
     expect(body.message).toContain("What step are you in right now?");
     expect(body.sources).toHaveLength(2);
-    expect(body.sources.every((source) => body.message.includes(source.url))).toBe(true);
     expect(body.sources[1]?.quote).toContain("Sketch the interface on paper");
     expect(body.sources[1]?.quote).not.toContain("ad blockers");
   });
@@ -124,13 +124,33 @@ describe("handleUnstuck", () => {
         body: JSON.stringify({ interest: "a paper model of a bus stop" }),
       }),
       {
-        searchWeb: async () => [{ title: "Tesla, Inc.", url: "https://en.wikipedia.org/wiki/Tesla,_Inc.", snippet: "Tesla announced it would stop manufacturing the Model S and focus on other cars." }],
+        gatherHits: async () => [{ title: "Tesla, Inc.", url: "https://en.wikipedia.org/wiki/Tesla,_Inc.", snippet: "Tesla announced it would stop manufacturing the Model S and focus on other cars." }],
         fetchPage: async () => null,
       },
     );
     const body = (await response.json()) as { message: string; sources: unknown[] };
     expect(body.sources).toEqual([]);
-    expect(body.message).toContain("I won't invent a try");
+    expect(body.message).toContain("couldn't cite a real page");
+  });
+
+  it("rejects homonym titles that miss named anchors", async () => {
+    const response = await handleUnstuck(
+      new Request("http://localhost:8080/api/unstuck", {
+        method: "POST",
+        headers: { origin: "http://localhost:8080", "content-type": "application/json" },
+        body: JSON.stringify({ interest: "how Nike became a shoe business" }),
+      }),
+      {
+        gatherHits: async () => [
+          { title: "Want", url: "https://en.wikipedia.org/wiki/Want", snippet: "Want is a term for desire that philosophers discuss in many unrelated contexts and fields." },
+          { title: "The Wanted", url: "https://en.wikipedia.org/wiki/The_Wanted", snippet: "The Wanted were an English-Irish boy band formed in 2009 who released several pop singles." },
+          { title: "Nike, Inc.", url: "https://en.wikipedia.org/wiki/Nike,_Inc.", snippet: "Nike is an American athletic footwear and apparel corporation founded as Blue Ribbon Sports." },
+        ],
+        fetchPage: async () => null,
+      },
+    );
+    const body = (await response.json()) as { sources: { title: string }[] };
+    expect(body.sources.map((source) => source.title)).toEqual(["Nike, Inc."]);
   });
 
   it("does not invent a try when search returns nothing", async () => {
@@ -140,10 +160,10 @@ describe("handleUnstuck", () => {
         headers: { origin: "http://localhost:8080", "content-type": "application/json" },
         body: JSON.stringify({ interest: "a quiet bench" }),
       }),
-      { searchWeb: async () => [], fetchPage: async () => null },
+      { gatherHits: async () => [], fetchPage: async () => null },
     );
     const body = (await response.json()) as { message: string; sources: unknown[] };
     expect(body.sources).toEqual([]);
-    expect(body.message).toContain("I won't invent a try");
+    expect(body.message).toContain("couldn't cite a real page");
   });
 });
