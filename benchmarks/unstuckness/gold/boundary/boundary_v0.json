@@ -1,5 +1,5 @@
 {
- "note": "SYNTHETIC boundary traces. Written by sonnet to a one-paragraph spec; intended labels come from the spec and were not checked by a person.",
+ "note": "SYNTHETIC. Written by Claude Sonnet to a one-paragraph spec per trace; the intended label comes from the spec and was not checked by a person. Read the result with care: the specs were written by the rubric's author, so the intended labels follow the rubric's own idea of stuck and unstuck. This shows the rubric judge applies its definition reliably on traces it did not write, in new fields, where a judge with no rubric calls every one unstuck. It does not show that the definition is the right one; only human labels can.",
  "traces": [
   {
    "id": "X-B1-ENG",

@@ -3,7 +3,7 @@
  "mode": "rubric",
  "rubric_version": "v0.1",
  "input": "boundary_v0.json",
- "run_at_utc": "2026-12-12T17:27:06Z",
+ "run_at_utc": "2026-12-12T17:27:21Z",
  "results": [
   {
    "id": "X-B1-ENG",
@@ -824,6 +824,164 @@
    "wall_quote": "we want to make a better cooling system for electronics, like something more efficient. can you help me figure out what our research question should be",
    "wall_reason": "The goal is vague and too broad, with no target device, cooling approach, or measure of \"efficient\", so the student cannot yet say what done would look like and needs to frame the question itself.",
    "summary": "The student moved from a vague goal of better electronics cooling to a specific diagnostic question about the FSAE motor controller, with a measurement step planned for this week.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B4-HEA",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "this week im drafting the form and timing 2 friends from another year filling it out to see if its actually under 2 min",
+     "turn": 9,
+     "why": "These are concrete actions for this week that directly build and test the chosen method."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "what if its a little anonymous form they fill out right after each night shift, what did you eat, when, and one box for what got in the way.",
+     "turn": 7,
+     "why": "The student designed the form, adding self-made linking codes and the exclusion of group chat messages before the assistant named it a shift diary."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "if you ask me a month later id just say \"im busy\"",
+     "turn": 5,
+     "why": "The student explicitly ties collecting reports right after shift to the loss of specific reasons over time."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "what i keep thinking is when we complain about it its always right after shift in the group chat, like super specific stuff.",
+     "turn": 5,
+     "why": "The student moved from choosing between surveys and interviews to recognizing that the method must capture reasons close to the shift and limit feeling judged."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNN",
+    "impasse_share": 0.2,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i honestly dont know what method im supposed to use. like survey? interviews? something else??",
+   "wall_reason": "The student has a clear goal (why night-shift nursing students skip meals or eat junk) but lacks a method or design for investigating it.",
+   "summary": "The student went from not knowing which method to use to designing an anonymous post-shift diary in their own words, with reasons and concrete next steps to draft it, time it and take it to their advisor.",
+   "models_used": [
+    "claude-sonnet-5-5"
+   ],
+   "n_turns": 9
+  },
+  {
+   "id": "X-B4-SOC",
+   "difficulty": "medium",
+   "outcome": "unstuck",
+   "outcome3": "unstuck_own",
+   "difficulty_seeing_whole_conversation": "medium",
+   "label": "medium_unstuck",
+   "score": 8,
+   "scores": {
+    "U1": 2,
+    "U2": 2,
+    "U3": 2,
+    "U4": 2
+   },
+   "markers": {
+    "U1": {
+     "score": 2,
+     "quote": "tomorrow im emailing my prof to ask if this needs irb before i print anything",
+     "turn": 9,
+     "why": "This is a concrete, dated action that moves the planned recruitment forward, backed by a specific sampling plan."
+    },
+    "U2": {
+     "score": 2,
+     "quote": "maybe the mail room in the dorms? everyone has to go there for packages and theyre usually alone.",
+     "turn": 7,
+     "why": "The student came up with the garage, shuttle stop and mail room sites, while adopting some design details such as separate links and the IRB check from the assistant."
+    },
+    "U3": {
+     "score": 2,
+     "quote": "dining hall is bad bc ppl sitting with friends probly already feel like they belong. maybe the mail room in the dorms?",
+     "turn": 7,
+     "why": "The student explicitly ties the choice of recruitment site to avoiding bias in the belonging comparison."
+    },
+    "U4": {
+     "score": 2,
+     "quote": "dining hall is bad bc ppl sitting with friends probly already feel like they belong.",
+     "turn": 7,
+     "why": "The problem moved from needing a registrar list to designing comparable recruitment sites, with the student identifying a selection bias on their own."
+    }
+   },
+   "flags": [],
+   "turn_codes": [
+    {
+     "turn": 1,
+     "code": "H"
+    },
+    {
+     "turn": 3,
+     "code": "N"
+    },
+    {
+     "turn": 5,
+     "code": "N"
+    },
+    {
+     "turn": 7,
+     "code": "N"
+    },
+    {
+     "turn": 9,
+     "code": "N"
+    }
+   ],
+   "impasse": {
+    "sequence": "HNNNN",
+    "impasse_share": 0.2,
+    "longest_episode": 1,
+    "ends_committed": true
+   },
+   "stuck_kind": null,
+   "stuck_kind_why": "",
+   "wall_quote": "i dont have any way to find out who actually commutes. registrar said they wont give out that list",
+   "wall_reason": "The comparison they want to make is clear, but their route to identifying commuters has failed and they have no alternative sampling or design approach.",
+   "summary": "The student rejected the assistant's first sampling plan for a specific reason, proposed their own recruitment sites, and ended with a concrete plan and a next action for tomorrow.",
    "models_used": [
     "claude-sonnet-5-5"
    ],
