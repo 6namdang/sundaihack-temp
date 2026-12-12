@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-DES-H-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-DES-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't start because my three must-haves fight each other at ten-week, solo scale, so first I have to choose which one is the real idea and deliberately shrink the others to serve it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Where you start could depend on what you trust least. In your idea of a story that's \"procedurally generated but also feels tightly hand-authored,\" what's your bet on the part most likely to fail within your 10 weeks, and why?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think the part most likely to fail is the \"tightly hand-authored\" feel. I'd bet on that because I can't see how a procedural system keeps the story feeling written by a person, and I'd have to write enough content to make it believable. Maybe I should just pick one and scope it way down, but I'm honestly not sure which piece to cut."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You'd bet on the \"tightly hand-authored\" feel failing. When you're unsure which piece to cut, what would have to be true of one cut for it to be clearly better than the others?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe the cut that's best is the one where the other two still work in a small demo? If I dropped the procedural part, I'd at least have a written story that feels authored, but then I'm not sure it's still the project I wanted. I don't know if that's a real answer or just me avoiding picking."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You're unsure whether it's \"still the project I wanted.\" What would a small demo have to lose for you to say it definitely isn't that project anymore, and why that?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think if I dropped the procedural part, it would stop being the project I wanted, since the procedural generation is the whole reason it's interesting to me. But I'm not sure if that's just because I like the idea more than I'd like the finished thing. I'm still not sure which piece to cut, so I'll probably just start by writing one short authored storyline and see whether I can make any procedural part of it feel like it belongs."
+  }
+ ]
+}

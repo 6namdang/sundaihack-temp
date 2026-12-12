@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v4__G-DES-M-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-DES-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "The fun has to come from one tough choice that makes players feel what I want them to understand about climate change, so I should pick that first and judge every loop against it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already narrowed this to the core loop, which gives you something specific to work on.\n\nWhat would you need to see with your own eyes, while someone plays, to believe the core loop was actually fun?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I think I'd need to watch someone play it and see them grin or groan at the right moment, or ask to go again. Honestly I'm not sure what \"fun\" looks like for a climate game, though. Would a player be fun to watch if they were just making choices about emissions?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Looking for a grin, a groan or \"again?\" gives you something real to watch for, even while \"fun\" still feels fuzzy.\n\nMake a guess first: if a player were just making choices about emissions, what would you bet you'd see them do, and why?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'd bet they'd just pick the \"greenest\" option every time and then get bored, because there's no real tension. Or maybe they'd get annoyed if the consequences felt too far away to care about. I honestly don't know, though. Would people even want to replay something like that?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Your bet comes with reasons, no real tension or consequences too far away, so you have something you can put to the test.\n\nStarting from your guess that players would pick the \"greenest\" option and get bored, what's the smallest thing you could do today that would tell you whether anyone would want to replay something like that?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last one, and honestly I'm still not sure. The smallest thing I can think of is printing out a paper version of two or three choices and handing it to a friend to see if they pick the greenest one every time. But I don't know if that tells me whether they'd want to play it again, or just whether they'd finish it."
+  }
+ ]
+}

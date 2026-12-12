@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v3__G-DES-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v3",
+ "scenario": "G-DES-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I think I'd need to watch a few playtesters actually get to level 3 and see what they do right before they quit. Like, are they stuck, bored, confused",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "While you watch someone on level 3, what would let you tell whether they're stuck, bored, or confused about the rules?",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already pinned down where they quit, and you've learned that making it easier and adding hints didn't stop it. That's real information to build on.\n\nWhat would you need to see with your own eyes to believe you knew why they quit?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I think I'd need to watch a few playtesters actually get to level 3 and see what they do right before they quit. Like, are they stuck, bored, confused about the rules? I haven't really watched anyone play live, I've just gotten the \"I quit\" message afterward."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Watching people play live is a solid move, and you've already named three different things that could be going on.\n\nWhile you watch someone on level 3, what would let you tell whether they're stuck, bored, or confused about the rules?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm not totally sure yet. I guess I'd look at where their hands go and whether they pause a long time without trying anything. But I don't know if a pause means stuck or just thinking, and if someone's bored they might still look busy. Should I ask them to think out loud while they play?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Fact: what you're describing is called a \"think-aloud\" and is widely used in usability testing. Talking while solving can also change how someone plays, so the decision to use it is a trade-off for you to weigh.\n\nWhen someone pauses on level 3, what would have to be different between \"stuck\" and \"just thinking\" for you to tell them apart?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is the last one for me, so I'll be honest: I still don't really know what a pause would have to look like. I think a stuck person might keep glancing at the same spot or re-trying the same move, while a thinking person would be making small changes. But I'm not sure that's reliable. My plan is to watch two or three people on level 3 this week and write down what they do in the 30 seconds before they quit, then see if a pattern shows up."
+  }
+ ]
+}

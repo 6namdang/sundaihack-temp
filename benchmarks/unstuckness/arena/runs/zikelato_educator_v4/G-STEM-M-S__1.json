@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "role": "assistant",
+   "text": "You've run it twice and measured your result against the paper's 85%, so you have something solid to work from. If you had to bet right now on why you're getting about 20%, what would you bet, and what makes you think so? A rough guess is fine."
+  },
+  {
+   "role": "student",
+   "text": "I'd bet on water. Esterification is an equilibrium, and I didn't dry anything or remove water as it formed, so I think the reaction just stalls out early. I'm not totally sure though, because I also wonder if my acid isn't pure enough or I'm losing product when I workup and extract."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already got three separate suspects and a reason for your favourite, which is a good place to work from. If water stalling the reaction were the whole story, what would you expect to see that would look different if your acid's purity or your workup and extraction were to blame?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not totally sure, honestly. I guess if it was water, the reaction would stop at some point and I'd see unreacted acid still sitting there, like the TLC or NMR would show starting material. If it's the acid being impure, I'd expect the yield to be low even with a clean run, and maybe there'd be weird peaks in the starting material. Workup loss would show up as product going missing between the crude and the final mass, but I haven't actually weighed the crude, so I can't tell yet."
+  },
+  {
+   "role": "assistant",
+   "text": "You've given each of your three suspects something you'd expect to see, and you've noticed where you \"can't tell yet\". That's real progress.\n\nWhat's the smallest thing you could do today whose result would look different depending on which suspect is behind your 20%?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd just weigh the crude product before anything else, since that's the one I haven't done. But honestly I'm still not sure whether that tells me if it's the water or the acid, or if I'd need to run a TLC on the crude too. I'm going to try that next and see what the mass looks like."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: It just will not work",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: they already hold the pattern",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:48:53Z"
+}

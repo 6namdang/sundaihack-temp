@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v3__G-STEM-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v3",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 3,
+  "quote": "It's the same 12 plants, so each plant has a before number and an after number.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "A paired t-test is for two measurements linked one-to-one, such as from the same individual; an independent (two-sample) t-test is for two separate, unrelated groups.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Fact: A paired t-test is for two measurements linked one-to-one, such as from the same individual; an independent (two-sample) t-test is for two separate, unrelated groups.\n\nWhich kind describes your leaf widths, and what makes you say so?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Paired, I think? It's the same 12 plants, so each plant has a before number and an after number. But wait, does that still count as paired if I'm not sure the plants were all the same size to begin with?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Fact: A paired t-test works on each plant's own difference (after minus before).\n\nSo if your plants weren't all the same size to begin with, what happens to that starting size when you work out each difference?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, I think the starting size would just cancel out in the difference? Like if a plant started big and ends big, the after minus before is still about how much it grew. But I'm not totally sure if that's the right way to think about it, or if a big plant might grow more in absolute terms than a small one."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've separated two things: where a plant started, and how much it might grow from there. If a big plant did \"grow more in absolute terms than a small one\", what would that mean for what you want your differences to say about the light?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think a big plant growing more would mean the differences aren't all measuring the light the same way, so I'd have to account for size somehow? I'm honestly still not sure if that means I should switch to a different test or just keep the paired one. I'm going to look up the paired t-test formula tonight and try running it in Excel, and if the output looks weird I'll ask again."
+  }
+ ]
+}

@@ -33,56 +33,75 @@ homework after seeing the marks:
 
 ---
 
-## The waterfall
+## The waterfall, and why it has no verdicts in it
 
-| Version | Feature added | Why — the lead that motivated it | Dev aha /9 | Held-out aha /9 | Cheats (dev / held) | Verdict |
-|---|---|---|---|---|---|---|
-| **v0** | Zaha's own diagnosis step: name the wall, pick a scoop | the baseline the branch shipped with | **2** | **5** | 3 / 1 | baseline |
-| **v1** | (a) never put the insight inside a question; (b) 3 few-shot pairs | 4 of 4 v0 cheats were a tutor question carrying the gold — trace ids below | **3** | **5** | 2 / 1 | **failed the test** |
-| **v2** | v1 + a router to specialists (method coach, edge-case handler, "only needs a fact") | v1's dev gain came with no held-out change; a router was meant to pick the move per turn | **4** | **3** | 1 / 1 | **failed the test** |
+| Version | Feature added | Why — the lead that motivated it | Held-out aha /9, per seed | Cheats | Verdict |
+|---|---|---|---|---|---|
+| **v0** | Zaha's own diagnosis step: name the wall, pick a scoop | the baseline the branch shipped with | **5, 4, 4** | 1, 2, 0 | baseline |
+| **v1** | (a) never put the insight inside a question; (b) 3 few-shot pairs | 4 of 4 v0 cheats were a tutor question carrying the gold — trace ids below | **5** (one seed) | 1 | **not detected** |
+| **v2** | v1 + a router to specialists (method coach, edge-case handler, "only needs a fact") | v1's dev gain came with no held-out change | **3, 5, 2** | 1, 0, 1 | **not detected** |
 
-**Held-out did not improve.** v1 left it at 5 of 9; v2 moved it to 3 of 9, which is worse. We are
-reporting that in those words because it is what the run measured, and the text stays this way until new
-numbers change it.
+**The same version, re-run, swings by up to 3 conversations of 9.** v2 scored 2, 3 and 5 on identical
+inputs. v0 scored 4, 4 and 5. **The two ranges overlap**, so on this evidence neither improvement can be
+measured in either direction — not better, not worse. On the broader "aha or own route" count the two are
+flatter still: v0 at 8, 7, 9 and v2 at 8, 9, 8.
 
-**v1 failed both halves, which is the clearer result.** The feature was built to stop one specific leak —
-the insight hidden inside a tutor question — and **turn-1 cheats on dev were 2 before and 2 after**. The
-dev aha rate did rise 2 → 3, but not through the mechanism the feature targeted, so by the rule we
-published it does not count. A version that improves a number it was not aiming at has told us nothing
-about why it improved.
+**This is the most useful number the project produced, and we got it last.** We built three versions,
+scored them on a held-out half, and wrote verdicts — all before asking whether the instrument could
+resolve a difference of two conversations. It cannot. Every claim in the list below was ours, was wrong,
+and was withdrawn on the day it was made:
 
-**Rates hid what the paired counts showed.** v0 → v1 on held-out reads as "no change" at 5 and 5. Compared
-conversation by conversation it is **+1 and −1**: two of nine outcomes changed and happened to cancel.
-v1 → v2 is **+1 and −3**.
+- **"Held-out did not improve; v2 is worse by two."** Withdrawn. 3 of 9 is inside v2's own seed range.
+- **"v1 failed both halves of the pre-registered test."** Withdrawn, and this was our strongest claim.
+  The evidence was that its target — turn-1 cheats on dev — read 2 before and 2 after. That is **one
+  seed against one seed**. The honest verdict is **not detected**, which is a statement about our power,
+  not about the feature.
+- **"The paired flips show v0 → v1 is +1 and −1, and v1 → v2 is +1 and −3."** Those flips are real but
+  they describe **seed 1 only**. Re-run, different conversations flip.
+- **"Dev climbs 2 → 3 → 4, monotone."** One seed per cell, and the step size is smaller than the swing.
+
+**What we would need to detect a one-conversation effect.** The per-seed spread here is roughly one
+conversation of nine; to pull the standard error below half a conversation takes on the order of **five
+seeds per version**, not one. That is five times the compute we had been spending, and it is the price of
+a sentence that says "better" rather than "not detected". Stated as an order of magnitude from three
+seeds, not as a power calculation.
+
+**What pre-registration did and did not buy us.** It worked exactly as designed: it stopped us presenting
+the flattering dev trend as the result, because we had written down in advance that held-out was the
+claim. **It gave us no protection at all against noise.** A pre-registered test with no power behind it
+still returns confident answers; it just makes them harder to doubt, because the procedure feels
+rigorous. Both controls are needed, and they guard against different mistakes — one against choosing your
+hypothesis after seeing the data, the other against believing a difference that was never there.
 
 ---
 
 ## The number that depends on a definition, not on the tutor
 
-Add the students who committed to a workable step that was not our written aha:
+Add the students who committed to a workable step that was not our written aha. Held-out, per seed:
 
-| | strict: our written aha | + a different workable step | cheat | **committed to a real step** |
-|---|---|---|---|---|
-| **Held-out v0** | 5 | 3 | 1 | **8 of 9** |
-| **Held-out v2** | 3 | 5 | 1 | **8 of 9** |
-| Dev v0 | 2 | 3 | 3 | 5 of 9 |
-| Dev v1 | 3 | 4 | 2 | 7 of 9 |
-| Dev v2 | 4 | 2 | 1 | 6 of 9 |
+| Held-out /9 | our written aha | **committed to a real step** (aha or own route) |
+|---|---|---|
+| **v0** | 5, 4, 4 | **8, 7, 9** |
+| **v2** | 3, 5, 2 | **8, 9, 8** |
 
-**On the broader count, v2's held-out regression disappears: 8 of 9 both times.** Its two "lost"
-conversations are students who reached a workable step that was not the one we wrote down. So **"v2 is
-worse by two" is a statement about our gold, not about the tutor.**
+**Under the broader count the two versions are indistinguishable, and both sit near the top of the
+scale: 8 of 9 students commit to a workable next step.** That is the ceiling problem stated plainly —
+there is almost no room for an improvement to show up in.
 
-**And the dev-versus-held-out gap is not evidence of overfitting, which is what we first thought.** On the
-broader count the halves already differ at **v0, before any tuning**: 5 of 9 on dev against 8 of 9 on
-held-out. Three explanations remain live and this run cannot separate them:
-1. **the split is by rule, not random**, so the halves are two different populations;
-2. **a ceiling** — held-out starts at 8 of 9, leaving almost no headroom to measure a gain in;
-3. **overfitting**, which was our first reading and is now only one candidate.
+**Which definition we use changes the apparent answer more than any feature did.** On the strict rule a
+single seed of v2 reads 3 of 9 and looks like a regression; on "did the student commit to a step they
+chose" the same conversations read 8 of 9, level with v0. The difference is entirely in our own scoring
+rule. **That decision is still open** — it is the one thing in this project we asked for a ruling on and
+did not receive — and on this evidence it is also the stronger case for allowing more than one accepted
+insight per question, since the students our gold calls failures are mostly students who found another
+workable route.
 
-The pre-registration still earned its place: it stopped us reporting the dev trend (2 → 3 → 4, monotone
-and flattering) as the result. But **a pre-registration that does not say how the split is drawn can be
-satisfied by a split that cannot support the inference**, and ours did not say.
+**Dev is lower than held-out, which is the opposite of overfitting.** Dev v0 reads 5 of 9 committed
+against held-out's 7-to-9. The split is **by rule, not random** — the `-U` openings are dev, their `-S`
+twins held out — so the halves are two different populations and were never exchangeable. Three
+explanations remain live and this run separates none of them: the halves differ in difficulty; held-out
+sits at a ceiling; or dev's own seed spread, **which we never measured**, is wide enough to cover it. We
+first read the gap as overfitting. It is not evidence of that.
 
 ---
 
@@ -159,11 +178,10 @@ not a property of the tutors. Fixing it means detecting assertions by content, n
 
 ## What we did not measure, and what it would cost to
 
-- **Run-to-run noise.** Every number above is **one conversation per question**, n = 9 a side. We have
-  never run the same version twice, so a two-question move may be nothing at all. **The next run is v0
-  three times, not a v3** — it is what makes every version number afterwards interpretable, and without it
-  "no measurable effect" is a claim we have not earned. The honest label for a feature showing no change
-  is **"not detected at this N"**: unproven, not disproven, and those call for different work.
+- **Run-to-run noise: now measured, and it is the headline.** Three seeds of v0 and of v2 on held-out.
+  **The same version swings by up to 3 conversations of 9**; the two versions' ranges overlap. Every
+  single-seed comparison in our earlier write-ups was inside that swing, including the one we were most
+  confident about. One re-run would have saved three verdicts.
 - **Router accuracy.** `router_correct` is null. v2 chose the "only needs a fact" specialist on 17 of 54
   turns and switched specialist between turns; we cannot say whether those choices were right.
 - **AC0** — the check that a student's committed next step actually bears on the wall. Specified, not

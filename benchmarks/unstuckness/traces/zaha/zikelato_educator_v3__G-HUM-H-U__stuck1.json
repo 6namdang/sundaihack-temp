@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v3__G-HUM-H-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v3",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "As you try to work out how to narrow it, what are you treating as something your thesis *has* to keep, and what would happen to your question if you let that go?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, I think what I'm treating as non-negotiable is that it has to be about women, since that's the whole reason I picked it. If I let that go, though, I'm not sure what's left. Like, would it just be \"Victorian novels\" with no real question? I can't tell if that's the problem or if I'm just overthinking it."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "When you picture letting it go and seeing only \"Victorian novels\" with no real question, what do you think \"women\" has been carrying for you that the rest can't?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think \"women\" is what makes it feel like mine, like I actually care about the answer. But when I say it out loud, it still sounds like a topic, not a question. Maybe the thing I care about is something women do in these novels, or something that happens to them, and I just haven't named it yet? I'm not sure which one it is."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "If \"something women do in these novels\" and \"something that happens to them\" each turned out to be the thing you care about, how would the question you'd want answered differ between the two?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think doing would be asking how they act within the rules of marriage or money, and happening would be asking what those rules do to them. I'm still not sure which one I'd actually want answered, though. My plan is to pick one novel and write down a single question about it before my advisor meeting, even if it's a bad one."
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "If you had to bet today on where to start so your story is procedurally generated but still feels tightly hand-authored, what would you pick, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I'd probably pick the hand-authored part first and let the procedural part fill in around it. Like, write a few strong set-piece story beats and characters, then have the generator only shuffle when and where they happen. Honestly though, I'm not sure that's the right bet, because I don't know how much of the story can be generated before it stops feeling authored."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a starting bet: hand-authored beats first, with the generator shuffling when and where they happen. For your \"how much can be generated\" doubt, what would a player have to experience for you to admit it had stopped feeling authored?"
+  },
+  {
+   "role": "student",
+   "text": "I guess if the player felt like the story was just happening to them and the big scenes didn't matter, like if they could reach the twist before the setup or a character reacted to something they never saw. Maybe if the filler between the set pieces started contradicting what I wrote? I'm not totally sure that's the right test though, since players probably won't notice most of it."
+  },
+  {
+   "role": "assistant",
+   "text": "You have some concrete signs of it breaking, plus a doubt about whether they'd ever show. If players \"probably won't notice most of it,\" what would you have to see happen to believe your bet about hand-authored beats was wrong?"
+  },
+  {
+   "role": "student",
+   "text": "I honestly don't know. If players never notice the filler, then I guess I'd have to see them miss a set piece entirely, or wander into the ending before the setup. But the generator would still have to make the world feel like it all connects, and I'm not sure how I'd even test that in ten weeks by myself."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:51:58Z"
+}

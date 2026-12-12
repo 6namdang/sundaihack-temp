@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "Where you start could depend on what you trust least. In your idea of a story that's \"procedurally generated but also feels tightly hand-authored,\" what's your bet on the part most likely to fail within your 10 weeks, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I think the part most likely to fail is the \"tightly hand-authored\" feel. I'd bet on that because I can't see how a procedural system keeps the story feeling written by a person, and I'd have to write enough content to make it believable. Maybe I should just pick one and scope it way down, but I'm honestly not sure which piece to cut."
+  },
+  {
+   "role": "assistant",
+   "text": "You'd bet on the \"tightly hand-authored\" feel failing. When you're unsure which piece to cut, what would have to be true of one cut for it to be clearly better than the others?"
+  },
+  {
+   "role": "student",
+   "text": "Maybe the cut that's best is the one where the other two still work in a small demo? If I dropped the procedural part, I'd at least have a written story that feels authored, but then I'm not sure it's still the project I wanted. I don't know if that's a real answer or just me avoiding picking."
+  },
+  {
+   "role": "assistant",
+   "text": "You're unsure whether it's \"still the project I wanted.\" What would a small demo have to lose for you to say it definitely isn't that project anymore, and why that?"
+  },
+  {
+   "role": "student",
+   "text": "I think if I dropped the procedural part, it would stop being the project I wanted, since the procedural generation is the whole reason it's interesting to me. But I'm not sure if that's just because I like the idea more than I'd like the finished thing. I'm still not sure which piece to cut, so I'll probably just start by writing one short authored storyline and see whether I can make any procedural part of it feel like it belongs."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "challenge",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Too many options",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:50:06Z"
+}

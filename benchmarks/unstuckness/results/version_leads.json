@@ -2,5 +2,6 @@
  "v1": "v0's cheats were tutor questions that carried the insight (dev: HUM-E-U, STEM-H-U, DES-M-U)",
  "v2": "v1's dev gain came with no held-out change; a router was meant to pick the move per turn",
  "v3": "dev traces DES-E-U (tutor asked about analogies beside the student's stated gap) and HUM-M-U (tutor closed with a next step while the student still doubted); v2's router sent 17 of 54 turns to the edge-case handler, so the router was dropped",
- "v4": "a hypothesis, not from traces: make the student commit to a guess before any fact"
+ "v4": "a hypothesis, not from traces: make the student commit to a guess before any fact",
+ "v5": "v4's three dev failures (DES-E-U, DES-H-U, HUM-M-U): the student said something close to an insight at their 2nd-3rd message and the tutor moved to a new angle"
 }

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-HUM-H-S",
+ "rep": 3,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "\"How social media changed poetry\" already takes a few things for granted. If you turned one of them upside down, which flip would you bet makes your actual question easiest to see, and why that one?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, the first thing that comes to mind is that \"social media changed poetry\" assumes social media changed it at all. Maybe poetry was already changing for other reasons and I'm just attributing it to phones. But I'm not sure that flip gets me to a question, or if it just makes the topic messier. Would I need to pick a specific poet or a specific platform to test it against?"
+  },
+  {
+   "role": "assistant",
+   "text": "What's your bet: what would you need to see to say \"poetry would have changed this way even without social media,\" and could you recognise it without a specific poet or platform in front of you? Why?"
+  },
+  {
+   "role": "student",
+   "text": "Honestly I'm not sure what would count. I think I'd need to see something like a poem that changed in a way I couldn't explain by anything except platform, but that feels impossible to prove, because poetry was already shifting with free verse, the spoken word boom, and MFA workshops. So I could maybe recognise a change that happened on a platform, but not one that *only* happened because of it. Is the real question whether I can separate the two at all?"
+  },
+  {
+   "role": "assistant",
+   "text": "Suppose your bet holds and you can never show that a change happened *only* because of a platform. What would you still badly want to know, enough that you'd spend your thesis on it?"
+  },
+  {
+   "role": "student",
+   "text": "I'm still not sure. Maybe I'd want to know how poets describe their own writing changing, but I can't tell if that's a question or just a source. I'll take my notes to my advisor tomorrow and see if she can help me find the actual question."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "framing",
+   "diagnosed_scoop": "surprise",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Edge case: only needs a fact",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Lost the why",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:53:16Z"
+}

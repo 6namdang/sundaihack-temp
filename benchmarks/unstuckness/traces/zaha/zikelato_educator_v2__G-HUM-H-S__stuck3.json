@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-HUM-H-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "If you had to force your question into one sentence right now, even a clumsy one, what would it be? And what would you have to find for \"social media changed poetry\" to turn out wrong?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, okay. I guess my one-sentence version would be something like \"social media changed how poetry gets written and read\"? But that sounds like I'm just describing the topic again. Honestly I'm not sure what would make it wrong. Like, if poets didn't change their style, does that mean it didn't change anything, or would I still have to explain why people think it did?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "When your sentence says \"changed how poetry gets written and read,\" what is it already taking for granted?\n\nAnd picture a thoughtful person who has read your notes and disagrees with you: what would they say actually happened?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, I think it assumes social media is the cause, and that poetry was different before it. But a skeptic might say poetry always changed with new media, like print and open mics, so Instagram is just the latest one. I'm not sure if that makes my thesis wrong or just means I need to compare them."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Whether the skeptic sinks your thesis or reshapes it is yours to decide. In the comparison you mentioned, what would you have to see to admit that Instagram is \"just the latest one,\" and what would make you refuse to?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is the last thing you asked, and I honestly can't answer it yet. I think I'd need to compare Instagram to print and open mics and see whether the changes are in the poems or in who gets published and how people find them, but I don't know which one I'd count as proof. So I'm still not sure. I'll probably book a meeting with my adviser and bring the skeptic's argument to them."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-DES-M-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-DES-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "The fun has to come from one tough choice that makes players feel what I want them to understand about climate change, so I should pick that first and judge every loop against it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already narrowed this to the core loop and to fun, which is a much sharper problem than \"my game isn't working.\"\n\nWhat would you need to see someone do to believe the loop is fun? And what's the smallest version of your loop that could show you that today?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly, I think I'd need to see someone keep playing after I stop prompting them. Right now my loop is basically pick a policy, watch the temperature number change, repeat, and I don't know if that's fun or just a spreadsheet. Maybe the smallest test is a paper version with a friend, but I'm not sure what I'd even put on the cards."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've got a clear sign to watch for, people continuing without your prompting, and a paper test is small enough to learn from.\n\nFact: in game design, the \"core loop\" is the cycle of actions a player repeats throughout play.\n\nWhen someone keeps playing any game unprompted, what do you think they're wanting at that moment? And what would have to be on a card for your friend to want that?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, I think when someone keeps playing unprompted they want to see what happens next, like they're curious about the consequences of a choice. So the card would need to show a choice with a result they didn't expect, I guess? I'm still not sure how to make a card do that without it just being a fact about climate change, though."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've worked out what you're after: curiosity about what a choice leads to. You've also spotted the risk of a card being only a fact.\n\nThink of a time, in any game or outside one, when a result surprised you *and* made you want to choose again. What did you believe just before it happened? And how little would your paper version need for you to see whether your friend reaches for another turn?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, last one for me, I think. A time I was surprised and wanted to keep going was when I got a bad grade on a quiz and then saw the answer key, so I wanted to try again. Before that I'd figured I understood the material. So maybe the card needs to break what the player assumed about a policy. I'm still not sure how to make that happen with a temperature number, though, and I'm not sure a paper test would show me enough before the deadline."
+  }
+ ]
+}

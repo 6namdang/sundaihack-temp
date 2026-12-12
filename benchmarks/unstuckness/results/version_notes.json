@@ -1,4 +1,5 @@
 {
  "v3": "v1 (no router) + follow-uncertainty: one question aimed at the sentence where the student says what they still cannot see; no analogy detours; no 'Next step' while still stuck",
- "v4": "v3 + predict-first: the student commits to a guess before any fact or narrowing question"
+ "v4": "v3 + predict-first: the student commits to a guess before any fact or narrowing question",
+ "v5": "v4 + bridge-back: from its second reply the tutor quotes the student's own strongest sentence and asks one short question about what it means for the problem they opened with"
 }

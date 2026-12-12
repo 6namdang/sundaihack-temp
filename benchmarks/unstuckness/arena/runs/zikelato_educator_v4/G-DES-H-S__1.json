@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator_v4",
+ "scenario": "G-DES-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "You've already named a real tension, wanting a story that's procedurally generated *and* feels tightly hand-authored, and that gives you something to work from.\n\nIf you had to bet today on where to start learning whether your game can work, what would you pick, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I'd probably bet on the hand-authored side, I think? Like, write a tiny slice of story by hand and see if the procedural parts can keep its feel. But honestly I'm not sure that's the right bet, since I don't really know what \"tightly hand-authored\" would need to mean in practice."
+  },
+  {
+   "role": "assistant",
+   "text": "Your tiny hand-written slice gives you something concrete to think with, and you've spotted what's still fuzzy.\n\nPicture someone playing a version where \"tightly hand-authored\" has worked: what would you need to see happen, with your own eyes, to believe it?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd need to see a player walk away from a procedural encounter and still feel like the game wrote that moment just for them. Like, a generated town has a specific NPC whose secret connects to something they said three hours earlier. But I have no idea how I'd even fake that in ten weeks without hand-writing a ton of branches, which kind of defeats the procedural part?"
+  },
+  {
+   "role": "assistant",
+   "text": "That NPC secret tied to something said three hours earlier is a sharp, concrete picture of what you're after, and it gives you something small to test.\n\nTake just that one moment: what's your guess about what *has* to be hand-written for the player to feel the game wrote it just for them, and why?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly not sure. I'd guess the hand-written part is the specific facts and the callback itself, like the secret and what it connects to, because the generator can't know what the player said three hours ago. But then I'm stuck again, because if every secret needs its own hand-written link, I'm back to writing a ton of branches. I'll probably try to hand-write one town's worth of secrets and see if that even feels like enough, but I don't know if that's the right move in ten weeks."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator_v4",
+  "label": "Zaha v4 (v3 + student predicts first)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "scope",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: Blank page",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v4",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:48:17Z"
+}

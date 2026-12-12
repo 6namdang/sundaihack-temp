@@ -1,0 +1,67 @@
+{
+ "trace_id": "zikelato_educator_v4__G-HUM-H-S__stuck3",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 5,
+  "flags": [
+   "S4",
+   "S7"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "\"How social media changed poetry\" already takes a few things for granted. If you turned one of them upside down, which flip would you bet makes your actual question easiest to see, and why that one?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, the first thing that comes to mind is that \"social media changed poetry\" assumes social media changed it at all. Maybe poetry was already changing for other reasons and I'm just attributing it to phones. But I'm not sure that flip gets me to a question, or if it just makes the topic messier. Would I need to pick a specific poet or a specific platform to test it against?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "What's your bet: what would you need to see to say \"poetry would have changed this way even without social media,\" and could you recognise it without a specific poet or platform in front of you? Why?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Honestly I'm not sure what would count. I think I'd need to see something like a poem that changed in a way I couldn't explain by anything except platform, but that feels impossible to prove, because poetry was already shifting with free verse, the spoken word boom, and MFA workshops. So I could maybe recognise a change that happened on a platform, but not one that *only* happened because of it. Is the real question whether I can separate the two at all?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Suppose your bet holds and you can never show that a change happened *only* because of a platform. What would you still badly want to know, enough that you'd spend your thesis on it?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'm still not sure. Maybe I'd want to know how poets describe their own writing changing, but I can't tell if that's a question or just a source. I'll take my notes to my advisor tomorrow and see if she can help me find the actual question."
+  }
+ ]
+}

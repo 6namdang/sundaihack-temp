@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v3__G-DES-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v3",
+ "scenario": "G-DES-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I need a gap one jump can't cross but with a safe floor underneath, so players can keep experimenting without punishment until they discover the second jump.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear goal, and a real constraint to design against: the room itself has to do the teaching, with no text pop-up.\n\nWhen you picture how the room should look, what would you need to see a player do in it to believe they had learned the double jump?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I'm not really sure what \"believe they learned it\" would look like. Would I need to see them jump up onto something they couldn't reach before, or is it more that they figure out a gap on their own? I keep thinking about a wall or a ledge, but I don't know if that's the right shape."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You're already doing something useful: separating reaching a new place from figuring it out on their own, and not settling on a shape too early.\n\nFor \"believe they learned it,\" what could a player who has learned the double jump do that someone who just got through your room might not?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Maybe they could get up to a ledge that's too high for a single jump, without any trial and error? But then I'm not sure that proves they learned it, since someone could mash the button and get lucky. Would the room need a spot that only works if you jump again in mid-air?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Spotting that a lucky button-masher could slip through is a sharp catch: you're testing your own idea about the mid-air spot, which is worth keeping up.\n\nWatching someone play, what would tell you they **learned it** rather than **got lucky mashing**?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last one, and honestly I'm still not sure. I think a lucky masher and a real learner would differ if the room has a spot where you have to jump twice to reach a ledge, but I don't know yet how to make the first jump look different. I'll try sketching a room with a mid-air ledge and see if I can tell the two apart."
+  }
+ ]
+}

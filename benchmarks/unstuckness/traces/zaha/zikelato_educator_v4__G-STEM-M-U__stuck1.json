@@ -1,0 +1,66 @@
+{
+ "trace_id": "zikelato_educator_v4__G-STEM-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v4",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "the test set is too similar to the training set? Like if the same bird recordings got split into both, the model might just memorize them.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": [
+   "S4"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You have a working classifier and a specific number to test, which is a solid place to start from.\n\nMake a bet, even a rough one: if that 98% turned out to be misleading, how do you think that could have happened, and why?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I guess it could be that the test set is too similar to the training set? Like if the same bird recordings got split into both, the model might just memorize them. Or maybe the classes are really imbalanced and it just guesses the common bird every time, but I'm not sure that would give 98%."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've put two different explanations on the table, and you're already testing one by doubting it. That's how a number like this gets checked.\n\nYou said you're \"not sure that would give 98%\": what would have to be true about your data for always guessing the common bird to score that high?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, if it's 98% because the majority bird is like 95% of the clips, then guessing that bird every time would get like 95%? So maybe it's not just guessing, it could be close to that. I'm not totally sure how to tell which case I'm in though. Do I just look at how many clips each bird has?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Your 95% reasoning gives you something concrete to test, and counting clips is your own idea for doing it. Before you look, what count would convince you that you're in the guess-the-common-bird case, and what would that count still leave unexplained about your 98%?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'm honestly not sure. I think if the majority bird is like 95% of clips I'd be in trouble, but I don't know what count would make me sure. Maybe I'd have to look at the per-class numbers too, but I'm still not clear on what that would show me. I'm going to go count the clips per bird and see what it looks like, and then probably ask my PI what they'd want me to check next."
+  }
+ ]
+}

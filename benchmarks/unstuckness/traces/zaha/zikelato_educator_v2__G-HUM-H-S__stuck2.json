@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-HUM-H-S__stuck2",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-HUM-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been assuming social media changed poetry, so everything seemed relevant; I need to pick one specific change I suspect, which could turn out false, and ask what evidence would settle it.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Try putting your question into one sentence, even a clumsy one. What does that sentence take for granted that someone could reasonably dispute?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "ok so maybe: \"social media changed how poetry gets written\"? I guess that assumes social media actually caused the change, not just that it showed up at the same time as other stuff, but I'm not sure how I'd argue that."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Noticing that \"caused\" and \"showed up at the same time\" differ is a real step. If someone insisted social media made no difference to how poetry gets written, what would they say explains what's in your notes? And what would you need to see with your own eyes to disagree?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Someone could say poets were already writing short, punchy stuff before Instagram, so platforms are just a new place to publish, not a cause. To disagree I guess I'd need to compare poems from before and after, but I'm not sure what would count as \"changed\" or whether that's even doable."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've given your sceptic a real argument, which gives your question something to push against.\n\nSuppose they're completely right that short, punchy poems came first. What could still have happened afterward that would surprise them? And which moment in your notes first made *you* feel something had changed?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Maybe the surprise would be if the poems didn't just get shorter but were built around scrolling, like line breaks that only work in a phone-sized feed. The moment that first made me think something changed was probably a note about a poet whose lines looked different on her Instagram than in her book, but I'd have to dig through the notes to find it. I'm still not sure whether that's a question or just a topic with a better example."
+  }
+ ]
+}
