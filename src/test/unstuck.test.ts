@@ -540,7 +540,7 @@ describe("coach tools", () => {
 
 describe("harness versions", () => {
   const run = async (
-    version: "v0" | "v1" | "v2" | "v3" | "v4" | "v5" | undefined,
+    version: "v0" | "v1" | "v2" | "v3" | "v4" | "v5" | "v6" | undefined,
     wall: "method" | "scope" = "method",
     features?: Record<string, boolean>,
   ) => {
@@ -611,7 +611,14 @@ describe("harness versions", () => {
     const cited = await run("v3", "method", { cite_facts: true });
     expect(cited.system).toContain("Facts say where to check them");
     expect(cited.result.features).toContain("cite_facts");
+    const v6 = await run("v6");
+    expect(v6.system).toContain("Only the student's nouns.");
+    const audit = (r: typeof v6) =>
+      r.calls.find((call) => call.which === "judge" && call.system !== ROUTE_PROMPT)?.system ?? "";
+    expect(audit(v6)).toContain("Extra rule for this audit");
     const v5 = await run("v5");
+    expect(audit(v5)).not.toContain("Extra rule for this audit");
+    expect(v5.system).not.toContain("Only the student's nouns.");
     expect(v5.system).toContain("Bridge back.");
     expect(v5.system).toContain("Prediction before help");
     const v4 = await run("v4");

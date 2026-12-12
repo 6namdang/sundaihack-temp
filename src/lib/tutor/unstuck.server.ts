@@ -37,6 +37,7 @@ import {
 } from "./unstuck-tools.ts";
 import {
   FEATURES,
+  V6_JUDGE_ADDENDUM,
   pickSpecialist,
   resolveFeatures,
   resolveVersion,
@@ -132,7 +133,9 @@ export async function runUnstuckTurn(
     level: input.level,
     messages: input.messages,
     systemOverride: system,
-    judgePrompt: UNSTUCK_JUDGE_PROMPT,
+    judgePrompt: features.open_bet
+      ? `${UNSTUCK_JUDGE_PROMPT}\n${V6_JUDGE_ADDENDUM}`
+      : UNSTUCK_JUDGE_PROMPT,
     ...(features.guard ? {} : { guard: false }),
     ...(tools ? { tools } : {}),
     ...(input.abortSignal ? { abortSignal: input.abortSignal } : {}),

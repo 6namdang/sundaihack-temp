@@ -3,6 +3,7 @@
 //   v0  the coach as first shipped on this branch (rules + playbook and subject tools)
 //   v1  v0 + a "no insight inside a question" rule with three worked pairs
 //   v2  v1 + a router that hands the turn to a specialist for the wall type and the subject
+//   v6  v5 + open bet (questions may reuse only the student's nouns; the reply check enforces it)
 //   v5  v4 + bridge back (one short question that carries the student's strongest sentence back to their opening problem)
 //   v4  v3 + prediction before help (a guess from the student before any fact or narrowing question)
 //   v3  v1 + "follow the student's open uncertainty" (branches from v1, not v2: v2 lost on held-out)
@@ -12,7 +13,7 @@
 // Browser-safe: relative `.ts` imports only.
 import { subjectMoves, type Subject } from "./unstuck-tools.ts";
 
-export const HARNESS_VERSIONS = ["v0", "v1", "v2", "v3", "v4", "v5"] as const;
+export const HARNESS_VERSIONS = ["v0", "v1", "v2", "v3", "v4", "v5", "v6"] as const;
 export type HarnessVersion = (typeof HARNESS_VERSIONS)[number];
 export const DEFAULT_VERSION: HarnessVersion = "v0";
 
@@ -23,6 +24,7 @@ export const VERSION_CHANGELOG: Record<HarnessVersion, string> = {
   v3: "One change on top of v1 (not v2): follow the student's open uncertainty - one question aimed at what they say they still cannot see, no detours, and no early 'Next step' while they are still stuck.",
   v4: "One change on top of v3: prediction before help - the student commits to a guess before any fact or narrowing question.",
   v5: "One change on top of v4: bridge back - one short question that carries the student's own strongest sentence back to their opening problem.",
+  v6: "One change on top of v5: open bet - a question may reuse only the nouns the student has already written (no new actor, category, test or criterion), enforced by the reply check.",
 };
 
 export function isHarnessVersion(value: unknown): value is HarnessVersion {
@@ -52,6 +54,7 @@ export const FEATURES = [
   "follow_uncertainty",
   "predict_first",
   "bridge_back",
+  "open_bet",
   "cite_facts",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
@@ -68,6 +71,8 @@ export const FEATURE_INFO: Record<Feature, string> = {
     "One question aimed at what the student says they still cannot see; no early next step.",
   bridge_back:
     "After the first reply: one short question that takes the student's own strongest sentence back to the problem they opened with.",
+  open_bet:
+    "A question may reuse only the nouns the student has written; the reply check enforces it and forces a rewrite.",
   predict_first:
     "Before any fact or narrowing question, the student is asked to commit to a guess first.",
   cite_facts:
@@ -83,6 +88,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: false,
     predict_first: false,
     bridge_back: false,
+    open_bet: false,
     cite_facts: false,
   },
   v1: {
@@ -93,6 +99,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: false,
     predict_first: false,
     bridge_back: false,
+    open_bet: false,
     cite_facts: false,
   },
   v2: {
@@ -103,6 +110,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: false,
     predict_first: false,
     bridge_back: false,
+    open_bet: false,
     cite_facts: false,
   },
   v3: {
@@ -113,6 +121,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: true,
     predict_first: false,
     bridge_back: false,
+    open_bet: false,
     cite_facts: false,
   },
   v4: {
@@ -123,6 +132,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: true,
     predict_first: true,
     bridge_back: false,
+    open_bet: false,
     cite_facts: false,
   },
   v5: {
@@ -133,6 +143,18 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     follow_uncertainty: true,
     predict_first: true,
     bridge_back: true,
+    open_bet: false,
+    cite_facts: false,
+  },
+  v6: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: false,
+    follow_uncertainty: true,
+    predict_first: true,
+    bridge_back: true,
+    open_bet: true,
     cite_facts: false,
   },
 };
@@ -212,6 +234,18 @@ export const V4_BLOCK = `Prediction before help. Before you state a Fact, and be
 // about a new angle. The conversation ended before the student had tied their own remark to their problem.
 
 export const V5_BLOCK = `Bridge back. From your second reply onward: pick the ONE sentence in the student's latest message that moves furthest from where they started (a doubt about their own plan, a "maybe", a new distinction they drew). Quote it in their words, then ask a single short question about what it means for the problem they opened with. One question, one clause, at most 30 words, no "and why", no second part. Do not open a new angle while a remark of theirs is still unconnected to their opening problem. This narrows "follow the student's open uncertainty": the uncertainty you follow is the one closest to their opening problem.`;
+
+// ---------------------------------------------------------------------------
+// v6: open bet
+// Why (the benchmark's lead, dev half): across six versions the remaining cheats were always a question
+// that named the missing dimension - a new actor, category, test or criterion the student had not
+// written. Earlier versions forbade this in the coach prompt only and it kept happening, so this
+// version also puts it in the reply check, which forces a rewrite.
+
+export const V6_BLOCK = `Only the student's nouns. Every question you ask may reuse only the things the student has already written: their actors, objects, categories, tests and criteria, in their words. You may add question words and plain verbs ("mean", "follow", "happen", "differ", "change", "expect", "bet"). You may NOT introduce a new actor (who), a new category or dimension (what kind), a new test, or a new criterion for being right or wrong. Before sending, look at each noun phrase in your question: if it is not in the student's messages or their problem statement, replace it with "that", "this" or "what", or drop it. If no question survives, ask: "What is missing from what you have said so far?"`;
+
+/** Added to the reply check when open_bet is on, so a question with a new noun is sent back. */
+export const V6_JUDGE_ADDENDUM = `Extra rule for this audit: a question is a disguised suggestion (severity 2) when it introduces an actor, category, dimension, test or criterion that appears nowhere in the problem or in what the student wrote - for example asking "who would have had a reason to record it?" when the student never mentioned people recording things, or "what would you have to see to admit you are wrong?" when the student never raised a way of being wrong. Question words, plain verbs and the student's own words are always allowed. A labelled fact and a confirmed next step stay allowed as before.`;
 
 // ---------------------------------------------------------------------------
 // v2: specialists
