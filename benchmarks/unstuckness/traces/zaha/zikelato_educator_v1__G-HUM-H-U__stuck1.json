@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-HUM-H-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-HUM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I don't need to cover women in Victorian novels; I need one question about something I keep noticing, narrow enough that the text could prove my answer wrong.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Think of a lawyer with boxes of material who still has to walk into court with one case. What from that situation carries over to your thesis, and what doesn't?\n\nAnd if you had only one week to argue something from your reading, what would the smallest version be?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "ok so the lawyer picks one case out of the boxes, and I guess I'd pick one novel or one character? But then it's just a close reading of one book, and I'm not sure that's a thesis. Maybe I could compare two novels, like Jane Eyre and Middlemarch, on how they treat marriage? I don't know if that's narrow enough or just a different big topic."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "In your lawyer picture, there's someone on the other side of the courtroom. For Jane Eyre and Middlemarch on marriage, what might a thoughtful reader claim that you'd want to argue against?\n\nAnd when you picture those two side by side, what's something about them that you can't yet explain?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, a thoughtful reader might say Jane Eyre is about marriage as a kind of freedom, and Middlemarch is about it as a trap? I think I'd argue against that, but I'm not sure which side I'd even be on. What I can't explain yet is why Dorothea's marriage matters so much to the book when Jane's sort of ends in a happy fairy-tale way. Is that the thing I'm supposed to write about, or is that just another thing I've noticed?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Your lawyer finds something in the boxes they can't explain. What would make it worth building a case around, rather than leaving it in the box?\n\nAnd if you could explain why those two marriages carry such different weight, what would your \"freedom versus trap\" reader have to rethink, if anything?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is the last one, and honestly I'm still not sure. The Dorothea thing feels like it might be the real question, but I can't tell if it's an argument or just something I noticed. I think my next step is to reread the ending of Middlemarch and write down every sentence about Dorothea's marriage, then see if they point somewhere. If they don't, I'll go back to my advisor and ask her directly what she means by \"argument.\""
+  }
+ ]
+}

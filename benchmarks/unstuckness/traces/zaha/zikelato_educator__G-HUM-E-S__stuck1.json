@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-HUM-E-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "a critic would have to think the creature is basically a monster who chose violence, like they'd say he's the real villain",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear claim and know what kind of source you need to test it, which is a solid place to search from.\n\nFact: The MLA International Bibliography, usually available through your university library, is a database built for finding scholarship on literature.\n\nWhat would a critic have to believe about the creature to disagree with you? And what's one small search you could try today that would show you how you've been looking?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, so a critic would have to think the creature is basically a monster who chose violence, like they'd say he's the real villain and Victor is just the victim of his own mess? I'm not sure that's what they'd argue though. I tried searching \"Frankenstein creature sympathetic\" on Google and got a bunch of essays that all agree with me, so maybe I just need different search words."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've done two useful things: you pictured what an opposing critic might believe, and you noticed what your search brought back.\n\nWhy do you think your search words led to essays that agree with you? And thinking about the critic you just described, what's one different search you'd like to try today?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Because my search words basically asked Google for what I already believe, so it gave me the stuff that matches. I guess I didn't search for the \"creature is dangerous\" side at all. Maybe something like \"Frankenstein creature villain\" or \"Frankenstein creature moral responsibility\"? I'm not sure if those will bring up actual critics or just random student blogs."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You spotted why your first search kept agreeing with you, and you came up with two new searches yourself. That's real progress.\n\nFact: The MLA International Bibliography indexes scholarship such as journal articles, books and dissertations, so it's a better place than Google for telling critics apart from student blogs.\n\nWhich of your searches would you like to try first today, and where? When a result comes up, what would tell you it really disagrees with you?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last one, and I'm honestly not fully sure yet. I think I'll try \"Frankenstein creature moral responsibility\" in the MLA Bibliography first, since it seems more likely to bring up actual critics. A result would count as really disagreeing if it argues the creature's violence makes him responsible for his own misery, not just that Victor is to blame. Whether I can find one like that today I still don't know."
+  }
+ ]
+}

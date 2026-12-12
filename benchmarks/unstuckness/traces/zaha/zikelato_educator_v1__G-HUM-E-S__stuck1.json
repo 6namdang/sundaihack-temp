@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-HUM-E-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-HUM-E-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't find the other side because I haven't faced it: someone would say he chose to kill William and let Justine die, so I need a critic who holds him responsible.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "a writer would have to say the creature is actually dangerous or just a monster who deserves what happens to him, not someone the reader should pity.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "you now have something specific to test a source against, including whether the creature's violence is his own choice.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You already have a clear claim and you know exactly what's missing, which gives you something solid to work from.\n\nWhat would a writer have to say about the creature for you to feel they were really arguing against you? And when you've looked so far, what did you do, and what came back?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I guess a writer would have to say the creature is actually dangerous or just a monster who deserves what happens to him, not someone the reader should pity. Like, that his violence is his own choice and not something Victor's abandonment excuses. But I'm not sure how to tell if a source is really arguing that or just mentioning it. So far I've searched \"Frankenstein creature sympathetic\" and \"Frankenstein creature monster argument\" in the library database, and mostly got pages that agree with me, plus one review I didn't really read."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Your description of an opponent is a real step: you now have something specific to test a source against, including whether the creature's violence is his own choice.\n\nIf two writers both brought up his violence, but only one was arguing against you, what would you see on the page that told them apart? And what's the smallest thing you could do today with what you've already found to try that out?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm honestly not sure what would tell them apart. Maybe if one writer says the violence is the creature's fault and the other says it's Victor's, but I don't know if that's enough. Today I could reread the review I skipped and see whether it actually makes the \"his own choice\" argument or just mentions the murders."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Rereading that review today to test it against your own \"his own choice\" idea is a good, small step, and it's fine not to be sure yet what will tell the two apart.\n\nNext step: reread the review I skipped and see whether it actually makes the \"his own choice\" argument or just mentions the murders."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I reread the review today and I think it mostly just mentions the murders, not the choice part. But I'm still not sure, and I don't know yet if one review is enough or if I need a whole article that argues it."
+  }
+ ]
+}

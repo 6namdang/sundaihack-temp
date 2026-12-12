@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v2__G-HUM-M-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v2",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Six interviews done and all transcribed is real groundwork, and you've already named what's missing: the step from interviews to argument.\n\nIf a neighbour doubted what you concluded about the change, what would they need to see to be convinced? And which small part of those 90 pages has stuck with you most, and what does it make you wonder?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Um, I think they'd want to hear the actual people saying it, not just me summarising. One part that stuck with me is when someone talked about the corner shop closing, and how nobody really noticed until it was gone. I'm not sure what that means for the argument though, or whether it's even the right bit to build on."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You've already got two useful things: your reader needs to hear people in their own words, and one moment has caught your attention. You don't have to know yet whether it's the right one.\n\nWhen you think about \"nobody really noticed until it was gone,\" what does it make you curious or unsure about? And what might you find in your interviews that would tell you your interest in it was leading you astray?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Um, I'm not totally sure. I think I'm curious whether other people in the interviews noticed the shop closing, or if it was only a thing I noticed because I grew up around it. If I went back through the transcripts and only a couple of people mentioned it, I'd probably think I was just reading too much into it."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've just come up with a way your own hunch could turn out wrong, and that's a real step from staring at the pages towards testing an idea.\n\nPicture yourself having gone back through them: how could what you find there still fool you? And what part of that would you want to try first, today?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I'm honestly still not sure. I think I'd look for whether the shop comes up in other interviews, but I don't know how I'd count that without it just being a feeling. I'll try searching the transcripts for \"shop\" and the other words people used for it, and see whether it's more than one or two people."
+  }
+ ]
+}

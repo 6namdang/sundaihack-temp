@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-STEM-E-U__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-STEM-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "These are the same 12 plants measured twice, so what matters is how much each plant changed, which means a paired t-test.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "That feels paired to me since each plant has a before and an after number.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "you tied each before number to an after number from the same plant.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Fact: A paired t-test is for two measurements linked one-to-one, such as from the same individual. An independent (two-sample) t-test is for two separate, unrelated groups.\n\nThinking of other studies you've read or done, which kind of setup does yours most resemble, and why?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok so the same 12 plants, measured before and after? That feels paired to me since each plant has a before and an after number. But I'm not totally sure if that's the right reasoning or if I'm just guessing because it sounds right."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "You gave a reason, not just a feeling: you tied each before number to an after number from the same plant.\n\nTo test it yourself, imagine a similar-looking study from another field where a paired test would be the wrong choice. What makes it different from yours?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Hmm, a study where a paired test would be wrong... like if I measured 6 plants with the light and 6 different plants without it? Then there's no before and after match, so it's two separate groups. Is that the difference, or is there something else I'm missing?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, your example turns on the right difference: whether each measurement has a natural partner in the other set, so your reasoning for a paired test holds.\n\nSince you asked what else there might be: if your test shows a change, how would you explain to a sceptical researcher from another field what that result says about your grow light?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "I think the answer is paired, since each plant gets a before and after number, so I'll go with that. The helper's question about explaining it to a skeptical researcher is a bit beyond me right now, honestly. I'm still not totally sure I'd defend it if someone pushed back, so I'll probably just check my stats notes tonight and see if the paired t-test example matches mine."
+  }
+ ]
+}

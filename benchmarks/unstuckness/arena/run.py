@@ -193,7 +193,7 @@ def cmd_table(a):
                      "quotes": {k: v.get("quote") for k, v in j.get("markers", {}).items()}, "markers": j.get("markers"),
                      "aha": aha.get(r["blind_id"])})
     arms = {**{k: c.info for k, c in ARMS.items()}, APP_ARM["arm"]: APP_ARM}
-    order = [k for k in ["zikelato_app", "zikelato_educator", "zikelato_educator_v1", "zikelato_educator_v2", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(r["arm"] == k for r in rows)]
+    order = [k for k in ["zikelato_educator", "zikelato_educator_v1", "zikelato_educator_v2", "zikelato_app", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(r["arm"] == k for r in rows)]
     by = lambda key: {arm: {v: summarise([r for r in rows if r["arm"] == arm and r[key] == v])
                             for v in sorted({r[key] for r in rows if r[key]})} for arm in order}
     out = {"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

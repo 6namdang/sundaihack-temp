@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator_v1__G-STEM-M-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator_v1",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I also didn't check the reaction with TLC, so I don't really know if it finished. Would it make sense to run a TLC on the crude mixture before workup",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "Next step: run a TLC on the crude mixture before workup next time",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You've already done something useful: you repeated it, got a low result both times, and have a clear target to compare against.\n\nFrom your first reagent to your final number, where do you actually *know* what happened, and where are you assuming it went as the paper describes?\n\nWhat's the smallest thing you could do today whose result would tell you which part of the process to look at first?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, I think I know the reagents and amounts since I followed the paper exactly. The part I'm less sure about is the workup, like how much I lost when I washed and transferred things. I also didn't check the reaction with TLC, so I don't really know if it finished. Would it make sense to run a TLC on the crude mixture before workup next time?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "That's a sound step to take, because it goes straight at something you said you don't know: whether the reaction finished, separately from anything that happened during workup.\n\nNext step: run a TLC on the crude mixture before workup next time"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm not sure a TLC on the crude would tell me much if I don't have a reference spot for the product, though. Would I need to spot the starting acid and alcohol alongside it? And if the spot for the ester looks faint, does that mean the reaction didn't finish or that I just lost it in workup?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You're asking the right thing before running it: what the plate can actually tell you.\n\nFact: TLC spot intensity isn't a reliable measure of amount, because different compounds show up more or less strongly under the same visualisation method.\n\nFor each thing you might put on the plate, what question would its spot answer for you? And if the reaction hadn't finished, versus if ester were lost in workup, at what point would those two stories look different?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think the starting acid and alcohol spots tell me whether they got used up, and if the acid spot is still strong on the crude plate, the reaction probably didn't finish. I'm still not sure how to tell a lost product from a missing one, though. I'll run the TLC with acid, alcohol, and crude side by side next time and check if the paper gives any reference for the ester."
+  }
+ ]
+}

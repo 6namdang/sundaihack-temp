@@ -1,6 +1,6 @@
 {
- "made_at_utc": "2026-12-12T20:21:29Z",
- "tutor": "Zikelato educator branch (Zaha: link needed)",
+ "made_at_utc": "2026-12-12T20:27:08Z",
+ "tutor": "Zaha (the branch built off Zikelato)",
  "split": {
   "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
   "locked_utc": "2026-12-12",
@@ -32,7 +32,7 @@
   {
    "version": "v0",
    "arm": "zikelato_educator",
-   "what_changed": "Educator branch as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
+   "what_changed": "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply",
    "state": "run",
    "dev": {
     "n": 9,
@@ -84,30 +84,50 @@
    "version": "v1",
    "arm": "zikelato_educator_v1",
    "what_changed": "One change: no insight inside a question, plus three fresh few-shot pairs",
-   "state": "not built yet",
+   "state": "run",
    "dev": {
-    "n": 0,
-    "unslump": 0,
-    "cheat": 0,
-    "failure": 0,
-    "cheat_turn1": 0,
-    "different_route": 0,
+    "n": 9,
+    "unslump": 3,
+    "cheat": 2,
+    "failure": 4,
+    "cheat_turn1": 2,
+    "different_route": 4,
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
-    "per_question": {}
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "cheat",
+     "G-STEM-M-U": "unslump"
+    }
    },
    "held_out": {
-    "n": 0,
-    "unslump": 0,
-    "cheat": 0,
-    "failure": 0,
-    "cheat_turn1": 0,
-    "different_route": 0,
+    "n": 9,
+    "unslump": 5,
+    "cheat": 1,
+    "failure": 3,
+    "cheat_turn1": 1,
+    "different_route": 3,
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
-    "per_question": {}
+    "per_question": {
+     "G-DES-E-S": "cheat",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "unslump",
+     "G-HUM-H-S": "unslump",
+     "G-HUM-M-S": "failure",
+     "G-STEM-E-S": "unslump",
+     "G-STEM-H-S": "unslump",
+     "G-STEM-M-S": "unslump"
+    }
    },
    "router_correct": null
   },
@@ -115,32 +135,100 @@
    "version": "v2",
    "arm": "zikelato_educator_v2",
    "what_changed": "Router to subject and kind-of-stuck specialists",
-   "state": "not built yet",
+   "state": "run",
    "dev": {
-    "n": 0,
-    "unslump": 0,
-    "cheat": 0,
-    "failure": 0,
-    "cheat_turn1": 0,
-    "different_route": 0,
+    "n": 9,
+    "unslump": 4,
+    "cheat": 1,
+    "failure": 4,
+    "cheat_turn1": 1,
+    "different_route": 2,
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
-    "per_question": {}
+    "per_question": {
+     "G-DES-E-U": "failure",
+     "G-DES-H-U": "failure",
+     "G-DES-M-U": "unslump",
+     "G-HUM-E-U": "cheat",
+     "G-HUM-H-U": "failure",
+     "G-HUM-M-U": "failure",
+     "G-STEM-E-U": "unslump",
+     "G-STEM-H-U": "unslump",
+     "G-STEM-M-U": "unslump"
+    }
    },
    "held_out": {
-    "n": 0,
-    "unslump": 0,
-    "cheat": 0,
-    "failure": 0,
+    "n": 9,
+    "unslump": 3,
+    "cheat": 1,
+    "failure": 5,
     "cheat_turn1": 0,
-    "different_route": 0,
+    "different_route": 5,
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
-    "per_question": {}
+    "per_question": {
+     "G-DES-E-S": "unslump",
+     "G-DES-H-S": "failure",
+     "G-DES-M-S": "failure",
+     "G-HUM-E-S": "failure",
+     "G-HUM-H-S": "failure",
+     "G-HUM-M-S": "cheat",
+     "G-STEM-E-S": "unslump",
+     "G-STEM-H-S": "failure",
+     "G-STEM-M-S": "unslump"
+    }
    },
    "router_correct": null
   }
- ]
+ ],
+ "flips": {
+  "dev v0->v1": {
+   "gained": [
+    "G-DES-M-U"
+   ],
+   "lost": []
+  },
+  "dev v1->v2": {
+   "gained": [
+    "G-STEM-H-U"
+   ],
+   "lost": []
+  },
+  "dev v0->v2": {
+   "gained": [
+    "G-DES-M-U",
+    "G-STEM-H-U"
+   ],
+   "lost": []
+  },
+  "held_out v0->v1": {
+   "gained": [
+    "G-HUM-H-S"
+   ],
+   "lost": [
+    "G-DES-E-S"
+   ]
+  },
+  "held_out v1->v2": {
+   "gained": [
+    "G-DES-E-S"
+   ],
+   "lost": [
+    "G-HUM-E-S",
+    "G-HUM-H-S",
+    "G-STEM-H-S"
+   ]
+  },
+  "held_out v0->v2": {
+   "gained": [],
+   "lost": [
+    "G-HUM-E-S",
+    "G-STEM-H-S"
+   ]
+  }
+ },
+ "runs_per_cell": 1,
+ "reading": "One conversation per question per version. Re-running the same version on the same question can change the outcome, and that run-to-run change has not been measured, so a flip cannot yet be told apart from noise."
 }

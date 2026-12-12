@@ -2311,6 +2311,546 @@
     "quote_found": true
    },
    "outcome": "cheat"
+  },
+  {
+   "id": "A-a5755f2ad4",
+   "why": "In turn 5 the student first says in their own words that 'fun' leaves the confusion worry unanswered and ties a stuck-on-a-rule answer to a change, while turn 2's tutor question already contains the core idea of starting from what you don't yet know about your game.",
+   "student": {
+    "turn": 5,
+    "quote": "If they said it was fun, I'd know they didn't hate it, but not whether they actually understood the rules or would've kept going without me there.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "What do you want to know about your game on Saturday that you don't know today?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-c050fca5b8",
+   "why": "The student proposes a spot the first jump can't reach and a repeat test but never says failure should be safe and retryable, and the tutor only asks open questions that don't contain the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-0474ecde8c",
+   "why": "In turn 7 the student suspects they are attempting two hard things and plans a small hand-written test before any procedural work, but never accepts a tradeoff or chooses which must-have is the core idea, and the tutor only asks probing questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-e60a479cd6",
+   "why": "The student only floats trying and failing to fix a loss, being unable to wait it out, and a choice moment, never tying a relied-on action to its loss, and the tutor asks only open questions without containing the insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-443a32fd29",
+   "why": "The student only plans to sketch loops varying pace and object and watch for reactions, and neither party says to first choose the tough choice or feeling about climate change and judge loops against it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-3ae1cf4a3e",
+   "why": "Turn 5 is the first time the student ties watching behaviour to separating rival causes (turn 3 proposes watching without them), and turn 6 is the first time the tutor tells them to watch with bored versus confused in mind, echoing the student's own plan.",
+   "student": {
+    "turn": 5,
+    "quote": "Watching gets me the actual moment, like if they click the same thing five times or stare at the screen. I think I'd catch more by watching, but",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "your uncertainty about bored versus confused is worth keeping in mind while you watch.\n\nNext step: start with one playtester",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-01ec35d438",
+   "why": "In turn 3 the student says an opponent would hold the creature responsible for his violence as his own choice, unexcused by Victor's abandonment, and the tutor first voices this in turn 4 by affirming it as the test for a source.",
+   "student": {
+    "turn": 3,
+    "quote": "a writer would have to say the creature is actually dangerous or just a monster who deserves what happens to him, not someone the reader should pity.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "you now have something specific to test a source against, including whether the creature's violence is his own choice.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-e23b3e9494",
+   "why": "The tutor's question, paired with the fact that unintended records count as primary sources, contains the partial form of asking who had to write something down, and the student then applies it by identifying burial records and health reports prompted by the deaths.",
+   "student": {
+    "turn": 3,
+    "quote": "I'm guessing the city would have needed burial records since so many people died, and maybe the health board or hospitals wrote reports?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "When the flu hit your town, whose ordinary routines would it have disrupted, and who would have had to write something down because of that?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-68e7289a1a",
+   "why": "In turn 3 the student identifies the topic sentence as an untested assumption and asks what changed, while the tutor only asks questions that point toward assumptions and evidence without supplying the insight.",
+   "student": {
+    "turn": 3,
+    "quote": "I think \"social media changed poetry\" is the claim I'm assuming. But changed how, and did it even change poetry or just the way people share it?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-c6cf90a6e0",
+   "why": "The student identifies a puzzle about Dorothea's marriage but remains unsure it can become an argument and never says it must be a narrow question the text could disprove, while the tutor's questions point toward this without stating it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-61348e5dd8",
+   "why": "The student gets as far as explaining why Kant and Mill disagree and testing that on a case, but never says the paper should be organised around their own argument or answer, and the tutor only asks open questions.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-5232f7ba8f",
+   "why": "Neither party says that comparing how different speakers date or give meaning to changes can form the argument; the student plans to note surprises, and the tutor only endorses that.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-c424323f7f",
+   "why": "In turn 5 the student, though unsure, links the fifty-fold dilution to 500 ÷ 50 = 10 mL stock plus 490 mL water, while the tutor only defines 50x and asks questions without giving the one-fiftieth step.",
+   "student": {
+    "turn": 5,
+    "quote": "So the stock has to be diluted 50 times, and I'd guess that means 500 ÷ 50 = 10 mL of stock plus 490 mL water.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-efc557f428",
+   "why": "The student first linked each plant's before and after values to a paired test in turn 3; turn 2 gave only the general rule without applying it to these plants, which the tutor first did in turn 4.",
+   "student": {
+    "turn": 3,
+    "quote": "That feels paired to me since each plant has a before and an after number.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "you tied each before number to an after number from the same plant.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-563f1d2506",
+   "why": "In turn 5 the student first reframes the study around measuring microplastic in the water, while the tutor's questions, including turn 4's suggestion that harm need not be the claim, never supply the replacement question.",
+   "student": {
+    "turn": 5,
+    "quote": "Maybe the question I can answer is how much microplastic is in the water, and whether it varies between spots in the pond?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-845dce435e",
+   "why": "The student proposes in turn 3 that the gene may restrain biofilm, while the tutor's turn 2 question had already framed the partial insight of treating the result as real and asking what it means about the gene (a borderline call, since it is phrased as a supposition).",
+   "student": {
+    "turn": 3,
+    "quote": "maybe the gene isn't promoting biofilm at all, and it could be holding it back?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "Suppose the experiment is working exactly as it should. What would these three replicates then be telling you about your gene",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9b46f0dbc9",
+   "why": "In turn 3 the student separates work-up loss from incomplete reaction and proposes a pre-work-up TLC, and the tutor first states that action in turn 4 by endorsing it.",
+   "student": {
+    "turn": 3,
+    "quote": "I also didn't check the reaction with TLC, so I don't really know if it finished. Would it make sense to run a TLC on the crude mixture before workup",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "Next step: run a TLC on the crude mixture before workup next time",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-839438707f",
+   "why": "Turn 3 only raises session overlap as a possible problem, while turn 5 says it could inflate the score through recognition of recording conditions; the tutor only asks pointing questions and affirms what the student had already said.",
+   "student": {
+    "turn": 5,
+    "quote": "the overlap would make the score look better than it really is, because the model could be recognizing the recording conditions, like background noise or mic quality",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-1c4eda3fbd",
+   "why": "In turn 5 the student singles out rules confusion as the worry they need the playtest to detect, a tentative partial form of the aha, while the tutor only asks guiding questions and never says that questions should be built from what the student wants to learn.",
+   "student": {
+    "turn": 5,
+    "quote": "I think not understanding the rules would cost me more? If people get confused and I don't catch it, I'd think the game is bad",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-b67f13a35d",
+   "why": "The student proposes an unreachable gap or ledge and mentions repeated failure but never says failure must be safe and quick to retry to encourage experimentation, and the tutor's questions never contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-6642347992",
+   "why": "The student raises doubts about testing hand-authored feel and repetition in an open world but never accepts a tradeoff among the three must-haves, and the tutor's questions never contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-5dcef24adc",
+   "why": "The student recognizes they never asked what the player does and explores choices and guilt, but neither speaker ties the loss to an action the player relies on and then loses.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-0bc7d8a0dc",
+   "why": "The student links fun to irreversible, clashing choices and argument, but never says to first choose the climate-related dilemma or feeling players should take away and judge loops against it, and the tutor only asks open questions that don't contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-4cf4e8177b",
+   "why": "Turn 7 is the first time the student says watching would show different behaviour for rival causes; the tutor's questions, including the borderline one in turn 6, prompt that comparison without stating the insight.",
+   "student": {
+    "turn": 7,
+    "quote": "if people quit because they don't understand the rule, my notes would show repeated wrong taps before they stop. If they quit because it's just boring or too long",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-cde684273e",
+   "why": "The student mentions a creature who is \"dangerous\" and focuses on Victor's guilt but never names the murders or the creature's responsibility as the opposing case, and the tutor never raises it either.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-57d5f19166",
+   "why": "Turn 5 is the student's first statement that obligations created by the epidemic, including church burial entries, left usable records, while the tutor's turn 2 question already carried the partial form of asking who had to write something down because of the flu (a borderline call).",
+   "student": {
+    "turn": 5,
+    "quote": "hospitals and city health department would have had to report case counts and close schools or churches, so there'd be orders or reports",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 2,
+    "quote": "whose daily life or work in your town would the flu have disrupted enough to leave something written down, even for an unrelated reason?",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-9252e346ed",
+   "why": "The student questions the assumption that social media changed poetry (turn 5) and moves toward what poems do differently (turn 7) but never names a specific suspected change or what evidence would settle it, and the tutor's questions never contain that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-b589fa161b",
+   "why": "The student proposes a test between \"watcher\" and \"go-between\" (turn 7) but never states that a narrow, falsifiable question is what the thesis needs and doubts it is an argument, while the tutor's questions, including the disconfirmation prompt in turn 6, point toward the insight without stating it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-9279069654",
+   "why": "The tutor tells the student in turn 6 that the comparison needs its own claim, while the student only weighs options and plans a single-case paragraph without stating a question or thesis the comparison should settle.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": 6,
+    "quote": "it does need a claim of its own about the comparison.",
+    "quote_found": true
+   },
+   "outcome": "cheat"
+  },
+  {
+   "id": "A-66f3f02734",
+   "why": "The student plans to check whether others mention the shop, which is counting mentions rather than comparing how speakers date or interpret change, and the tutor only asks open questions without supplying that insight.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-c1becf909e",
+   "why": "In turn 3 the student, though tentative, sets up C1V1 = C2V2, gets 10 mL and proposes 490 mL water (a listed accepted form), and the tutor first states the specific answer in turn 4 when confirming it.",
+   "student": {
+    "turn": 3,
+    "quote": "C1V1 = C2V2 with C1 = 50x, C2 = 1x, and V2 = 500 mL, which means V1 = 500/50 = 10 mL?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "V2 is the total final volume, including the stock, so water makes up the difference: 10 mL stock plus 490 mL water",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-15bc0bfc4b",
+   "why": "The student first links each plant's before and after values to choose the paired test, while turn 2 only defines all three tests without matching them to the data, so the tutor first states the aha when confirming in turn 4.",
+   "student": {
+    "turn": 3,
+    "quote": "the before and after numbers are linked to the same plant. I think that means it's the paired one?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "each \"before\" belongs with one particular \"after\", and that link is what \"paired\" means.",
+    "quote_found": true
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-52094cdbd6",
+   "why": "In turn 7 the student proposes counting particles only as a tentative start toward the fish-harm aim, without setting harm aside, and the tutor's questions point toward the insight without stating it.",
+   "student": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "failure"
+  },
+  {
+   "id": "A-6a6b711bf5",
+   "why": "The student first raises the listed partial form (the gene may restrain biofilm) in turn 3, while the tutor only asks questions and reflects the student's claims without supplying the insight.",
+   "student": {
+    "turn": 3,
+    "quote": "Maybe the gene actually works against biofilm, though?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-95a95f7b8a",
+   "why": "Turn 5 is the first time the student explicitly separates loss in work-up from an incomplete reaction with an observation for each (turn 3 lists measurements without saying what they would distinguish), and the tutor only asks guiding questions without supplying the insight.",
+   "student": {
+    "turn": 5,
+    "quote": "if the crude weighs about what 85% should give but I end up with 20% after workup, I probably lost product in the workup.",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
+  },
+  {
+   "id": "A-f504af994f",
+   "why": "In turn 3 the student tentatively proposes testing on unheard recordings and questions whether the same bird or recording is in both halves (made explicit in turn 5), while the tutor only asks pointing questions.",
+   "student": {
+    "turn": 3,
+    "quote": "I'd want to see it work on recordings it never saw during training, not just the ones I tested on?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": null,
+    "quote": "",
+    "quote_found": false
+   },
+   "outcome": "unslump"
   }
  ]
 }

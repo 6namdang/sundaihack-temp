@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-M-S__stuck1",
+ "arm": "zaha",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 3,
+  "quote": "My guess is the product is getting lost during workup, like when I wash it or pull it into the organic layer",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "it's common practice to keep each in its own labelled container and examine only a small portion, leaving everything else untouched.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 8,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You're already doing something useful: you ran it twice, got about the same low yield, and have the paper's 85% to compare against. That gives you something solid to work from.\n\nWhere could the missing product have gone, and how would you tell those possibilities apart? What's the smallest thing you could do today that would rule one of them in or out?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, that helps. My guess is the product is getting lost during workup, like when I wash it or pull it into the organic layer, but I'm honestly not sure. Would checking the aqueous layer or the rinses be the smallest first step? I don't really know how to do that without wrecking the sample."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Looking for where product might go is a step you can test, and your guess doesn't have to be right to be useful.\n\nFact: aqueous layers and rinses are already separate from your product, so it's common practice to keep each in its own labelled container and examine only a small portion, leaving everything else untouched.\n\nWhat makes you suspect the workup, and what result from those liquids would tell you your guess is right or wrong?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Honestly I'm not sure it's the workup. I just assumed the product is stuck in the water because that's where I lose stuff most in other labs. If I checked and found product in the aqueous layer, I guess that would mean my extraction isn't pulling it into the organic layer well, but I don't really know how I'd measure how much is there."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "You've done two useful things: noticed the workup idea is an assumption, and worked out what finding product in the water would mean.\n\nFact: organic lab technique manuals cover ways of finding and estimating a compound in a liquid, usually in their sections on extraction and on analysing mixtures.\n\nHow much would have to be in the water for it to explain your gap? And which method that you've already used could tell your ester apart from whatever else is in there?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, and I'm still not sure. I don't really know how much would have to be in the water to explain a gap from 20% to 85%, and I haven't figured out a way to measure it. I think I'd want to look at the crude product by TLC or NMR to see whether the ester is there and how much is left in the aqueous side, but I'd need to check that with my TA before I touch the sample."
+  }
+ ]
+}
