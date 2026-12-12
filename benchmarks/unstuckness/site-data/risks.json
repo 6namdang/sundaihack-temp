@@ -21,9 +21,10 @@
       },
       {
         "what": "EU AI Act risk tiers, European Commission description",
-        "url": "C:/Temp/zikelato-bench/research/responsible-ai-education.md",
+        "url": "",
         "read": "PART",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "EU AI Act Annex III text itself",
@@ -67,9 +68,10 @@
       },
       {
         "what": "Documented district chatbot deployment and wind-down",
-        "url": "C:/Temp/zikelato-bench/research/responsible-ai-education.md",
+        "url": "",
         "read": "PART",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -96,7 +98,7 @@
     "group": "risks",
     "kid": "Here is what someone sceptical would say about our own work, and what we would honestly reply.",
     "tldr": "A judge has four good objections: the model grades its own homework; eighteen traces is nothing; a label is not learning; and the stuck label may be unreliable. Each has an answer that concedes the real part. A project that volunteers its own objections is read as competent, not weak.",
-    "body": "### 1. \"Your model wrote the traces and your model grades them.\"\n\n**Conceded, and it is the sharpest one.** Two models from the same family agreeing is weaker evidence than two families agreeing. We attempted a second family as an independent judge and **could not get it running in time**, so our reliability figure is **within-family**. The smaller model's agreement (18/18 outcome, 15/18 six bins) is a second model, not a second family, and does not close the objection.\n\n**What does partly answer it:** the ablation. Holding the model constant and removing only the rubric drops six-bin accuracy from 17/18 to 10/18, so the result is carried by the instrument rather than by one model's disposition. See [[overview]].\n\n### 2. \"Eighteen traces is nothing.\"\n\n**Correct.** It is a smoke test of *applicability* — the rubric can be applied and returns quotable evidence — not a validation of the labels. And **18/18 means the gold set is too easy**, which leaves no headroom to detect the next improvement. The honest next step is adversarial traces near the boundary.\n\n### 3. \"A label in a conversation is not learning.\"\n\n**Correct, and we never claim otherwise.** Every number we have describes the conversation, not what the student can do next week. The literature is blunt about this: where an unassisted follow-up test exists, **no withholding arm has beaten having no AI at all**. What is established is that unrestricted answer-giving *harms* later unassisted performance and that hint-shaping largely removes that harm — **protection, not addition**. See [[evidence-withholding]].\n\n### 4. \"How do you know your 'stuck' label is right?\"\n\n**The strongest single answer in the project.** We did not invent the label — we adopted a published codebook whose model-versus-human agreement is **Cohen's kappa .84** against two expert annotators on a 1,260-session corpus. We changed exactly one element (recovery, since a research conversation has no correct answer to reach) and **we declare that change** rather than inheriting the published figure for it. See [[evidence-codebook]].\n\n**And the calibration that keeps this honest:** in educational data mining, *\"even expert coders only achieve Kappa values around 0.6 or 0.7.\"* Two labellers landing at 0.65 is normal practice, not a failure — and saying so with the citation is stronger than apologising for it.",
+    "body": "### 1. \"Your model wrote the traces and your model grades them.\"\n\n**Conceded, and it is the sharpest one.** Two models from the same family agreeing is weaker evidence than two families agreeing. We attempted a second family as an independent judge and **could not get it running in time**, so our reliability figure is **within-family**. The smaller model's agreement (18/18 outcome, 15/18 six bins) is a second model, not a second family, and does not close the objection.\n\n**What does partly answer it:** the ablation. Holding the model constant and removing only the rubric drops six-bin accuracy from 17/18 to 10/18, so the result is carried by the instrument rather than by one model's disposition. See [[overview]].\n\n### 2. \"Eighteen traces is nothing.\"\n\n**Correct.** It is a smoke test of *applicability* — the rubric can be applied and returns quotable evidence — not a validation of the labels. And **18/18 means the gold set is too easy**, which leaves no headroom to detect the next improvement. The honest next step is adversarial traces near the boundary.\n\n### 3. \"A label in a conversation is not learning.\"\n\n**Correct, and we never claim otherwise.** Every number we have describes the conversation, not what the student can do next week. The literature is blunt about this: where an unassisted follow-up test exists, **no withholding arm has beaten having no AI at all**. What is established is that unrestricted answer-giving *harms* later unassisted performance and that hint-shaping largely removes that harm — **protection, not addition**. See [[evidence-withholding]].\n\n### 4. \"How do you know your 'stuck' label is right?\"\n\n**The strongest single answer in the project.** We did not invent the label — we adopted a published codebook whose model-versus-human agreement is **Cohen's kappa .84** against two expert annotators on a 1,260-session corpus. We changed exactly one element (recovery, since a research conversation has no correct answer to reach) and **we declare that change** rather than inheriting the published figure for it. See [[evidence-codebook]].\n\n**And the calibration that keeps this honest:** in educational data mining, *\"even expert coders only achieve Kappa values around 0.6 or 0.7.\"* Two labellers landing at 0.65 is normal practice, not a failure — and saying so with the citation is stronger than apologising for it.\n\n**Updated:** objection 2 is now partly answered — see [[evidence-boundary|a harder set written by a different model]]. Objections 1, 3 and 4 stand unchanged, and objection 1 (same model family) is still the sharpest.",
     "sources": [
       {
         "what": "Benchmark results and ablation on 18 synthetic traces, this project",
@@ -112,9 +114,10 @@
       },
       {
         "what": "Baker et al. 2012, realistic expert-coder agreement",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -127,6 +130,40 @@
         "label": "rubric ablation, six bins",
         "value": "17/18 with rubric vs 10/18 without",
         "comparison_arm": "the same model, rubric removed"
+      }
+    ]
+  },
+  {
+    "id": "risks-leaky-control",
+    "title": "Our own control scored 7 out of 7 and that is why we threw it out",
+    "group": "risks",
+    "kid": "A test that was supposed to be impossible was passed perfectly. So the test was broken, not the model.",
+    "tldr": "We built a forced-choice control to measure what the model could do with no tool at all. It scored 7 of 7 against a chance rate of 1 in 4, while reporting that it recognised none of the items. A control that cannot fail is not a control, so the result is evidence about our test, not about the model. We found three ways our own items leaked.",
+    "body": "### What it was meant to do\n\nA **tool-off baseline**: given a research start state and four options — the one real next step plus three plausible near-misses we wrote — can a model with no tool pick the real one? If it can, then our tool is not adding anything a model already knows.\n\n### What happened\n\n**7 of 7 correct, against a chance rate of 1 in 4** — while the model reported it **recognised none of the items**. So it was not remembering them. It was reading something in the items themselves.\n\n**A control that cannot fail is not a control.** The honest reading is that this says nothing about the model and everything about our test, so the test is withdrawn rather than reported as a baseline.\n\n### The three leaks we found in our own items\n\nThis is the useful part, because each one generalises to any forced-choice item anyone builds:\n\n1. **The start-state text named the gap.** Describing where the researcher is stuck tends to describe the shape of the step out of it. The right answer was in the question.\n2. **One real option kept its result.** The genuine next step was written from what actually happened, so it carried a trace of the outcome — a tense, a specific number, a certainty the invented options could not have.\n3. **The real option differed in length.** Real text and written-to-order text have different shapes. A model does not need to understand the science to notice that one option was not generated by the same process as the other three.\n\n**The general principle: a multiple-choice item leaks whenever the correct option was produced by a different process from the distractors.** This is why the same failure shows up in exam-question generation, in retrieval benchmarks whose negatives are sampled rather than hand-built, and in image datasets where the target was photographed differently from the foils. The model learns the production process, not the subject.\n\n### Why this is on the dashboard rather than deleted\n\nTwo reasons, and neither is modesty. **First**, it is what the evidence standards in this room actually ask for. EVAL evaluates on **Institute of Education Sciences standards**, judging *\"additive gains beyond traditional instruction\"* — and a baseline that cannot fail cannot establish an additive gain over anything. Withdrawing it is the standard being applied, not an exception to it. See [[orgs-eval]]. **Second**, it is the strongest possible setup for the result that replaced it — *\"our first control turned out to leak, so we built a harder set written by a different author\"* is the sentence that makes the second number worth believing. See [[evidence-boundary]].\n\nAnd it is a reminder that the easiest result to get by accident is the one you wanted. See [[risks-our-own]].",
+    "sources": [
+      {
+        "what": "Lineage forced-choice control, 7 items, this project",
+        "url": "https://zikelato-bench.ashenoy000.workers.dev",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "EVAL Industry Collaborative, Our Approach (IES standards, additive gains)",
+        "url": "https://www.bu.edu/hic/eval-our-approach/",
+        "read": "FULL",
+        "tier": "T1"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "lineage forced-choice control",
+        "value": "7/7 correct",
+        "comparison_arm": "chance = 1 in 4; the model reported recognising none of the items"
+      },
+      {
+        "label": "status of that baseline",
+        "value": "withdrawn - the items leak",
+        "comparison_arm": "no comparison arm - a decision about our own test"
       }
     ]
   }

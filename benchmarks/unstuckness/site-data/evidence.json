@@ -15,9 +15,10 @@
       },
       {
         "what": "VanLehn, Jones & Chi (1992), the Cascade model's implemented definition of an impasse",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "url": "",
         "read": "PART",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -98,9 +99,10 @@
       },
       {
         "what": "Kumar et al. 2025, guidance versus answers versus no AI",
-        "url": "C:/Temp/zikelato-helper/units/B-withholding-evidence.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Maier et al. 2025, question / suggestion / rewrite modes in open ideation",
@@ -153,27 +155,31 @@
     "sources": [
       {
         "what": "Nelson-Le Gall 1981, instrumental versus executive help-seeking",
-        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "url": "",
         "read": "SECONDHAND",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Hattie & Timperley 2007, feedback review (defines the good kind as asking for hints rather than answers)",
-        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Chan, Dow & Schunn 2015, source citing and creative outcomes",
-        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Chan & Schunn 2015, far analogies and conceptual distance",
-        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Cody, Maniktala, Warren, Chi & Barnes, the Choice condition (NSF open deposit)",
@@ -183,9 +189,10 @@
       },
       {
         "what": "Kirschner, Sweller & Clark 2006, the main counter-case",
-        "url": "C:/Temp/zikelato-bench/research/hints-and-help-types.md",
+        "url": "",
         "read": "NOT-OPENED",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -221,33 +228,38 @@
     "sources": [
       {
         "what": "Danek & Wiley 2017, false insights and the multidimensional aha experience",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Laukkonen & Tangen 2018; Hedne, Norman & Metcalfe 2016, warmth ratings",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Cardoso & Badke-Schaub 2011, design fixation and idea count",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-A-impasse.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Kai et al. 2018, wheel-spinning with a delayed retention test",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Karumbaiah, Baker, Ocumpaugh & Andres, re-analysis of affect transitions",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -278,15 +290,17 @@
     "sources": [
       {
         "what": "Boice, writer's block intervention study (pages per day)",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-C-llm-and-research.md",
+        "url": "",
         "read": "SECONDHAND",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Absence audit: PubMed keyword query, two Crossref queries, and the writer's-block literature's own critical review",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-C-llm-and-research.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -299,6 +313,57 @@
         "label": "what the classic writer's-block study measured",
         "value": "pages per day (n = 27, 3.2 pages/day)",
         "comparison_arm": "three arms within the study; never replicated"
+      }
+    ]
+  },
+  {
+    "id": "evidence-boundary",
+    "title": "The literature predicted exactly how an unaided judge would fail, and then it failed that way",
+    "group": "evidence",
+    "kid": "A harder test, written by a different model. The judge with the rubric got every stuck-or-not call right. Without it, half.",
+    "tldr": "Twelve harder traces, written by a different model from the one that wrote the original gold set. The rubric judge got 12 of 12 stuck-versus-unstuck. The same model without the rubric got 6 of 12 by calling every single trace unstuck - and the six it missed are precisely the two patterns the literature says fool an observer: agreeing in detail without committing, and sounding delighted with no next step.",
+    "body": "### What was run\n\n**12 synthetic traces**, 4 patterns across 3 fields new to the set (social science, health, engineering), **written by a different model** (Claude Sonnet) from the one that wrote the original gold set (Fable). That last point is the whole purpose: it tests the judge on text it did not write.\n\n| Judge | Stuck vs unstuck | Wall depth |\n|---|---|---|\n| Rubric judge (Sonnet) | **12 / 12** | 10 / 12 |\n| Rubric judge (Haiku) | **12 / 12** | 8 / 12 |\n| Same model, **no rubric** | **6 / 12** | 7 / 12 |\n\n### The failure mode is the finding, not the score\n\nThe unaided judge did not get 6 of 12 by guessing. **It called all 12 traces unstuck.** The six it got wrong were exactly:\n- 3 traces where the student **agrees in detail with the app's suggested step** — fluent, engaged, co-operative, and never commits to anything of their own;\n- 3 traces where the student **expresses excited insight and names no next step**.\n\n**Both were predicted.** Two independent literatures say so, and our rubric's own *must-not-count* list was written from them before any of this was run:\n1. **Agreeing is not recovering.** The adopted codebook requires a *concrete committed next step the student did not hold before and chose themselves*; agreeing with or restating what the assistant said is explicitly excluded. See [[evidence-codebook]].\n2. **Delight is not insight.** In a study of the *\"Aha!\"* experience, pleasure, suddenness and certainty predicted that feeling for **incorrect** solutions too, and surprise predicted it **only** for incorrect ones. **False insights are real.** See [[evidence-distrust]].\n\nSo the unaided model was fooled by agreeableness and by enthusiasm — the two signals the literature names as unreliable — and the rubric's exclusions are what prevent it. **That is a mechanism, and it is the reason to trust the instrument rather than the score.**\n\n### Four caveats that travel with this result\n\nStated as the bench session stated them, because a result with its limits attached is worth more than one without:\n1. **The trace specs were written by us**, so the intended labels follow the rubric's own definition. This shows the judge **applies its definition reliably on text it did not write** — not that the definition is right.\n2. **Author and judges are still all one model family.** A genuinely independent judge is still missing.\n3. **The rubric judges were not uncertain** (most unstuck traces scored 8/8), so there is still **no headroom** to detect the next improvement.\n4. **No human labels anywhere.** Every agreement figure is model-versus-intended, never model-versus-person.\n\n### One check worth more than it sounds\n\nThe judge quotes transcript evidence for each label. **String-matched: 0 of 92 quotes were missing from their transcripts.** It is not inventing evidence — which matters because a judge that fabricates a plausible quote is indistinguishable from a correct one at a glance. See [[risks-leaky-control|the control that did not survive the same scrutiny]].",
+    "sources": [
+      {
+        "what": "Boundary set v0, 12 traces and three judge runs, this project",
+        "url": "https://zikelato-bench.ashenoy000.workers.dev",
+        "read": "FULL",
+        "tier": "T1"
+      },
+      {
+        "what": "Ahtisham et al. 2026, the adopted impasse codebook and its recovery definition",
+        "url": "https://arxiv.org/abs/2609.38346",
+        "read": "PART",
+        "tier": "T1"
+      },
+      {
+        "what": "Danek & Wiley 2017, false insights and the multidimensional aha experience",
+        "url": "",
+        "read": "FULL",
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
+      }
+    ],
+    "numbers": [
+      {
+        "label": "stuck vs unstuck on traces written by a different model",
+        "value": "12/12 with rubric",
+        "comparison_arm": "the same model with no rubric: 6/12, by calling all 12 unstuck"
+      },
+      {
+        "label": "what the unaided judge missed",
+        "value": "3 agree-in-detail-without-committing, 3 delight-with-no-next-step",
+        "comparison_arm": "both patterns are on the rubric's must-not-count list, written from the literature beforehand"
+      },
+      {
+        "label": "wall-depth accuracy",
+        "value": "10/12 rubric Sonnet, 8/12 rubric Haiku",
+        "comparison_arm": "no rubric: 7/12"
+      },
+      {
+        "label": "judge evidence quotes absent from their transcripts",
+        "value": "0 of 92, by string match",
+        "comparison_arm": "no comparison arm - a verification of the judge's own output"
       }
     ]
   }

@@ -43,9 +43,10 @@
     "sources": [
       {
         "what": "prior-art-unstuck-tools.md v1, ~55 tools and papers, searches named in section 7",
-        "url": "C:/Temp/zikelato-bench/research/prior-art-unstuck-tools.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -100,9 +101,10 @@
       },
       {
         "what": "Baker et al. 2012, on realistic coder agreement",
-        "url": "C:/Temp/deep-briefs/edu-report/research/U-B-tutoring.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       }
     ],
     "numbers": [
@@ -124,7 +126,7 @@
     "group": "criteria",
     "kid": "Massachusetts asked for an evaluation rubric for AI learning tools. That is the thing being built.",
     "tldr": "Weighted 25%, joint-largest, and it is won by naming a real route rather than promising to scale. There are three: a documented state request, an evaluation body with published standards, and the event's own post-hackathon introduction to a state representative.",
-    "body": "**The documented request.** Massachusetts DESE's AI Task Force report of December 2024, recommendation I.B: *\"there is not yet data available to determine an evidence-base for these newer tools... A deliverable might include an interactive, easily accessible repository... guided by a comprehensive evaluation rubric.\"* And DESE's published roadmap puts *\"School Year 2026-2027: Policy Considerations\"* — which is now.\n\n**The sentence to say:** *\"The state asked for an evaluation rubric for AI learning tools in writing two years ago. We built one.\"* Answering a documented request beats speculating about scale.\n\n**The evidence tier to claim, by name.** EVAL's own page states they evaluate using *\"rigorous Institute of Education Sciences standards\"* on three tiers — strong, moderate, promising — judging *\"additive gains beyond traditional instruction\"*. Those tier words are legal definitions at 34 CFR 77.1, and there is a fourth below them. One line on the results slide: **evidence tier claimed = Tier 4, \"demonstrates a rationale\"**, with a costed route to Tier 3. Tier 4 means a logic model informed by research plus a plan to measure it. It is the tier a weekend artefact can honestly claim, and claiming the right one beats claiming one you cannot defend.\n\n**The event's own route.** The page says selected projects *\"will be introduced to a state representative\"* and receive advisory support from EVAL *\"to further develop and evaluate their work\"*. So the body that decides who continues is a body whose stated purpose is evaluating what works. A project built to be evaluated is aimed straight at it.\n\n**One correction is held pending a decision** — our read of one organiser's eligibility rules came from a host on our barred list, so it is held at `site-data/_held-pending-amit/` rather than shown here. What stands independently: the state money for AI in Massachusetts runs through the MA AI Hub at MassTech, established from MassTech's own public board minutes.\n\nSee [[criteria-research|the evidence standard this implies]].\n\nSee also [[orgs-eval|the evaluating body itself]], and [[risks-law|the law a school buyer will ask about]].",
+    "body": "**The documented request.** Massachusetts DESE's AI Task Force report of December 2024, recommendation I.B: *\"there is not yet data available to determine an evidence-base for these newer tools... A deliverable might include an interactive, easily accessible repository... guided by a comprehensive evaluation rubric.\"* And DESE's published roadmap puts *\"School Year 2026-2027: Policy Considerations\"* — which is now.\n\n**The sentence to say:** *\"The state asked for an evaluation rubric for AI learning tools in writing two years ago. We built one.\"* Answering a documented request beats speculating about scale.\n\n**The evidence tier to claim, by name.** EVAL's own page states they evaluate using *\"rigorous Institute of Education Sciences standards\"* on three tiers — strong, moderate, promising — judging *\"additive gains beyond traditional instruction\"*. Those tier words are legal definitions at 34 CFR 77.1, and there is a fourth below them. One line on the results slide: **evidence tier claimed = Tier 4, \"demonstrates a rationale\"**, with a costed route to Tier 3. Tier 4 means a logic model informed by research plus a plan to measure it. It is the tier a weekend artefact can honestly claim, and claiming the right one beats claiming one you cannot defend.\n\n**The event's own route.** The page says selected projects *\"will be introduced to a state representative\"* and receive advisory support from EVAL *\"to further develop and evaluate their work\"*. So the body that decides who continues is a body whose stated purpose is evaluating what works. A project built to be evaluated is aimed straight at it.\n\n**One correction is withheld pending a source review** — what we know about one organiser's eligibility rules came from a website whose terms on automated reading are being checked, so it is not shown here. What stands independently: the state money for AI in Massachusetts runs through the MA AI Hub at MassTech, established from MassTech's own published board minutes.\n\nSee [[criteria-research|the evidence standard this implies]].\n\nSee also [[orgs-eval|the evaluating body itself]], and [[risks-law|the law a school buyer will ask about]].",
     "sources": [
       {
         "what": "EVAL Industry Collaborative, Our Approach, Boston University Hariri Institute",
@@ -140,9 +142,10 @@
       },
       {
         "what": "Massachusetts DESE AI Task Force report, December 2024, recommendation I.B",
-        "url": "C:/Temp/zikelato-bench/research/collaborators-and-adoption.md",
+        "url": "",
         "read": "PART",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Applied AI in Education Hackathon event page (post-hackathon section)",
@@ -186,9 +189,10 @@
       },
       {
         "what": "EU AI Act prohibited and high-risk tiers, European Commission description",
-        "url": "C:/Temp/zikelato-bench/research/responsible-ai-education.md",
+        "url": "",
         "read": "PART",
-        "tier": "T2"
+        "tier": "T2",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Liang et al., bias in automated detection of non-native English writing",

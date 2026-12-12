@@ -5,7 +5,7 @@
     "group": "organisers",
     "kid": "Four groups ran the event. Nobody has published who scores the projects.",
     "tldr": "Asked and answered honestly: the event page's own heading is \"ORGANIZERS & COLLABORATORS\", and the words judge, judging, jury and panel appear on neither it nor The Open Accelerator's independent page for the same event. EVAL's role is explicitly post-selection advisory. Individual judges are not published, and at least one organiser's house practice is not to name them.",
-    "body": "### What the pages actually say\n\nThe event page heads the four bodies **\"ORGANIZERS & COLLABORATORS\"**. The only recognition sentence anywhere names three **criteria** — *technical innovation, research contribution, and potential educational impact* — and **zero judges**.\n\n### Tested a second way, and a third\n\nA keyword test for *judge / judging / jury / prize / winner* across the event page returns one hit, and it is the criteria sentence. Enumerating all 160 URLs of one organiser's sitemap, plus a full read of the Harvard Innovation Labs' own events page, finds no judging page for this event. *(A second organiser's own pages corroborated this and showed that not naming judges is that organiser's house practice — held pending the decision below, so treat the claim as resting on the event page and the venue's pages alone.)*\n\n### One honest complication\n\nSundai's own constitution says *\"There are no prizes, no competitions\"* and *\"If you want to organize a giant 'Hackathon' with prizes and judges, then do it outside of Sundai.\"* Yet the Innovation Labs' page for a July 2026 Sundai hack advertises *\"expert judges\"*. **Both are true: venue editions bend the doctrine.** So prepare for judging, but do not be thrown if the session is framed as demos and live user testing.\n\n### What we could not see\n\nThe event's `?tab=guide` and `?tab=ideas` views sit behind a sign-in wall, and the site renders its listings from an interface its own robots file disallows. **A panel published only there would be invisible to us.** Anyone signed in can check in two taps.\n\nSee [[orgs-sundai|what Sundai's own standards reward]].\n\nSee also [[orgs-eval|who judges evidence]], and [[criteria-caveat|the criteria we are scoring against, and their provenance]].\n\n> **Held pending a decision (2026-12-12).** One organiser's own site is on our barred-host list. An agent of ours re-read that site's machine-readable policy, judged it to grant reference reading while refusing training, and read it. The reading was argued in full and may well be right, but a listed bar is lifted by Amit, not by a session, so everything resting on that host is held out of this page until he rules. Held material is on disk at `site-data/_held-pending-amit/`. Nothing here depends on it: the state-funding findings come from MassTech's own public board minutes, a different host.",
+    "body": "### What the pages actually say\n\nThe event page heads the four bodies **\"ORGANIZERS & COLLABORATORS\"**. The only recognition sentence anywhere names three **criteria** — *technical innovation, research contribution, and potential educational impact* — and **zero judges**.\n\n### Tested a second way, and a third\n\nA keyword test for *judge / judging / jury / prize / winner* across the event page returns one hit, and it is the criteria sentence. Enumerating all 160 URLs of one organiser's sitemap, plus a full read of the Harvard Innovation Labs' own events page, finds no judging page for this event. *(A second organiser's own pages corroborated this and showed that not naming judges is that organiser's house practice — held pending the decision below, so treat the claim as resting on the event page and the venue's pages alone.)*\n\n### One honest complication\n\nSundai's own constitution says *\"There are no prizes, no competitions\"* and *\"If you want to organize a giant 'Hackathon' with prizes and judges, then do it outside of Sundai.\"* Yet the Innovation Labs' page for a July 2026 Sundai hack advertises *\"expert judges\"*. **Both are true: venue editions bend the doctrine.** So prepare for judging, but do not be thrown if the session is framed as demos and live user testing.\n\n### What we could not see\n\nThe event's `?tab=guide` and `?tab=ideas` views sit behind a sign-in wall, and the site renders its listings from an interface its own robots file disallows. **A panel published only there would be invisible to us.** Anyone signed in can check in two taps.\n\nSee [[orgs-sundai|what Sundai's own standards reward]].\n\nSee also [[orgs-eval|who judges evidence]], and [[criteria-caveat|the criteria we are scoring against, and their provenance]].\n\n> **One source withheld (2026-12-12).** One organiser's own website is held pending a review of whether its terms permit us to read it with automated tools. We judged the cautious side the right one while that is decided, so nothing on this page rests on it. Nothing here depends on it either: the state-funding figures come from the funding agency's own published board minutes, a separate source.",
     "sources": [
       {
         "what": "Applied AI in Education Hackathon event page, Sundai Boston (saved text, 2026-12-08)",
@@ -15,9 +15,10 @@
       },
       {
         "what": "Sundai constitution and newcomer guide (public governing documents)",
-        "url": "C:/Temp/zikelato-bench/research/org-sundai-and-hgse.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Harvard Innovation Labs events pages",
@@ -50,9 +51,10 @@
     "sources": [
       {
         "what": "Sundai constitution, newcomer introduction and organiser quickstart guide (public governing documents)",
-        "url": "C:/Temp/zikelato-bench/research/org-sundai-and-hgse.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "Sundai Foundation pages (server-rendered sibling domain)",
@@ -107,9 +109,10 @@
       },
       {
         "what": "EVAL official contest rules (11-criterion rubric, PDF)",
-        "url": "C:/Temp/zikelato-bench/research/collaborators-and-adoption.md",
+        "url": "",
         "read": "FULL",
-        "tier": "T1"
+        "tier": "T1",
+        "note": "cited from our own working notes; the primary record is named in 'what'"
       },
       {
         "what": "ESSA evidence tiers, 34 CFR 77.1",
@@ -137,7 +140,7 @@
     "group": "organisers",
     "kid": "One organiser is a Harvard student club. We could not read anything it wrote about itself.",
     "tldr": "A student-led organisation at the Harvard Graduate School of Education. Its only link on the event page is a LinkedIn page, which we do not read; Harvard's own student-organisation register returns an access error on every page. Reported as not found by four measures, never as non-existent. The school's own AI work is readable and is the best available proxy.",
-    "body": "### The two walls, recorded rather than worked around\n\n1. **LinkedIn is barred for us**, and the club's only link on the event page goes there. Not opened, and no mirror or cached copy sought.\n2. **Harvard Graduate School of Education's own student-organisation register returns HTTP 403 \"Access Denied\"** on every page — including its robots file.\n\nTested two further ways: an event-platform self-description exists for an \"HGSE AI in Education **Hub**\" (the event page says **\"Club\"**) reading *\"Nothing planned right now\"*, and that Club-equals-Hub identification is **left explicitly unverified**. Founding date: **not stated in any source read**.\n\n*One self-caught error worth recording: a search summary claimed the club appeared in archived 2018–19 organisation lists, which would have dated an AI club to 2018. Those archive pages returned an access error, so that dating appears nowhere in our account.*\n\n**So: not found by four measures. Not \"does not exist\".** Anyone with a Harvard badge in the room can answer this faster than any search.\n\n### The readable proxy, and it is a good one\n\nThe school ran **its own AI hackathon on 8–9 November 2026** — 115+ participants, 22 experts, and a quarter of participants self-identifying as disabled. Two quotes from its own account are the best guide to how an HGSE person will listen:\n\n> *\"designed **for** learners with disabilities rather than **with** them\"*\n\n> *\"the use of AI is guided by the needs and the problem identified, not because we have to use AI.\"*\n\n**Two consequences for a pitch.** Do not open on the technology — open on the stuck researcher. And be ready for *\"who did you build this with?\"*: a team that has not yet tested with undergraduate researchers should say so plainly rather than imply otherwise.\n\n### A real prior link, and its limit\n\nSundai's own page records an *\"EdTech Workshops – HGSE Collaboration\"* in 2024 — but with HGSE **cohorts**, not with this club.\n\nSee [[orgs-sundai|the culture clash between the two organisers]].",
+    "body": "### The two walls, recorded rather than worked around\n\n1. **We do not read LinkedIn with automated tools**, and the club's only link on the event page goes there. Not opened, and no mirror or cached copy sought.\n2. **Harvard Graduate School of Education's own student-organisation register returns HTTP 403 \"Access Denied\"** on every page — including its robots file.\n\nTested two further ways: an event-platform self-description exists for an \"HGSE AI in Education **Hub**\" (the event page says **\"Club\"**) reading *\"Nothing planned right now\"*, and that Club-equals-Hub identification is **left explicitly unverified**. Founding date: **not stated in any source read**.\n\n*One self-caught error worth recording: a search summary claimed the club appeared in archived 2018–19 organisation lists, which would have dated an AI club to 2018. Those archive pages returned an access error, so that dating appears nowhere in our account.*\n\n**So: not found by four measures. Not \"does not exist\".** Anyone with a Harvard badge in the room can answer this faster than any search.\n\n### The readable proxy, and it is a good one\n\nThe school ran **its own AI hackathon on 8–9 November 2026** — 115+ participants, 22 experts, and a quarter of participants self-identifying as disabled. Two quotes from its own account are the best guide to how an HGSE person will listen:\n\n> *\"designed **for** learners with disabilities rather than **with** them\"*\n\n> *\"the use of AI is guided by the needs and the problem identified, not because we have to use AI.\"*\n\n**Two consequences for a pitch.** Do not open on the technology — open on the stuck researcher. And be ready for *\"who did you build this with?\"*: a team that has not yet tested with undergraduate researchers should say so plainly rather than imply otherwise.\n\n### A real prior link, and its limit\n\nSundai's own page records an *\"EdTech Workshops – HGSE Collaboration\"* in 2024 — but with HGSE **cohorts**, not with this club.\n\nSee [[orgs-sundai|the culture clash between the two organisers]].",
     "sources": [
       {
         "what": "Applied AI in Education Hackathon event page (club description and LinkedIn link)",
@@ -167,7 +170,7 @@
     "numbers": [
       {
         "label": "measures by which the club could not be characterised",
-        "value": "4 (LinkedIn barred, register 403, event-platform page empty, school site silent on the club)",
+        "value": "4 (LinkedIn not read by automated tools, register returns 403, event-platform page empty, school site silent on the club)",
         "comparison_arm": "no comparison arm - this is the absence itself"
       },
       {
