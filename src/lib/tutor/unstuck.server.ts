@@ -33,7 +33,14 @@ import {
   coachTools,
   parseSlumpPick,
   referenceBlock,
+  slumpPlay,
 } from "./unstuck-tools.ts";
+import {
+  pickSpecialist,
+  resolveVersion,
+  specialistBlock,
+  specialistLabel,
+} from "./unstuck-versions.ts";
 
 export type UnstuckInput = Omit<UnstuckRequest, "kind" | "consent"> & {
   abortSignal?: AbortSignal | undefined;
@@ -77,10 +84,13 @@ export async function runUnstuckTurn(
   // providers get the same material through one small routing call.
   const subject = input.subject ?? "other";
   const used: string[] = [];
+  const version = resolveVersion(input.version, process.env);
   const realTools = "call" in models && models.tools === true;
   const tools = realTools ? coachTools(subject, used) : undefined;
   let toolNote = TOOLS_INSTRUCTION;
-  if (!realTools) {
+  // v2 routes every turn before drafting, so the specialist is chosen by the router on every provider.
+  let slumpIsEdge = false;
+  if (!realTools || version === "v2") {
     let slump: string | null = null;
     try {
       slump = parseSlumpPick(
@@ -95,7 +105,14 @@ export async function runUnstuckTurn(
     } catch (error) {
       if (input.abortSignal?.aborted) throw error;
     }
-    toolNote = referenceBlock(slump, subject, used);
+    slumpIsEdge = slump ? slumpPlay(slump)?.edge === true : false;
+    if (!realTools) toolNote = referenceBlock(slump, subject, used);
+  }
+  let specialist = "";
+  if (version === "v2") {
+    const key = pickSpecialist(input.wall, slumpIsEdge);
+    specialist = `\n\n${specialistBlock(key, subject)}`;
+    used.push(specialistLabel(key, subject));
   }
   const system = `${unstuckInstructions({
     problem: input.problem,
@@ -105,7 +122,8 @@ export async function runUnstuckTurn(
     tactics: detectCheatTactics(latest),
     wrap,
     loop,
-  })}\n\n${toolNote}`;
+    version,
+  })}\n\n${toolNote}${specialist}`;
   const result = await runTutorTurn(models, {
     problem: input.problem,
     level: input.level,
@@ -123,6 +141,7 @@ export async function runUnstuckTurn(
     loop,
     wrap,
     used: [...new Set(used)],
+    version,
   };
 }
 

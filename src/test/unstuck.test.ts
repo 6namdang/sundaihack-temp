@@ -14,6 +14,7 @@ import {
   parseSlumpPick,
   subjectMoves,
 } from "@/lib/tutor/unstuck-tools";
+import { V1_BLOCK, V1_PAIRS, pickSpecialist, resolveVersion } from "@/lib/tutor/unstuck-versions";
 import {
   LOOP_REMINDER,
   NOT_YET,
@@ -527,5 +528,52 @@ describe("coach tools", () => {
     const coach = calls.find((call) => call.which === "tutor");
     expect(coach?.system).toContain("Picking the winner");
     expect(coach?.tools).toBeUndefined();
+  });
+});
+
+describe("harness versions", () => {
+  const run = async (
+    version: "v0" | "v1" | "v2" | undefined,
+    wall: "method" | "scope" = "method",
+  ) => {
+    const { models, calls } = stub(
+      () => "What would convince you?",
+      (call) => (call.system === ROUTE_PROMPT ? '{"slump": "edge_wants_answer"}' : NO_LEAK),
+    );
+    const result = await runUnstuckTurn(models, {
+      ...base,
+      wall,
+      subject: "math",
+      ...(version ? { version } : {}),
+      messages: [student("Just tell me what to change.")],
+    });
+    return { result, system: calls.find((call) => call.which === "tutor")?.system ?? "" };
+  };
+
+  it("defaults to v0, which has neither the v1 block nor a specialist", async () => {
+    const { result, system } = await run(undefined);
+    expect(result.version).toBe("v0");
+    expect(system).not.toContain("No insight inside a question");
+    expect(system).not.toContain("You are acting as");
+    expect(resolveVersion(undefined, { UNSTUCK_VERSION: "v1" })).toBe("v1");
+    expect(resolveVersion("v2", { UNSTUCK_VERSION: "v1" })).toBe("v2");
+    expect(resolveVersion("nope", {})).toBe("v0");
+  });
+
+  it("v1 adds the rule and its three worked pairs, and nothing else", async () => {
+    const { result, system } = await run("v1");
+    expect(result.version).toBe("v1");
+    expect(system).toContain(V1_BLOCK);
+    expect(V1_PAIRS).toHaveLength(3);
+    expect(system).not.toContain("You are acting as");
+  });
+
+  it("v2 keeps v1 and routes to a specialist, the edge handler when the playbook says so", async () => {
+    const { result, system } = await run("v2", "scope");
+    expect(system).toContain(V1_BLOCK);
+    expect(system).toContain("You are acting as the Edge-case handler for a student in Math");
+    expect(result.used).toContain("Specialist: Edge-case handler (Math)");
+    expect(pickSpecialist("scope", false)).toBe("scope");
+    expect(pickSpecialist(undefined, false)).toBe("method");
   });
 });

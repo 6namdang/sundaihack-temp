@@ -118,10 +118,28 @@ Deploying is yours to do; nothing here touches production.
    playbook at the bottom. The data is two JSON files in `src/lib/tutor/data/`; a corrected file with the
    same ids is a drop-in replacement.
 
+## Harness versions (for the benchmark)
+
+The coach has three versions, each one named change on top of the last, so a score change can be traced to
+its cause. Choose with the request field `"version"` or the environment variable `UNSTUCK_VERSION`; with
+neither, the app runs v0. All of it is in `src/lib/tutor/unstuck-versions.ts`.
+
+| Version | The one change                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------- |
+| v0      | Baseline: the coach as described above.                                                                    |
+| v1      | A "no insight inside a question" rule with three worked pairs (a leaky question and its clean rewrite).    |
+| v2      | v1 plus a router: each turn goes to a specialist for the wall type (or the edge-case handler) and subject. |
+
+The three worked pairs were written for this file on topics chosen to be absent from the benchmark's
+scenarios; they are not copied from any benchmark question or gold answer. v1 changes the coach's prompt
+only, not the reply check. v2 costs one extra small model call per turn on Claude (the routing call).
+Each turn's output names its version and, on v2, the specialist used. Neither version has been scored
+here: one live turn on each ran correctly, and scoring is the benchmark's job.
+
 ## Checked, and how
 
 - `tsc --noEmit`: clean.
-- `vitest run`: 114 of 114 pass (18 files; 35 of them new).
+- `vitest run`: 117 of 117 pass (18 files; 38 of them new).
 - `npm run dev`, then `/study` returns 200 and each request kind returns the expected status. With a
   placeholder key the request reached Anthropic and was refused for the key (401), which confirms the wiring
   and that `.env.local` reaches the server.

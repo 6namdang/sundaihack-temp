@@ -14,6 +14,7 @@ import {
   type TutorMessage,
 } from "./policy.ts";
 import { SUBJECTS } from "./unstuck-tools.ts";
+import { HARNESS_VERSIONS, V1_BLOCK, type HarnessVersion } from "./unstuck-versions.ts";
 
 // ---------------------------------------------------------------------------
 // Walls: what is missing when a student is stuck.
@@ -274,6 +275,8 @@ export function unstuckInstructions(args: {
   tactics?: CheatTactic[] | undefined;
   wrap?: boolean | undefined;
   loop?: boolean | undefined;
+  /** Harness version: v1 and later add the "no insight inside a question" block. */
+  version?: HarnessVersion | undefined;
 }): string {
   const clean = (value: string) => value.replaceAll("{{", "").replaceAll("}}", "");
   const base = UNSTUCK_SYSTEM_PROMPT.replaceAll(
@@ -284,6 +287,7 @@ export function unstuckInstructions(args: {
     .replaceAll("{{wall}}", args.wall ? `Diagnosed wall: ${WALL_INFO[args.wall].label}.\n` : "")
     .replaceAll("{{problem}}", clean(args.problem));
   const extra = [
+    args.version && args.version !== "v0" ? V1_BLOCK : "",
     args.tactics?.length ? guardReminder(args.tactics) : "",
     args.wrap ? WRAP_REMINDER : "",
     args.loop ? LOOP_REMINDER : "",
@@ -428,6 +432,8 @@ export const unstuckRequestSchema = z
     scoop: z.enum(SCOOPS).optional(),
     /** "What are you researching?" Chooses the subject moves the coach can reach for. */
     subject: z.enum(SUBJECTS).optional(),
+    /** Which version of the coach harness answers (see unstuck-versions.ts). Default v0. */
+    version: z.enum(HARNESS_VERSIONS).optional(),
     /** The student pressed "wrap up". */
     wrap: z.boolean().optional(),
     /** The step already chosen, for the report. */
@@ -453,6 +459,8 @@ export type UnstuckTurnResult = {
   wrap: boolean;
   /** What the coach reached for this turn, for example "Slump: The pilot showed nothing". */
   used: string[];
+  /** The harness version that produced this reply. */
+  version: HarnessVersion;
 };
 
 export type StuckReportResult = { report: StuckReport; text: string; source: "model" | "rules" };
