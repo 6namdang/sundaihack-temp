@@ -14,11 +14,13 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as IdeaRouteImport } from './routes/idea'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as ReflectionsRouteImport } from './routes/reflections'
+import { Route as StudyRouteImport } from './routes/study'
 import { Route as TestLogRouteImport } from './routes/test-log'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as ApiGelatoAvatarRouteImport } from './routes/api/gelato-avatar'
 import { Route as ApiIdeaPhotoRouteImport } from './routes/api/idea-photo'
 import { Route as ApiReflectionSearchRouteImport } from './routes/api/reflection-search'
+import { Route as ApiTutorRouteImport } from './routes/api/tutor'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +45,11 @@ const OrdersRoute = OrdersRouteImport.update({
 const ReflectionsRoute = ReflectionsRouteImport.update({
   id: '/reflections',
   path: '/reflections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyRoute = StudyRouteImport.update({
+  id: '/study',
+  path: '/study',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestLogRoute = TestLogRouteImport.update({
@@ -70,6 +77,11 @@ const ApiReflectionSearchRoute = ApiReflectionSearchRouteImport.update({
   path: '/api/reflection-search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTutorRoute = ApiTutorRouteImport.update({
+  id: '/api/tutor',
+  path: '/api/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -77,11 +89,13 @@ export interface FileRoutesByFullPath {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/tutor': typeof ApiTutorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,11 +103,13 @@ export interface FileRoutesByTo {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/tutor': typeof ApiTutorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,11 +118,13 @@ export interface FileRoutesById {
   '/idea': typeof IdeaRoute
   '/orders': typeof OrdersRoute
   '/reflections': typeof ReflectionsRoute
+  '/study': typeof StudyRoute
   '/test-log': typeof TestLogRoute
   '/welcome': typeof WelcomeRoute
   '/api/gelato-avatar': typeof ApiGelatoAvatarRoute
   '/api/idea-photo': typeof ApiIdeaPhotoRoute
   '/api/reflection-search': typeof ApiReflectionSearchRoute
+  '/api/tutor': typeof ApiTutorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,11 +134,13 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/study'
     | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/tutor'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,11 +148,13 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/study'
     | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/tutor'
   id:
     | '__root__'
     | '/'
@@ -140,11 +162,13 @@ export interface FileRouteTypes {
     | '/idea'
     | '/orders'
     | '/reflections'
+    | '/study'
     | '/test-log'
     | '/welcome'
     | '/api/gelato-avatar'
     | '/api/idea-photo'
     | '/api/reflection-search'
+    | '/api/tutor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,11 +177,13 @@ export interface RootRouteChildren {
   IdeaRoute: typeof IdeaRoute
   OrdersRoute: typeof OrdersRoute
   ReflectionsRoute: typeof ReflectionsRoute
+  StudyRoute: typeof StudyRoute
   TestLogRoute: typeof TestLogRoute
   WelcomeRoute: typeof WelcomeRoute
   ApiGelatoAvatarRoute: typeof ApiGelatoAvatarRoute
   ApiIdeaPhotoRoute: typeof ApiIdeaPhotoRoute
   ApiReflectionSearchRoute: typeof ApiReflectionSearchRoute
+  ApiTutorRoute: typeof ApiTutorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -197,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReflectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study': {
+      id: '/study'
+      path: '/study'
+      fullPath: '/study'
+      preLoaderRoute: typeof StudyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/test-log': {
       id: '/test-log'
       path: '/test-log'
@@ -232,6 +265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiReflectionSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/tutor': {
+      id: '/api/tutor'
+      path: '/api/tutor'
+      fullPath: '/api/tutor'
+      preLoaderRoute: typeof ApiTutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -241,11 +281,13 @@ const rootRouteChildren: RootRouteChildren = {
   IdeaRoute: IdeaRoute,
   OrdersRoute: OrdersRoute,
   ReflectionsRoute: ReflectionsRoute,
+  StudyRoute: StudyRoute,
   TestLogRoute: TestLogRoute,
   WelcomeRoute: WelcomeRoute,
   ApiGelatoAvatarRoute: ApiGelatoAvatarRoute,
   ApiIdeaPhotoRoute: ApiIdeaPhotoRoute,
   ApiReflectionSearchRoute: ApiReflectionSearchRoute,
+  ApiTutorRoute: ApiTutorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

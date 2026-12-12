@@ -11,7 +11,9 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "bench:cheating": "node scripts/cheating-benchmark.ts",
+    "bench:cheating:self-test": "node scripts/cheating-benchmark.ts --self-test"
   },
   "overrides": {
     "rolldown": "1.2.1"
