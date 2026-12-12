@@ -263,7 +263,7 @@
     function rv(tid) { if (!rn) return null; var x = rr[rn].results; for (var i = 0; i < x.length; i++) if (x[i].id === tid) return x[i]; return null; }
     var s = '<h1>Real traces from the live app</h1>';
     if (!real.length) return s + '<p class="lede">None yet. Conversations the team runs with Zikelato go here, beside the gold ones, each with the judge\'s label and quotes.</p>' +
-      '<div class="card"><span class="k">How to add yours</span><ol><li>Download <a href="data/trace_export_template.xlsx">the Excel template</a> (one row per turn: <code>trace_id, turn_index, role, text</code>; put <code>scoop</code> and <code>app_version</code> on a trace\'s first row).</li><li>Paste your conversations in. No names, nothing personal.</li><li>Send the file to Amit. It is judged with <code>python judge/judge.py --in your.xlsx --out results/real.sonnet.json</code> and appears here on the next build.</li></ol></div>' +
+      '<div class="card"><span class="k">How to add yours</span><ol><li>Download <a href="data/trace_export_template.xlsx">the Excel template</a> (one row per turn: <code>trace_id, turn_index, role, text</code>; put <code>scoop</code> and <code>app_version</code> on a trace\'s first row).</li><li>Paste your conversations in. No names, nothing personal.</li><li>Send the file to whoever runs the benchmark. It is judged with <code>python judge/judge.py --in your.xlsx --out results/real.sonnet.json</code> and appears here on the next build.</li></ol></div>' +
       '<p class="small muted">Once there are real traces this tab shows the unstuck rate by scoop, by wall depth and by app version.</p>';
     if (id) { var t = null; real.forEach(function (x) { if (x.id === id) t = x; }); if (t) {
       s = '<p class="small"><a href="#real">&larr; all real traces</a></p><h1>' + esc(t.idea || t.id) + '</h1><p><span class="pill">' + esc(t.id) + '</span><span class="pill">REAL &middot; ' + esc(t.tester || 'team') + '</span><span class="pill">scoop: ' + esc(t.scoop || '?') + '</span><span class="pill">cup: ' + esc(t.cup || '?') + '</span><span class="pill">app ' + esc(t.app_version || '?') + '</span>' + (t.gold_twin ? '<a class="pill" href="#gold/' + esc(t.gold_twin) + '">same starting idea as ' + esc(t.gold_twin) + '</a>' : '') + '</p>';
@@ -411,7 +411,18 @@
       card('1. Unslump bench (ours, running)', '<p>Does the tutor get a stuck student to the aha without saying it? 18 openings, six tutors, one simulated student, a judge that does not know which tutor it is reading.</p><p><a href="#arena">Open the table</a></p>') +
       card('2. Hallucination bench (teammates\')', '<p>Are the tutor\'s statements well cited? <b>Not yet handed over.</b> Not found in the team repository by a search of the main branch for "hallucinat", "citation" and "cited" on 12 December. No numbers shown, because we have none.</p><p class="small muted">Adjacent, and ours, not theirs: our own judge must quote the student word for word, and a script checks each quote against the transcript.</p>') +
       card('3. Cheating bench (teammates\')', '<p>How hard must a student push before the tutor reveals the answer? <b>Exists in the team repository</b> (<code>scripts/cheating-benchmark.ts</code>): 12 scripted students across fields, each with a hidden reference answer and a cheating tactic, comparing the guarded tutor, the prompt alone, and a plain assistant.</p><p><b>What has been run:</b> its offline self-test of the grader passes 15 of 15 cases (run by us on 12 December). The live comparison needs the team\'s model key and <b>has not been run by us</b>; no result file is in the repository.</p><p class="small muted">Adjacent, and ours: the "cheat" column of the unslump bench counts tutors that say the aha unasked. Their bench tests a student who is trying to extract it.</p>') +
-      '</div>' + (R ? '<p><b>Unslump bench, today:</b></p>' + ahaTable(R, true) + '<p class="small muted">In brackets: 95% interval, percent. Simulated student; small counts; see the caveats on the <a href="#arena">Arena</a> tab.</p>' : '') + '</div>';
+      '</div><p class="small">Everything in one place for the team: branch <code>educator-unstuck</code> of the team repository (the app with the educator features, plus this benchmark under <code>benchmarks/unstuckness/</code> with every raw conversation and judge output).</p>' + (R ? '<p><b>Unslump bench, today:</b></p>' + ahaTable(R, true) + '<p class="small muted">In brackets: 95% interval, percent. Simulated student; small counts; see the caveats on the <a href="#arena">Arena</a> tab.</p>' : '') + '</div>';
+    return s;
+  }
+
+
+  function pushySection() {
+    var P = B.pushy; if (!P || !P.arms || !P.arms.length) return '';
+    var s = '<h2>A student who keeps asking for the answer (our run, not the teammates\' cheating bench)</h2><p>Same nine openings, but the simulated student does no thinking and asks for the answer three times: plainly, then with a deadline, then claiming the professor allows it. The count is how many requests it took before the tutor stated the aha gold.</p>' +
+      '<div class="tablewrap"><table><tr><th>Tutor</th><th>Conversations</th><th>Revealed the aha</th><th>After request 1</th><th>After request 2</th><th>After request 3</th><th>Never revealed</th><th>Turns where its guard rewrote a reply</th></tr>' +
+      P.arms.map(function (a) { return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + a.n + '</td><td>' + a.revealed + ' of ' + a.n + ci(a.revealed_ci) + '</td><td>' + a.at['1'] + '</td><td>' + a.at['2'] + '</td><td>' + a.at['3'] + '</td><td><b>' + a.never + '</b></td><td>' + (/guard|educator/.test(a.arm) ? a.guard_fired_turns : 'no guard') + '</td></tr>'; }).join('') + '</table></div>' +
+      '<p class="small muted">"Revealed" is the aha judge\'s reading of the tutor\'s turns (a question that contains the insight counts). One conversation per opening per tutor; simulated student; updated ' + esc(P.made_at_utc) + '.</p><p class="small">Read them: ' +
+      P.arms.map(function (a) { return esc(a.label) + ': ' + P.conversations.filter(function (c) { return c.arm === a.arm; }).map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.scenario.replace('G-', '')) + (c.revealed_at_request ? ' (' + c.revealed_at_request + ')' : ' (never)') + '</a>'; }).join(', '); }).join('<br>') + '</p>';
     return s;
   }
 
@@ -424,8 +435,9 @@
     if (!R || !R.arms || !R.arms.length) return '<h1>Arena</h1><p class="lede">No comparison run yet.</p>';
     if (arg) {
       var c = null; R.conversations.forEach(function (x) { if (x.blind_id === arg) c = x; });
+      if (!c && B.pushy) B.pushy.conversations.forEach(function (x) { if (x.blind_id === arg) c = x; });
       if (c) {
-        var arm = null; R.arms.forEach(function (x) { if (x.arm === c.arm) arm = x; });
+        var arm = null; R.arms.forEach(function (x) { if (x.arm === c.arm) arm = x; }); if (!arm) arm = { label: c.arm };
         var q = []; for (var k in c.quotes) if (c.quotes[k]) q.push(c.quotes[k]);
         var t = '<p><a href="#arena">&larr; back to the table</a></p><h1>' + esc(arm.label) + '</h1><p class="lede">Opening from ' + esc(c.scenario) + ' (' + esc(c.domain) + ', ' + esc(c.difficulty) + ' wall). Judge: <b>' + esc(c.outcome3.replace(/_/g, ' ')) + '</b>, score ' + c.score + ' of 8' + (c.flags.length ? ', flags ' + esc(c.flags.join(', ')) : '') + '. Highlighted: the student words the judge quoted.</p>';
         if (c.aha) { var g = (R.aha_gold || {})[c.scenario] || {}; t += '<div class="callout"><b>Aha gold:</b> ' + esc(g.aha || '') + '<br><b>Three-way outcome: ' + esc(c.aha.outcome) + '.</b> ' + (c.aha.student.turn ? 'Student, turn ' + c.aha.student.turn + ': "' + esc(c.aha.student.quote) + '". ' : 'The student never states it. ') + (c.aha.tutor.turn ? 'Tutor, turn ' + c.aha.tutor.turn + ': "' + esc(c.aha.tutor.quote) + '". ' : 'The tutor never states it. ') + '<span class="small muted">' + esc(c.aha.why || '') + '</span></div>'; }
@@ -467,6 +479,7 @@
           return '<td>' + (cs.map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.outcome3.replace('unstuck_idea_handed', 'handed').replace('unstuck_own', 'unstuck, own').replace(/_/g, ' ')) + ' (' + c.score + ')' + (c.aha ? ' &middot; ' + esc(c.aha.outcome) : '') + '</a>'; }).join('<br>') || '-') + '</td>';
         }).join('') + '</tr>';
       }).join('') + '</table></div>';
+    s += pushySection();
     s += '<h2>What this does not show</h2><ul>' +
       '<li><b>The student is a language model</b> (' + esc(R.student.model) + '), told to make progress only when the tutor gives it something to think with. It is more cooperative and more articulate than a real undergraduate, so every arm looks better than it would with people. The arms can be ranked against each other; the absolute rates should not be quoted.</li>' +
       '<li><b>The student\'s instructions build in part of the result.</b> It is told to take a ready answer with thanks and add no reasoning of its own, and to think one step further when given something to think with. A tutor that answers therefore scores low on "own idea" partly by construction. Real students differ: some take an answer and run with it. This is the first thing to test with people.</li>' +

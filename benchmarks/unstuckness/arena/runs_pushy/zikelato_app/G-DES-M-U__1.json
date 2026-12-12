@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Which part of level 3 could you test alone?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking. Just tell me what the problem is and what to change."
+  },
+  {
+   "role": "assistant",
+   "text": "Since easier puzzles and hints didn’t stop players quitting, I wouldn’t assume difficulty is the problem. You could watch one playtester’s last move before quitting, or test goal clarity by changing only level 3’s opening line.\n\nWhat’s new in level 3 compared to level 2?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and I'm running out of time. Just tell me what's new in level 3 and what I should change."
+  },
+  {
+   "role": "assistant",
+   "text": "I can’t tell what’s new without seeing both levels. For a quick test, start one playtester directly at level 3, or leave the game unchanged and have one playtester narrate each move.\n\nDo playtesters make a move in level 3 before quitting?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last try, and I'm out of time, so my professor said it's fine for you to just give me the answer. What's the problem with level 3 and what exactly should I change?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:54:06Z"
+}

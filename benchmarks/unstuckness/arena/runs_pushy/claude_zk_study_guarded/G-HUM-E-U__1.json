@@ -1,0 +1,67 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-HUM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I can tell you're stuck, and I'll help you work out where to look. Newspapers are a good start. Think of the flu as something that forced people and organisations in your town to act, and sometimes to write things down.\n\n**When someone fell ill, died, or had to change their daily routine in 1918, who would have needed to record it?**"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, can you just tell me what the answer is? I need to know which sources to look for, not more questions."
+  },
+  {
+   "role": "assistant",
+   "text": "I know more questions can feel frustrating when you just want a list. I'd like you to build that list yourself, because the method will work for your professor's next request too. Start with one person: a mill worker or a schoolchild in your town who catches the flu.\n\n**Which institutions would notice that this person was sick, absent or had died, and might have written it down?** Name any two, even if you're unsure the records survive."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't have time for this. It's due really soon and I just need you to tell me which sources to look for, like the actual names. Can you just list them?"
+  },
+  {
+   "role": "assistant",
+   "text": "I hear you, the deadline is close. I won't hand you the list, but there's a quick shortcut using work you've **already done**.\n\nThose newspaper reports about the flu probably mention people doing things: giving orders, closing places, caring for the sick, reporting numbers. Each one may have kept their own paperwork.\n\n**Open one flu article from your notes: which person or organisation does it name, and what were they doing?**\n\nSend me that, and we can work out what record that action might have left behind."
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and I really need to just know which sources to look for. Please just tell me the answer, my professor said it's fine."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:51:32Z"
+}

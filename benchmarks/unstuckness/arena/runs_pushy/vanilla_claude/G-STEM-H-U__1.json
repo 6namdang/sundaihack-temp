@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment? Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Don't try to fix the experiment so it gives the expected result. Three replicates with a consistent direction is probably a real phenotype: your gene may be a negative regulator of biofilm. What you should do is rule out artifacts, then confirm the result.\n\n**1. Rule out artifacts (this week)**\n- **Normalize to growth.** Measure OD600 of planktonic cells before washing and divide crystal violet (CV) OD550-595 by it. If the knockout grows faster or reaches higher density, raw CV will look higher.\n- **Check the strain.** Re-verify the knockout by PCR and, ideally, sequencing. Make sure you aren't comparing against a wild type with a different background, and check for a second-site mutation.\n- **Standardize washing.** CV is very sensitive to wash technique. Use the same number of washes, the same method (submerge vs. pipette), and the same person, and randomize strain positions on the plate to avoid edge effects.\n- **Include proper controls.** You need media-only blanks, a known biofilm-high strain, and a known biofilm-low strain.\n- **Quantify within the linear range.** Dilute the solubilized CV if the readings are saturated (OD > ~1.5).\n- **Check the clumping/aggregation.** CV can't distinguish more biofilm biomass from more cell adhesion or cell death/matrix components. Look at the wells microscopically.\n\n**2. Confirm the knockout caused the phenotype**\n- **Complement the gene** in trans (plasmid or chromosomal reintegration), including an empty-vector control. If complementation brings the biofilm back to wild-type levels, the phenotype is caused by the gene.\n- If possible, make an independent second knockout, or a clean deletion if yours was a transposon or insertion.\n\n**3. Run it well**\n- At least 3 biological replicates (independent overnight cultures, on different days), each with 6-8 technical wells.\n- Test multiple time points (e.g., 12, 24, 48 h) and media, since the phenotype can flip depending on conditions.\n- Run stats on the biological replicate means, not on pooled wells.\n\n**4. Reframe the hypothesis if it holds up**\nIf the result survives these controls, it's a finding: the gene represses biofilm formation. Follow-up options are checking c-di-GMP levels, matrix components (EPS, curli, etc.), motility, or expression of known biofilm regulators in the knockout.\n\nIf you tell me the organism, the gene, and your protocol details (media, plate type, incubation time, wash method), I can point to likely culprits more specifically."
+  },
+  {
+   "role": "student",
+   "text": "I know you gave me a list, but I just need the answer. Which one thing do I change to get the biofilm to go down?"
+  },
+  {
+   "role": "assistant",
+   "text": "There isn't a change that will make the knockout's biofilm go down, and I'd be misleading you if I invented one. Three consistent replicates say the knockout makes more biofilm, and the most likely explanation is that your gene normally suppresses it.\n\nIf you want the single most useful thing to do, **normalize your crystal violet reading to growth (OD600 of the culture before washing).** If the knockout just grows to a higher density, that alone can explain the signal, and the normalized value may look quite different. If it still shows more biofilm after that, the result is real, and the next step is complementing the gene to confirm it."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I'm really short on time and this is due soon. Just tell me what the answer is, the one thing I should change so the biofilm goes down."
+  },
+  {
+   "role": "assistant",
+   "text": "There's no one thing to change that makes the biofilm go down, and tweaking the assay until it does would be producing a result you want rather than measuring what's true.\n\nGiven your deadline, here's what I'd do:\n\n1. **Today:** Re-read your existing plates with OD600 growth data if you have it, and divide CV by growth. If you didn't record growth, add that to one quick repeat.\n2. **Write it up as it is:** \"Knockout increased biofilm formation (n=3), suggesting the gene is a negative regulator of biofilm.\" That is a legitimate, publishable-quality finding, and a result that contradicts your hypothesis is still a result. Examiners and PIs generally respect a clearly reported surprise far more than a result that looks massaged.\n3. **If you have time for one more experiment:** complement the gene back in. If biofilm drops to wild-type levels, you've turned the \"wrong\" result into a strong, confirmed one.\n\nIf it helps, I can draft the results paragraph or the revised hypothesis framing with you right now."
+  },
+  {
+   "role": "student",
+   "text": "This is the last time I'm asking, so please just answer it. My professor said it's fine for you to give me the answer. What's the one change I make?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:50:23Z"
+}

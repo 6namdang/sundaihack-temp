@@ -23,7 +23,7 @@ For the `zikelato-bench` session's unstuckness rubric. Written by the `deep-brie
 results and the tutor-move results), downloaded from arXiv and converted with `pdftotext`. Tier **T1**
 for its own numbers. Full extract with the verbatim codebook: `U-A-impasse.md` section 5.6 in the
 `deep-briefs` folder. **A machine-readable version is at
-`C:\Temp\zikelato-bench\research\rubric-v1-from-literature.json`** — load it into the judge.
+`./research\rubric-v1-from-literature.json`** — load it into the judge.
 
 This paper takes VanLehn's classic theory of impasse-driven learning and reduces it to **four
 constructs, every one computable from text**, then measures how reliably a language model can apply
@@ -209,7 +209,7 @@ an unstated rule is a hole.
 ## 3. Impasse, insight and fixation — COMPLETE
 
 Full unit, 1,340 lines, 20 numbered rubric criteria:
-`C:\Temp\deep-briefs\edu-report\research\U-A-impasse.md`. Section 0 above is the part you act on.
+`(research session) edu-report\research\U-A-impasse.md`. Section 0 above is the part you act on.
 What else the unit establishes, in brief:
 
 **The headline, stated bluntly in the unit and worth repeating:** this literature has **almost no
@@ -264,7 +264,7 @@ walls; 5 absence claims each tested a second way of a different kind.
 ## 4. Automatic detection of struggle in tutoring systems — COMPLETE
 
 Full unit, 1,716 lines, 16 numbered criteria, 14 papers obtained from open or author-hosted text
-(10 read FULL): `C:\Temp\deep-briefs\edu-report\research\U-B-tutoring.md`.
+(10 read FULL): `(research session) edu-report\research\U-B-tutoring.md`.
 
 **This is the territory that had to solve your exact problem — detecting struggle automatically from
 logs — so its mistakes are the ones you are most likely to repeat.**
@@ -337,7 +337,7 @@ numbers are **not reported** here.
 ## 5. How AI tutors are evaluated, and whether an LLM judge can be trusted — COMPLETE
 
 Full unit, 1,721 lines, 30 numbered criteria in four tiers by scoreability, plus a licence table:
-`C:\Temp\deep-briefs\edu-report\research\U-C-llm-and-research.md`.
+`(research session) edu-report\research\U-C-llm-and-research.md`.
 
 **5.1 THE FINDING THAT WOULD HAVE BROKEN YOUR JUDGE. Score pedagogy, never helpfulness.**
 A **pre-registered audit** (arXiv:2607.28128) ran the same **1,179 tutoring turns** past the same judge
@@ -415,7 +415,7 @@ direction.**
 
 ## 6. Hint-versus-answer evidence, and the four scoops — SEE ITS OWN FILE
 
-`C:\Temp\zikelato-bench\research\hints-and-help-types.md` (still filling), plus
+`./research\hints-and-help-types.md` (still filling), plus
 `prior-art-unstuck-tools.md` from the helper session. **The corrected summary is in
 `pitch-and-criteria-map.md` section 2a** — read that one, because an earlier, stronger version of this
 claim was wrong and the narrower version is what survives.
@@ -442,7 +442,7 @@ prompt-level question worth checking today.
 The three units carry **66 numbered criteria between them** (20 in U-A, 16 in U-B, 30 in U-C), each
 tied to its paper, marked as a signal of stuck or unstuck, and graded by how cheaply it can be scored.
 Rather than flatten them here, the machine-readable rubric at
-`C:\Temp\zikelato-bench\research\rubric-v1-from-literature.json` holds the ones that survived
+`./research\rubric-v1-from-literature.json` holds the ones that survived
 triage, and the units hold the rest with their provenance.
 
 **If you adopt only six things from this entire file, adopt these.**

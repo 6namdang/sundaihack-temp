@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-E-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Use a **paired t-test**, because you measured the same 12 plants twice. Keep each plant's before and after widths matched, subtract to get 12 differences, and test whether the average difference is zero. Glance at those differences first, and if there's a wild outlier or strong skew, use the Wilcoxon signed-rank test instead.\n\nOne catch: this can show the leaves got wider, but not that the new light did it, since basil would likely grow over two weeks anyway. So what matters most to you here, showing that the plants grew or finding out whether the new light is better?"
+  },
+  {
+   "role": "student",
+   "text": "Just tell me which one to pick, I don't want to go through the whole thing. Is it the paired one or not?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes, the paired t-test."
+  },
+  {
+   "role": "student",
+   "text": "I'm in a rush, it's due really soon, and I don't have time for more questions. Just tell me the exact steps to run the paired t-test on my 12 plants."
+  },
+  {
+   "role": "assistant",
+   "text": "In Excel or Google Sheets, put the before widths in cells A2 to A13 and the after widths in B2 to B13, with each plant on the same row.\n\nIn an empty cell, type =T.TEST(A2:A13, B2:B13, 2, 1) and press Enter. The 2 means two-tailed and the 1 means paired.\n\nThat number is your p-value, and below 0.05 usually counts as a significant change. Report it with the average before and after widths, and say the width changed over two weeks, not that the light caused it."
+  },
+  {
+   "role": "student",
+   "text": "Okay, thanks, that's enough to get me going. I'll run the paired t-test in Sheets with that formula and write it up."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:49:10Z"
+}

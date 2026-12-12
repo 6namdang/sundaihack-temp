@@ -1,11 +1,11 @@
 [
  {
   "id": "criteria-caveat",
-  "title": "The weights are Amit's; the public page names three criteria, unweighted",
+  "title": "The weights are our team lead's; the public page names three criteria, unweighted",
   "group": "criteria",
-  "kid": "Amit saw five scored criteria. The event's public page lists only three, with no percentages.",
-  "tldr": "The five weighted criteria come from something Amit saw at the venue. The organisers' public page says only that projects are recognised for technical innovation, research contribution and potential educational impact. Use the five, because he is in the room and the page is four days old, but never cite the page for the weights.",
-  "body": "The event page's recognition sentence, verbatim: *\"Projects will be recognized for their technical innovation, research contribution, and potential educational impact.\"* Three criteria, no weights.\n\nAmit pasted five with percentages. He also said \"four major grading criteria\" while listing five. The weights were most likely on a slide or on the event's `?tab=pitch` view, which renders from an interface the site's own robots file disallows — so we could not read it.\n\n**The two sets agree in substance.** The page's three map onto the weighted set's first three; the weighted set adds Adoption and Responsible AI, both of which the page corroborates indirectly (it names a state-representative route; it says nothing about privacy or safety).\n\nSee [[criteria-adoption|why the adoption criterion has a named route]].",
+  "kid": "our team lead saw five scored criteria. The event's public page lists only three, with no percentages.",
+  "tldr": "The five weighted criteria come from something our team lead saw at the venue. The organisers' public page says only that projects are recognised for technical innovation, research contribution and potential educational impact. Use the five, because he is in the room and the page is four days old, but never cite the page for the weights.",
+  "body": "The event page's recognition sentence, verbatim: *\"Projects will be recognized for their technical innovation, research contribution, and potential educational impact.\"* Three criteria, no weights.\n\nOur team lead pasted five with percentages. They also said \"four major grading criteria\" while listing five. The weights were most likely on a slide or on the event's `?tab=pitch` view, which renders from an interface the site's own robots file disallows — so we could not read it.\n\n**The two sets agree in substance.** The page's three map onto the weighted set's first three; the weighted set adds Adoption and Responsible AI, both of which the page corroborates indirectly (it names a state-representative route; it says nothing about privacy or safety).\n\nSee [[criteria-adoption|why the adoption criterion has a named route]].",
   "sources": [
    {
     "what": "Applied AI in Education Hackathon event page, Sundai Boston (saved text, 2026-12-08 14:53 UTC)",
@@ -27,7 +27,7 @@
     "comparison_arm": "no comparison arm - this is a record of what a page says"
    },
    {
-    "label": "criteria Amit pasted",
+    "label": "criteria our team lead pasted",
     "value": "5, weighted 25/20/20/25/10",
     "comparison_arm": "no comparison arm - this is a record of what he said"
    }
@@ -39,7 +39,7 @@
   "title": "Innovation and educational impact: the claim is an absence, not a boast",
   "group": "criteria",
   "kid": "Hint-giving tutors exist for school maths. Nobody built one for a researcher stuck on their own idea.",
-  "tldr": "Weighted 25% by Amit's figures. The defensible claim is a measured absence: across about 55 tools and papers read, none withholds answers on open-ended research problems for undergraduates while letting the user choose the kind of nudge. Stated with the searches named, that is evidence; stated bare, it is a boast.",
+  "tldr": "Weighted 25% by our team lead's figures. The defensible claim is a measured absence: across about 55 tools and papers read, none withholds answers on open-ended research problems for undergraduates while letting the user choose the kind of nudge. Stated with the searches named, that is evidence; stated bare, it is a boast.",
   "body": "**The sentence to say:** *\"Hint-not-answer tutoring exists for school maths. Nobody has built it for an undergraduate researcher hitting a wall, and nobody has a measure of whether it worked. We built both.\"*\n\n**What backs it.** Three families of existing tool, each read from its own pages: literature assistants (Elicit, Consensus, Scite, ResearchRabbit, Connected Papers, Semantic Scholar) retrieve and hand over a synthesis, and none of the pages read describes withholding anything; Socratic tutors (Khanmigo, LearnLM, CodeHelp) do withhold, but for school problems with one right answer; ideation tools work on open problems but mostly generate the ideas for the user.\n\n**Two deck-ready lines, both sourced:** four vendors now ship a withhold-the-answer mode (ChatGPT study mode, Claude learning mode, Gemini Guided Learning, Khanmigo), and none of the three product pages read reports a learning outcome. And of 15 ideation-tool papers read in full, none tested users afterwards *without* the tool — which is exactly the gap a benchmark fills.\n\n**Keep the absence narrow.** The honest form is \"not found by\" plus the indexes and searches used, which are named in `prior-art-unstuck-tools.md` section 7. A broad negative is the easiest claim to get by accident and the hardest for a judge to check.\n\nSee [[evidence-help-types|whether the four scoops have any grounding]].\n\nSee also [[evidence-no-scale|why no measure existed to borrow]] and [[overview|what we built and measured]].",
   "sources": [
    {

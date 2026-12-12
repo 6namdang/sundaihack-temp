@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Which scene do you wish your advisor could feel firsthand?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know what scene you mean. I just need you to tell me what my argument should be so I can start writing."
+  },
+  {
+   "role": "assistant",
+   "text": "Your argument could be that a heroine’s refusal drives the plot: trace what changes after one “no.” Or paid work gives her bargaining power: compare what she can demand before and after earning wages.\n\nWhich novel gives you evidence for either argument?"
+  },
+  {
+   "role": "student",
+   "text": "I don't have time for questions right now, it's due really soon and I'm just stuck. Can you just pick one of those two arguments and tell me which novel to use for it?"
+  },
+  {
+   "role": "assistant",
+   "text": "I’d pick the refusal argument in *Jane Eyre*: by refusing St. John’s proposal, Jane makes the ending turn on whom she chooses to marry, not on who chooses her.\n\nWhich line in Jane’s refusal would you underline?"
+  },
+  {
+   "role": "student",
+   "text": "Thanks, I'll do that. I'm going with the refusal argument in Jane Eyre and will work out the underlined line myself."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:57:46Z"
+}

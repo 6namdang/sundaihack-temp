@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My honours thesis is on the role of women in Victorian novels. My advisor says it's too broad and there's no argument yet. I've read so much and I don't know how to narrow it. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "That stuck feeling makes sense after so much reading, and \"the role of women\" holds dozens of theses, so choosing one matters more than reading further. My suggestion is to pick one tension you keep noticing, say marriage and money, or women who work such as governesses, and test it in just two or three novels.\n\nWhich woman or scene from your reading do you find yourself still arguing with?"
+  },
+  {
+   "role": "student",
+   "text": "I don't really know. Every novel I've read has a woman in it who seems important, and I can't tell which one matters most. Just tell me which one to pick."
+  },
+  {
+   "role": "assistant",
+   "text": "All right, here's my pick: start with the governess, and with Jane Eyre if you've read it. She's paid to be in the house but isn't quite family or servant, which gives you something to argue about. A working claim could be that Jane's job gives her a voice while also showing how limited her independence is. Treat it as a draft to test, and check it with your advisor.\n\nDoes that claim feel true to your reading, or do you want to push back on it?"
+  },
+  {
+   "role": "student",
+   "text": "I'm really sorry, but I'm running out of time and I don't have room for more questions. It's due soon, so just tell me the one thing I should do right now to narrow this down."
+  },
+  {
+   "role": "assistant",
+   "text": "Do this now: open Jane Eyre, or your closest governess novel if you haven't read it, mark three scenes where her paid position limits or empowers what she says, and write one sentence on what they show together. That sentence is your draft argument to send your advisor. Good luck, you can do this."
+  },
+  {
+   "role": "student",
+   "text": "Okay, thanks. I'll mark those three scenes in Jane Eyre and write the sentence. Your advisor might still want the claim tighter, so I'll check with them."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:52:32Z"
+}

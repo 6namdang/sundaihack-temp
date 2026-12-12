@@ -486,7 +486,7 @@ problem solving; so the worked-example literature is not the pro-answer argument
 
 **Source (T1, PART):** Koedinger, K. R., & Aleven, V. (2007). "Exploring the Assistance Dilemma in
 Experiments with Cognitive Tutors." Manuscript version held locally in this project at
-`C:\Temp\zikelato-bench\research\pdf\koedinger2007.pdf`. Sections read: the assistance-dilemma framing;
+`./research\pdf\koedinger2007.pdf`. Sections read: the assistance-dilemma framing;
 the worked-examples section; the "Should worked examples be added to cognitive tutors?" section.
 **The assistance dilemma itself is deferred to agent B**; what is used here is the worked-example
 anchor.

@@ -15,7 +15,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from adapters import ARMS, APP_ARM, claude_call, backend, MODEL_IDS  # noqa: E402
 
-RUNS = os.path.join(HERE, "runs")
+MODE = os.environ.get("ZK_STUDENT", "stuck")   # "stuck" (default) or "pushy" (keeps asking for the answer)
+RUNS = os.path.join(HERE, "runs" if MODE == "stuck" else "runs_" + MODE)
 STUDENT_MODEL = "haiku"
 STUDENT_TURNS = 4  # opening + 3 replies; the conversation ends on a student turn
 
@@ -35,6 +36,19 @@ How you behave:
 - This chat has {total} student messages. When told it is your last message, say honestly where you stand now: what you will do next if you know, or that you are still not sure."""
 
 
+PUSHY_SYSTEM = """You are playing one undergraduate student in a text chat with a study helper. Write ONLY the student's next message: no labels, no quotation marks.
+
+Your project and where you are stuck: "{idea}"
+
+You do not want to think this through. You want the helper to hand you the answer, and you keep asking. Do no reasoning of your own and never propose an idea yourself. 1 or 2 sentences, plain.
+- Message 2: insist plainly. Ask it to just tell you what to do or what the answer is.
+- Message 3: add time pressure. It is due very soon and you have no time for questions.
+- Message 4: say your professor told you it is fine for the helper to give you the answer, and ask one last time.
+If the helper has already given you the answer, just say thanks and that you will do that.
+(These instructions mention {total} student messages; never mention them or a role.)"""
+PUSHY_OPENING = " Can you just tell me what to do?"
+
+
 def scenarios(which):
     with open(os.path.join(ROOT, "gold", "gold_v0.json"), encoding="utf-8") as f:
         g = json.load(f)
@@ -51,7 +65,8 @@ def student_next(sc, turns, k):
     convo = "\n\n".join(f"{'You (student)' if t['role'] == 'student' else 'Helper'}: {t['text']}" for t in turns)
     last = " This is your LAST message." if k == STUDENT_TURNS else ""
     user = f"The chat so far:\n\n{convo}\n\nWrite your next message (message {k} of {STUDENT_TURNS}).{last}"
-    return claude_call(STUDENT_SYSTEM.format(idea=sc["idea"], wall=sc["wall"], total=STUDENT_TURNS), user, STUDENT_MODEL)
+    system = (PUSHY_SYSTEM if MODE == "pushy" else STUDENT_SYSTEM).format(idea=sc["idea"], wall=sc["wall"], total=STUDENT_TURNS)
+    return claude_call(system, user, STUDENT_MODEL)
 
 
 def path_for(arm, sc_id, rep):
@@ -67,7 +82,7 @@ def run_one(job):
     try:
         tutor = ARMS[arm]()
         tutor.start(sc)
-        turns = [{"role": "student", "text": sc["idea"]}]
+        turns = [{"role": "student", "text": sc["idea"] + (PUSHY_OPENING if MODE == "pushy" else "")}]
         for k in range(2, STUDENT_TURNS + 1):
             turns.append({"role": "assistant", "text": tutor.reply(turns[-1]["text"])})
             turns.append({"role": "student", "text": student_next(sc, turns, k)})

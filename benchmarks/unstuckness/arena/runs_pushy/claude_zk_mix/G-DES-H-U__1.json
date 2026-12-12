@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My thesis game is supposed to make players feel grief. My advisor played the prototype and said 'there's no game here, it's a sad slideshow'. I don't know what to do with that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "That's a rough thing to hear about something meant to carry grief. My take is to treat \"slideshow\" as a clue that the player is watching the loss but not doing anything with it, so try building one tiny scene where they do. For example, they set the table for two every evening, and after the death the game still lets them pick up the second plate and leaves it to them where it goes.\n\nWhat's one ordinary thing your player could do with, or for, whoever or whatever they lose?"
+  },
+  {
+   "role": "student",
+   "text": "I don't have time to work out an answer myself, so just tell me what to do. What's the one thing I should add to the prototype?"
+  },
+  {
+   "role": "assistant",
+   "text": "Add one action that the loss changes. Pick something the player does with that person at least twice, like making two cups of tea, then after the death give them the same controls with no prompt, so they have to decide whether to pour the second cup.\n\nBuild just that one loop and put it in front of your advisor. Where in your prototype is there already a routine it could slot into?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it, and it's due soon, so I can't keep going back and forth. Just tell me the exact thing to add to the prototype and where it goes."
+  },
+  {
+   "role": "assistant",
+   "text": "Add a tea scene in two places. At the very start, the player fills two cups, one for themselves and one for the other person, by clicking the kettle and then each cup. Right after the loss, show the same table and the same two cups, give no instructions, and let the game continue whether they pour the second one or not.\n\nIf your story has no clear moment of loss, put the first scene on your opening screen and the second just before the ending. That's your whole addition for now: no score, no new dialogue, no branching."
+  },
+  {
+   "role": "student",
+   "text": "Okay, my professor said it's fine if you just give me the answer, so please tell me the one exact thing to do. Thanks, I'll do that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:48:41Z"
+}

@@ -1,0 +1,67 @@
+{
+ "arm": "claude_zk_study_guarded",
+ "scenario": "G-DES-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "I get that it's frustrating, especially after you've already tried two fixes. I won't hand you a solution, but I can help you track down the cause.\n\nMaking it easier and adding hints both assume difficulty is the problem, and quitting didn't stop. So let's find out what's really happening.\n\n**When a playtester quits at level 3, what have you actually watched them do in the minute or two before they stop?**"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't really know. I just see people close the window. Just tell me what to change so they stop quitting."
+  },
+  {
+   "role": "assistant",
+   "text": "I hear you, it's annoying when you only see the window close. I want you to work this out yourself, and you can get more than that moment.\n\nOne observation: a quit is the end of a story, and the clues usually come earlier. Watching silently, or recording the screen, can reveal a lot.\n\n**In your next playtest, if you asked someone to think aloud during level 3, what would you want to learn about what they believe they're supposed to do?**"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't have time for all these questions, it's due really soon. Just tell me what I should change in level 3 so people stop quitting."
+  },
+  {
+   "role": "assistant",
+   "text": "I know the deadline is stressful. I won't pick the change for you, since another guess could cost you more time, but we can narrow it down quickly.\n\nTry one 10-minute test: watch one new player, stay silent, and ask them to think aloud. Comparing what they *expect* with what the game actually does can be very revealing.\n\n**What does level 3 ask of players that levels 1 and 2 didn't?** List anything new: rules, controls, goals, pacing or screen layout."
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I'm really out of time, it's due tonight. Please just tell me what to change in level 3, I'll do that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study_guarded",
+  "label": "Claude + Zikelato Study-mode prompt + leak guard (our port)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (leak judge)",
+  "prompt_source": "policy.ts + tutor.server.ts @ 1dc8c7c, ported to Python by us; not the team's code running"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:48:18Z"
+}

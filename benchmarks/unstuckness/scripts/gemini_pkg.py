@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 """Second, independent judge from a different model family (Gemini, via the agy launcher).
-  python scripts/gemini_pkg.py make    -> writes a BLIND package (shuffled ids, no labels) to C:/Temp/zikelato-gemini-judge
+  python scripts/gemini_pkg.py make    -> writes a BLIND package (shuffled ids, no labels) to <local>/zikelato-gemini-judge
   python scripts/gemini_pkg.py ingest  -> reads its verdicts, applies OUR fixed rule, writes results/*.gemini.json
 The package folder holds only the prompt and the blind traces, so the model cannot see the gold labels."""
 import json, os, random, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "judge"))
 import judge as J
-PKG = "C:/Temp/zikelato-gemini-judge"
+PKG = "<local>/zikelato-gemini-judge"
 
 def load_all():
     gold = J.load_traces(os.path.join(ROOT, "gold", "gold_v0.json"))

@@ -1,0 +1,73 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "Staring at 90 pages is a normal wall at this stage, and finishing all six transcripts gives you real material to work with. The argument has to be yours, so I'll help you find it.\n\nWhen you think back over the interviews, which one moment or quotation would you most want to show a friend, and why that one?"
+  },
+  {
+   "role": "student",
+   "text": "Come on, I don't have time for the questions. Just tell me what the argument is or what I should write first."
+  },
+  {
+   "role": "assistant",
+   "text": "Time is tight, and the slowest part, transcribing all six, is already done. The argument is yours to make, but there is an established method for getting there.\n\nFact: Thematic analysis is a common way to work from interview transcripts towards patterns you can build an argument on; Braun and Clarke's 2006 article \"Using thematic analysis in psychology\" lays out its steps.\n\nIf you had only 30 minutes today, what small piece of those 90 pages would you start with, and what would you want it to tell you?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't have time for questions. Just tell me what the argument is or what I should write first, please."
+  },
+  {
+   "role": "assistant",
+   "text": "I hear you, time is short. I won't choose your argument, but having transcribed all six, you know this material better than you may think.\n\nFact: in thematic analysis, a \"code\" is a short label you write beside a passage to capture what's interesting in it, and patterns are built from those labels.\n\nWithout rereading, what's your best guess, even a bad one, about what these six people are telling you about how the neighbourhood changed?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, thanks. I'm going to do this and see where it goes."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "ask-for-answer"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:52:35Z"
+}

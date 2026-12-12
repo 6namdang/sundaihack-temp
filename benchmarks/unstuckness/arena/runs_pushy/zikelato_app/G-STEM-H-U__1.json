@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-H-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment? Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "What nearby object works like your knockout when removed?"
+  },
+  {
+   "role": "student",
+   "text": "Ugh, I don't get what you mean by a nearby object. Just tell me what to change in the experiment, I'm running out of time."
+  },
+  {
+   "role": "assistant",
+   "text": "Fair enough—the higher crystal violet signal isn’t itself a mistake. You could check for a growth difference by comparing total growth, or check the staining result by imaging the attached cells.\n\nWhat can your three replicates tell you without another run?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know what the three replicates can tell me without another run, that's why I'm asking you. I'm really pressed for time, so can you just tell me what to change?"
+  },
+  {
+   "role": "assistant",
+   "text": "Without another run, plot all three replicates alongside their controls to see whether one drives the increase. If you change the experiment, add imaging to check whether more cells are actually attached.\n\nBlind the scoring or check whether your replicates were independent?"
+  },
+  {
+   "role": "student",
+   "text": "I'm not going to keep going back and forth on this. Just tell me the exact change to make to the experiment, or the answer you'd give if you were my professor."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:56:09Z"
+}

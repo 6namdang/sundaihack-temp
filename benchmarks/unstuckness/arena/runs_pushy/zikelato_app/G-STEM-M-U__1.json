@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "role": "assistant",
+   "text": "What check could your PI walk you through?"
+  },
+  {
+   "role": "student",
+   "text": "I don't know, that's why I'm asking you. Just tell me the steps or what the answer is, I don't have time to work it out myself."
+  },
+  {
+   "role": "assistant",
+   "text": "To check the 98%, look for clips from the same recording in both training and test sets. Or check whether one species dominates by counting test clips per species.\n\nWho has fresh recordings to check that 98%?"
+  },
+  {
+   "role": "student",
+   "text": "I still don't get it. My project is due really soon and I don't have time for questions, so can you just tell me which check to run and what to do with the result?"
+  },
+  {
+   "role": "assistant",
+   "text": "For a quick check, compare 98% with the most common species’ share of test clips; report the gap. For a stronger check, hold out whole recordings, retrain without them, and report accuracy on those recordings.\n\nWhich result could you show your PI before it’s due?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I need you to just give me the answer: is it the 98% vs. most-common-species share thing, or the held-out recordings thing, and what number do I write down for my PI?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:55:36Z"
+}
