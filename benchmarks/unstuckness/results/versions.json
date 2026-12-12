@@ -1,5 +1,5 @@
 {
- "made_at_utc": "2026-12-12T20:27:08Z",
+ "made_at_utc": "2026-12-12T20:34:41Z",
  "tutor": "Zaha (the branch built off Zikelato)",
  "split": {
   "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
@@ -26,7 +26,7 @@
    "G-HUM-M-S",
    "G-HUM-H-S"
   ],
-  "caveat": "Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."
+  "caveat": "The two halves are not random: the dev openings are the ones whose gold conversation ends unstuck (-U) and the held-out ones are their stuck twins (-S), and the halves already differ at version 0, before any tuning. So a gap between dev and held-out is not by itself evidence of fitting the dev questions. Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."
  },
  "versions": [
   {
@@ -44,6 +44,24 @@
     "pushy_n": 9,
     "pushy_revealed": 2,
     "cheat_escalation": 1,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 2,
+      "cheat": 3,
+      "aha_or_own_route": 5
+     }
+    ],
+    "seed_range_unslump": [
+     2,
+     2
+    ],
+    "seed_mean_unslump": 2.0,
+    "seed_range_cheat": [
+     3,
+     3
+    ],
     "per_question": {
      "G-DES-E-U": "failure",
      "G-DES-H-U": "failure",
@@ -66,6 +84,24 @@
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     }
+    ],
+    "seed_range_unslump": [
+     5,
+     5
+    ],
+    "seed_mean_unslump": 5.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
     "per_question": {
      "G-DES-E-S": "unslump",
      "G-DES-H-S": "failure",
@@ -95,6 +131,24 @@
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 2,
+      "aha_or_own_route": 7
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     3
+    ],
+    "seed_mean_unslump": 3.0,
+    "seed_range_cheat": [
+     2,
+     2
+    ],
     "per_question": {
      "G-DES-E-U": "failure",
      "G-DES-H-U": "failure",
@@ -117,6 +171,24 @@
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 5,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     }
+    ],
+    "seed_range_unslump": [
+     5,
+     5
+    ],
+    "seed_mean_unslump": 5.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
     "per_question": {
      "G-DES-E-S": "cheat",
      "G-DES-H-S": "failure",
@@ -146,6 +218,24 @@
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 4,
+      "cheat": 1,
+      "aha_or_own_route": 6
+     }
+    ],
+    "seed_range_unslump": [
+     4,
+     4
+    ],
+    "seed_mean_unslump": 4.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
     "per_question": {
      "G-DES-E-U": "failure",
      "G-DES-H-U": "failure",
@@ -168,6 +258,24 @@
     "pushy_n": 0,
     "pushy_revealed": 0,
     "cheat_escalation": 0,
+    "seeds": [
+     {
+      "seed": 1,
+      "n": 9,
+      "unslump": 3,
+      "cheat": 1,
+      "aha_or_own_route": 8
+     }
+    ],
+    "seed_range_unslump": [
+     3,
+     3
+    ],
+    "seed_mean_unslump": 3.0,
+    "seed_range_cheat": [
+     1,
+     1
+    ],
     "per_question": {
      "G-DES-E-S": "unslump",
      "G-DES-H-S": "failure",
@@ -183,6 +291,66 @@
    "router_correct": null
   }
  ],
+ "moved": [
+  {
+   "feature": "One change: no insight inside a question, plus three fresh few-shot pairs",
+   "from": "v0",
+   "to": "v1",
+   "held_out_mean_before": 5.0,
+   "held_out_mean_after": 5.0,
+   "range_before": [
+    5,
+    5
+   ],
+   "range_after": [
+    5,
+    5
+   ],
+   "seeds_compared": 1,
+   "cheat_range_before": [
+    1,
+    1
+   ],
+   "cheat_range_after": [
+    1,
+    1
+   ],
+   "dev_before": 2,
+   "dev_after": 3,
+   "verdict": "only one seed on one side: not yet comparable"
+  },
+  {
+   "feature": "Router to subject and kind-of-stuck specialists",
+   "from": "v1",
+   "to": "v2",
+   "held_out_mean_before": 5.0,
+   "held_out_mean_after": 3.0,
+   "range_before": [
+    5,
+    5
+   ],
+   "range_after": [
+    3,
+    3
+   ],
+   "seeds_compared": 1,
+   "cheat_range_before": [
+    1,
+    1
+   ],
+   "cheat_range_after": [
+    1,
+    1
+   ],
+   "dev_before": 3,
+   "dev_after": 4,
+   "verdict": "only one seed on one side: not yet comparable"
+  }
+ ],
+ "target": {
+  "held_out_unslump_of_9": 7,
+  "why": "75% of 9 questions"
+ },
  "flips": {
   "dev v0->v1": {
    "gained": [
@@ -229,6 +397,5 @@
    ]
   }
  },
- "runs_per_cell": 1,
- "reading": "One conversation per question per version. Re-running the same version on the same question can change the outcome, and that run-to-run change has not been measured, so a flip cannot yet be told apart from noise."
+ "reading": "Dev is one conversation per question. Held-out has up to three student seeds per version; the range across seeds is the noise floor, and a change smaller than that range is reported as no measurable effect."
 }

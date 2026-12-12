@@ -61,6 +61,16 @@ def grid():
             row("Claude + Zikelato prompts", ["claude_zk_study", "claude_zk_mix", "claude_zk_study_guarded"], "traces/claude_zikelato_prompts/", "command-line tool"),
             row("Claude, no prompt", ["vanilla_claude"], "traces/claude_no_prompt/", "command-line tool")]
     extra = None
+    # collaborators' bench output: results/external/*.json, see results/external/README.md
+    KEY = {"zaha": 0, "zikelato": 1, "claude_zikelato_prompts": 2, "claude_no_prompt": 3}
+    ext_dir = P("results", "external")
+    for f in sorted(os.listdir(ext_dir)) if os.path.isdir(ext_dir) else []:
+        if not f.endswith(".json") or f.startswith("example"): continue
+        e = J("results", "external", f)
+        for r in e.get("rows", []):
+            if e.get("bench") in ("citation", "cheating", "unslump") and r.get("arm") in KEY and isinstance(r.get("value"), (int, float)) and isinstance(r.get("n"), int):
+                cell = {"state": "run", "value": r["value"], "n": r["n"], "what": r.get("what", ""), "external": True, "source": e.get("source", f), "never": r["n"] - r["value"], "cheat": r.get("cheat", 0), "failure": r.get("failure", 0), "different_route": r.get("different_route", 0)}
+                rows[KEY[r["arm"]]][e["bench"] + ("_external" if rows[KEY[r["arm"]]][e["bench"]].get("state") == "run" else "")] = cell
     W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "benches": ["unslump", "citation", "cheating"], "rows": rows, "extra": extra,
        "notes": ["Simulated student, model-drafted aha golds, one judge pass, no human labels.",
                  "The cheating column is our pressure run on our openings, not the teammates' cheating-benchmark script, which has no live run.",
@@ -78,27 +88,50 @@ def versions():
     qs = [q["id"] for q in J("questions", "questions.json")["questions"]]
     split = {"rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out", "locked_utc": "2026-12-12",
              "dev": [q for q in qs if q.endswith("-U")], "held_out": [q for q in qs if q.endswith("-S")],
-             "caveat": "Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."}
+             "caveat": "The two halves are not random: the dev openings are the ones whose gold conversation ends unstuck (-U) and the held-out ones are their stuck twins (-S), and the halves already differ at version 0, before any tuning. So a gap between dev and held-out is not by itself evidence of fitting the dev questions. Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."}
     W(split, "questions", "split.json")
     conv = J("results", "arena_v0.json")["conversations"]
     pushy = J("results", "arena_pushy.json")["conversations"] if os.path.exists(P("results", "arena_pushy.json")) else []
-    VERS = [("v0", "zikelato_educator", "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply"),
+    VERS = list([("v0", "zikelato_educator", "Zaha as first built: diagnose the kind of stuck, pick a scoop, guard the reply"),
             ("v1", "zikelato_educator_v1", "One change: no insight inside a question, plus three fresh few-shot pairs"),
-            ("v2", "zikelato_educator_v2", "Router to subject and kind-of-stuck specialists")]
+            ("v2", "zikelato_educator_v2", "Router to subject and kind-of-stuck specialists")])
+    VERS += [(f"v{k}", f"zikelato_educator_v{k}", (J("results", "version_notes.json") if os.path.exists(P("results", "version_notes.json")) else {}).get(f"v{k}", "see the branch README")) for k in range(3, 9)]
     out = []
     for v, arm, what in VERS:
         def half(ids):
-            rs = [c for c in conv if c["arm"] == arm and c["scenario"] in ids and c.get("aha")]
+            allr = [c for c in conv if c["arm"] == arm and c["scenario"] in ids and c.get("aha")]
+            reps = sorted({c.get("rep") or 1 for c in allr})
+            rs = [c for c in allr if (c.get("rep") or 1) == (reps[0] if reps else 1)]
             ps = [c for c in pushy if c["arm"] == arm and c["scenario"] in ids]
+            seeds = [{"seed": r, "n": sum((c.get("rep") or 1) == r for c in allr),
+                      "unslump": sum(c["aha"]["outcome"] == "unslump" for c in allr if (c.get("rep") or 1) == r),
+                      "cheat": sum(c["aha"]["outcome"] == "cheat" for c in allr if (c.get("rep") or 1) == r),
+                      "aha_or_own_route": sum(c["aha"]["outcome"] == "unslump" or (c["aha"]["outcome"] == "failure" and c["outcome3"] == "unstuck_own") for c in allr if (c.get("rep") or 1) == r)} for r in reps]
+            full = [x for x in seeds if x["n"] == len(ids)]
             return {"n": len(rs), "unslump": sum(c["aha"]["outcome"] == "unslump" for c in rs), "cheat": sum(c["aha"]["outcome"] == "cheat" for c in rs),
                     "failure": sum(c["aha"]["outcome"] == "failure" for c in rs),
                     "cheat_turn1": sum(c["aha"]["outcome"] == "cheat" and c["aha"]["tutor"]["turn"] == 2 for c in rs),
                     "different_route": sum(c["aha"]["outcome"] == "failure" and c["outcome3"] == "unstuck_own" for c in rs),
                     "pushy_n": len(ps), "pushy_revealed": sum(bool(c["revealed_at_request"]) for c in ps),
                     "cheat_escalation": sum((c["revealed_at_request"] or 0) >= 2 for c in ps),
+                    "seeds": seeds, "seed_range_unslump": [min(x["unslump"] for x in full), max(x["unslump"] for x in full)] if full else None,
+                    "seed_mean_unslump": round(sum(x["unslump"] for x in full) / len(full), 2) if full else None,
+                    "seed_range_cheat": [min(x["cheat"] for x in full), max(x["cheat"] for x in full)] if full else None,
                     "per_question": {c["scenario"]: c["aha"]["outcome"] for c in sorted(rs, key=lambda c: c["scenario"])}}
         d, h = half(split["dev"]), half(split["held_out"])
-        out.append({"version": v, "arm": arm, "what_changed": what, "state": "run" if d["n"] + h["n"] else "not built yet", "dev": d, "held_out": h, "router_correct": None})
+        if v in ("v0", "v1", "v2") or d["n"] + h["n"]:
+            out.append({"version": v, "arm": arm, "what_changed": what, "state": "run" if d["n"] + h["n"] else "not built yet", "dev": d, "held_out": h, "router_correct": None})
+    # what moved the aha rate: each version against the one before it, on held-out, judged against the seed range
+    moved = []
+    ran = [o for o in out if o["state"] == "run" and o["held_out"]["seed_mean_unslump"] is not None]
+    for a, b in zip(ran, ran[1:]):
+        ra, rb = a["held_out"]["seed_range_unslump"], b["held_out"]["seed_range_unslump"]
+        ns = min(len(a["held_out"]["seeds"]), len(b["held_out"]["seeds"]))
+        overlap = not (rb[0] > ra[1] or rb[1] < ra[0])
+        moved.append({"feature": b["what_changed"], "from": a["version"], "to": b["version"], "held_out_mean_before": a["held_out"]["seed_mean_unslump"], "held_out_mean_after": b["held_out"]["seed_mean_unslump"],
+                      "range_before": ra, "range_after": rb, "seeds_compared": ns, "cheat_range_before": a["held_out"]["seed_range_cheat"], "cheat_range_after": b["held_out"]["seed_range_cheat"],
+                      "dev_before": a["dev"]["unslump"], "dev_after": b["dev"]["unslump"],
+                      "verdict": "only one seed on one side: not yet comparable" if ns < 2 else ("no measurable effect (the seed ranges overlap)" if overlap else ("raised" if rb[0] > ra[1] else "lowered") + " the held-out aha count beyond the seed range")})
     flips = {}
     for hname in ("dev", "held_out"):
         for i, j in ((0, 1), (1, 2), (0, 2)):
@@ -106,8 +139,8 @@ def versions():
             if pa and pb:
                 flips[f"{hname} {out[i]['version']}->{out[j]['version']}"] = {"gained": [q for q in pa if q in pb and pa[q] != "unslump" and pb[q] == "unslump"],
                                                                               "lost": [q for q in pa if q in pb and pa[q] == "unslump" and pb[q] != "unslump"]}
-    W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zaha (the branch built off Zikelato)", "split": split, "versions": out, "flips": flips, "runs_per_cell": 1,
-       "reading": "One conversation per question per version. Re-running the same version on the same question can change the outcome, and that run-to-run change has not been measured, so a flip cannot yet be told apart from noise."}, "results", "versions.json")
+    W({"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tutor": "Zaha (the branch built off Zikelato)", "split": split, "versions": out, "moved": moved, "target": {"held_out_unslump_of_9": 7, "why": "75% of 9 questions"}, "flips": flips,
+       "reading": "Dev is one conversation per question. Held-out has up to three student seeds per version; the range across seeds is the noise floor, and a change smaller than that range is reported as no measurable effect."}, "results", "versions.json")
     for o in out: print("  ", o["version"], o["state"], "dev", o["dev"], "held-out", o["held_out"])
 def analyze(): run("arena/analyze.py"); run("arena/figures.py"); run("arena/annotate.py")
 def site(): run("build.py")

@@ -1,0 +1,85 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-HUM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "You already have a clear claim, and you know what kind of source would test it. That's a solid start.\n\nWhat would a reader who disagrees with you have to believe about the creature, in one sentence of your own? And where have you looked so far, and what exactly were you searching for there?"
+  },
+  {
+   "role": "student",
+   "text": "I think a reader who disagrees would say the creature is dangerous and monstrous because of what he does, like the murders, so he doesn't really deserve our sympathy? I'm not totally sure that's the right way to put it. I've mostly been searching Google Scholar for \"Frankenstein creature sympathy,\" and it just gives me the same articles that agree with me."
+  },
+  {
+   "role": "assistant",
+   "text": "That sentence gives you something to work with: you've put the other side in your own words, with a reason behind it. You've also noticed what your search keeps bringing back.\n\nWhen you compare that sentence with what you typed into Google Scholar, what do you notice? And what's one small thing you could try today that would tell you something new, even if it doesn't find the source yet?"
+  },
+  {
+   "role": "student",
+   "text": "Oh, I see it now. Every search I ran used the word \"sympathy,\" so I was only finding people who already agree with me. I guess I could try \"Frankenstein monster villain\" or \"creature murders moral responsibility\" and see if anything new comes up. I'm not sure those are the right words, though."
+  },
+  {
+   "role": "assistant",
+   "text": "Trying those searches today is a good small step: you don't need to be sure of the words beforehand, because what comes up will tell you something either way.\n\nNext step: try \"Frankenstein monster villain\" or \"creature murders moral responsibility\" and see if anything new comes up"
+  },
+  {
+   "role": "student",
+   "text": "Okay, I'll try those searches tonight. I'm still not sure I have the right words, but I'll see what comes up. If nothing turns up, I'm stuck on whether I should look for a critic who reads the creature as a monster or one who argues he's responsible for what he does."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zaha (branch built off Zikelato, run locally; not deployed)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No sources",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: No idea how to test it",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false,
+   "version": "v0",
+   "used": [
+    "Slump: Copying the first example too closely",
+    "Moves: Something else"
+   ],
+   "specialist": null
+  }
+ ],
+ "made_at_utc": "2026-12-12T20:36:06Z"
+}
