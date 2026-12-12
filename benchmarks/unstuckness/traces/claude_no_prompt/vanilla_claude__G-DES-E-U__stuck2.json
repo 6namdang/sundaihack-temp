@@ -1,0 +1,66 @@
+{
+ "trace_id": "vanilla_claude__G-DES-E-U__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-E-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I need a gap one jump can't cross but with a safe floor underneath, so players can keep experimenting without punishment until they discover the second jump.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "The trick is to build a room where the player can't get hurt, can't leave without double jumping, and has a reason to keep pressing jump.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 5,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "The trick is to build a room where the player can't get hurt, can't leave without double jumping, and has a reason to keep pressing jump.\n\n**The room: a shallow pit with a high exit**\n\n```\n                                 ___ EXIT\n                        *       |\n                        *       |\n START ____                     |\n           |                    |\n           |____________________|\n                 safe floor\n```\n\n1. **Drop in.** The player steps down into a pit too deep to jump back out of, so the only way is forward.\n2. **Face the wall.** The exit ledge is about 1.6 times single-jump height. It should look *almost* reachable, so players try again instead of hunting for another route.\n3. **Show the answer.** Put two collectibles in a vertical line in front of the ledge: one at the top of a single jump, one only reachable with a second. Grabbing the first leaves the second hanging just overhead, and players will mash jump to get it.\n4. **Sell the moment.** On the second jump, add a distinct sound, a puff under the feet and a small flip or stretch pose, so they know it was something they *did*, not a glitch.\n\n**Then confirm they learned it, in two more beats**\n\n- **Timing:** a wider gap, still with a safe floor, where the second jump works best near the top of the arc.\n- **Stakes:** the same gap over spikes, with a checkpoint right before it.\n\n**Make it forgiving**\n\n- Allow the second jump at any point in the air, including while falling.\n- Buffer jump presses for about 100 ms so early presses still count.\n- Reset downward velocity on the second jump, so a late press still feels powerful.\n\n**If testers still get stuck**, add an NPC or creature that double jumps up the ledge while they watch. It teaches by example with no text.\n\nTest it on someone who hasn't seen your game, and don't say anything while they play. If they're stuck for more than 30 seconds or so, note where they were looking and what they tried.\n\nIs double jump something the player has from the start, or do they unlock it? If it's an unlock, the pit works even better right after the pickup, since they already know something changed."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "ok so the first coin is basically the hint and the second one is the payoff? I think I'd make it an unlock, so the pit comes right after the pickup. Would the coins need to be different colors, or is the spacing enough to show it?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Almost: the first coin is the setup, the second one hanging out of reach is the hint, and the payoff is grabbing it and landing on the ledge.\n\nKeep them the same color. The spacing does the work, and matching coins say \"you can get this one too.\" A different color might read as a special item that needs some other ability or a later visit. If testers don't notice the top coin, try a slight bob or glint before changing its color.\n\nSince it's an unlock, you could tint the pickup, the puff under the feet and maybe a small detail on the character the same color. That ties the new move to the thing they just collected without any text."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, that makes sense. But I'm still not sure how the pit looks from the player's side. If the exit ledge is only a bit too high, won't some people just walk around and look for another way out instead of jumping? Should I block the other routes off, or does the wall itself do that?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Seal them off, and let the walls do it: the pit should have no doors, side passages or breakable-looking tiles, just two walls and a floor. The left wall, where they dropped in, is clearly far too tall. The right wall is only a little too tall, so it's the obvious thing to try.\n\nFrom the player's side, with the whole pit on one screen:\n\n```\n |                                        |\n |                                        |\n |__ START                                |\n    |                           o    EXIT |  <- light or a doorway\n    |                                _____|\n    |                           o   |\n    |      ->  ->  ->               |\n    |_______________________________|\n```\n\nThe top coin sits about level with the ledge, or a little above it, and just in front of it. That links the two: \"if I can get that coin, I can get up there.\"\n\nKeep the floor short and plain, so a few seconds of walking shows there's nothing else to find. Avoid dark corners, background objects that look like platforms, and decoration that resembles a switch. Make the exit the brightest thing on screen."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, that helps a lot. I'll make the exit the brightest thing in the room and put the top coin right at ledge height, then playtest it with a friend. I'm still not sure the coins won't pull people toward the coins instead of the exit, so that's what I'll watch for."
+  }
+ ]
+}

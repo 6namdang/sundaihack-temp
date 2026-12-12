@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_app__G-STEM-M-U__stuck1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 5,
+  "quote": "If one long recording got chopped into lots of clips, then clips from the same recording could end up on both sides, and that's the leak you mean?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 4,
+  "quote": "the same original recording can leak into both sets, so check recording IDs for overlap.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Who could show you how they check classifier accuracy?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly I don't even know who to ask, my PI is pretty busy and the lab is more of a \"figure it out\" kind of place. I did split my data into train and test sets like we did in class, and the 98% is on the test set. Is that enough, or is there something else I should be looking at to see if it's real?"
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Not by itself: the same original recording can leak into both sets, so check recording IDs for overlap. Or check whether 98% hides missed rare bird calls by looking at per-species recall.\n\nHow did a bird-call study choose its test set?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I think I just did a random shuffle of all the clips and put 80% in train and 20% in test. If one long recording got chopped into lots of clips, then clips from the same recording could end up on both sides, and that's the leak you mean? I'm not sure how I'd count recordings, though, since my filenames are just numbers."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, that’s the leak: the shuffle separates clips, not recordings. The dataset metadata or the script that chopped the recordings into clips might link each numbered filename to its original recording.\n\nWhat can you trace back from one numbered clip?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ok, so I'd look for the script that cut up the recordings, or a metadata file. I'm guessing the clip numbers might run in order, so clips 1 to 40 could all come from one recording, but I haven't confirmed that. I'll check the chopping script first and see if it writes out the source filename. If it doesn't, I'm not sure what I'd do, so I might need to ask my PI."
+  }
+ ]
+}

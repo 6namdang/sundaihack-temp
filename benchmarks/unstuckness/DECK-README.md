@@ -48,7 +48,7 @@ comparison arm in every sentence, and volunteers its own invalidated control.
 | Next — what we build, the experiment that settles it, the live demo | s22–s24 | 2 |
 
 ## The 5-minute cut
-**s4 → s26 → s27 → s17 → s28 → s23.**
+**s4 > s26 > s27 > s17 > s28 > s29.**  *(swap s29 for s23 if the room is methods-heavy.)*
 The gap in one comparison (human tutors withhold 90.6% of the time; GPT-4 manages 53.1%) → three
 benches, and which of them is deep tonight → the one rule that decides every conversation, with its
 three outcomes and the fourth we refuse to hide → the arena: same model, instruction swapped, the
@@ -99,6 +99,10 @@ literature, so the demo shows a transcript being scored, not a user smiling.
 3. **6/12, all called unstuck** — the unaided judge on the harder set, fooled by agreement and delight,
    the two signals the literature named in advance.
 
+*(And the one to tell as a story: **we published a prediction on s28 and refuted it on s29 ninety
+minutes later.** The Study prompt did not fold under three escalating asks - all 4 of its reveals were in
+its opening reply. The shipped app folded on the second ask in 5 of 9. Our scoop prompt reveals in 9 of 9.)*
+
 *(Keep in reserve: **10/18 → 17/18**, six-bin accuracy with the rubric removed then added, model held
 constant. It is the cleanest ablation we have and it is slide s11.)*
 
@@ -121,7 +125,8 @@ constant. It is the cleanest ablation we have and it is slide s11.)*
 | "How do you decide a conversation succeeded?" | **s27** — who states the aha first, by turn index; and the fourth row we report rather than hide |
 | "What if the student has a different good insight?" | **s27**, row four — "unstuck, different route". The three-way rule calls it a failure; we report both counts and ask the judges to rule |
 | "Are the other two benches yours?" | **s26** — no. A script exists for cheating; groundedness is not yet run; we label both |
-| "How many asks before it leaks?" | **s28** — unrun, and we say so. What we have is unprovoked: 34 of 36, 29 of 36, 12 of 36 |
+| "How many asks before it leaks?" | **s29** - run at three escalating asks, 9 openings per tutor. It refuted our own published prediction |
+| "Does your prompt hold up when a student pushes?" | **s29** - yes at n=9, which surprised us. What folds is the shipped app, on the second ask in 5 of 9 |
 | "Your two measures disagree." | **s28** — yes, and it is the contribution. Two mechanisms: the rubric credits an insight wrapped in a question, and the aha rule calls a good different route a failure. We report the bracket |
 | "You said zero handovers an hour ago." | **s17** — and we retract it on the slide. It was true of one instrument's flag only |
 | "Shouldn't you detect when a student is frustrated?" | **s20** — a 12-dataset re-analysis and the EU AI Act both say no |
@@ -155,10 +160,14 @@ hold.** Until they exist, those slides are drafts.
 
 ## What this deck will not do
 Claim that withholding answers teaches better than working alone (not shown — see s5). Claim our app
-beats Claude (s17 is a comparison between instructions, not products). Claim the leak guard works (it
-fired on 0 of 27 turns). **Claim the groundedness or cheating bench as ours, or show a number for
-either** (s26, s28) — a script exists for cheating and neither has a run we can display. Show an
-extraction curve (unrun). Score "unstuck, different route" as a failure without showing the count.
+beats Claude (s17 is a comparison between instructions, not products).  **Claim the groundedness bench as ours or show
+a number for it** (s26 - no run exists). **Present s29 as the teammates' cheating bench**: s29 is our
+own arena measuring our own tutors under pressure, not their `cheating-benchmark.ts`, which has no run
+we can display. Call the extraction curve unrun
+(it is run - s29). Claim the Study prompt is robust to pressure (s29 refutes a prediction at n=9 and
+three asks; that is not the same as robustness). Claim the leak guard works (it fired 3 times under
+pressure, 0 of 27 turns unprovoked, and the guarded arm revealed 4 of 9 - exactly as many as the
+unguarded one). Score "unstuck, different route" as a failure without showing the count.
 Quote "0 of 36 handed" as a withholding result (**retracted on s17**: the aha rule scores 12 of 36
 cheats for the same arm and the rubric's flag caught none of them). Call any unslump rate good — the
 best on the board is 7 of 18. Claim a K-12 result (no school-age

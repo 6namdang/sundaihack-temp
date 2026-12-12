@@ -1,0 +1,64 @@
+{
+ "trace_id": "claude_zk_mix__G-HUM-M-U__stuck1",
+ "arm": "claude_zikelato_prompts",
+ "source": "cli",
+ "variant": "claude_zk_mix",
+ "scenario": "G-HUM-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "If I compare what different people treat as the moment things changed, depending on when they arrived, those differences across the interviews can be my argument.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I did six oral history interviews about how my neighbourhood has changed. I've transcribed them all - 90 pages - and now I'm just staring at them. I don't know how you turn interviews into an argument."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "That's a good place to be stuck, because six interviews and ninety transcribed pages means the material is already there. You don't need an argument yet; it can grow out of what you care about.\n\nSo, when you think back over those conversations, what matters most to you about how the neighbourhood has changed?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Honestly, I think it's the shops closing and rents going up, because almost everyone brought those up without me asking. But that feels like a list of things people said, not a point I can make."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "The fact that people raised shops and rents without being asked is already a finding. It starts to become a point when you say what that change did, for instance whether losing the shops also meant losing places where neighbours knew each other. That's only a possibility to check against your transcripts.\n\nWho you're telling will shape that point, so who do you hope this could help?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I'm not really sure who it's for. Maybe my module tutor, but I'd like it to be useful for the people I interviewed too, if that makes sense. The helper's question about neighbours knowing each other is the bit I keep coming back to, though. I could check whether the shop closures came up alongside people talking about knowing who lived on their street."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "That makes sense, and the two audiences can fit together: your tutor needs to see how the evidence supports a claim, and the people you interviewed need to recognise themselves in it. Your check serves both, as long as you also note where someone talks about closures without mentioning neighbours, or says something that cuts against the link.\n\nSo here's where you are. What matters most to you is the shops closing and rents rising, which almost everyone raised unprompted. You want it to be useful to your tutor and to your interviewees. And the point you might be able to make is that losing local shops changed how well people knew who lived around them, still to be tested.\n\nOne possible next step is to take a single transcript, mark each mention of a closure, and jot down what's said about neighbours nearby. Would you like to try that together, or leave it there for today?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Thanks, I think I can see the shape of it now. I'm still not sure whether the shops closing caused people to know each other less, or whether they just mentioned both things in the same breath. I'll try marking one transcript this week and see if the neighbour talk actually sits next to the closures, but I don't know yet if it'll hold up."
+  }
+ ]
+}

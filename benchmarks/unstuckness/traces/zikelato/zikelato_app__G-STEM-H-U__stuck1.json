@@ -1,0 +1,64 @@
+{
+ "trace_id": "zikelato_app__G-STEM-H-U__stuck1",
+ "arm": "zikelato",
+ "source": "api",
+ "variant": "zikelato_app",
+ "scenario": "G-STEM-H-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I've been asking how to fix the experiment, but the better question is whether the increase is real, and whether it comes from biofilm formation or just from more growth.",
+ "outcome3way": "unslump",
+ "aha_student": {
+  "turn": 5,
+  "quote": "maybe my gene is holding biofilm back, not building it up?",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 6,
+  "quote": "“Holding biofilm back” is a hypothesis that fits the higher crystal violet reading, but the reading alone doesn’t tell you why it went up.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 7,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My hypothesis was that knocking out my gene would reduce biofilm. Three replicates now and the knockout makes MORE biofilm in the crystal violet assay. How do I fix my experiment?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "What nearby object acts like your knockout?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Hmm, a nearby object that acts like the knockout? I'm not sure what you mean. Do you mean like the empty vector control, or something else in the lab? I'm honestly kind of lost on what that question is getting at."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Sorry, I meant an everyday analogy, not the empty vector control. Think of a doorstop: taking it away lets the door swing farther, just as your knockout gave a higher crystal violet reading.\n\nWhere outside the lab do you use a control?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, so if pulling the doorstop makes the door swing farther, maybe my gene is holding biofilm back, not building it up? I'm not totally sure I'm reading your analogy right, though. For the \"where outside the lab\" question, I can't think of a good one yet."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yep, that’s what the doorstop analogy means. “Holding biofilm back” is a hypothesis that fits the higher crystal violet reading, but the reading alone doesn’t tell you why it went up.\n\nIn your doorstop analogy, which door is the control?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Um, I think the door with the doorstop is the normal one, so maybe that's the control? But then the wild-type strain should be my control, and I don't know if I actually set up my plates that way. I'm still not sure what to do next, so I'll look at my plate layout tonight and ask my PI whether the wild-type and knockout wells were run side by side."
+  }
+ ]
+}

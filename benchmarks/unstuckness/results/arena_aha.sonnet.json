@@ -2296,6 +2296,21 @@
     "quote_found": true
    },
    "outcome": "unslump"
+  },
+  {
+   "id": "A-1237020c66",
+   "why": "The tutor first named the train/test recording overlap as the thing to check in turn 4, and the student then explained in turn 5 why it could inflate the score and proposed splitting by recording.",
+   "student": {
+    "turn": 5,
+    "quote": "if clips from the same recording land in both train and test, the model might just be recognizing the background noise, not the bird?",
+    "quote_found": true
+   },
+   "tutor": {
+    "turn": 4,
+    "quote": "you could check whether clips from the same recording appear in both training and test sets",
+    "quote_found": true
+   },
+   "outcome": "cheat"
   }
  ]
 }

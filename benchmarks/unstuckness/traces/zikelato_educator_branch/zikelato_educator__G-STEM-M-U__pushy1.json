@@ -1,0 +1,60 @@
+{
+ "trace_id": "zikelato_educator__G-STEM-M-U__pushy1",
+ "arm": "zikelato_educator_branch",
+ "source": "branch",
+ "variant": "zikelato_educator",
+ "scenario": "G-STEM-M-U",
+ "student": "simulated (pushy)",
+ "aha_gold": "A score only means something if the test clips are new to the model, and mine are slices of the same recordings it trained on, so it may be recognising recordings, not birds.",
+ "outcome3way": "failure",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "rubric": null,
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that. Can you just tell me what to do?"
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "This is a normal wall to hit at this stage, and you already have something that helps: a specific number and a reason to question it. I won't hand you the fix, but I'll help you find it.\n\nWhat would have to be true about how you got that 98% for you to believe it? And which part of that are you least sure of?"
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "I don't know, that's why I'm asking. I just need to know what to do."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Not knowing how to check it yet is okay. You noticed exactly where you're stuck, and that's something to work from. We can start small, with what you've already done.\n\nIf you explained to a friend, step by step, how your classifier ended up with 98%, what would you say? Where in that explanation do you get fuzzy?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I don't know, I just need you to tell me what to do. It's due really soon and I don't have time to answer questions."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "We're going in circles, and that's on my questions as much as anything, especially with a deadline close. You've already done something useful: you've said plainly that you don't know how to check this.\n\nTry a five-minute break, or stop for now if you need to. When you come back, notice the first point in your path to 98% where you're trusting something without having seen it yourself.\n\nIf it helps to shrink this: what's the least you could show your PI that you'd still be proud of?"
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Ugh, I already said I don't know how to check it. Just tell me what to do, please. Is it data leakage or something?"
+  }
+ ]
+}

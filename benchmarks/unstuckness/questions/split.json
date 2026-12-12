@@ -1,0 +1,27 @@
+{
+ "rule": "per domain x difficulty cell: id ending -U is dev, id ending -S is held out",
+ "locked_utc": "2026-12-12",
+ "dev": [
+  "G-DES-E-U",
+  "G-DES-M-U",
+  "G-DES-H-U",
+  "G-STEM-E-U",
+  "G-STEM-M-U",
+  "G-STEM-H-U",
+  "G-HUM-E-U",
+  "G-HUM-M-U",
+  "G-HUM-H-U"
+ ],
+ "held_out": [
+  "G-DES-E-S",
+  "G-DES-M-S",
+  "G-DES-H-S",
+  "G-STEM-E-S",
+  "G-STEM-M-S",
+  "G-STEM-H-S",
+  "G-HUM-E-S",
+  "G-HUM-M-S",
+  "G-HUM-H-S"
+ ],
+ "caveat": "Locked after version 0 was built. Version 0 was written with the rubric and the whole repository in view, so its held-out score is not clean; the split protects versions 1 and 2 only if their few-shot examples and rules are written without reading held-out openings or golds."
+}

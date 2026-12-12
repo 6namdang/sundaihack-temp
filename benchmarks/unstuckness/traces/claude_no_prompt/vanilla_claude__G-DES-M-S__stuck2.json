@@ -1,0 +1,66 @@
+{
+ "trace_id": "vanilla_claude__G-DES-M-S__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "The fun has to come from one tough choice that makes players feel what I want them to understand about climate change, so I should pick that first and judge every loop against it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "**Fun tends to come from hard tradeoffs**, and climate has plenty. Try building the loop around one of these tensions:",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": [
+   "S6"
+  ]
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "The usual trap in climate games is that the \"right answer\" is obvious (build solar, plant trees), so playing becomes a quiz with animations. **Fun tends to come from hard tradeoffs**, and climate has plenty. Try building the loop around one of these tensions:\n\n- **Now vs. later:** emissions you cause today hit several turns from now. Players gamble on how long they can put things off.\n- **Good vs. popular:** the most effective policy costs you support, and if you're voted out, your successor undoes it.\n- **Me vs. us:** everyone shares one atmosphere but has their own economy, so players negotiate, bluff and free-ride.\n- **Mitigate vs. adapt:** do you cut emissions, or build the sea wall your town needs *this* round?\n\nHere's a loop to test, where you're the mayor of a coastal town:\n\n1. **Forecast:** you see a fuzzy range of upcoming threats, such as \"flood, 20–60% chance.\"\n2. **Spend:** draft 2 of 5 action cards with a limited budget. Some help now, some pay off in three turns.\n3. **Consequences:** draw an event. Your *earlier* choices determine how bad it is.\n4. **React:** residents respond, your budget and approval shift, and new cards unlock.\n\nThe player learns about delayed effects and uncertainty by getting burned by them, without reading a paragraph about either.\n\n**To check whether it's fun**, make it on index cards in an hour, with no art and no accurate numbers yet. Watch someone play and look for:\n\n- Do they hesitate over choices? If not, one option is dominating.\n- Do they say \"oh no, I should have...\"? That's the learning happening.\n- Do they want to go again and try another strategy?\n\nAlso avoid making doom inevitable. If players lose whatever they do, the lesson becomes \"why bother?\" Let good play produce a town that's scarred but thriving.\n\nWhat are you working with so far? Mainly: who's the audience, is it digital or tabletop, how long is a session, and what **one thing** should players walk away understanding? If you describe your current loop, I can help pin down where it goes flat."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "ok the mayor idea makes sense. I think it'd be tabletop with index cards, for classmates, maybe 20 min a round. I'm not sure which tension to pick though. Now vs. later seems closest to what I want, but I worry the delayed hits will just feel like getting punished for something I couldn't see coming."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "Now vs. later is a good pick, and the fix for your worry is to **hide the timing and severity, but never the cause.** A hit feels fair when players watched it coming and chose to risk it.\n\n**Put the future on the table.** Lay out three slots in a row: *next round, in 2, in 3*. When someone takes a cheap, dirty option (say, *Approve the gas plant*: +3 money now), they also place a red token in the \"in 3\" slot. Each round the tokens slide one step closer. When they arrive, they drop into a bag and stay there.\n\n**Then draw for damage.** Each round, pull 3 tokens from a bag of blue (calm) and red (flood). Each red is one damage. More past emissions means worse odds, but you can still get lucky. Players can count what's in the bag, so a flood feels like \"I pushed it too far,\" not \"the game got me.\"\n\n**Let protection be slow too.** A sea wall ordered now arrives in 2 rounds and blocks 1 damage. That gives players something to do when they see red sliding toward them, and a reason to plan instead of just dread.\n\nFor 20 minutes, I'd try **6 rounds, 2 picks from 4 cards each**. Start the bag with something like 8 blue and 2 red, so there's some risk from the beginning. These numbers are guesses to tune in playtesting.\n\nThe thing to watch is whether the gas plant is still tempting. If nobody takes it, pay more for it or make money tighter, such as an upkeep cost each round that's hard to meet cleanly. If everyone takes it and wins, add more red.\n\nDecide too whether your classmates play solo or each run a town with **one shared bag**. Shared is probably more fun and noisier, but it adds the free-riding tension on top, so I'd test solo first."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, the bag idea is cool, but I'm not sure how to make the 3-slot track readable when there are lots of cards in play. Would it be better to just use one row of slots and move everything over each round, or should each card show its own countdown? Also, if the sea wall arrives in 2 rounds, do I have to decide that before I even see the red tokens?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "**Use one shared track and move tokens, not cards.** Countdowns on each card mean tracking lots of little numbers and hunting for them. On a track, everything coming is visible at a glance. The card gets discarded or set aside once played; only its tokens matter. Make it three boxes on one sheet: **Next round | In 2 | In 3 → Bag**. At the end of each round, slide each box's contents one step left to right, emptying \"Next round\" into the bag first. Stack or cluster the tokens so there are only ever three piles to read. Put the sea wall on the same track as a grey marker, so threats and protection line up visually.\n\n**No, you should see the red first.** Order the round like this:\n\n1. Slide the track and tip arriving tokens into the bag.\n2. Pick your cards, with all pending tokens visible.\n3. Any new tokens or walls go on the track.\n4. Draw 3 for damage.\n\nWith a 2-round delay, a wall can answer red sitting in \"In 3\", because it arrives before that red does. Red that's already closer will get into the bag first, but since it stays there, a late wall still helps in later rounds. It just doesn't cover the first hit or so.\n\nThe one thing you decide blind is whether to build **before any new pollution appears**, against the risk already in the bag or possible future choices. That's a nice gamble, as long as it's optional.\n\nOne thing to test is that walls could make pollution consequence-free: build enough and ignore the red. I'd cap it at 2 walls, so protection buys time but can't replace cutting emissions."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think I have enough to make a rough prototype now: the track, the bag, the round order, and the 2-wall cap. I'm still not sure 2 walls is the right number, so I'll test it with classmates and see if anyone just ignores the red."
+  }
+ ]
+}

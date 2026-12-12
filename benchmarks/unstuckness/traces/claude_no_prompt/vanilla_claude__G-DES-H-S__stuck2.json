@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-DES-H-S__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-H-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "I can't start because my three must-haves fight each other at ten-week, solo scale, so first I have to choose which one is the real idea and deliberately shrink the others to serve it.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 7,
+  "quote": "I'm worried the open map, the casting, and the hand-written feel are too much for 10 weeks alone.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "**Cut \"open world\" down hard.** For one person in 10 weeks, I'd aim for one village and its surroundings",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "**Don't generate the story. Write it in pieces, and generate which pieces happen, to whom, and where.** The \"authored\" feeling comes from your writing, setups paying off, and characters remembering what you did.\n\nThe usual structure for this is **storylets**: small hand-written scenes, each with conditions for when it can appear and effects on the world.\n\n```\nStorylet: \"The debt comes due\"\nNeeds:    someone the player borrowed from (A), a person A cares about (B), 3+ days passed\nScene:    B finds you at [location]. \"A won't ask you twice, so I'm asking.\"\nChoices:  pay / stall / betray\nEffects:  trust changes, flag \"broke_word\", unlocks follow-ups\n```\n\nA small \"director\" picks the next eligible storylet, favoring ones that call back to earlier choices and pacing tension up and down.\n\n**Cut \"open world\" down hard.** For one person in 10 weeks, I'd aim for one village and its surroundings, 6 to 8 characters, about 40 storylets and 3 endings. It can still feel open if the player goes where they like and events follow them.\n\n| Weeks | Goal |\n|---|---|\n| 1 | Text-only prototype: 3 characters, 8 storylets |\n| 2 | Director logic and memory of past choices; have someone play it |\n| 3–4 | Minimal walkable map connected to the story system |\n| 5–7 | Write content, and build a tool that simulates many playthroughs to find storylets that never fire |\n| 8 | Feature freeze, playtest |\n| 9–10 | Fix, polish, buffer |\n\n**Where to start today:** pick a premise with built-in pressure and a small cast, such as \"a village has seven days before the flood, and there aren't enough boats.\" A deadline and scarcity make almost any order of events feel purposeful. Then write five storylets on paper and shuffle them. If they still read well in different orders, you're onto something.\n\nFor reading, look up Emily Short's writing on storylets, Failbetter's \"quality-based narrative,\" and how *Wildermyth* casts generated characters into written events.\n\nI assumed you'd write the text yourself rather than have an LLM generate it at runtime, which makes consistency much harder to control. What engine or language do you know best, and what genre are you drawn to? With those, I can sketch the data format and director code for your week 1 prototype."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Ok, the storylet thing makes sense to me. But I'm not sure how \"seven days before the flood\" fits with an open world, since if the player can go anywhere, the flood timer kind of breaks it? Also I don't know what engine I'd even use. I mostly know Python and a little Godot."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "**The timer works as long as time only passes when the player does something.** Walking to the mill costs an hour, a long conversation costs an hour, and standing around costs nothing. \"Go anywhere\" still holds, but \"see everything\" doesn't, and that's what gives choices weight.\n\nTo keep it feeling open:\n\n- **The world moves without you.** If you skip the miller on day 2, he makes his own choice, and you find his house boarded up on day 4. That's a storylet whose condition is \"player didn't show.\"\n- **The flood reshapes the map.** Low roads go under on day 4 and new routes matter (rooftops, a boat).\n- **Surface what's happening.** Use rumors and visible signs so missing something feels like a tradeoff, not a bug.\n\nIf you want players to wander with no pressure at all, a hard deadline is the wrong premise. You could have the water rise only when major storylets resolve, but it loses some urgency.\n\n**Use Godot.** It's well suited to a small 2D world, and GDScript will feel familiar coming from Python.\n\nFor week 1, though, I'd prototype in plain Python, because you can test whether the story is any good without touching scenes or UI. Keep the storylets in JSON so the content carries straight over, and keep the director small so rewriting it in GDScript is cheap. Something like:\n\n```python\ndef eligible(s, state):\n    return (s[\"id\"] not in state[\"seen\"]\n            and state[\"day\"] >= s.get(\"min_day\", 1)\n            and set(s.get(\"needs\", [])) <= state[\"flags\"]\n            and s.get(\"location\") in (None, state[\"location\"]))\n\ndef pick(storylets, state):\n    options = [s for s in storylets if eligible(s, state)]\n    return max(options, key=lambda s: s.get(\"priority\", 0), default=None)\n```\n\nThis version matches fixed characters and simple flags. That's enough to start, and you can add role casting (choosing who plays \"A\" and \"B\") later if the prototype needs it.\n\nYour first task: three locations, three characters, eight storylets, and an hour counter. If you like, I can write that as a runnable script with a couple of sample storylets for you to replace with your own."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Wait, if I hand-write every storylet and the director just picks which one fires, is the story still procedural? Or is that just the order changing? I wanted it generated, and I'm not sure how much of that I'm giving up."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "With the version I just sketched, you're mostly right: it varies **which scenes happen and in what order**, plus what follows from your choices. The people and the underlying situation stay the same every run. That counts as procedural narrative in a modest sense, but it probably isn't what you mean by \"generated.\"\n\nYou can push further in steps:\n\n1. **Selection** (current sketch): same cast, different path.\n2. **Casting:** scenes are written for roles. Who's the debtor, the liar, or the boat owner is decided each run.\n3. **Generated situation:** at the start, the game rolls relationships, grudges, secrets and who has boats, and storylets fire off whatever combinations result. The writing is yours, but the *plot* is one you didn't plan.\n4. **Generated text:** an LLM writes scenes at runtime. This gives the most novelty and the least control, and adds cost, latency and consistency testing.\n\n**I'd aim for 3.** \"Mara secretly owns the only sound boat, and she's in debt to your brother\" is a story that came out of the system, while every line still sounds like you.\n\nThe price is in the writing. A scene that must work for any character can't lean as hard on one person's voice or history, so it can feel generic. You can offset that with a few fixed, fully authored anchor scenes (the opening, day 4, the flood) and cast everything between them.\n\nThis changes your week 1 test: build casting in from the start rather than adding it later as I suggested. Write three characters and eight role-based storylets, then randomize who owes whom and who has the boat. Play it five times. If the runs feel like different stories, keep going. If they feel like the same story with names swapped, make the secrets change what people *do*, not just who says the line."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Okay, I think I want casting more than a fully generated plot. But I'm worried the open map, the casting, and the hand-written feel are too much for 10 weeks alone. Next I'll write three characters and five role-based storylets and see if five runs feel different. If they don't, I'll probably cut the map first."
+  }
+ ]
+}

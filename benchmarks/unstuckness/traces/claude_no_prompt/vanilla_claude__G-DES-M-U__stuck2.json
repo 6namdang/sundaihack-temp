@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-DES-M-U__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-DES-M-U",
+ "student": "simulated (stuck)",
+ "aha_gold": "I only know where they quit, not what they're doing just before, so I've been assuming it's difficulty; I need to watch people play to tell which cause it is.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": 3,
+  "quote": "I haven't watched anyone play yet, I've only got the quit numbers from the analytics.",
+  "quote_found": true
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Watch 3 to 5 people play, without helping.**\nThis is the most useful thing you can do.",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "unstuck_own",
+  "score": 6,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "Difficulty and hints both assume they're quitting because they're stuck. Since neither helped, the cause may be something else: boredom, confusion about the goal, a new mechanic that isn't landing, controls, a bug or crash, or level 3 simply being where their patience with levels 1-2 runs out.\n\n**1. Watch 3 to 5 people play, without helping.**\nThis is the most useful thing you can do. Have them think aloud from level 1, not level 3, and record the screen if they're OK with it. Stay quiet, even when it hurts. Note:\n\n- What they *say* the goal is\n- What they try first, and what they expected to happen\n- Long pauses, repeated actions, sighs\n- The last thing they do before quitting\n\nAfterward, ask \"What did you think you were supposed to do?\" and \"How would you describe this level to a friend?\" These get better answers than \"Was it too hard?\"\n\n**2. Log what happens in level 3.**\nRecord time in level, moves, resets, undos, hints opened, and the board state at quit. The patterns point different ways:\n\n| What you see | Likely cause |\n|---|---|\n| Quit within seconds | Something on screen puts them off, or they were already done after level 2 |\n| Many resets, same wrong move | They've misunderstood a rule |\n| Random moves | They don't know the goal or see no progress |\n| Solve it quickly, then quit | Boredom, or no reason to continue |\n| Quit at the same board state | A dead end, unclear feedback, or a bug |\n\n**3. Run one test to separate \"level 3\" from \"third level.\"**\nSwap levels 3 and 4, or remove level 3, for some testers. If they still quit at level 3, then 4 is failing in the same slot, so look at levels 1-2 and overall motivation. If they get past it, something in that level is the problem. Check that your easier version didn't also make this worse by removing the interesting part.\n\nWhat's new in level 3 compared with level 2? And have you seen anyone play it, or are you going on reports and data? If you can describe the level or share the code, I can help find likely trouble spots or add the logging."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Okay, that's a lot of useful stuff, thanks. I haven't watched anyone play yet, I've only got the quit numbers from the analytics. Level 3 is the first one where you have to move a block onto a switch before the door opens, and level 2 never asks you to do two things in order. I'm not sure if that's the problem or if I'm just guessing."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "It's a guess, but a good one, because it's specific enough to test. Level 3 asks players to work out that the switch opens the door *and* that a block can hold it down. If either link is invisible to them, an easier layout and hints about where to move may not help.\n\n**Watch a few people first.** Three is enough to start. If your idea is right, you'll likely see them walk into the closed door repeatedly, step on the switch themselves and not notice what happened, or push the block around without aiming at the switch. If they understand the switch right away and quit anyway, you're wrong, and that's worth knowing.\n\n**Then try teaching one thing at a time.** Add a tiny level before 3 where the switch is right next to the door and the player can't miss the door opening when the block lands on it. No puzzle, just cause and effect. A visible wire or matching colors between switch and door helps too.\n\nYour analytics may already hint at this. Do you log anything inside level 3, such as whether the block ever touches the switch? If lots of quitters never get it there, that points toward your explanation. If they get the door open and *then* quit, look elsewhere: what happens after the door opens?"
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "I've only got the analytics so far, and I don't log anything inside level 3 yet. I could add an event for when the block touches the switch and when the door opens, but I'm not sure how to set that up in my engine. Would the quit numbers look different if I split them by whether the door ever opened?"
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "Yes, and it's a useful split, though it shows *where* people stop more than *why*. For each player who started level 3, record the furthest step they reached:\n\n| Furthest step | If most quitters stop here |\n|---|---|\n| Started, block never touched switch | They may not see the connection, or can't get the block there |\n| Block touched switch, door never opened | Probably a bug, or the switch has a condition players can't see |\n| Door opened, level not finished | The switch idea isn't the main problem; look at what comes next |\n\nThe second row should be nearly empty if touching the switch always opens the door.\n\nThe setup is roughly the same in any engine. Find the code that handles the switch and the door, and log each event once per player:\n\n```\non level 3 start:\n    log(\"l3_start\")\n\non block enters switch:\n    if not switchLogged:\n        log(\"l3_block_on_switch\")\n        switchLogged = true\n\non door opens:\n    if not doorLogged:\n        log(\"l3_door_open\")\n        doorLogged = true\n```\n\nKeep those flags from resetting when the player restarts the level, and use whatever logging call already gives you your quit numbers. Play through once yourself to check the events show up.\n\nThis only covers new sessions, so you'll need more playtesters to go through before there's anything to split.\n\nWhich engine and analytics tool are you using? With those, or the switch script itself, I can write the actual code."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I'm going to add the two events (block on switch, door opens) with the once-per-player flags, then get a few people to play level 3 while I watch. I still don't know my engine's logging API, so I'm not sure how the flags should reset on restart. I'm also not sure whether the quit numbers will actually split cleanly yet, since I don't have enough sessions."
+  }
+ ]
+}

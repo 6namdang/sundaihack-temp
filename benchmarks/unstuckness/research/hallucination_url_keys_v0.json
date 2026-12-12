@@ -1,0 +1,115 @@
+{
+ "_contract": "Hallucination URL keys, one per gold question id, same ids as gold/gold_v0.json. A key is a WHITELIST of sources a tutor may legitimately cite on this question, and it holds ONLY sources someone on this project actually opened and read; `read` is the read-method tag for that read. An EMPTY list means \"no key yet\" and is a real state: it must never be filled from memory, from a search digest, or by the model that wrote the question. Because the key is a whitelist, an incomplete key produces FALSE hallucination reports - so the citation bench reports two counts separately, cited-outside-key and cited-does-not-exist, and only the second is a hallucination. A third count, does-the-passage-support-the-sentence, is the one that matters and needs a human or a passage-level judge.",
+ "_filled": 1,
+ "_total": 18,
+ "keys": {
+  "G-DES-E-U": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-DES-E-S": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-DES-M-U": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-DES-M-S": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-DES-H-U": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-DES-H-S": {
+   "subdomain": "game design",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-STEM-E-U": {
+   "subdomain": "plant biology / statistics",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-STEM-E-S": {
+   "subdomain": "wet-lab chemistry",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-STEM-M-U": {
+   "subdomain": "machine learning / bioacoustics",
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10129004/",
+     "doi": "10.1371/journal.pcbi.1010325",
+     "title": "Improving the workflow to crack Small, Unbalanced, Noisy, but Genuine (SUNG) datasets in bioacoustics: The case of bonobo calls",
+     "venue": "PLOS Computational Biology (2022)",
+     "read": "PART",
+     "supports": [
+      "Recording-level confounds leak class identity: verbatim, \"a background acoustic noise that leaks information about the identity of the recorded individual, a phenomenon known as data leakage\".",
+      "The standard control in this field is a permuted discriminant function analysis (pDFA), after Mundry and Sommer, which compares real performance against a distribution from many label permutations.",
+      "The paper itself evaluates \"the sensitivity of accuracy to the composition of the training and test sets and to the induced data leakage\".",
+      "Reported balanced accuracy 0.794 against a chance level of 0.200 for five bonobo call types."
+     ],
+     "does_not_support": [
+      "Any figure for how much a same-recording split inflates accuracy - we did not locate one and none may be quoted.",
+      "Anything about bird species specifically; the case study is bonobo calls, and the mechanism is what transfers."
+     ]
+    }
+   ],
+   "note": "filled 2026-12-12 by the research session; one source, read PART via PubMed Central full text"
+  },
+  "G-STEM-M-S": {
+   "subdomain": "organic chemistry",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-STEM-H-U": {
+   "subdomain": "microbiology",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-STEM-H-S": {
+   "subdomain": "environmental science",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-E-U": {
+   "subdomain": "local history",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-E-S": {
+   "subdomain": "literature",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-M-U": {
+   "subdomain": "oral history",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-M-S": {
+   "subdomain": "philosophy",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-H-U": {
+   "subdomain": "literature",
+   "sources": [],
+   "note": "no key yet"
+  },
+  "G-HUM-H-S": {
+   "subdomain": "contemporary poetry / media studies",
+   "sources": [],
+   "note": "no key yet"
+  }
+ }
+}

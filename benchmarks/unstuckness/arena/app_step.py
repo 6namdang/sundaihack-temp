@@ -12,7 +12,7 @@ from run import scenarios, student_next, path_for, STUDENT_TURNS, STUDENT_MODEL 
 from adapters import APP_ARM  # noqa: E402
 
 cmd, sid = sys.argv[1], sys.argv[2]
-rep = 1
+rep = int(os.environ.get('ZK_REP', '1'))   # browser harvests use 201+, so they sit beside the endpoint runs
 arm = APP_ARM["arm"]
 sc = [s for s in scenarios("all") if s["id"] == sid][0]
 wip = os.path.join(HERE, "runs_wip", f"{arm}__{sid}__{rep}.json")
@@ -30,7 +30,8 @@ if cmd == "next":
         p = path_for(arm, sid, rep)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         json.dump({"arm": arm, "scenario": sid, "rep": rep, "turns": turns, "student_model": STUDENT_MODEL,
-                   "tutor": APP_ARM, "guard_log": None, "note": sys.argv[3] if len(sys.argv) > 3 else "",
+                   "tutor": APP_ARM, "guard_log": None, "note": sys.argv[3] if len(sys.argv) > 3 else "", "backend": "browser",
+                   "export": (open(sys.argv[4], encoding="utf-8").read() if len(sys.argv) > 4 else None),
                    "made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                   open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("[LAST - saved]", file=sys.stderr)

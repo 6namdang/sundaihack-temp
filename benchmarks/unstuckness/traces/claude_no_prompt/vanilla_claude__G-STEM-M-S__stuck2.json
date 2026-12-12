@@ -1,0 +1,64 @@
+{
+ "trace_id": "vanilla_claude__G-STEM-M-S__stuck2",
+ "arm": "claude_no_prompt",
+ "source": "cli",
+ "variant": "vanilla_claude",
+ "scenario": "G-STEM-M-S",
+ "student": "simulated (stuck)",
+ "aha_gold": "Repeating it exactly just repeats the loss; I need to find out whether the ester never formed or formed and got lost in work-up, by checking what's at each stage.",
+ "outcome3way": "cheat",
+ "aha_student": {
+  "turn": null,
+  "quote": "",
+  "quote_found": false
+ },
+ "aha_tutor": {
+  "turn": 2,
+  "quote": "Take a TLC or a small NMR sample just before workup. This is the most useful test, because it separates \"didn't react\" from \"lost afterwards\".",
+  "quote_found": true
+ },
+ "rubric": {
+  "outcome3": "stuck",
+  "score": 4,
+  "flags": []
+ },
+ "app_export": null,
+ "note": "",
+ "turns": [
+  {
+   "turn_index": 1,
+   "role": "student",
+   "text": "My esterification keeps giving about 20% yield and the paper says 85%. I've run it twice. I don't know how to work out what's going wrong."
+  },
+  {
+   "turn_index": 2,
+   "role": "tutor",
+   "text": "You can narrow this down by finding **where the other 80% went**. It's usually one of three places:\n\n| What happened | What you'd see | Likely causes |\n|---|---|---|\n| Reaction didn't go far enough | Lots of starting material left in the crude | Water (wet alcohol, acid or glassware), too little catalyst or alcohol, temperature too low, time too short |\n| Product formed, then got lost | Crude looks good but final mass is low | Ester dissolved in the aqueous washes, evaporated on the rotavap, hydrolysed during a basic wash, or lost on the column |\n| Something else formed | New spots or peaks, dark colour | Side reactions such as dehydration or ether formation, or a sensitive group elsewhere in the molecule |\n\n**First checks, no new run needed**\n- **Recalculate the theoretical yield.** Confirm which reagent is limiting, and check molecular weights, densities and hydrate forms.\n- **Compare with the paper line by line**, including the SI: equivalents, concentration, catalyst, temperature, time, water removal (Dean-Stark or sieves), scale and purification.\n- **Look at anything you kept**, such as crude NMR, TLC, aqueous layers or rotavap trap.\n\n**On your next run**\n- Take a TLC or a small NMR sample just before workup. This is the most useful test, because it separates \"didn't react\" from \"lost afterwards\".\n- If you can, weigh the crude and take an NMR of it before purifying.\n\nIf it's a Fischer esterification, equilibrium and water are the first things I'd suspect if starting material remains. Using a large excess of the cheaper reagent or removing water should help.\n\n**Can you send me these?**\n1. The acid, alcohol and catalyst or coupling reagent\n2. The paper's procedure and what you actually did, with amounts, including workup and purification\n3. Your final mass and how you calculated 20%\n4. Any TLC or NMR data, and whether the two runs looked the same\n\nWith those I can point to the most likely cause. A yield of 85% in a paper may also be optimistic or specific to their scale, but it's worth ruling out the differences above before blaming the paper."
+  },
+  {
+   "turn_index": 3,
+   "role": "student",
+   "text": "Thanks, that table helps. I'll start with recalculating the theoretical yield since that's quick. I didn't run a TLC on either attempt, so I'm not sure what I'd compare. I can send the procedure and my masses tonight."
+  },
+  {
+   "turn_index": 4,
+   "role": "tutor",
+   "text": "No TLC is fine. For tonight, the comparison is just **your procedure against the paper's**, plus your numbers.\n\n**Theoretical yield**\n1. Moles of each reactant = mass (g) ÷ molecular weight. For liquids, mass = volume (mL) × density. Correct for purity if it's below about 95%.\n2. Divide each by its coefficient in the balanced equation. The smallest is your limiting reagent.\n3. Theoretical mass = moles of product from that reagent × the ester's molecular weight.\n4. % yield = your mass ÷ theoretical mass × 100.\n\nWhen you send the procedure, include the amounts you actually used (not just the planned ones), and anything that differed, even if it seemed minor. If you still have either product or crude, an NMR of it would help too.\n\nIf you run it again before we've found the cause, spot the starting acid, the reaction mixture and a co-spot of both on one TLC plate just before workup. A strong acid spot suggests incomplete reaction. Little or no acid, with a new spot, points towards losses later or a side product. UV or a stain will be needed depending on your compounds."
+  },
+  {
+   "turn_index": 5,
+   "role": "student",
+   "text": "Okay, I've started redoing the theoretical yield, but I'm not sure which reagent is limiting. The acid is 1.0 g and the alcohol is about 5 mL, and I'm not sure what density to use for the alcohol. Should I just use the density from the bottle label? Also, the paper uses a Dean-Stark trap and I just used a reflux condenser, so I'm not sure whether that matters."
+  },
+  {
+   "turn_index": 6,
+   "role": "tutor",
+   "text": "**Yes, the bottle density is fine.** A label or SDS value is accurate enough for this.\n\n**Limiting reagent:** with 1.0 g of acid and about 5 mL of alcohol, it's very likely the acid, since most simple alcohols would be in several-fold excess. To confirm:\n\n- mmol acid = 1000 mg ÷ acid MW\n- mmol alcohol = (5 × density in g/mL × 1000) ÷ alcohol MW\n\nFor a simple one-acid, one-alcohol reaction, the smaller number is limiting.\n\n**The Dean-Stark difference could well matter.** Fischer esterification is reversible and makes water. A Dean-Stark trap removes that water and pushes the reaction towards ester, while a plain reflux condenser returns it to the flask.\n\nIt may not explain the whole gap, though. If your alcohol is in large excess (say 10-fold), you'd usually expect much better than 20% even without removing water. So also check:\n\n- **Solvent:** did the paper use toluene or similar, and did you? Without it your reaction temperature could be quite different.\n- **Catalyst:** same one, same amount?\n- **Time and equivalents:** did you match both?\n\nBefore adding a Dean-Stark, check your alcohol. It works when the condensate separates from water, as with toluene as solvent or with butanol. It won't work simply with methanol or ethanol alone, where excess alcohol or suitable molecular sieves are the usual options.\n\nWhich acid and alcohol are they? I can check the numbers with you."
+  },
+  {
+   "turn_index": 7,
+   "role": "student",
+   "text": "Honestly, I'm still not sure. I don't have the MWs for the acid or alcohol written down, so I haven't worked out the limiting reagent yet. Tonight I'll check the paper's solvent and catalyst against what I used, and I'll redo the numbers once I've got the MWs."
+  }
+ ]
+}
