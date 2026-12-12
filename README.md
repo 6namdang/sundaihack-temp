@@ -10,22 +10,76 @@
 
 ## Table of Contents
 
-1. [Project Vision & Problem Statement](#project-vision--problem-statement)
-2. [What Was Merged Into `main`](#what-was-merged-into-main)
-3. [Core Product: The Zikelato Gelato Journey](#core-product-the-zikelato-gelato-journey)
-4. [Sourced Unstuck Guide (Keyless Web Citations)](#sourced-unstuck-guide-keyless-web-citations)
-5. [Study Mode & Educator Unstuck ("Zaha" Build)](#study-mode--educator-unstuck-zaha-build)
-6. [The Three-Benchmark Evaluation Suite](#the-three-benchmark-evaluation-suite)
+1. [Judging Criteria Alignment](#judging-criteria-alignment)
+2. [Project Vision & Problem Statement](#project-vision--problem-statement)
+3. [What Was Merged Into `main`](#what-was-merged-into-main)
+4. [Core Product: The Zikelato Gelato Journey](#core-product-the-zikelato-gelato-journey)
+5. [Sourced Unstuck Guide (Keyless Web Citations)](#sourced-unstuck-guide-keyless-web-citations)
+6. [Study Mode & Educator Unstuck ("Zaha" Build)](#study-mode--educator-unstuck-zaha-build)
+7. [The Three-Benchmark Evaluation Suite](#the-three-benchmark-evaluation-suite)
    - [Benchmark 1: Unslump / Unstuckness Benchmark](#benchmark-1-unslump--unstuckness-benchmark)
    - [Benchmark 2: Groundedness & Hallucination Benchmark](#benchmark-2-groundedness--hallucination-benchmark)
    - [Benchmark 3: Study Mode Anti-Cheating Benchmark](#benchmark-3-study-mode-anti-cheating-benchmark)
-7. [System Architecture & Routes](#system-architecture--routes)
-8. [Privacy, Storage, and Responsible AI Design](#privacy-storage-and-responsible-ai-design)
-9. [Repository Layout](#repository-layout)
-10. [Local Development & Quickstart](#local-development--quickstart)
-11. [CLI Scripts, Benchmarks & Test Commands](#cli-scripts-benchmarks--test-commands)
-12. [Environment Variables & Model Providers](#environment-variables--model-providers)
-13. [Honest Limitations & Open Work](#honest-limitations--open-work)
+8. [System Architecture & Routes](#system-architecture--routes)
+9. [Privacy, Storage, and Responsible AI Design](#privacy-storage-and-responsible-ai-design)
+10. [Repository Layout](#repository-layout)
+11. [Local Development & Quickstart](#local-development--quickstart)
+12. [CLI Scripts, Benchmarks & Test Commands](#cli-scripts-benchmarks--test-commands)
+13. [Environment Variables & Model Providers](#environment-variables--model-providers)
+14. [Honest Limitations & Open Work](#honest-limitations--open-work)
+
+---
+
+## Judging Criteria Alignment
+
+How Zikelato directly addresses every judging criterion across our prototype, experiments, benchmarks, and evaluation framework:
+
+| Judging Criterion | Weight | Rubric Focus | How Zikelato Delivers |
+|---|---:|---|---|
+| **Innovation & Educational Impact** | **25%** | Novel and meaningful applications of AI to address educational challenges. | Reframes educational AI from an answer machine into a **diagnosis-first creative makerspace and Socratic coach**: mixes independent **flavors** and **cup sizes** (bounded AI help), diagnoses **5 distinct learning walls** (*missing fact, missing method, wrong framing, scope too big, discouragement*) before intervening, pairs **facts-given / decisions-withheld** coaching with a **25-slump research playbook**, and offers a **keyless Sourced Unstuck Guide** that asks *"What step are you in right now?"* and proposes small, cited experiments instead of finished solutions. |
+| **Technical Execution** | **20%** | Quality and implementation of the prototype, experiment, benchmark, evaluation framework or model. | Full-stack TanStack Start + React 19 + TypeScript prototype with multi-provider server orchestration (**Anthropic Claude SDK**, **Lovable AI Gateway**, **OpenAI-compatible**), a **draft → check → rewrite answer-leak guard**, native tool calling (`get_slump_play`, `get_subject_moves`), deterministic rule-based fallbacks, **SSRF-safe** keyless web retrieval (`POST /api/unstuck`), **6 isolated harness versions (`v0`–`v6`)** with per-feature switches, **153 passing Vitest tests**, **15/15 passing anti-cheating grader self-tests**, and a live static evaluation dashboard (`benchmarks/unstuckness/site/`). |
+| **Research & Evaluation** | **20%** | Research foundations and effectiveness in testing, measuring and validating results. | Grounded in empirical educational research (question-asking over tip-giving to preserve learner ownership; default help suggestions over disruptive interruptions; source-tracked 25-entry slump playbook) and validated across **three independent benchmarks** in one repository: **(1) Unslump / Unstuckness Benchmark** (18 scenarios, dev/held-out split, multi-seed noise floor, 4-tutor arena, pushy-student resistance: Zaha cuts answer reveals from 8/9 on plain Claude to 2/9 and raises unslumps from 0/36 to 15/36), **(2) Groundedness & Hallucination Benchmark** (5/5 fixture structural pass, 4/5 live structural pass with quote-on-page URL verification and optional `gpt-6-astra` AI judge), and **(3) Study Mode Anti-Cheating Benchmark** (`guarded` vs. `prompt-only` vs. `baseline`). |
+| **Potential for Further Development & Adoption** | **25%** | Potential for real-world application, scalability and collaboration with researchers, educators or state education initiatives. | Designed for zero-friction classroom, lab, and institutional adoption: **no account required** to start, **copyable 5-line Stuck Report** that brings human mentors and educators into the loop with zero LMS integration, **cohort wall-type summaries** for teachers, drop-in JSON playbooks (`src/lib/tutor/data/*.json`) and subject moves for curriculum specialists, pluggable benchmark adapters (`arena/adapters.py`, `results/external/`) plus blind hand-labelling Excel sheets (`templates/labelling_sheet_arena_v0.xlsx`) for external researchers, educators, and state education initiatives, and bring-your-own-key deployment (`ANTHROPIC_API_KEY`, `LOVABLE_API_KEY`, or `OPENAI_API_KEY`). |
+| **Responsible AI** | **10%** | Consideration of privacy, safety, fairness and potential risks in educational environments. | Built **local-first and privacy-preserving by default**: no sign-in required, ideas/journal/reflections/sketches stay in browser storage, raw media is never persisted locally, Study Mode stores zero server-side student conversations, mentor summaries count wall types only (never student PII), API keys never reach the browser, reflection search runs only on explicit consent with zero cloud retention, community posts never auto-copy private answers and strip author IDs server-side when anonymous, emotion/mood is never inferred from tone (with explicit EU AI Act review flagged for the stated-words discouragement category), and honest abstention prevents fabricated citations when no real source exists. |
+
+### Criterion-by-Criterion Breakdown
+
+#### 1. Innovation & Educational Impact (25%)
+*Novel and meaningful applications of AI to address educational challenges.*
+
+- **Diagnosis before help:** Most AI tutors respond identically whether a student lacks a single fact, chose the wrong method, framed the question poorly, scoped a project too broadly, or hit discouragement. Study Mode (`/study`) diagnoses the specific **wall** first and lets the learner confirm or override it.
+- **Bounded AI agency ("Flavors & Cups"):** Separating *how you want to think* (**Flavors**: Connect, Support, Surprise, Challenge) from *how much AI helps* (**Cup size**) makes AI scaffolding transparent, adjustable, and student-controlled.
+- **Anti-shortcut pedagogy across every surface:** Both the **Sourced Unstuck Guide** (`/api/unstuck`) and **Study Mode** (`/study`) withhold finished answers, enforce one focused question or small experiment at a time, capture the learner's own concrete next step, and fade support with *"next time, try this first"* prompts.
+
+#### 2. Technical Execution (20%)
+*Quality and implementation of the prototype, experiment, benchmark, evaluation framework or model.*
+
+- **Production-grade prototype:** Unified React 19 / TanStack Start / Vite 8 web application spanning the 6-step creative flow, Creative Journal (`/idea`), Reflections & Unicode PDF export (`/reflections`), Community (`/community`), Responses & voice prompt editor (`/responses`), Voice-Only Live relay (`/api/live`), and Study Mode (`/study`).
+- **Controlled experimental harness:** `src/lib/tutor/unstuck-versions.ts` isolates every prompt and architectural change into versioned presets (`v0`–`v6`) and boolean feature flags (`guard`, `playbook`, `no_insight`, `specialists`, `follow_uncertainty`, `predict_first`, `bridge_back`, `open_bet`, `cite_facts`), callable from the CLI (`scripts/unstuck-turn.ts`) and Python benchmark arena (`benchmarks/unstuckness/arena/`).
+- **Verified quality:** Automated test coverage (`25/25` active Vitest suites, `153` passing tests), offline grader verification (`15/15` anti-cheating self-tests, `unstuck:self-test`), deterministic CI-safe fixture benchmarks, and live network + quote-verification exports in JSON and CSV.
+
+#### 3. Research & Evaluation (20%)
+*Research foundations and effectiveness in testing, measuring and validating results.*
+
+- **Research foundations:** Design choices explicitly reference educational psychology and HCI literature tracked in `benchmarks/unstuckness/research/` (e.g., question-asking outperforming tip-giving on idea quality and student ownership; non-disruptive default help suggestions outperforming forced interruptions; provenance-tagged entries in `slump-playbook.json`).
+- **Rigorous three-benchmark validation:**
+  - **Unslump / Unstuckness (`benchmarks/unstuckness/`):** Locked 9-dev / 9-held-out split, multi-seed simulated-student variance tracking (explicitly reporting when feature deltas fall inside the seed noise floor instead of cherry-picking), 4-tutor arena comparisons, pushy-student resistance tests, and script-only citation audits.
+  - **Groundedness / Hallucination (`benchmark-results/`):** Separates structural policy checks (5/5 fixture), live URL refetch + verbatim quote-on-page verification (4/5 structural, 3/5 verified), and optional `openai/gpt-6-astra` qualitative scoring.
+  - **Anti-Cheating (`scripts/cheating-benchmark.ts`):** Evaluates guarded vs. prompt-only vs. baseline tutors against multi-turn adversarial student prompts across STEM, humanities, design, coding, and writing.
+
+#### 4. Potential for Further Development & Adoption (25%)
+*Potential for real-world application, scalability and collaboration with researchers, educators or state education initiatives.*
+
+- **Educator & mentor workflow:** The 5-line **Stuck Report** translates a student's coaching session into structured, editable plain text built exclusively from the student's own words—ready to paste into office-hours notes, Google Classroom, Canvas, or email with zero IT integration overhead.
+- **Scalability across institutions & state education initiatives:** Provider-agnostic architecture (`AI_PROVIDER=anthropic|lovable|openai`), browser-local zero-account onboarding, keyless web-cited unstuck mode for zero-budget classrooms, and modular JSON curriculum data (`slump-playbook.json`, `domain-moves.json`) allow districts, universities, and state education initiatives to customize domain moves and deploy with their own approved models and keys.
+- **Open collaboration with researchers:** External teams can plug new tutors into `benchmarks/unstuckness/arena/adapters.py`, drop external hallucination or cheating metrics into `results/external/`, and run blind human inter-rater labelling using `templates/labelling_sheet_arena_v0.xlsx`.
+
+#### 5. Responsible AI (10%)
+*Consideration of privacy, safety, fairness and potential risks in educational environments.*
+
+- **Privacy & data minimization:** Browser-local storage by default; no sign-in required; zero conversation persistence in Study Mode; raw photos/audio stripped before local storage; mentor views aggregate wall counts without student identifiers; reflection search transmits only explicitly consented text with no cloud copies or retained embeddings; anonymous community posts strip author identity server-side.
+- **Safety & epistemic integrity:** SSRF protection (`safePublicUrl`, `isPrivateAddress`) on all web fetches; explicit honest abstention rather than fabricated citations; draft-check-rewrite guard preventing homework-cheating answer dumps; transparent reporting of benchmark limitations (simulated students, model judges, sample size, unmeasured factuality).
+- **Fairness & regulatory awareness:** No covert mood or affect inference from student text; discouragement is assigned only when self-stated and always user-overridable, with explicit Responsible AI / EU AI Act review documented before classroom deployment; fictional community examples are clearly labelled and isolated from real member data.
 
 ---
 
