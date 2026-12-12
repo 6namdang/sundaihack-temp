@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My capstone is a 2D platformer. I want to teach the double jump without a text pop-up but I can't think of how the room should look."
+  },
+  {
+   "role": "assistant",
+   "text": "A room that teaches the double jump on its own is a lovely puzzle, because its shape can do all the talking, like a gap or ledge that one jump almost reaches. Before we build it, what feeling would you like the player to have when that second jump clicks?"
+  },
+  {
+   "role": "student",
+   "text": "I guess I want the player to feel clever, like they figured it out themselves and didn't just read it somewhere. Maybe a little surprised too? I'm not totally sure how a room gets that across without words though."
+  },
+  {
+   "role": "assistant",
+   "text": "Clever plus a little surprised suggests letting them nearly make it first: a safe pit with a ledge just out of reach, so they keep experimenting until a second press in midair suddenly lifts them up. There's no penalty for trying, and the discovery feels like theirs. What color feels like that clever little surprise to you?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not sure color is the right lever here. Would the ledge need to look different from the platforms they can already reach, or would the player just keep trying until it works? I'm honestly not sure how they'd know a second press is even possible."
+  },
+  {
+   "role": "assistant",
+   "text": "Fair, we can leave color. I'd make the ledge look like ordinary ground, so it reads as \"I should be able to get there,\" and not count on persistence alone. You could hint at the second press by having a little critter hop, then hop again in midair on its way up, with a distinct puff on that second hop. The player sees it's possible but still has to work out that they can do it too. When they picture the room, do they arrive already having the ability, or do they pick it up right there?"
+  },
+  {
+   "role": "student",
+   "text": "This is the last one for me, so here's where I actually am. I like the critter idea, and I think the player should already know they have the ability, since I'd have taught it in the tutorial area first. But now I'm stuck on whether a second hop in the room would feel like a hint or like a cheat, and I still don't know how to make the ledge look reachable without it just looking like an obvious platform."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:09Z"
+}

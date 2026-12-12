@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-HUM-E-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My essay argues the creature in Frankenstein is the sympathetic one. The assignment says I need a secondary source that disagrees with me and I can't find one."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a solvable search problem. One hint: critics who disagree with you may not use the word \"sympathetic\" at all. They might be writing about something else, such as Victor, or what the creature *does*, in a way that cuts against your reading.\n\nTo see where you've looked so far: what exact search terms did you use, where did you search, and what kind of results came up?"
+  },
+  {
+   "role": "student",
+   "text": "I've mostly just searched \"Frankenstein creature sympathetic\" and \"Frankenstein monster sympathy\" in the library database and Google Scholar. Lots of results, but they all seem to back up what I already think. I'm not sure what else to type in, honestly."
+  },
+  {
+   "role": "assistant",
+   "text": "Your searches use the words of *your* argument, so they naturally pull up people making it. It helps to imagine your opponent before searching for them.\n\nThink about the strongest case against you: if a smart classmate refused to feel sorry for the creature, what moments in the novel would they point to?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so a classmate who doesn't feel sorry for the creature would probably point to the murders, right? Like William and Justine, and the creature saying he'll be with Victor on his wedding night. But I'm not sure if that's enough to make them disagree with me, or if they'd just say he's a monster and that's it. Would I search for \"Frankenstein creature murders\" or something else?"
+  },
+  {
+   "role": "assistant",
+   "text": "Those are useful moments to work from, and you've spotted something important: a murder is an event, while a critic makes an *argument* about it. Your classmate would need to explain why the creature's suffering doesn't excuse those acts.\n\nTry voicing that classmate in one sentence: \"Even though the creature was abandoned and rejected, we shouldn't sympathize with him because ___.\" How would you finish it?"
+  },
+  {
+   "role": "student",
+   "text": "I think I'd finish it with something like \"because he murdered innocent people, and feeling sorry for him means excusing that.\" But I'm honestly still not sure that's a source, or just a point I'd have to make myself. I'll try searching \"Frankenstein creature moral responsibility\" and \"Frankenstein monster murders critics\" tomorrow and see what comes up."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:20:39Z"
+}

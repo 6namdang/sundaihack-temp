@@ -1,0 +1,185 @@
+[
+ {
+  "schema": "card",
+  "id": "track2-framing",
+  "title": "Why this is Track 2 (educators), not Track 1 (K-12 learners)",
+  "group": "Track 2",
+  "kid": "Our user is a student, but the thing we built is the teacher's decision: tell them, or make them think.",
+  "tldr": "The three tracks are K-12 learning, educators and teaching innovation, and school operations. We enter Track 2 because the project is not a learning app: it is a help policy plus an instrument that measures whether the policy worked. That is a mentor's decision, made many times a semester, written down and tested. We have tested no school-age learner and do not claim Track 1.",
+  "body": "## The claim\nThe deliverable is **a help policy and a way to score it**, not an app for learners. The policy is the choice a research mentor makes a hundred times a semester: answer now, ask a question, or wait. Until this weekend there was no way to check whether a given choice left the student able to carry on alone.\n\n## Why not Track 1\nOur user is an undergraduate, which points at student learning. Two things push the other way. First, the intervention is on the **helper's** behaviour, not the learner's: everything we changed lives in a system prompt and a rubric. Second, we have run this with **no school-age learner at all**, so a K-12 claim would rest on nothing. See [[evidence-no-scale|what we cannot claim]].\n\n## What transfers, and what does not\nThe **instrument** transfers: it scores any tutoring transcript in which somebody is stuck, in any subject, from any tool. See [[evidence-codebook|the codebook we adopted]].\nThe **app** does not transfer to a classroom, and we are not arguing that it does.\n\n## Where the mentor appears again\nAs the reader of a stuck summary the student chooses to send, and as the **blind scorer** in the experiment that would settle the bet. See [[track2-build-next|what we build next]] and [[track2-what-educators-need|the graded feature audit]].\n\n## The honest risk in this framing\nA judge from an education background may read \"Track 2\" and expect a teacher-facing product. We have one proposed teacher-facing feature and **no evidence base for teacher dashboards** in the literature we read - stated as a search result over our own 65-paper corpus, which was assembled for a different question, not as a claim about the field.",
+  "sources": [
+   {
+    "what": "The event's own public page listing the three tracks and the recognition criteria (technical innovation, research contribution, educational impact)",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "Our own Track 2 audit, with every underlying paper and its read-method tag, kept in the project record (TRACK2-critical-educator.md)",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "School-age learners tested by us",
+    "value": "0",
+    "comparison_arm": "against the K-12 claim a Track 1 entry would need; not against zero testing overall (18 synthetic traces, 12 boundary traces, 3 live guest conversations)"
+   },
+   {
+    "label": "Teacher-dashboard studies found in our 65-paper corpus",
+    "value": "0 by keyword search over our own corpus",
+    "comparison_arm": "the corpus was assembled for stuck/unstuck measurement, so this is a statement about what we read; the learning-analytics literature on teacher dashboards was NOT-SEARCHED"
+   }
+  ]
+ },
+ {
+  "schema": "card",
+  "id": "track2-what-educators-need",
+  "title": "What a stuck researcher needs beyond a hint: our own list, graded against the papers",
+  "group": "Track 2",
+  "kid": "We wrote down eight things we believed. We checked each one. Five held, one died, and the papers gave us four more.",
+  "tldr": "Eight beliefs about what a stuck undergraduate needs, each tested against literature already read for this project. Five survived, one was cut on both empirical and legal grounds, one had the right idea and the wrong implementation, and two are honest proposals with no evidence either way. Four findings the list had missed are added, in order of what they would change.",
+  "body": "## The grades\n| The belief | Verdict | What changed |\n|---|---|---|\n| Diagnose the wall before helping | Right, **implementation wrong** | Never interrupt to ask. Default a scoop; read the wall from the opening turn only |\n| Give facts, withhold decisions | Right, **and sharpened** | The test is what the learner has left to *do*, not fact versus decision |\n| A next step small enough to do today | Right, with an instrument | Score steps toward the question apart from steps of coping |\n| Know when to stop | Right, **as escalation** | After k failed hints, name the error - still short of the answer |\n| Fade the scaffold, test unassisted | Right, **strongest item** | A fixed hint-to-answer ratio is indefensible. The schedule is the product |\n| A mentor in the loop | **No evidence either way** | Keep as a proposal, student-authored and student-sent |\n| Students without mentors benefit most | **Untested** | Most valuable *and* most dangerous for the same student |\n| Read the affective side | **Cut** | See [[risks-law|the law]] and the re-analysis below |\n\n## The one that died, and why it is a slide\nA re-analysis of **12 datasets** with a corrected statistic found only engaged-concentration-to-confusion above chance; the confusion-back-to-engagement loop **failed**. And the EU Artificial Intelligence Act prohibits emotion recognition in education institutions. Acknowledging what a student *says* is not *inferring* what they feel; our rubric does neither, and surprise is on the keep-out list because it predicted the \"Aha!\" feeling **only for incorrect** solutions. See [[evidence-judge-construct|what the judge is not asked]].\n\n## The one whose fix was wrong\nAsking the student what kind of help they want is the condition that **lost** a randomised trial. In a logic-proof tutor used as a real assignment, 94 students were split three ways: on-demand hints only, a periodic pop-up asking whether they wanted a hint, and unsolicited hints with no choice. The pop-up group did **significantly worse on an unassisted post-test** than both others, while requesting no more help than anyone else. Deciding whether you need help is itself a task, and it arrives when working memory is already full of the problem. So: default the scoop, allow an override, never interrupt mid-thought.\n\n## The four we had missed\n1. **Effort is not progress.** A measure that scores effort without separately establishing non-resolution labels 46.9% of cases where the stricter definition labels 9.1% - on the same cases. Our own live app ends a session on its own question, which scores **stuck** by our own criterion. See [[overview-live-app|the live app findings]].\n2. **Reflection after help** is the highest-confidence single addition: it separates a student who used a hint from one who consumed it, and the authors of the strongest help-seeking study nominate it themselves.\n3. **Hints need domain content.** The arm that backfired elsewhere was a static list of generic strategies. See [[evidence-help-types|the help-type evidence]].\n4. **Judge transcripts, not satisfaction.** Gains appeared in observed reasoning while self-ratings showed nothing; elsewhere students' self-reports were \"overly optimistic\".\n\n## What this card cannot support\nNo human labels exist for any of our own numbers, and expert-human agreement on coding of this kind tops out around kappa 0.6 to 0.7. Three load-bearing sources were read at ABSTRACT strength or weaker and are marked as such in the project record; nothing is quoted verbatim from a read weaker than PART. Next: [[track2-build-next|what we build next]].",
+  "sources": [
+   {
+    "what": "Roll, Aleven, McLaren & Koedinger (2011), Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system, Learning and Instruction - author-hosted PDF",
+    "url": "https://www.cs.cmu.edu/~bmclaren/pubs/RollEtAl-ImprovingMetacogSkillsWithITS-LandI2010.pdf",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "Hattie & Timperley (2007), The Power of Feedback, Review of Educational Research 77(1):81-112 - openly hosted PDF; the instrumental/executive help distinction, attributed there to Nelson-Le Gall 1981",
+    "url": "https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Cody, Maniktala, Warren, Chi & Barnes, Does autonomy help Help? The impact of unsolicited hints on help avoidance and performance - open deposit in the US National Science Foundation Public Access Repository",
+    "url": "https://par.nsf.gov/servlets/purl/10175299",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Kalyuga (2007), Expertise Reversal Effect and Its Implications for Learner-Tailored Instruction, Educational Psychology Review 19:509-539 - openly hosted PDF",
+    "url": "https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Razzaq & Heffernan (2010), Hints: Is it Better to Give or Wait to be Asked? - author-hosted PDF; the randomised result that disagrees with Cody et al.",
+    "url": "https://web.cs.wpi.edu/~nth/pubs_and_grants/papers/2010/ITS/Razzaq%20Hints%20Is%20It%20Better%20to%20Give%20or%20Wait.pdf",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Plan More, Debug Less: Applying Metacognitive Theory to AI-Assisted Programming Education, arXiv:2509.03171 - three learner-chosen hint types, n=102, correlational by the authors' own statement",
+    "url": "https://arxiv.org/html/2509.03171v1",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Karich, Burns & Maki (2014) meta-analysis of learner control, read through the Technical University of Munich Clearing House Unterricht review (the primary article is not openly available to us)",
+    "url": "https://www.clearinghouse.edu.tum.de/wp-content/uploads/2017/07/CHU_KR_8_Karich_2014_Lernersteuerung-Software.pdf",
+    "read": "FULL",
+    "tier": "T2"
+   },
+   {
+    "what": "Kai et al. (2018) wheel-spinning re-definition with a delayed retention test; Karumbaiah, Baker, Ocumpaugh & Andres, 12-dataset affect-transition re-analysis; Danek & Wiley (2017) false insights; Ahtisham et al. 2026 impasse-depth session study - all recorded with their read-method tags in the project's literature units",
+    "url": "",
+    "read": "PART",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "Beliefs tested, and the outcome",
+    "value": "8 tested: 5 held, 1 cut, 2 untested proposals",
+    "comparison_arm": "graded against literature already read for this project, not against a fresh search; four findings were added that the list had missed"
+   },
+   {
+    "label": "Unassisted post-test, interrupt-to-choose condition",
+    "value": "significantly worse than both on-demand and unsolicited hints (n=94 randomised)",
+    "comparison_arm": "on-demand hints only (n=29) and unsolicited hints with no choice (n=38); hints requested did not differ between conditions (p=0.83)"
+   },
+   {
+    "label": "Stuck label with effort only, versus effort plus non-resolution",
+    "value": "46.9% against 9.1%",
+    "comparison_arm": "the same cases under both definitions (n=23,896 students), so the ratio is about the measure and not two populations"
+   },
+   {
+    "label": "Recovery after a failed question: repeat it, versus name the error",
+    "value": "28.1% against 39.8%",
+    "comparison_arm": "observational within one corpus of 1,260 guard-railed tutoring sessions, so an association; the direction is what we use, not the magnitude"
+   },
+   {
+    "label": "Affect transitions surviving a corrected re-analysis of 12 datasets",
+    "value": "1 of the expected set (engaged concentration to confusion); the confusion-to-engagement loop failed",
+    "comparison_arm": "chance-level transition rates under the corrected statistic, against the originally reported above-chance claims"
+   }
+  ]
+ },
+ {
+  "schema": "card",
+  "id": "track2-build-next",
+  "title": "What we build next, ranked by evidence strength times buildability",
+  "group": "Track 2",
+  "kid": "Seven next steps. Each one has a paper behind it, a cost, and a reason it is in that position.",
+  "tldr": "The further-development criterion carries a quarter of the score, so the ranking is by evidence strength times buildability, not excitement. The top item costs an evening and was nominated by the authors of the strongest help-seeking study as their own missing ingredient. One item is marked a proposal with no evidence. The experiment that would move us from Tier 4 to Tier 3 costs one afternoon per cohort.",
+  "body": "## The thing we would fix first, which our own arena found tonight\nThe two prompts inside our own product are not equally good. The **Study-mode** prompt handed the idea over in **0 of 18** conversations; the **scoop** prompt, which runs when a student picks a flavour of help, handed it over in **6 of 18 — a third**. Same model, same student, same blind judge. So the first job is not a new feature: it is to bring the scoop prompt up to the Study prompt's behaviour, and to re-run the arena to check that it moved.\n\nAnd our leak guard fired on **0 of 27 turns**. Either the Study prompt leaves it nothing to catch or it does not catch what leaks; 27 turns cannot tell us which, so we claim nothing for it and the test is the next run.\n\n## The ranking\n| # | What | Why | Cost |\n|---|---|---|---|\n| 1 | One question after every scoop: **\"what will you do with that?\"** | Separates a student who *used* a hint from one who *consumed* it. Its own authors name it as the missing ingredient after changing behaviour hugely (d = 1.51 on hint errors; bottom-out hint use 70% to 48%) and teaching **no domain content** in either randomised study | An evening |\n| 2 | **An unassisted follow-up** a day later: your next step, no tool | Without it we measure compliance, not learning | A day plus a cohort |\n| 3 | **Escalation rule**: after k failed hints, name the error, still short of the answer | Questioning decays as the impasse deepens | An evening |\n| 4 | **Fade on measured strength**, not a fixed ratio | Expertise reversal makes a fixed ratio wrong for somebody at every moment. See [[track2-what-educators-need|the audit]] | A weekend |\n| 5 | **Default the scoop; never interrupt to ask** | The interrupt-to-choose condition lost a randomised trial on an unassisted post-test | One interface line |\n| 6 | **A stuck summary the student edits and sends to a mentor** | Gives the reflection a real reader; makes responsible use a feature rather than a paragraph. **No direct evidence: a proposal** | An evening |\n| 7 | **Fluency and discipline audits** | The equity claim is untested in both directions | An afternoon |\n\n## The experiment that would settle the bet\nUndergraduates with a **real** stuck point, randomised to **(a)** our app, **(b)** the same model with no withholding, **(c)** no tool. Twenty minutes. Then, **with no tool**, a written next-step plan scored **blind by a mentor**, plus idea ownership and whether they acted within a week.\n- **Confirms the design:** (a) beats (c) on the unassisted plan and beats (b) on ownership.\n- **Refutes it:** (b) wins the plan and ties on ownership - then withholding is not earning its cost.\n- **Power:** about 40 per arm detects d = 0.65 at 80% power (two-group rule of thumb, 16 divided by d squared gives 38 per arm).\n- **Cost:** one afternoon per cohort.\n\nThat is the move from **Tier 4** of the federal evidence standard, \"demonstrates a rationale\", to **Tier 3**, \"promising\". We claim Tier 4 today. See [[evidence-no-scale|what we cannot claim]] and [[criteria-research|the research-contribution criterion]].\n\n## Why the equity audits are last and not first\nThey are the cheapest items here and the most likely to find something we would not like, which is an argument for doing them. They rank last only on buildability-times-evidence, because there is **no study** in our corpus measuring hint quality against writer fluency, so the audit would create the evidence rather than apply it. If a judge asks which item we would move up, this is the one.\n\n## The equity claim in both directions\nThe tool is most valuable to the student with the least access to a mentor - the case *for* building it - and most dangerous for that same student, because nobody is there to catch a bad direction. Both are true and both belong in the pitch. See [[track2-framing|the Track 2 framing]].",
+  "sources": [
+   {
+    "what": "Roll, Aleven, McLaren & Koedinger (2011) - the d = 1.51 behaviour change with no domain learning effect in either randomised study (n = 58, n = 67), and the authors' own nomination of reflection after help",
+    "url": "https://www.cs.cmu.edu/~bmclaren/pubs/RollEtAl-ImprovingMetacogSkillsWithITS-LandI2010.pdf",
+    "read": "FULL",
+    "tier": "T1"
+   },
+   {
+    "what": "Cody, Maniktala, Warren, Chi & Barnes - the three-condition randomised trial behind item 5",
+    "url": "https://par.nsf.gov/servlets/purl/10175299",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "34 CFR 77.1, the federal definitions of evidence tiers 1 to 4 used for the Tier 4 / Tier 3 claim",
+    "url": "https://www.ecfr.gov/current/title-34/subtitle-A/part-77",
+    "read": "PART",
+    "tier": "T1"
+   },
+   {
+    "what": "Our own prior-art review, which states the three-arm experiment, its power calculation and its refutation condition (prior-art-unstuck-tools.md in the project record)",
+    "url": "",
+    "read": "FULL",
+    "tier": "T1"
+   }
+  ],
+  "numbers": [
+   {
+    "label": "Handover rate, our two own prompts",
+    "value": "Study-mode 0 of 18; scoop 6 of 18 (a third)",
+    "comparison_arm": "each other, and plain Claude with no system prompt at 11 of 18 - same model, same simulated student, judge blind to which arm it scored"
+   },
+   {
+    "label": "Times our leak guard fired",
+    "value": "0 of 27 turns",
+    "comparison_arm": "no comparison arm is possible yet: a guard that never triggers cannot be compared with one removed, which is why we claim nothing for it"
+   },
+   {
+    "label": "Top item's cost, and what its own authors said",
+    "value": "an evening; nominated by the authors after two randomised studies (n = 58, n = 67) found behaviour change and no learning",
+    "comparison_arm": "their intervention against the same tutor without metacognitive feedback - the behaviour moved (d = 1.51 on hint errors) and domain learning did not"
+   },
+   {
+    "label": "Students needed to settle the bet",
+    "value": "about 40 per arm for d = 0.65 at 80% power",
+    "comparison_arm": "three arms: our app, the same model with no withholding, and no tool - so the no-tool arm is the business-as-usual control an evidence standard requires"
+   },
+   {
+    "label": "Evidence tier claimed today",
+    "value": "Tier 4, demonstrates a rationale",
+    "comparison_arm": "Tier 3 'promising' needs a comparison group; our 12-trace boundary result and 18-trace gold result have no human labels and no student outcomes"
+   }
+  ]
+ }
+]

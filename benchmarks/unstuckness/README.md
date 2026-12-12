@@ -2,7 +2,7 @@
 
 > This folder is self-contained and touches no app code. It lives on the branch `unstuckness-benchmark`.
 > Open `site/index.html` through any static server (`python -m http.server` inside `site/`) or use the live link below.
-> New: the **Arena** tab compares the live app, Claude with the app's prompts, and plain Claude on the same simulated students (`arena/README.md`).
+> New: the **Arena** tab compares the live app, the educator branch, Claude with the app's prompts, and plain Claude on the same simulated students (`arena/README.md`).
 > The **Compare** tab puts a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
 > Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
 

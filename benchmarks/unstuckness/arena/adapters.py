@@ -287,3 +287,45 @@ class ZikelatoAppEndpoint:
 
 ARMS[ZikelatoAppEndpoint.info["arm"]] = ZikelatoAppEndpoint
 APP_ARM = ZikelatoAppEndpoint.info
+
+
+# ---- the educator branch of the team app: its real TypeScript pipeline, one process per turn ----
+EDU_REPO = os.environ.get("ZK_EDU_REPO", r"C:\Temp\zikelato-app-branch\repo")
+NODE = os.environ.get("ZK_NODE", r"D:\Users\ashenoy00000\node.exe")
+
+
+def edu_call(req, timeout=420):
+    last = None
+    for _ in range(2):
+        p = subprocess.run([NODE, "scripts/unstuck-turn.ts", "--backend=claude-cli"], input=json.dumps(req),
+                           capture_output=True, text=True, encoding="utf-8", cwd=EDU_REPO, timeout=timeout)
+        lines = [l for l in (p.stdout or "").splitlines() if l.strip().startswith("{")]
+        if p.returncode == 0 and lines:
+            return json.loads(lines[-1])
+        last = (p.stderr or p.stdout)[-300:]
+    raise RuntimeError(f"educator branch call failed: {last}")
+
+
+class ZikelatoEducator:
+    info = {"arm": "zikelato_educator", "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+            "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+            "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"}
+
+    def start(self, sc):
+        self.problem, self.msgs, self.guard_log = sc["idea"], [], []
+        d = edu_call({"kind": "diagnose", "consent": True, "problem": self.problem, "level": "undergrad",
+                      "messages": [{"role": "student", "text": self.problem}]})
+        self.wall, self.scoop = d.get("wall"), d.get("scoop")
+        self.guard_log.append({"diagnosed_wall": self.wall, "diagnosed_scoop": self.scoop, "guarded": False, "fallback": False})
+
+    def reply(self, student_text):
+        self.msgs.append({"role": "student", "text": student_text})
+        d = edu_call({"kind": "turn", "consent": True, "problem": self.problem, "level": "undergrad",
+                      "messages": self.msgs, "wall": self.wall, "scoop": self.scoop})
+        out = (d.get("reply") or "").strip()
+        self.msgs.append({"role": "tutor", "text": out})
+        self.guard_log.append({"tactics": d.get("tactics"), "guarded": bool(d.get("guarded")), "fallback": False})
+        return out
+
+
+ARMS[ZikelatoEducator.info["arm"]] = ZikelatoEducator

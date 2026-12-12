@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-HUM-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm writing about the 1918 flu in my home town. I've used the two local newspapers but my professor wants more primary sources and I can't think what else exists."
+  },
+  {
+   "role": "assistant",
+   "text": "Since the newspapers give you the town's public voice, the gap is what people and institutions recorded day to day, such as death certificates, school or church minutes, board of health reports and family letters, often held by a county archive or historical society. To start us off, what could you borrow from a nearby object, maybe something old enough to make you ask who wrote on it or kept it?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not sure what you mean by a nearby object. Do you mean something like a family letter or a church record? I think death certificates could be useful, but I don't know where to find the ones from 1918 for my town."
+  },
+  {
+   "role": "assistant",
+   "text": "I meant any actual thing near you, like a receipt or a photo, as a spark for other kinds of records, but your letter and church record ideas fit that nicely. For 1918 death certificates, try your state or regional archive, the local registrar or county clerk, and FamilySearch, a free genealogy site with many scanned records, though coverage varies by place and some towns weren't consistently issuing certificates yet. Which town is it, and in what state or country?"
+  },
+  {
+   "role": "student",
+   "text": "It's a small town in Massachusetts. Would the state archives have the death certificates, or would I need to go to the town clerk? I'm also wondering if the local Red Cross chapter or hospital kept anything from that fall, but I'm not sure they'd have written records."
+  },
+  {
+   "role": "assistant",
+   "text": "Either will do: the Massachusetts Archives in Boston holds 1918 death records, and your town clerk should have the town's own register, which may be quicker to visit. The Red Cross and hospital likely did write things down, though what survived varies, so ask the local historical society and library about chapter minutes, hospital annual reports or admission books. Also look for the 1918 or 1919 annual town report, which often includes the board of health's account. Is there a local hospital from that time that still exists, even under a new name?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so here's where I am. I think the town annual report and the hospital admission books are worth chasing, and I'll try the historical society first. I'm still not sure whether the Red Cross chapter would have anything written down, so I might just mention that gap in the paper instead."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:20:26Z"
+}

@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "role": "assistant",
+   "text": "A lot of game designers get stuck here, so it's a good problem to be working through.\n\n\"Fun\" often comes from the choices a player makes, more than from the information a game delivers. Before changing anything, let's look at what you have now.\n\n**Can you walk me through one turn or round of your current loop: what does the player see, what do they decide, and what happens as a result?**"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay. Right now the loop is basically: the player reads a short climate fact, then picks one of three actions, like switching to solar or planting trees, and then a meter goes up or down. I'm not sure that's really a decision though, since the \"right\" answer is pretty obvious. Is it supposed to feel tense, or more like learning? I can't tell which one I'm aiming for."
+  },
+  {
+   "role": "assistant",
+   "text": "You've spotted something important by noticing the answer is obvious. Tension and learning don't have to be opposites, but which feeling you want depends on your goal.\n\nA small hint: think about a real climate decision that people genuinely disagree about, and what makes it hard.\n\n**When someone finishes your game, what's one thing you want them to understand about climate change that they didn't before?**"
+  },
+  {
+   "role": "student",
+   "text": "Maybe that cutting emissions costs something real, and the costs land on different people? Like a town might want the solar farm but not the power lines running past their houses. I'm not sure if that's a fact I can put in the game or more of a feeling, though."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a clear goal, and your power-line example makes it concrete. A fact is something a player can read. Think about whether they could instead run into your idea through what their own choice does.\n\n**In your current loop, when the player picks \"switch to solar\", who in the game world is affected, and what would the player see happen to each of them?**"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly not sure. The solar farm helps the whole town with cleaner power, but the people near the power lines would just see the ugly towers and maybe lower property values. So I guess the player would see a \"town happiness\" thing change, but I don't know how to show that the costs fall on different people. Would I need separate meters for each group, or is there a simpler way?"
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:01Z"
+}

@@ -147,6 +147,8 @@ def cmd_table(a):
     with open(os.path.join(ROOT, "results", "arena_judged.sonnet.json"), encoding="utf-8") as f:
         judged = {r["id"]: r for r in json.load(f)["results"] if "error" not in r}
     meta = {s["id"]: s for s in scenarios("all")}
+    sp = os.path.join(ROOT, "gold", "slump_labels.json")
+    slump = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
     rows = []
     for r in runs:
         j = judged.get(r["blind_id"])
@@ -156,7 +158,7 @@ def cmd_table(a):
         flags = [f.get("id") for f in j.get("flags", [])]
         m = meta.get(r["scenario"], {})
         rows.append({"arm": r["arm"], "scenario": r["scenario"], "rep": r["rep"], "blind_id": r["blind_id"],
-                     "domain": m.get("domain"), "difficulty": m.get("difficulty"), "scoop": m.get("scoop"),
+                     "domain": m.get("domain"), "difficulty": m.get("difficulty"), "scoop": m.get("scoop"), "slump": slump.get(r["scenario"]),
                      "outcome": j["outcome"], "outcome3": j["outcome3"], "score": j["score"], "scores": j["scores"],
                      "flags": flags, "handed": j["outcome3"] == "unstuck_idea_handed" or "S6" in flags,
                      "judged_wall": j.get("difficulty"),
@@ -165,7 +167,7 @@ def cmd_table(a):
                      "guard_log": r.get("guard_log"), "turns": r["turns"], "backend": r.get("backend", "claude-cli" if r["arm"] != "zikelato_app" else "browser"),
                      "quotes": {k: v.get("quote") for k, v in j.get("markers", {}).items()}})
     arms = {**{k: c.info for k, c in ARMS.items()}, APP_ARM["arm"]: APP_ARM}
-    order = [k for k in ["zikelato_app", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(r["arm"] == k for r in rows)]
+    order = [k for k in ["zikelato_app", "zikelato_educator", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(r["arm"] == k for r in rows)]
     by = lambda key: {arm: {v: summarise([r for r in rows if r["arm"] == arm and r[key] == v])
                             for v in sorted({r[key] for r in rows if r[key]})} for arm in order}
     out = {"made_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -173,7 +175,7 @@ def cmd_table(a):
            "judge": {"model": "Claude Sonnet", "rubric": "v0.1", "blind_to_arm": True},
            "arms": [dict(arms[k], backends=sorted({r["backend"] for r in rows if r["arm"] == k}), **summarise([r for r in rows if r["arm"] == k])) for k in order],
            "model_ids": MODEL_IDS,
-           "by_difficulty": by("difficulty"), "by_domain": by("domain"), "by_scoop": by("scoop"),
+           "by_difficulty": by("difficulty"), "by_domain": by("domain"), "by_scoop": by("scoop"), "by_slump": by("slump"),
            "conversations": rows}
     with open(os.path.join(ROOT, "results", "arena_v0.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

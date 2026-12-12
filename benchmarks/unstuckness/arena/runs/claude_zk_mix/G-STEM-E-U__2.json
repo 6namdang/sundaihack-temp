@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-STEM-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "It's a paired t-test: you measured the same 12 plants before and after, so each plant is compared with itself, using the 12 changes in leaf width. What matters most to you in finding out about this grow light?"
+  },
+  {
+   "role": "student",
+   "text": "Ok so paired makes sense, that part clicks now. But what's the \"what matters most\" thing you're asking? I guess I care whether the light actually made the leaves wider, not just whether they changed at all? Is that the same question or does it matter which one I test?"
+  },
+  {
+   "role": "assistant",
+   "text": "They're slightly different. \"Changed at all\" is a two-sided test, while \"got wider\" is one-sided, which you should only use if you chose that direction before seeing the numbers. Otherwise, stick with two-sided and check whether the average change is positive.\n\nI asked what matters to find your real goal, and \"did the light make them wider\" raises a catch: basil would likely grow over two weeks anyway, so a paired test can show widening but not that the new light caused it. Did you have any similar plants under the old light over the same two weeks?"
+  },
+  {
+   "role": "student",
+   "text": "Oh, no, I didn't set up a control group. I only had the 12 plants under the new light, so I don't have any plants that stayed under the old one. Does that mean I can't say anything about the light at all? Or can I still get something useful from the before and after numbers?"
+  },
+  {
+   "role": "assistant",
+   "text": "You can still get something useful: how much the leaves widened over those two weeks, with a confidence interval, and whether that change is distinguishable from zero. You just can't credit it to the light, so I'd word it as \"leaf width increased while under the new light,\" and treat it as a pilot for a later side-by-side comparison with the old one.\n\nWho could this result help, whether that's just you or someone else growing basil?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so honestly: I think I'm mostly set now. Paired t-test, two-sided, and I'll word it as leaf width increased under the new light, not caused by it. Who it could help is probably me for the write-up, and maybe my roommate who wants to grow basil too, but I'm still not totally sure what to say about the 12 plants beyond that."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:18:12Z"
+}

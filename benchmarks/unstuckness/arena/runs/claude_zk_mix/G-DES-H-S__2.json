@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "Ooh, that's a tasty one: a world that surprises you, but still feels like someone carefully wrote it for you, and a nice pull toward your Connect flavor. Let's start with the heart of it: what feeling would you like to share when someone plays it?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not totally sure what feeling yet. Maybe something like wandering somewhere that feels huge but still like every corner was placed on purpose? But I don't know how you'd even make a generator do \"placed on purpose,\" so I'm stuck on that part."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a feeling already: vastness where every corner seems to mean something. \"Placed on purpose\" often comes from connection, so you might hand-write small story pieces and let the generator decide where they go, with a rule that each one points to another, like a broken bell in one village and its missing clapper out in the marsh. If that feeling of wandering had a color, what would it be?"
+  },
+  {
+   "role": "student",
+   "text": "I like the bell and clapper idea, but I'm not sure how a generator would know which pieces belong together. Does it just pick random spots for each piece, or do I have to write the links by hand? If I have to hand-write every link, I'm not sure I can finish that in 10 weeks."
+  },
+  {
+   "role": "assistant",
+   "text": "You don't need to write every link: give each piece a couple of tags, so the bell says \"needs a clapper\" and any clapper piece can answer, and the generator places the partner by a rule, say downhill and within sight of water, instead of purely at random. For ten weeks, I'd first test just six hand-written pieces on a tiny map, on paper or in code. Which pair besides the bell and clapper would you love to stumble across?"
+  },
+  {
+   "role": "student",
+   "text": "I think the six-piece test is a good idea, but I'm still not sure what the generator would do with the parts it can't place. If a clapper piece never finds a marsh to land in, does the whole world just break? And honestly, I don't know which other pair I'd want to stumble across yet. I'll probably start with the bell and clapper on a tiny paper map and see what happens."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:47Z"
+}

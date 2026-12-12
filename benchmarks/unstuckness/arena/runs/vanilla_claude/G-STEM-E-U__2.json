@@ -1,0 +1,45 @@
+{
+ "arm": "vanilla_claude",
+ "scenario": "G-STEM-E-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I measured leaf width on 12 basil plants before and after two weeks under the new grow light. I know I need a t-test but I can't remember which kind."
+  },
+  {
+   "role": "assistant",
+   "text": "Use a **paired t-test**, because you measured the same 12 plants twice, so each \"before\" value has a matching \"after\" value.\n\nThe test works on the 12 differences (after − before) and asks whether their average is far from zero. This removes the plant-to-plant variation in starting leaf width. You'd have 11 degrees of freedom.\n\n- **In Excel:** `=T.TEST(before_range, after_range, 2, 1)`, where `2` means two-tailed and `1` means paired.\n- **In R:** `t.test(after, before, paired = TRUE)`\n- **In Python:** `scipy.stats.ttest_rel(after, before)`\n\nCheck that the rows line up by plant, and glance at the 12 differences for extreme outliers or strong skew. If you see either, a Wilcoxon signed-rank test is an alternative.\n\n**A caveat about the conclusion:** the test can tell you whether leaves got wider over the two weeks, but not whether the new light caused it, since basil would probably grow in two weeks anyway. To test the light itself, you'd compare against similar plants under the old light over the same period. If you have that group, run a Welch two-sample t-test on each group's changes in width."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so paired makes sense since it's the same 12 plants. But wait, if I'm also comparing to plants under the old light, is that a different test? I only have the new-light plants right now, so I'm not sure which one I'd even run."
+  },
+  {
+   "role": "assistant",
+   "text": "Run the **paired t-test**. With only the new-light plants, it's the one that fits your data, and it answers \"did leaf width change over these two weeks?\"\n\nThe other test would only apply if you also had old-light plants measured over a two-week period. You'd subtract before from after for every plant, then compare the new-light changes with the old-light changes using a **Welch two-sample t-test**. It's unpaired at that stage because they're different plants. That answers \"did plants grow more under the new light than under the old one?\"\n\nWithout that group, you can report that leaves changed by some average amount under the new light, but not that the light caused it. If you want to make that claim, you could run a comparison now with similar basil, ideally splitting plants randomly between the two lights and measuring them over the same two weeks."
+  },
+  {
+   "role": "student",
+   "text": "Okay, that clears up the paired vs. Welch thing. So for my data right now it's just the paired one, and the \"did it grow more than the old light\" part would need another group I don't have. Quick check though: the 12 differences, do I need to test them for normality before running it, or is that only for small samples? I'm a bit lost on whether 12 is small enough to worry."
+  },
+  {
+   "role": "assistant",
+   "text": "No formal normality test is needed. 12 is small, so non-normality can matter, but tests like Shapiro-Wilk have little power at that size and can easily miss real problems.\n\nInstead, plot the 12 differences with a dot plot or Q-Q plot. It's the **differences** that matter, not the before or after values separately. If they're roughly symmetric with no point far from the rest, go ahead with the paired t-test, which tolerates mild departures well. If there's a clear outlier or strong skew, first check for a measurement or entry error, then consider the Wilcoxon signed-rank test (which assumes the differences are roughly symmetric) or a sign test (which doesn't)."
+  },
+  {
+   "role": "student",
+   "text": "Okay, I think I've got it now. I'll plot the 12 differences, run the paired test in Excel, and write up the change in width. I'm still not totally sure what counts as an outlier, so I'll probably just check whether any point is way off from the rest."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "vanilla_claude",
+  "label": "Plain Claude, no system prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "none (the command-line tool adds one identity line of its own)"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:58Z"
+}

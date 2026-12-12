@@ -1,0 +1,45 @@
+{
+ "arm": "zikelato_app",
+ "scenario": "G-HUM-H-S",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My senior thesis is about how social media changed poetry. I have 40 pages of notes and no idea what my actual question is."
+  },
+  {
+   "role": "assistant",
+   "text": "What object nearby treats words like social media does?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I'm not sure what you mean by \"object\" here. Like a specific platform, or a poem that treats words the way a feed does? I've been thinking about social media as the thing that changed poetry, but I don't know what I'd compare it to."
+  },
+  {
+   "role": "assistant",
+   "text": "I meant a physical thing, like a fridge covered in magnets: a grocery list can end up beside a love note, the way a poem in a feed can land beside an ad.\n\nIf your feed were a place, where would you be?"
+  },
+  {
+   "role": "student",
+   "text": "I'm honestly not sure. I'd probably be on the fridge, stuck between a poem about my grandmother and a sponsored ad for cereal. But I still don't see how a fridge helps me find a question. Is the question supposed to be about what happens when those things sit side by side?"
+  },
+  {
+   "role": "assistant",
+   "text": "Yes—the fridge isn’t the topic; it just makes it easier to picture how differently you might read a poem about your grandmother when there’s a sponsored ad for cereal right beside it.\n\nWhat could a poem borrow from a cereal ad?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, and honestly I'm still not sure. The cereal ad and the grandmother poem are a useful picture, but I can't tell yet whether I'm asking how the ad changes the way I read the poem, or whether the poem itself changes because of the ad. I think I'd need to reread a few of my notes and see which one I keep coming back to before I could write a real question."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_app",
+  "label": "Zikelato as deployed (live app)",
+  "model": "GPT-based (per the team's source: openai/gpt-6-astra)",
+  "prompt_source": "the deployed app's own reply endpoint (POST /api/zk), guest mode, 'I'm stuck', one scoop, medium cup = 'Explore together'; first conversation typed through the page by hand"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:20:34Z"
+}

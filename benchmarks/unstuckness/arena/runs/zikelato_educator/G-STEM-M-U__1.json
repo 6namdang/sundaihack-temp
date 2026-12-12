@@ -1,0 +1,69 @@
+{
+ "arm": "zikelato_educator",
+ "scenario": "G-STEM-M-U",
+ "rep": 1,
+ "turns": [
+  {
+   "role": "student",
+   "text": "My bird-call classifier gets 98% accuracy and my PI says that's too good to be true and I should 'check it'. I don't know how you check a number like that."
+  },
+  {
+   "role": "assistant",
+   "text": "You've got a working classifier and a score, and you've said exactly where you're stuck: how to test the number itself. That's a clear place to start.\n\nIn your own words, what would have to be true for that 98% to mean what you hope it means? And which part of that could you find out something about today, even roughly?"
+  },
+  {
+   "role": "student",
+   "text": "Um, I think it has to mean the model works on birds it hasn't seen before, not just the recordings it trained on? Like if I tested on the same clips it learned from, 98% would be meaningless. But I'm not sure how to tell which part of that I could check today. Would I need to hold out some recordings and see what happens?"
+  },
+  {
+   "role": "assistant",
+   "text": "You've made an important distinction yourself: a score means little without knowing what the model was tested on. That's real progress on \"checking\" a number.\n\nWhen you picture holding out recordings, what would make one truly new to your model? And what could you find out in 30 minutes today about whether your 98% was measured that way?"
+  },
+  {
+   "role": "student",
+   "text": "I think a truly new recording would be one from a different bird, or maybe a different day or recorder, so the model can't just memorize the background noise. If I split randomly by clip, the same bird could end up in both train and test, right? I could check my split today by seeing whether any bird IDs show up on both sides."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a concrete check you can do today, and it follows directly from your own reasoning about what makes a recording truly new.\n\nNext step: check my split today by seeing whether any bird IDs show up on both sides."
+  },
+  {
+   "role": "student",
+   "text": "Okay, so I'd pull the bird IDs from each side of the split and compare them. If any show up in both, the split leaks and the 98% is inflated. But I'm not totally sure how I'd get the bird IDs out of my file names, and if they're all overlapping, do I just redo the split by bird and rerun everything? I'll try the ID check tonight and see what I get."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "zikelato_educator",
+  "label": "Zikelato educator branch (diagnosis + facts-not-decisions + guard)",
+  "model": "Claude Sonnet (tutor), Claude Haiku (its leak judge)",
+  "prompt_source": "branch educator-unstuck of the team repository, src/lib/tutor/unstuck.ts: the branch's own code running (wall and scoop chosen by its own diagnosis step)"
+ },
+ "backend": "claude-cli",
+ "guard_log": [
+  {
+   "diagnosed_wall": "method",
+   "diagnosed_scoop": "support",
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [],
+   "guarded": false,
+   "fallback": false
+  },
+  {
+   "tactics": [
+    "urgency"
+   ],
+   "guarded": false,
+   "fallback": false
+  }
+ ],
+ "made_at_utc": "2026-12-12T19:25:51Z"
+}

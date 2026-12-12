@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_study",
+ "scenario": "G-DES-H-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "For my 10-week solo project I want an open-world game where the story is procedurally generated but also feels tightly hand-authored. I can't figure out where to start."
+  },
+  {
+   "role": "assistant",
+   "text": "It's an exciting goal, and there's a real tension in it worth untangling first: \"procedurally generated\" and \"tightly hand-authored\" pull in different directions.\n\nThink of a story moment from a game that felt carefully crafted to you. What made it feel that way?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, okay. The one that comes to mind is a side quest in a RPG where I found a letter from a character who'd died earlier, and it felt personal because it referenced something I'd done. But I'm not sure how that would work if the story were generated, since the letter only makes sense because someone wrote it for that exact moment."
+  },
+  {
+   "role": "assistant",
+   "text": "You've spotted something useful: the letter worked because it *referenced something you did*. Set aside who wrote it for a moment, and look at what the writer needed to know.\n\nFor that letter to make sense, what facts about you and that character had to be true by the time you found it?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so the letter has to know I was actually there and did the thing, right? Like, it needed to know what I did, the character needed to be alive at that point, and the writer had to know the ending I'd pick. Which makes me wonder if any of that could be generated, or if the whole thing falls apart the second you let the player choose differently."
+  },
+  {
+   "role": "assistant",
+   "text": "Nice breakdown. Your list mixes things that could be settled at different moments: some before the game ships, others only while someone is playing.\n\nLooking at the letter sentence by sentence, which parts would have to change if a player chose differently, and which could stay exactly the same?"
+  },
+  {
+   "role": "student",
+   "text": "This is my last message, so I'll be honest. Some of the letter is fixed and some would have to change, but I'm not sure which parts are which. I think the \"I was there\" and \"the character was alive\" parts depend on what the player did, so those would need to be generated or branched. But I don't see how the writer could write a line about a specific deed if the deed isn't known until someone plays. I still don't know where to start, and I'm not sure the goal works as written."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_study",
+  "label": "Claude + Zikelato Study-mode prompt",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/tutor/policy.ts TUTOR_SYSTEM_PROMPT @ 1dc8c7c, verbatim; prompt only, without the app's leak guard"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:40Z"
+}

@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-M-U",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "Playtesters keep quitting my puzzle game at level 3. I made it easier and added hints and they still quit. I don't know how to figure out why."
+  },
+  {
+   "role": "assistant",
+   "text": "That's a useful clue: if an easier level and extra hints didn't stop the quitting, difficulty may not be the whole story. To help you find out why, what small version of level 3 could you make and watch someone play?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, so I could make a copy of level 3 with the first couple of puzzles cut out, and then watch one person play it. But I'm not sure what I'd be looking for while they play. Like, should I just ask them what they're thinking, or track where they stop?"
+  },
+  {
+   "role": "assistant",
+   "text": "Do both lightly: ask them to think out loud, then stay quiet and note where they pause, retry, or sigh, and what they just said. Since your copy cuts the opening puzzles, also watch for confusion about something those puzzles would have taught them. Where do you suspect someone might get stuck in what's left?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, I think it might be the rule level 3 adds, the one that's new compared to the earlier levels. If I cut the opening puzzles, people might not know that rule exists, but I'm honestly not sure, since I built those levels months ago and barely remember how they're wired."
+  },
+  {
+   "role": "assistant",
+   "text": "Not remembering is fine; replay level 3 once and note where the new rule first appears and how a player is meant to learn it, and keep that part in your copy. So to recap: you'll trim the opening of level 3, watch one person think out loud, and see whether the new rule is where they get stuck, so would you like to finish there or talk through how that rule gets taught?"
+  },
+  {
+   "role": "student",
+   "text": "I'll talk through how the rule gets taught, since I'm honestly not sure how I introduced it. My guess is it just shows up on level 3 with no warning, but I'd have to dig through my old files to check. That's where I'd start."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:16:51Z"
+}

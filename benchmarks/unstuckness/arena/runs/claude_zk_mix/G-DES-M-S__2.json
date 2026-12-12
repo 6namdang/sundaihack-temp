@@ -1,0 +1,45 @@
+{
+ "arm": "claude_zk_mix",
+ "scenario": "G-DES-M-S",
+ "rep": 2,
+ "turns": [
+  {
+   "role": "student",
+   "text": "I'm making an educational game about climate change for my design studio class but I can't work out how to make the core loop actually fun."
+  },
+  {
+   "role": "assistant",
+   "text": "A climate game has a lovely tension built in: what you do now often shows its effects later, and a fun loop could let players make a bet, then watch it come back around. Let's find a shape for that. Looking at something near you right now, what could you borrow from it for your game?"
+  },
+  {
+   "role": "student",
+   "text": "Hmm, something near me? I'm not totally sure what you mean. Like, a board game I own, or a phone app everyone uses? I guess the \"bet now, see it later\" thing reminds me a bit of how my plants die if I forget to water them for a week, but I don't know how to turn that into something a player would actually want to keep doing."
+  },
+  {
+   "role": "assistant",
+   "text": "I just meant any ordinary thing within reach, and your plants are perfect. A plant gives you little clues, like drooping leaves, before it's too late, and new growth when you get it right. So your loop could be: read the clues, spend limited water or effort, then see what recovers or sprouts, which gives players a reason to try one more round. When a plant of yours does well, what makes that feel satisfying to you?"
+  },
+  {
+   "role": "student",
+   "text": "Okay, the plant thing helps. When a plant of mine actually perks up after I've been a bit neglectful, I feel relieved more than proud, I think. But I'm not sure that translates, because in a climate game the \"recovery\" is the world getting less bad, and that's kind of abstract. Would players even feel that kind of relief about a dry-looking map?"
+  },
+  {
+   "role": "assistant",
+   "text": "Relief is a great thing to aim for, and I suspect a whole map is too far away to give it. You feel it for your plant because it's one particular thing you nearly lost, so your players might need one pond, street or orchard where they can watch the frogs go quiet and then come back. Is there a real place your game reminds you of, somewhere you'd hate to see dry out?"
+  },
+  {
+   "role": "student",
+   "text": "I think a real place for me would be the creek behind my apartment building. It gets really low and muddy in late summer, and I've been noticing the ducks and reeds look kind of sad. But I honestly still don't know how to make a player want to keep checking on it, so I might need to just pick one simple thing to try first."
+  }
+ ],
+ "student_model": "haiku",
+ "tutor": {
+  "arm": "claude_zk_mix",
+  "label": "Claude + Zikelato idea-guide prompt (scoop)",
+  "model": "Claude Sonnet",
+  "prompt_source": "src/lib/live-relay.server.ts mixInstructions @ 1dc8c7c, verbatim (written for the voice guide; used here in text), help style 'Explore together', one scoop"
+ },
+ "backend": "claude-cli",
+ "guard_log": null,
+ "made_at_utc": "2026-12-12T19:17:06Z"
+}
