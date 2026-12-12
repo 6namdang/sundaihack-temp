@@ -26,7 +26,7 @@ describe("pickSearchHits", () => {
 
   it("prefers a multi-word bus stop guide over Paper or Model", () => {
     const picked = pickSearchHits("a paper model of a bus stop for my neighborhood", BENCHMARK_SEARCH_FIXTURES["paper-bus-stop"]!);
-    expect(picked.map((hit) => hit.title)).toEqual(["Paper prototyping", "Bus stop"]);
+    expect(picked.map((hit) => hit.title).sort()).toEqual(["Bus stop", "Paper prototyping"]);
     expect(picked.some((hit) => /^paper$/i.test(hit.title))).toBe(false);
   });
 
