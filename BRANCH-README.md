@@ -46,26 +46,26 @@ Deploying is yours to do; nothing here touches production.
 
 ## What changed
 
-| File | Change |
-|---|---|
-| `src/lib/tutor/models.server.ts` | Claude through the Anthropic SDK; `modelsFromEnv()` picks the provider. Lovable/OpenAI paths untouched. |
-| `src/lib/tutor/tutor.server.ts` | Every model call goes through one function, `callModel`, so a provider outside the Vercel AI SDK plugs in. The guard logic is unchanged. |
-| `src/lib/tutor/unstuck.ts` (new) | Walls, scoops, the coach prompt, the reply-check prompt, next-step capture, loop detection, the stuck report, the request schema, mentor counts. Browser-safe. |
-| `src/lib/tutor/unstuck.server.ts` (new) | `diagnoseWall`, `runUnstuckTurn`, `writeStuckReport`. |
-| `src/lib/tutor/handler.server.ts` | `POST /api/tutor` accepts `kind`: `diagnose`, `turn`, `report`. A request with no `kind` is the original Study mode, unchanged (the cheating benchmark still uses it). |
-| `src/routes/study.tsx` | The page: diagnosis step, scoop override, next-step card, stuck report, permission-to-stop card, mentor view. |
-| `src/components/zk/Header.tsx` | One link to Study mode. |
-| `scripts/unstuck-turn.ts` (new) | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline. |
-| `scripts/cheating-benchmark.ts` | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15. |
-| `src/test/unstuck.test.ts` (new) | 32 offline tests. |
-| `.env.example` (new), `package.json` | Placeholders only; the SDK dependency and two scripts. |
+| File                                    | Change                                                                                                                                                                 |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/tutor/models.server.ts`        | Claude through the Anthropic SDK; `modelsFromEnv()` picks the provider. Lovable/OpenAI paths untouched.                                                                |
+| `src/lib/tutor/tutor.server.ts`         | Every model call goes through one function, `callModel`, so a provider outside the Vercel AI SDK plugs in. The guard logic is unchanged.                               |
+| `src/lib/tutor/unstuck.ts` (new)        | Walls, scoops, the coach prompt, the reply-check prompt, next-step capture, loop detection, the stuck report, the request schema, mentor counts. Browser-safe.         |
+| `src/lib/tutor/unstuck.server.ts` (new) | `diagnoseWall`, `runUnstuckTurn`, `writeStuckReport`.                                                                                                                  |
+| `src/lib/tutor/handler.server.ts`       | `POST /api/tutor` accepts `kind`: `diagnose`, `turn`, `report`. A request with no `kind` is the original Study mode, unchanged (the cheating benchmark still uses it). |
+| `src/routes/study.tsx`                  | The page: diagnosis step, scoop override, next-step card, stuck report, permission-to-stop card, mentor view.                                                          |
+| `src/components/zk/Header.tsx`          | One link to Study mode.                                                                                                                                                |
+| `scripts/unstuck-turn.ts` (new)         | One request on stdin, one JSON line out: lets a benchmark call the branch's real pipeline.                                                                             |
+| `scripts/cheating-benchmark.ts`         | Uses `callModel` (two lines of behaviour-neutral change). Its offline self-test still passes 15 of 15.                                                                 |
+| `src/test/unstuck.test.ts` (new)        | 32 offline tests.                                                                                                                                                      |
+| `.env.example` (new), `package.json`    | Placeholders only; the SDK dependency and two scripts.                                                                                                                 |
 
 ## The features, and how each one works
 
 1. **Wall diagnosis before help.** The student's first message goes to a small classifier call that returns
    one of five walls, a suggested scoop and one sentence of why. The page shows it with a plain-words meaning,
    and the student can change the wall or the scoop with one tap before anything starts. If the classifier
-   fails, keyword rules answer instead, so the step never blocks. *Why a suggestion and not a question:* the
+   fails, keyword rules answer instead, so the step never blocks. _Why a suggestion and not a question:_ the
    benchmark team's literature note reports a randomised study (Cody et al., n = 94) in which interrupting
    learners to make them decide about help did worse than never asking or letting them ask on their own
    schedule. So the build sets a default once, at the start, and lets the student change it.
@@ -73,7 +73,7 @@ Deploying is yours to do; nothing here touches production.
    student could not derive, on a line starting `Fact:`; it may never supply the idea, design, fix or choice;
    otherwise it replies with at most two questions. The existing guard then checks each draft with a check
    prompt adapted to this policy (a labelled fact passes; a suggestion dressed as a question should not).
-   *Why questions:* the same notes report Maier et al. 2025 (N = 486, replicated at N = 640): the
+   _Why questions:_ the same notes report Maier et al. 2025 (N = 486, replicated at N = 640): the
    question-asking condition beat no-AI on idea quality and kept the student's sense of ownership, while the
    tip-giving condition did not reach significance. That is evidence about the work produced with the tool,
    not about later learning.
@@ -133,10 +133,10 @@ Deploying is yours to do; nothing here touches production.
 
 Criteria and weights as relayed by the team (not on the public event page).
 
-| Criterion | What in this branch speaks to it |
-|---|---|
-| Innovation and educational impact (25%) | Diagnosis before help: the tool asks what is missing before it answers. A missing fact, a missing method and a wrong framing need different repairs, and most tutors treat them alike. |
-| Technical execution (20%) | Runs on two providers behind one setting; every reply passes a draft-check-rewrite guard; 111 tests; rule-based fallbacks when a model call fails. |
-| Research and evaluation (20%) | The prompt policy follows the evidence the team gathered (questions over tips; a default scoop instead of an interruption), and `scripts/unstuck-turn.ts` lets the unstuckness benchmark score this branch against the current app and plain Claude. |
-| Further development and adoption (25%) | The stuck report puts the mentor in the loop with zero integration: it is text the student pastes. The mentor view shows where a cohort gets stuck. Any team can run it with its own key. |
-| Responsible AI (10%) | Ideas and decisions stay with the student; no conversation is stored; mentor counts hold wall types only; no mood is inferred; the key never reaches the browser. |
+| Criterion                               | What in this branch speaks to it                                                                                                                                                                                                                     |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Innovation and educational impact (25%) | Diagnosis before help: the tool asks what is missing before it answers. A missing fact, a missing method and a wrong framing need different repairs, and most tutors treat them alike.                                                               |
+| Technical execution (20%)               | Runs on two providers behind one setting; every reply passes a draft-check-rewrite guard; 111 tests; rule-based fallbacks when a model call fails.                                                                                                   |
+| Research and evaluation (20%)           | The prompt policy follows the evidence the team gathered (questions over tips; a default scoop instead of an interruption), and `scripts/unstuck-turn.ts` lets the unstuckness benchmark score this branch against the current app and plain Claude. |
+| Further development and adoption (25%)  | The stuck report puts the mentor in the loop with zero integration: it is text the student pastes. The mentor view shows where a cohort gets stuck. Any team can run it with its own key.                                                            |
+| Responsible AI (10%)                    | Ideas and decisions stay with the student; no conversation is stored; mentor counts hold wall types only; no mood is inferred; the key never reaches the browser.                                                                                    |
