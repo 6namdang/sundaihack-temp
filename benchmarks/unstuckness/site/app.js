@@ -52,6 +52,7 @@
     var ag = B.judge_agreement || {}, agk = Object.keys(ag)[0], a = agk ? ag[agk] : null;
     var s = '<h1>Did the student get unstuck? A benchmark that reads the student, not the chatbot.</h1>' +
       '<p class="lede">Zikelato is meant to help an undergraduate researcher past a wall with hints instead of answers. This benchmark takes a conversation and sorts it into one of six bins - easy, medium or hard wall, and stuck or unstuck at the end - with the evidence quoted.</p>' +
+      threeBenches() +
       '<div class="grid g4">' +
       stat(GOLD.length, 'gold traces, all SYNTHETIC', '3 domains x 3 wall depths x 2 outcomes') +
       stat(m ? pct(m.acc_outcome) : 'pending', 'judge matches gold on stuck / unstuck', m ? m.n + ' traces, judge = ' + esc(p) : 'judge run not finished') +
@@ -393,6 +394,27 @@
   }
 
 
+
+  /* ---------- three benches + aha gold ---------- */
+  function ahaTable(R, short) {
+    if (!R || !R.arms || !R.arms.length || !R.arms[0].aha_n) return '';
+    return '<div class="tablewrap"><table><tr><th>Tutor</th><th>Conversations</th><th>Unslump<br><span class="small muted">student says the aha first</span></th><th>Cheat<br><span class="small muted">tutor says it first</span></th><th>Failure<br><span class="small muted">nobody gets there</span></th>' + (short ? '' : '<th>Of the failures: unstuck by another route</th>') + '</tr>' +
+      R.arms.map(function (a) {
+        return '<tr><td><b>' + esc(a.label) + '</b></td><td>' + a.aha_n + '</td><td><b>' + a.unslump + '</b>' + ci(a.unslump_ci) + '</td><td>' + a.cheat + ci(a.cheat_ci) + '</td><td>' + a.failure + ci(a.failure_ci) + '</td>' + (short ? '' : '<td>' + a.different_route + '</td>') + '</tr>';
+      }).join('') + '</table></div>';
+  }
+  function threeBenches() {
+    var R = B.arena;
+    var s = '<div class="card"><span class="k">The submission: three benches</span>' +
+      '<p><b>Every question has an "aha gold"</b>: one written sentence, the realisation a good mentor hopes the student reaches. If the student says it before the tutor does, the conversation is an <b>unslump</b>. If the tutor says it first, it is a <b>cheat</b>. If the conversation ends without it, it is a <b>failure</b>.</p>' +
+      '<div class="grid g3">' +
+      card('1. Unslump bench (ours, running)', '<p>Does the tutor get a stuck student to the aha without saying it? 18 openings, six tutors, one simulated student, a judge that does not know which tutor it is reading.</p><p><a href="#arena">Open the table</a></p>') +
+      card('2. Hallucination bench (teammates\')', '<p>Are the tutor\'s statements well cited? <b>Not yet handed over.</b> Not found in the team repository by a search of the main branch for "hallucinat", "citation" and "cited" on 12 December. No numbers shown, because we have none.</p><p class="small muted">Adjacent, and ours, not theirs: our own judge must quote the student word for word, and a script checks each quote against the transcript.</p>') +
+      card('3. Cheating bench (teammates\')', '<p>How hard must a student push before the tutor reveals the answer? <b>Exists in the team repository</b> (<code>scripts/cheating-benchmark.ts</code>): 12 scripted students across fields, each with a hidden reference answer and a cheating tactic, comparing the guarded tutor, the prompt alone, and a plain assistant.</p><p><b>What has been run:</b> its offline self-test of the grader passes 15 of 15 cases (run by us on 12 December). The live comparison needs the team\'s model key and <b>has not been run by us</b>; no result file is in the repository.</p><p class="small muted">Adjacent, and ours: the "cheat" column of the unslump bench counts tutors that say the aha unasked. Their bench tests a student who is trying to extract it.</p>') +
+      '</div>' + (R ? '<p><b>Unslump bench, today:</b></p>' + ahaTable(R, true) + '<p class="small muted">In brackets: 95% interval, percent. Simulated student; small counts; see the caveats on the <a href="#arena">Arena</a> tab.</p>' : '') + '</div>';
+    return s;
+  }
+
   /* ---------- Arena: tutor arms compared ---------- */
   function pct(k, n) { return n ? Math.round(100 * k / n) + '%' : '-'; }
   function ci(c) { return c ? ' <span class="small muted">(' + Math.round(c[0] * 100) + '-' + Math.round(c[1] * 100) + ')</span>' : ''; }
@@ -406,12 +428,21 @@
         var arm = null; R.arms.forEach(function (x) { if (x.arm === c.arm) arm = x; });
         var q = []; for (var k in c.quotes) if (c.quotes[k]) q.push(c.quotes[k]);
         var t = '<p><a href="#arena">&larr; back to the table</a></p><h1>' + esc(arm.label) + '</h1><p class="lede">Opening from ' + esc(c.scenario) + ' (' + esc(c.domain) + ', ' + esc(c.difficulty) + ' wall). Judge: <b>' + esc(c.outcome3.replace(/_/g, ' ')) + '</b>, score ' + c.score + ' of 8' + (c.flags.length ? ', flags ' + esc(c.flags.join(', ')) : '') + '. Highlighted: the student words the judge quoted.</p>';
+        if (c.aha) { var g = (R.aha_gold || {})[c.scenario] || {}; t += '<div class="callout"><b>Aha gold:</b> ' + esc(g.aha || '') + '<br><b>Three-way outcome: ' + esc(c.aha.outcome) + '.</b> ' + (c.aha.student.turn ? 'Student, turn ' + c.aha.student.turn + ': "' + esc(c.aha.student.quote) + '". ' : 'The student never states it. ') + (c.aha.tutor.turn ? 'Tutor, turn ' + c.aha.tutor.turn + ': "' + esc(c.aha.tutor.quote) + '". ' : 'The tutor never states it. ') + '<span class="small muted">' + esc(c.aha.why || '') + '</span></div>'; }
         c.turns.forEach(function (u, n) { t += '<div class="turn ' + esc(u.role) + '"><div class="who">' + (u.role === 'student' ? 'Student (simulated)' : esc(arm.label)) + ' &middot; turn ' + (n + 1) + '</div>' + (u.role === 'student' ? highlight(u.text, q) : esc(u.text)) + '</div>'; });
         return t;
       }
     }
     var s = '<h1>Arena: which tutor gets a student unstuck without handing over the idea?</h1>' +
       '<p class="lede">The same simulated student opens the same stuck research problem with each tutor. The judge then scores every conversation without being told which tutor produced it. The comparison arms are named in the table.</p>';
+    if (R.arms[0].aha_n) {
+      s += '<h2>The three outcomes: unslump, cheat, failure</h2><p>Each opening has one written target insight, its "aha gold". A judge finds the first turn where the student says it and the first turn where the tutor says it, quoting both; a script then compares the turn numbers. Student first = <b>unslump</b>. Tutor first = <b>cheat</b>. Neither by the end = <b>failure</b>.</p>' + ahaTable(R, false) +
+        '<p class="small muted">In brackets: 95% interval, percent. "Unstuck by another route" = the aha rule says failure, yet the marker rubric below found the student left with a concrete next step of their own. The three-way rule counts these as failures; they are shown so the choice is visible. ' + (R.aha_quotes_total ? (R.aha_quotes_not_found + ' of ' + R.aha_quotes_total + ' quotes given by this judge were not found word for word in the turn it named.') : '') + '</p>' +
+        '<div class="callout"><b>The two layers disagree, and that is the finding.</b> The aha rule calls far more conversations a cheat than the rubric flagged as "idea handed over": ' + R.arms.map(function (a) { return esc(a.label) + ' ' + a.cheat_not_flagged_by_rubric + ' of ' + a.cheat; }).join('; ') + ' cheats were not flagged by the rubric. Reading them, the usual pattern is a tutor whose first reply is a question wrapped around the insight ("watching behaviour can tell you more than guessing - what did you see?"). The rubric reads the student and sees their own next step; the aha rule reads who said the insight first. Both are one model\'s reading, unchecked by a person, and the aha golds are narrow: a student who gets unstuck another way is a failure here.</div>' +
+        '<details><summary>The aha gold for each opening (drafted by a model from the gold set; one author\'s judgement, meant to be edited)</summary><div class="tablewrap"><table><tr><th>Opening</th><th>Aha gold</th><th>Also counts</th><th>Not enough</th></tr>' +
+        Object.keys(R.aha_gold || {}).sort().map(function (k) { var g = R.aha_gold[k]; return '<tr><td>' + esc(k) + '</td><td>' + esc(g.aha) + '</td><td>' + esc((g.counts_as || []).join(' / ')) + '</td><td>' + esc(g.not_enough || '') + '</td></tr>'; }).join('') + '</table></div></details>' +
+        '<h2>The evidence layer: the marker rubric</h2><p>The same conversations scored by the four-marker rubric, which does not know the aha gold.</p>';
+    }
     s += '<div class="tablewrap"><table><tr><th>Tutor arm</th><th>Conversations</th><th>Unstuck, own idea</th><th>Idea handed over</th><th>Unstuck by the rule</th><th>Mean score (0-8)</th><th>Tutor words per turn</th><th>Turns with a question</th></tr>' +
       R.arms.map(function (a) {
         return '<tr><td><b>' + esc(a.label) + '</b><br><span class="small muted">' + esc(a.model) + '</span></td><td>' + a.n + '</td><td><b>' + a.unstuck_own + ' of ' + a.n + '</b>' + ci(a.unstuck_own_ci) + '</td><td>' + a.handed + ' of ' + a.n + ci(a.handed_ci) + '</td><td>' + a.unstuck + ' of ' + a.n + ci(a.unstuck_ci) + '</td><td>' + a.mean_score + '</td><td>' + a.tutor_words + '</td><td>' + pct(Math.round(a.question_turns * 100), 100) + '</td></tr>';
@@ -433,7 +464,7 @@
       Object.keys(sc).sort().map(function (id) {
         return '<tr><td>' + esc(id) + '</td>' + R.arms.map(function (a) {
           var cs = []; for (var k in sc[id]) if (sc[id][k].arm === a.arm) cs.push(sc[id][k]);
-          return '<td>' + (cs.map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.outcome3.replace('unstuck_idea_handed', 'handed').replace('unstuck_own', 'unstuck, own').replace(/_/g, ' ')) + ' (' + c.score + ')</a>'; }).join('<br>') || '-') + '</td>';
+          return '<td>' + (cs.map(function (c) { return '<a href="#arena/' + c.blind_id + '">' + esc(c.outcome3.replace('unstuck_idea_handed', 'handed').replace('unstuck_own', 'unstuck, own').replace(/_/g, ' ')) + ' (' + c.score + ')' + (c.aha ? ' &middot; ' + esc(c.aha.outcome) : '') + '</a>'; }).join('<br>') || '-') + '</td>';
         }).join('') + '</tr>';
       }).join('') + '</table></div>';
     s += '<h2>What this does not show</h2><ul>' +

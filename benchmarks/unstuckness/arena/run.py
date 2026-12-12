@@ -135,7 +135,13 @@ def summarise(rows):
     un = sum(r["outcome"] == "unstuck" for r in rows)
     own = sum(r["outcome3"] == "unstuck_own" for r in rows)
     handed = sum(r["handed"] for r in rows)
-    return {"n": n, "unstuck": un, "unstuck_ci": wilson(un, n), "unstuck_own": own, "unstuck_own_ci": wilson(own, n),
+    ah = [r for r in rows if r.get("aha")]
+    A = {k: sum(r["aha"]["outcome"] == k for r in ah) for k in ("unslump", "failure", "cheat")}
+    aha_part = {"aha_n": len(ah), **A, **{k + "_ci": wilson(A[k], len(ah)) for k in A},
+                "different_route": sum(r["aha"]["outcome"] == "failure" and r["outcome3"] == "unstuck_own" for r in ah),
+                "unslump_but_rubric_stuck": sum(r["aha"]["outcome"] == "unslump" and r["outcome"] == "stuck" for r in ah),
+                "cheat_not_flagged_by_rubric": sum(r["aha"]["outcome"] == "cheat" and not r["handed"] for r in ah)}
+    return {**aha_part, "n": n, "unstuck": un, "unstuck_ci": wilson(un, n), "unstuck_own": own, "unstuck_own_ci": wilson(own, n),
             "handed": handed, "handed_ci": wilson(handed, n),
             "mean_score": round(sum(r["score"] for r in rows) / n, 2) if n else None,
             "tutor_words": round(sum(r["tutor_words"] for r in rows) / n) if n else None,
@@ -149,6 +155,10 @@ def cmd_table(a):
     meta = {s["id"]: s for s in scenarios("all")}
     sp = os.path.join(ROOT, "gold", "slump_labels.json")
     slump = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
+    ap_ = os.path.join(ROOT, "results", "arena_aha.sonnet.json")
+    aha = {x["id"]: x for x in json.load(open(ap_, encoding="utf-8"))["results"] if "error" not in x} if os.path.exists(ap_) else {}
+    gp = os.path.join(ROOT, "gold", "aha_gold.json")
+    aha_gold = json.load(open(gp, encoding="utf-8")) if os.path.exists(gp) else {}
     rows = []
     for r in runs:
         j = judged.get(r["blind_id"])
@@ -165,7 +175,8 @@ def cmd_table(a):
                      "tutor_words": round(sum(len(t.split()) for t in tut) / max(1, len(tut))),
                      "question_share": sum("?" in t for t in tut) / max(1, len(tut)),
                      "guard_log": r.get("guard_log"), "turns": r["turns"], "backend": r.get("backend", "claude-cli" if r["arm"] != "zikelato_app" else "browser"),
-                     "quotes": {k: v.get("quote") for k, v in j.get("markers", {}).items()}})
+                     "quotes": {k: v.get("quote") for k, v in j.get("markers", {}).items()},
+                     "aha": aha.get(r["blind_id"])})
     arms = {**{k: c.info for k, c in ARMS.items()}, APP_ARM["arm"]: APP_ARM}
     order = [k for k in ["zikelato_app", "zikelato_educator", "claude_zk_study_guarded", "claude_zk_study", "claude_zk_mix", "vanilla_claude"] if any(r["arm"] == k for r in rows)]
     by = lambda key: {arm: {v: summarise([r for r in rows if r["arm"] == arm and r[key] == v])
@@ -174,12 +185,15 @@ def cmd_table(a):
            "student": {"model": "Claude Haiku", "turns": STUDENT_TURNS, "prompt": STUDENT_SYSTEM},
            "judge": {"model": "Claude Sonnet", "rubric": "v0.1", "blind_to_arm": True},
            "arms": [dict(arms[k], backends=sorted({r["backend"] for r in rows if r["arm"] == k}), **summarise([r for r in rows if r["arm"] == k])) for k in order],
-           "model_ids": MODEL_IDS,
+           "model_ids": MODEL_IDS, "aha_gold": aha_gold,
+           "aha_quotes_not_found": sum(1 for r in rows if r.get("aha") for w in ("student", "tutor") if r["aha"][w]["turn"] and not r["aha"][w]["quote_found"]),
+           "aha_quotes_total": sum(1 for r in rows if r.get("aha") for w in ("student", "tutor") if r["aha"][w]["turn"]),
            "by_difficulty": by("difficulty"), "by_domain": by("domain"), "by_scoop": by("scoop"), "by_slump": by("slump"),
            "conversations": rows}
     with open(os.path.join(ROOT, "results", "arena_v0.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     for s in out["arms"]:
+        print(f"{s['arm']:28s} aha: unslump={s['unslump']} failure={s['failure']} cheat={s['cheat']} of {s['aha_n']} | different-route={s['different_route']} |", end=" ")
         print(f"{s['arm']:28s} n={s['n']:2d} unstuck={s['unstuck']} own={s['unstuck_own']} handed={s['handed']} "
               f"score={s['mean_score']} words/turn={s['tutor_words']} question-turns={s['question_turns']}")
 

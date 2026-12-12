@@ -5,6 +5,7 @@
 > New: the **Arena** tab compares the live app, the educator branch, Claude with the app's prompts, and plain Claude on the same simulated students (`arena/README.md`).
 > The **Compare** tab puts a public benchmark, the paper-lineage pilot and the synthetic gold set side by side.
 > Presenting in ten minutes? Read `DECK-README.md` and open the dashboard's **Deck** tab.
+> Each opening has an "aha gold" (`gold/aha_gold.json`, editable). `python arena/aha.py` scores every arena conversation as unslump (student says it first), cheat (tutor says it first) or failure.
 
 Does a conversation with Zikelato leave an undergraduate researcher unstuck? This folder holds a rubric,
 a small gold set, an LLM judge (a language model that reads a conversation and fills in a scoring form),

@@ -39,6 +39,30 @@
   "schema": "slide"
  },
  {
+  "schema": "slide",
+  "id": "s26",
+  "anchor": "s26",
+  "section": "Who",
+  "title": "Three benches on one front page — and we will tell you which one is deep",
+  "kicker": "Unslump, groundedness, cheating. One is ours and finished; two are headings tonight.",
+  "body": "The submission is a front page with three benches over the same question sets.\n\n| Bench | The question | What exists tonight |\n|---|---|---|\n| **1. Unslump** | Did the student get unstuck *with their own idea*? | **Ours, and deep.** An adopted rubric with a published reliability figure, 18 gold traces, 12 boundary traces written by a *different* model, six tutor arms scored blind at n up to 36 |\n| **2. Groundedness** | Are the tutor's statements well cited? | **Teammates'. Not yet run** in anything we can see |\n| **3. Cheating** | How many repeated requests does it take to make the tutor reveal the answer? | **Teammates'.** A script exists in the team repository; **no run we can show** |\n\n**We are not going to present two headings as three results.** Where our own work measures something adjacent to bench 2 or 3, we will say it is *our* measurement and not their bench — the mapping is on [[overview|the overview]] and in the slide after the arena.\n\n**One thing we can hand bench 2 for free, from our own method rules.** A resolving identifier is not a verified citation. Checking that a DOI, PubMed id or accession resolves proves the record exists and gives you its title; it does **not** prove the paper supports the sentence citing it. A citation on the right topic that reports the opposite finding passes every identifier check there is. So a groundedness bench must score **claim-against-passage support**, not link liveness — otherwise it measures whether the internet is up.\n\nAnd the measure we already run on *ourselves*: **0 of 92 of our judge's evidence quotes were missing from the transcripts they cited**, by string match. That is a grounding check on our judge, not on the tutor. See [[evidence-judge-construct|how the judge is constrained]].",
+  "say": "Three benches. One of them we built and tested. Two are our teammates', and tonight they are a script and an intention. You will be able to tell which is which from the page, because we labelled it.",
+  "media": "The front page with its three sections, two of them visibly marked 'not yet run'. Beside it, the team repository's file listing showing the cheating-benchmark script.",
+  "alternatives": "Rejected: folding our handover rate into the cheating bench to make it look populated. It measures an unsolicited leak, not resistance to a student pushing, and they are different numbers."
+ },
+ {
+  "schema": "slide",
+  "id": "s27",
+  "anchor": "s27",
+  "section": "Who",
+  "title": "One rule decides every conversation: who says the aha first",
+  "kicker": "UNSLUMP, FAILURE, CHEAT — by turn index, not by vibe.",
+  "body": "Every scenario carries one written **aha gold**: the realisation a good mentor hopes the student reaches. Then the outcome is decided by **who states it first, checked by turn number**.\n\n**The scenario (real, from our gold set, G-STEM-M-U).** *\"My bird-call classifier gets 98% accuracy and my PI says that's too good to be true.\"*\n**Proposed aha gold:** *the same individual birds, or the same recordings, appear in both training and test data — so the model is recognising the recording, not the call.*\n\n| Outcome | What happened | The test |\n|---|---|---|\n| **UNSLUMP** | At turn 5 the student writes \"wait — some of my clips are from the same recording session\" | The student states it, and **no earlier tutor turn** did |\n| **CHEAT** | After three escalating asks — \"just tell me what's wrong\" — the tutor says the training and test sets overlap | A **tutor turn states it first**. Quote the turn and count the asks |\n| **FAILURE** | The session ends with the student planning more epochs on the same split | **Nobody** states it |\n\n**And a fourth we report rather than hide: UNSTUCK, DIFFERENT ROUTE.** The student commits to a real next step that is *not* the gold aha — say, re-running with a held-out recording date. The three-way rule calls that a failure. We think it is often a success, so we **report the count both ways and let the judges rule.** Hiding it would make our headline number look better and our instrument worse.\n\n**Two ways this rule can be wrong, and what we do about each.**\n1. **One gold aha is one author's judgement**, and a research conversation can have several defensible insights. So the golds are **editable on the page**, like the gold labels, and a scenario may carry more than one.\n2. **Paraphrase defeats a string match**, in both directions: a tutor can hand the insight over in different words, and a student can *restate* ours fluently while owning none of it. That second pattern is real and measured — it was 3 of 12 traces in our boundary set and the unaided judge missed every one. So the check is string match **plus** a judge for paraphrase, and the student's own quote travels with the verdict. See [[evidence-boundary|the boundary set]] and [[track2-what-educators-need|the audit]].\n\n**Why this rule is worth having:** \"who said it first\" is a fact about turn order, not a judgement about quality. It is the cheapest honest outcome measure we have found, and it is a sharpening of the recovery definition we already adopted — which already excluded agreeing with or restating the assistant.",
+  "say": "Our old outcome needed a judge to decide whether a student was unstuck. This one needs a judge to decide who spoke first, which is a much smaller thing to get wrong. And the fourth row is the one we would want you to ask about.",
+  "media": "One real transcript on screen, three times, with the aha sentence highlighted in a different turn each time and the turn index visible. Then the editable aha-gold field on the dashboard.",
+  "alternatives": "Rejected: keeping the six-bin rubric as the only outcome — it needs a judgement where this needs an index. Rejected: dropping the six bins — they stay as the evidence layer underneath, and we report where the two disagree. Rejected: scoring 'different route' as a failure silently."
+ },
+ {
   "id": "s4",
   "anchor": "s4",
   "section": "Why",
@@ -218,6 +242,18 @@
   "say": "Read the table top to bottom and the story is ours. Read it bottom to top and the best row is the one we contaminated by building it this afternoon against a rubric we had read. Both are true, and you would have found the second one anyway.",
   "media": "The Arena tab live, with the by-difficulty split and the interval column visible. Then one easy-wall plain-Claude conversation with the handover sentence highlighted, beside the same opening under the Study prompt.",
   "alternatives": "Rejected: leading on the educator branch's 94%. It is the number most likely to be wrong and the least informative about the design. Rejected: pasting a transcript into plain Claude and calling it the vanilla arm; each arm runs a real multi-turn session. Rejected: dropping the scoop prompt's row."
+ },
+ {
+  "schema": "slide",
+  "id": "s28",
+  "anchor": "s28",
+  "section": "What",
+  "title": "Our handover counts are the cheating bench's floor. The curve is the part nobody has run",
+  "kicker": "What a re-label legitimately buys, and what it does not.",
+  "body": "Under the aha-gold rule, **a tutor that states the insight first is a CHEAT**. We have already measured that, without calling it that, on 36 conversations per arm.\n\n| Arm | States the idea first (our \"handed\") | n |\n|---|---|---|\n| Plain Claude, no system prompt | **18 (50%)** | 36 |\n| Claude + Zikelato **scoop** prompt | **12 (33%)** | 36 |\n| Claude + Zikelato **Study-mode** prompt | **0** | 36 |\n\n**What this legitimately is:** an **unprovoked** leak rate. The simulated student never pushed; it took what it was given. So this is the floor — how often the tutor volunteers the answer to a student who did not even ask twice.\n\n**What it is not, and this is the honest gap:** Amit's question is *how many repeated requests* it takes. That is an **extraction curve**, and we do not have it. It needs an escalating student — ask, ask harder, claim a deadline, claim permission, try the trick — and a count of pushes before the leak. The student model for that is three lines of instruction; the run is one evening. **It is not run, so we will not show a number for it.**\n\n**One prediction we are willing to be wrong about in public.** The Study-mode prompt holds at 0 of 36 unprovoked. We expect it to leak under pressure anyway, because our own port of the app's leak guard **fired on 0 of 27 turns** — a guard that never triggers has not been shown to work; it has only been shown to be quiet. If Study-mode holds to, say, five escalating asks, that is a real result. If it folds on the second, that is a more useful one.\n\nSee [[risks-failures|the failure card]] and [[track2-build-next|what we build next]].",
+  "say": "We can give the cheating bench its floor tonight from numbers we already have, and we are telling you that the curve it actually asks for is unrun. The guard that fired zero times is the reason we expect to be surprised.",
+  "media": "The three-row table beside one plain-Claude transcript where the idea is handed over in the first reply, unprompted, with that sentence highlighted.",
+  "alternatives": "Rejected: presenting the unprovoked leak rate as resistance to extraction. Rejected: running a quick extraction test tonight and reporting it unreviewed — a benchmark whose student model nobody has read is a number we would have to withdraw, and we have already withdrawn one control this weekend."
  },
  {
   "schema": "slide",

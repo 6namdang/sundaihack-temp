@@ -2,10 +2,16 @@
 
 **Last updated:** 2026-12-12, evening (Track 2 act added; s17 refreshed from the arena's second wave).
 **s17 carries the final wave of `results/arena_v0.json` (n = 36 for the Claude arms). If it is re-run
-again, re-read the file before presenting.** **Deck:** `site-data/deck.json`, **25 slides**,
-anchors `#s1`–`#s25`; the JSON is the source and the dashboard's Deck tab renders it. **Render order is array
-order, and `s25` sits between `s21` and `s22`** — the earlier anchors were already quoted in an email, so
-they were not renumbered.
+again, re-read the file before presenting.** **Deck:** `site-data/deck.json`, **28 slides**,
+anchors `#s1`–`#s28`; the JSON is the source and the dashboard's Deck tab renders it.
+**Anchors are NOT in render order and were deliberately not renumbered** (earlier ones were already
+quoted in an email to Amit). Render order is array order:
+
+> s1 s2 s3 **s26 s27** s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 **s28** s18 s19 s20 s21 **s25** s22 s23 s24
+
+The deck is now organised around **three benches** (s26) and the **aha-gold rule** (s27), per Amit's
+"end result" of 12 Dec evening. Bench 1 (unslump) is ours; benches 2 (groundedness) and 3 (cheating)
+are teammates' and are labelled as not yet run.
 **Track entered: 2 — Educators & Teaching Innovation.** The reason is slide **s18**, and the card
 `track2-framing` on the dashboard.
 
@@ -25,31 +31,38 @@ have no comparison arm; that "AI tutor helps students" is unfalsifiable as usual
 comparison arm in every sentence, and volunteers its own invalidated control.
 
 ## The one-sentence throughline
-> The field has the withhold-the-answer feature and no measure of whether it works, so we built the
-> measure — and it is the instruction, not the model, that does the work.
+> Three benches over the same question sets, and the one we built asks a question with a checkable
+> answer — did the student reach the insight *before* the tutor said it? — which turns out to be
+> decided by the instruction, not the model.
 
 ## Sections and minutes (full cut: 20 minutes)
-| Section | Slides | Minutes |
+| Section | Slides, in render order | Minutes |
 |---|---|---|
-| Who — the room, and the person we built for | s1–s3 | 2 |
+| Who — the room, the person we built for | s1–s3 | 2 |
+| **The submission — three benches, and the one rule that decides a conversation** | **s26, s27** | **2** |
 | Why — the gap, the guess-first, the state's own request | s4–s7 | 4 |
 | How — the adopted rubric, our one declared change, the judge trap | s8–s10 | 4 |
 | What — results, the predicted failure, our own failures, the tier | s11–s16 | 5 |
-| Track 2 — the arena, the track, the graded feature list, the cut feature, the sharpest objection, the slump playbook | s17–s21, **s25** | 4 |
+| What, continued — the arena, **and the cheating bench's floor** | s17, **s28** | 2 |
+| Track 2 — the track, the graded feature list, the cut feature, the sharpest objection, the slump playbook | s18–s21, s25 | 4 |
 | Next — what we build, the experiment that settles it, the live demo | s22–s24 | 2 |
 
 ## The 5-minute cut
-**s4 → s18 → s17 → s12 → s19 → s23.**
-The gap in one comparison (human tutors withhold 90.6% of the time; GPT-4 manages 53.1%) → which track
-we are in and why the educator here is a research mentor → the arena: same model, prompt swapped, the
-handovers stop → the failure the literature predicted before we ran it → our own feature list graded,
-where one of our ideas died → the experiment that would settle the bet, with its power and its cost.
-Skips the guess-first, the judge trap, the self-critique and the tier slide — if the audience is EVAL,
-**swap s23 for s16** so the tier is named out loud.
+**s4 → s26 → s27 → s17 → s28 → s23.**
+The gap in one comparison (human tutors withhold 90.6% of the time; GPT-4 manages 53.1%) → three
+benches, and which of them is deep tonight → the one rule that decides every conversation, with its
+three outcomes and the fourth we refuse to hide → the arena: same model, instruction swapped, the
+handovers stop → our handover rate *is* the cheating bench's floor, and the extraction curve is unrun
+→ the experiment that would settle the bet, with its power and its cost.
+**Swaps.** For EVAL, put **s16** in place of s23 so the evidence tier is named out loud. For an
+educator audience, put **s19** in place of s28 (our own feature list graded, where one idea died).
+Skips the guess-first, the judge trap and the self-critique — **but s27's fourth row carries the
+self-critique**, so the cut is not flattering by accident.
 
 ## The 15-minute cut
-All 25 minus **s2, s5, s9, s13, s20, s21**. Never drop **s15** (what we are not claiming) or **s19**
-(the graded list): the limits and the self-grading are what make the rest credible to this audience.
+All 28 minus **s2, s5, s9, s13, s20, s21, s25**. Never drop **s15** (what we are not claiming), **s19**
+(the graded list) or **s26** (which bench is deep and which is a heading): the limits, the self-grading
+and the labelling of other people's unrun work are what make the rest credible to this audience.
 
 ## The live demo plan (this is the deliverable, not the slides)
 The host's own standard is **"live user testing, not pitch presentations"**, so the demo runs live and
@@ -75,7 +88,8 @@ literature, so the demo shows a transcript being scored, not a user smiling.
 
 ## Three numbers to remember
 1. **90.6% vs 53.1%** — human expert tutors withhold the answer; GPT-4 manages half the time.
-2. **50% against 0%** — how often the answer gets handed over: plain Claude in 18 of 36 conversations,
+2. **50% against 0%** — under the aha-gold rule this is the CHEAT rate: how often the tutor states the
+   insight first: plain Claude in 18 of 36 conversations,
    the same model with Zikelato's Study-mode prompt in 0 of 36. Unstuck *with their own idea*: 12 of 36
    against 27 of 36.
    **And the two numbers we volunteer.** Our *scoop* prompt — the one that runs when a student picks a
@@ -104,6 +118,10 @@ constant. It is the cleanest ablation we have and it is slide s11.)*
 | "This is a student tool. Why Track 2?" | **s18** — the intervention is on the helper's behaviour, and we claim no K-12 result |
 | "What would you build with another week?" | **s22** — ranked, each row with a paper and a cost |
 | "How does it know which kind of stuck this is?" | **s25** — a tool call over 25 slump types, 15 sourced and 9 openly not |
+| "How do you decide a conversation succeeded?" | **s27** — who states the aha first, by turn index; and the fourth row we report rather than hide |
+| "What if the student has a different good insight?" | **s27**, row four — "unstuck, different route". The three-way rule calls it a failure; we report both counts and ask the judges to rule |
+| "Are the other two benches yours?" | **s26** — no. A script exists for cheating; groundedness is not yet run; we label both |
+| "How many asks before it leaks?" | **s28** — unrun, and we say so. What we have is the unprovoked floor: 18 of 36, 12 of 36, 0 of 36 |
 | "Shouldn't you detect when a student is frustrated?" | **s20** — a 12-dataset re-analysis and the EU AI Act both say no |
 | "Hints aren't right for everyone." | **s21** — agreed, and that is the strongest objection: the schedule is the product |
 | "Is this just a hackathon demo?" | **s6** (the state asked in writing) and **s7** (0 of 15 papers tested without the tool) |
@@ -136,7 +154,9 @@ hold.** Until they exist, those slides are drafts.
 ## What this deck will not do
 Claim that withholding answers teaches better than working alone (not shown — see s5). Claim our app
 beats Claude (s17 is a comparison between instructions, not products). Claim the leak guard works (it
-fired on 0 of 27 turns). Claim a K-12 result (no school-age
+fired on 0 of 27 turns). **Claim the groundedness or cheating bench as ours, or show a number for
+either** (s26, s28) — a script exists for cheating and neither has a run we can display. Show an
+extraction curve (unrun). Score "unstuck, different route" as a failure without showing the count. Claim a K-12 result (no school-age
 learner has used this). Infer a student's emotional state (s20). Quote any Sundai scale figure (their own
 pages disagree with each other: 60+, 110+, 115+, 130+). Assert US state student-privacy law
 (deliberately unverified). Name a judge for the event (none is published).
