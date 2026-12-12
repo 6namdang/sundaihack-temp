@@ -20,6 +20,7 @@ import {
   CITE_BLOCK,
   V3_BLOCK,
   V4_BLOCK,
+  V5_BLOCK,
   type Feature,
   type HarnessVersion,
 } from "./unstuck-versions.ts";
@@ -298,6 +299,7 @@ export function unstuckInstructions(args: {
     args.features?.no_insight ? V1_BLOCK : "",
     args.features?.follow_uncertainty ? V3_BLOCK : "",
     args.features?.predict_first ? V4_BLOCK : "",
+    args.features?.bridge_back ? V5_BLOCK : "",
     args.features?.cite_facts ? CITE_BLOCK : "",
     args.tactics?.length ? guardReminder(args.tactics) : "",
     args.wrap ? WRAP_REMINDER : "",
@@ -454,6 +456,7 @@ export const unstuckRequestSchema = z
         specialists: z.boolean(),
         follow_uncertainty: z.boolean(),
         predict_first: z.boolean(),
+        bridge_back: z.boolean(),
         cite_facts: z.boolean(),
       })
       .partial()

@@ -131,13 +131,14 @@ neither, the app runs v0. All of it is in `src/lib/tutor/unstuck-versions.ts`.
 | v2      | v1 plus a router: each turn goes to a specialist for the wall type (or the edge-case handler) and subject.                   |
 | v3      | v1 (not v2) plus "follow the student's open uncertainty": one question at what they say they cannot see; no early next step. |
 | v4      | v3 plus prediction before help: the student commits to a guess before any fact or narrowing question.                        |
+| v5      | v4 plus bridge back: one short question carrying the student's strongest sentence back to their opening problem.             |
 
 The three worked pairs were written for this file on topics chosen to be absent from the benchmark's
 scenarios; they are not copied from any benchmark question or gold answer. v1 changes the coach's prompt
 only, not the reply check. v2 costs one extra small model call per turn on Claude (the routing call).
 **Every feature is also a switch**, so "one feature off" is a config change: add
 `"features": {"no_insight": false}` (any of `guard`, `playbook`, `no_insight`, `specialists`,
-`follow_uncertainty`, `predict_first`, `cite_facts`) to a request and it overrides the version's preset. Each turn's
+`follow_uncertainty`, `predict_first`, `bridge_back`, `cite_facts`) to a request and it overrides the version's preset. Each turn's
 output lists the features that were on. v3 was chosen from dev-half conversations only (the coach asked
 beside the point the student had just named, or closed with a next step while the student was still
 stuck); v4 is a design hypothesis, not drawn from any trace. `cite_facts` is off in every version: it makes each

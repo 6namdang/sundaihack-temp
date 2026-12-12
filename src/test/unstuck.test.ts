@@ -540,7 +540,7 @@ describe("coach tools", () => {
 
 describe("harness versions", () => {
   const run = async (
-    version: "v0" | "v1" | "v2" | "v3" | "v4" | undefined,
+    version: "v0" | "v1" | "v2" | "v3" | "v4" | "v5" | undefined,
     wall: "method" | "scope" = "method",
     features?: Record<string, boolean>,
   ) => {
@@ -611,7 +611,11 @@ describe("harness versions", () => {
     const cited = await run("v3", "method", { cite_facts: true });
     expect(cited.system).toContain("Facts say where to check them");
     expect(cited.result.features).toContain("cite_facts");
+    const v5 = await run("v5");
+    expect(v5.system).toContain("Bridge back.");
+    expect(v5.system).toContain("Prediction before help");
     const v4 = await run("v4");
+    expect(v4.system).not.toContain("Bridge back.");
     expect(v4.result.features).toContain("predict_first");
     expect(v4.system).toContain("Prediction before help");
     expect((await run("v3")).system).not.toContain("Prediction before help");

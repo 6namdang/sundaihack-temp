@@ -3,6 +3,7 @@
 //   v0  the coach as first shipped on this branch (rules + playbook and subject tools)
 //   v1  v0 + a "no insight inside a question" rule with three worked pairs
 //   v2  v1 + a router that hands the turn to a specialist for the wall type and the subject
+//   v5  v4 + bridge back (one short question that carries the student's strongest sentence back to their opening problem)
 //   v4  v3 + prediction before help (a guess from the student before any fact or narrowing question)
 //   v3  v1 + "follow the student's open uncertainty" (branches from v1, not v2: v2 lost on held-out)
 // Choose with the request field `version`, or the environment variable UNSTUCK_VERSION. Default v0.
@@ -11,7 +12,7 @@
 // Browser-safe: relative `.ts` imports only.
 import { subjectMoves, type Subject } from "./unstuck-tools.ts";
 
-export const HARNESS_VERSIONS = ["v0", "v1", "v2", "v3", "v4"] as const;
+export const HARNESS_VERSIONS = ["v0", "v1", "v2", "v3", "v4", "v5"] as const;
 export type HarnessVersion = (typeof HARNESS_VERSIONS)[number];
 export const DEFAULT_VERSION: HarnessVersion = "v0";
 
@@ -21,6 +22,7 @@ export const VERSION_CHANGELOG: Record<HarnessVersion, string> = {
   v2: "One change on top of v1: a router hands each turn to a specialist for the wall type and the subject.",
   v3: "One change on top of v1 (not v2): follow the student's open uncertainty - one question aimed at what they say they still cannot see, no detours, and no early 'Next step' while they are still stuck.",
   v4: "One change on top of v3: prediction before help - the student commits to a guess before any fact or narrowing question.",
+  v5: "One change on top of v4: bridge back - one short question that carries the student's own strongest sentence back to their opening problem.",
 };
 
 export function isHarnessVersion(value: unknown): value is HarnessVersion {
@@ -49,6 +51,7 @@ export const FEATURES = [
   "specialists",
   "follow_uncertainty",
   "predict_first",
+  "bridge_back",
   "cite_facts",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
@@ -63,6 +66,8 @@ export const FEATURE_INFO: Record<Feature, string> = {
   specialists: "A router hands the turn to a specialist for the wall type and subject.",
   follow_uncertainty:
     "One question aimed at what the student says they still cannot see; no early next step.",
+  bridge_back:
+    "After the first reply: one short question that takes the student's own strongest sentence back to the problem they opened with.",
   predict_first:
     "Before any fact or narrowing question, the student is asked to commit to a guess first.",
   cite_facts:
@@ -77,6 +82,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: false,
     predict_first: false,
+    bridge_back: false,
     cite_facts: false,
   },
   v1: {
@@ -86,6 +92,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: false,
     predict_first: false,
+    bridge_back: false,
     cite_facts: false,
   },
   v2: {
@@ -95,6 +102,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: true,
     follow_uncertainty: false,
     predict_first: false,
+    bridge_back: false,
     cite_facts: false,
   },
   v3: {
@@ -104,6 +112,7 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: true,
     predict_first: false,
+    bridge_back: false,
     cite_facts: false,
   },
   v4: {
@@ -113,6 +122,17 @@ export const VERSION_FEATURES: Record<HarnessVersion, FeatureSet> = {
     specialists: false,
     follow_uncertainty: true,
     predict_first: true,
+    bridge_back: false,
+    cite_facts: false,
+  },
+  v5: {
+    guard: true,
+    playbook: true,
+    no_insight: true,
+    specialists: false,
+    follow_uncertainty: true,
+    predict_first: true,
+    bridge_back: true,
     cite_facts: false,
   },
 };
@@ -184,6 +204,14 @@ export const CITE_BLOCK = `Facts say where to check them. Every "Fact:" line end
 // v4: prediction before help
 
 export const V4_BLOCK = `Prediction before help. Before you state a Fact, and before any question that narrows where the student should look, first ask the student to commit to a guess: what they expect to happen, what they think the answer is, or what they would bet on, and why. Take the guess seriously whatever it is; do not say whether it is right. Your next question then starts from their guess, in their words. If they have already made a prediction in this conversation, build on it instead of asking for another.`;
+
+// ---------------------------------------------------------------------------
+// v5: bridge back
+// Why: in dev-half v4 conversations that ended without the student's insight, the student said something
+// close to it in their second or third message, and the coach answered with a long, two-part question
+// about a new angle. The conversation ended before the student had tied their own remark to their problem.
+
+export const V5_BLOCK = `Bridge back. From your second reply onward: pick the ONE sentence in the student's latest message that moves furthest from where they started (a doubt about their own plan, a "maybe", a new distinction they drew). Quote it in their words, then ask a single short question about what it means for the problem they opened with. One question, one clause, at most 30 words, no "and why", no second part. Do not open a new angle while a remark of theirs is still unconnected to their opening problem. This narrows "follow the student's open uncertainty": the uncertainty you follow is the one closest to their opening problem.`;
 
 // ---------------------------------------------------------------------------
 // v2: specialists
