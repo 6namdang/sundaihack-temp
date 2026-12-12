@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useSpeech } from "@/hooks/use-speech";
 import { VoiceMix } from "./VoiceMix";
 import { ProgressTrail } from "./ProgressTrail";
+import { readSystemPrompt } from "@/lib/system-prompt";
 import { markTest } from "@/lib/test-log";
 import { useSearch } from "@tanstack/react-router";
 
@@ -185,7 +186,7 @@ export function Create() {
 
           {voiceMode && session.status !== "done" && (
             <VoiceMix
-              context={{ idea: order.idea, help: AI_MODES[ai].label, flavors: order.flavors.map((f) => FLAVORS[f].label), questions: session.plan.slice(session.pos).map((p) => activityText(p, order.idea, ai)) }}
+              context={{ idea: order.idea, help: AI_MODES[ai].label, flavors: order.flavors.map((f) => FLAVORS[f].label), questions: session.plan.slice(session.pos).map((p) => activityText(p, order.idea, ai)), instructions: readSystemPrompt() }}
               onSave={(lines) => upd((s) => ({ ...s, messages: [...s.messages, { id: uid(), role: "ai" as const, text: "Voice conversation transcript", note: "done" }, ...lines.map((l) => ({ id: uid(), role: l.role, text: l.text }))] }))}
               onExit={() => setVoiceMode(false)}
             />

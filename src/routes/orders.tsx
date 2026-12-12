@@ -40,7 +40,10 @@ function Orders() {
         <p className="eyebrow">My ideas</p>
         <h1 className="mt-3 text-4xl md:text-5xl">From the <em className="text-primary">freezer.</em></h1>
         <p className="mt-3 text-muted-foreground">Saved in this browser only.</p>
-        <Button asChild variant="plain" className="btn-ghost mt-4"><Link to="/reflections">Reflection history</Link></Button>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button asChild variant="plain" className="btn-ghost"><Link to="/responses">Your responses</Link></Button>
+          <Button asChild variant="plain" className="btn-ghost"><Link to="/reflections">Reflection history</Link></Button>
+        </div>
 
         {pattern && (
           <div className="card-soft mt-8 p-6">
